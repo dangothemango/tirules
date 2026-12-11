@@ -1,0 +1,159 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Lets the GitHub Actions workflow .github/workflows/deploy.yml deploy tirules2.com: GitHub's OIDC identity
+  provider (optional, one per account) and the role tirules-github-deploy, which only the main branch of
+  dangothemango/tirules can assume. The role can upload bundles to the Elastic Beanstalk bucket, create
+  application versions in application tirules, update environment tirules-single, and invalidate the
+  CloudFront distribution. Put the RoleArn output in the repo variable AWS_DEPLOY_ROLE_ARN.
+
+Parameters:
+  CreateOidcProvider:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+    Description: >-
+      "false" if the account already has the provider token.actions.githubusercontent.com
+      (IAM > Identity providers). An account can have only one.
+  GitHubRepository:
+    Type: String
+    Default: dangothemango/tirules
+  Branch:
+    Type: String
+    Default: main
+  ApplicationName:
+    Type: String
+    Default: tirules
+  EnvironmentName:
+    Type: String
+    Default: tirules-single
+  DistributionId:
+    Type: String
+    Default: E34WS4EQLQWY1R
+
+Conditions:
+  CreateProvider: !Equals [!Ref CreateOidcProvider, "true"]
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateProvider
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: tirules-github-deploy
+      Description: Assumed by GitHub Actions (deploy.yml) on the main branch of the tirules repo.
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - CreateProvider
+                - !Ref GitHubOidcProvider
+                - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubRepository}:ref:refs/heads/${Branch}"
+      Policies:
+        - PolicyName: tirules-deploy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              # What the workflow calls itself.
+              - Sid: BeanstalkInApplication
+                Effect: Allow
+                Action:
+                  - elasticbeanstalk:CreateApplicationVersion
+                  - elasticbeanstalk:Describe*
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    elasticbeanstalk:InApplication: !Sub "arn:${AWS::Partition}:elasticbeanstalk:${AWS::Region}:${AWS::AccountId}:application/${ApplicationName}"
+              - Sid: BeanstalkApplication
+                Effect: Allow
+                Action:
+                  - elasticbeanstalk:DescribeApplications
+                  - elasticbeanstalk:DescribeEvents
+                Resource: !Sub "arn:${AWS::Partition}:elasticbeanstalk:${AWS::Region}:${AWS::AccountId}:application/${ApplicationName}"
+              - Sid: BeanstalkUpdateEnvironment
+                Effect: Allow
+                Action: elasticbeanstalk:UpdateEnvironment
+                Resource: !Sub "arn:${AWS::Partition}:elasticbeanstalk:${AWS::Region}:${AWS::AccountId}:environment/${ApplicationName}/${EnvironmentName}"
+                Condition:
+                  ArnLike:
+                    elasticbeanstalk:FromApplicationVersion: !Sub "arn:${AWS::Partition}:elasticbeanstalk:${AWS::Region}:${AWS::AccountId}:applicationversion/${ApplicationName}/*"
+              - Sid: BeanstalkNonResource
+                Effect: Allow
+                Action:
+                  - elasticbeanstalk:CheckDNSAvailability
+                  - elasticbeanstalk:CreateStorageLocation
+                Resource: "*"
+              - Sid: BundleBucket
+                Effect: Allow
+                Action: s3:*
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-${AWS::Region}-${AWS::AccountId}"
+                  - !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-${AWS::Region}-${AWS::AccountId}/*"
+              - Sid: CloudFrontInvalidation
+                Effect: Allow
+                Action:
+                  - cloudfront:CreateInvalidation
+                  - cloudfront:GetInvalidation
+                Resource: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}"
+              # What Elastic Beanstalk does with the caller's permissions during the update: it updates
+              # the environment's CloudFormation stack (awseb-...), which holds the instance's Auto Scaling
+              # group and the security group from .ebextensions, and reads its own template buckets.
+              - Sid: EnvironmentStack
+                Effect: Allow
+                Action: cloudformation:*
+                Resource: !Sub "arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/awseb-*"
+              - Sid: BeanstalkAssets
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:ListBucket
+                  - s3:GetBucketLocation
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-*"
+                  - !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-*/*"
+              - Sid: EnvironmentResources
+                Effect: Allow
+                Action:
+                  - autoscaling:Describe*
+                  - autoscaling:SuspendProcesses
+                  - autoscaling:ResumeProcesses
+                  - autoscaling:UpdateAutoScalingGroup
+                  - autoscaling:CreateOrUpdateTags
+                  - ec2:Describe*
+                  - ec2:AuthorizeSecurityGroupIngress
+                  - ec2:RevokeSecurityGroupIngress
+                  - ec2:AuthorizeSecurityGroupEgress
+                  - ec2:RevokeSecurityGroupEgress
+                  - ec2:CreateTags
+                  - cloudwatch:Describe*
+                  - cloudwatch:Get*
+                  - cloudwatch:List*
+                  - cloudwatch:PutMetricAlarm
+                  - logs:Describe*
+                  - logs:CreateLogGroup
+                  - logs:PutRetentionPolicy
+                  - sns:Get*
+                  - sns:List*
+                Resource: "*"
+
+Outputs:
+  RoleArn:
+    Description: Put this in the repo variable AWS_DEPLOY_ROLE_ARN.
+    Value: !GetAtt DeployRole.Arn
