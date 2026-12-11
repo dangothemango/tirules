@@ -403,7 +403,7 @@
 <ul>
     <li>If the Muaat player has no command tokens in their fleet pool, <i>Fires of the Gashlai</i> cannot be played.<sup>5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>5</sup> Designer ruling (reddit, 2019), on the L1Z1X, Muaat, Sol, Xxcha and Letnev promissory notes whose first step removes a token: &ldquo;The command tokens must be present in order to resolve these PNs, as was the understanding before my recent ruling.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>5</sup> Designer ruling (reddit, 2019), on the L1Z1X, Muaat, Sol, Xxcha and Letnev promissory notes whose first step removes a token: &ldquo;The command tokens must be present in order to resolve these PNs, as was the understanding before my recent ruling.&rdquo; Sol&rsquo;s Military Support is the exception: its text removes the token &ldquo;if able,&rdquo; so it can be played without one (see the Sol page).</li>
         </ul></li>
 </ul>
 <h2><a href="/F_hacan">The Emirates of Hacan</a></h2>

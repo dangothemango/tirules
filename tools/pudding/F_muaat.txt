@@ -5,7 +5,7 @@ E2 RulesPal, "Do units 'placed' by an effect cost resources, and do they count a
 @2
 E4 Designer ruling: "Can a player resolve an ability to gain a technology when they already have that technology (Fires of the Gashlai)? A: No, you are not resolving the ability fully if you already have the specified technology."
 @3
-E5 Designer ruling (reddit, 2019), on the L1Z1X, Muaat, Sol, Xxcha and Letnev promissory notes whose first step removes a token: "The command tokens must be present in order to resolve these PNs, as was the understanding before my recent ruling."
+E5 Designer ruling (reddit, 2019), on the L1Z1X, Muaat, Sol, Xxcha and Letnev promissory notes whose first step removes a token: "The command tokens must be present in order to resolve these PNs, as was the understanding before my recent ruling." Sol's Military Support is the exception: its text removes the token "if able," so it can be played without one (see the Sol page).
 @4
 E10 Codex I p. 8, "The Omega Initiative": "Components from this section replace preexisting components of the same name and type." The Omega Initiative contents (p. 3) list "Magmus Reactor".
 @5
