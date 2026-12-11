@@ -1,0 +1,157 @@
+# Deploys main to Elastic Beanstalk and invalidates CloudFront, following the steps in AGENTS.md
+# (Deploying). Runs on every push to main that changes a deployed file, and by hand from the
+# Actions tab (Run workflow). AWS access comes from GitHub's OIDC token: the workflow assumes the
+# role in the repo variable AWS_DEPLOY_ROLE_ARN (stack tirules-github-deploy, from
+# tools/aws/github-deploy.yaml). No AWS keys are stored in GitHub.
+name: Deploy to Elastic Beanstalk
+
+on:
+  push:
+    branches: [main]
+    # Skip pushes that change only files the bundle leaves out (see the Bundle step).
+    paths:
+      - "**"
+      - "!tools/**"
+      - "!.github/**"
+      - "!.claude/**"
+      - "!**.md"
+      - "!LICENSE"
+      - "!.gitignore"
+      - "!router.php"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+# One deploy at a time; a later push waits for the running deploy instead of cancelling it.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  EB_APPLICATION: tirules
+  EB_ENVIRONMENT: tirules-single
+  EB_BUCKET: elasticbeanstalk-us-east-1-114397092115
+  CLOUDFRONT_DISTRIBUTION: E34WS4EQLQWY1R
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check setup
+        env:
+          ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          if [ -z "$ROLE_ARN" ]; then
+            echo "::error::Repository variable AWS_DEPLOY_ROLE_ARN is not set. See AGENTS.md (Deploying)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: tirules-deploy-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Bundle
+        run: |
+          short_sha=$(git rev-parse --short HEAD)
+          echo "SHORT_SHA=$short_sha" >> "$GITHUB_ENV"
+          zip_name="tirules2-deploy-$short_sha.zip"
+          echo "ZIP_NAME=$zip_name" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/bundle"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/bundle"
+          cd "$RUNNER_TEMP/bundle"
+          rm -rf tools .github .claude .gitignore LICENSE router.php
+          find . -name '*.md' -delete
+          zip -qr -X "$RUNNER_TEMP/$zip_name" .
+          unzip -l "$RUNNER_TEMP/$zip_name" | tail -1
+
+      - name: Upload
+        run: |
+          key="$(date +%s%3N)-$ZIP_NAME"
+          echo "S3_KEY=$key" >> "$GITHUB_ENV"
+          aws s3 cp --only-show-errors "$RUNNER_TEMP/$ZIP_NAME" "s3://$EB_BUCKET/$key"
+
+      - name: Create the application version
+        run: |
+          last=$(aws elasticbeanstalk describe-application-versions \
+            --application-name "$EB_APPLICATION" \
+            --query 'ApplicationVersions[].VersionLabel' --output text \
+            | tr '\t' '\n' | sed -n 's/^app-\([0-9][0-9]*\)-[0-9a-f]*$/\1/p' | sort -n | tail -1)
+          label="app-$(( ${last:-0} + 1 ))-$SHORT_SHA"
+          echo "VERSION_LABEL=$label" >> "$GITHUB_ENV"
+          subject=$(git log -1 --format=%s | cut -c1-180)
+          aws elasticbeanstalk create-application-version \
+            --application-name "$EB_APPLICATION" \
+            --version-label "$label" \
+            --description "$SHORT_SHA: $subject" \
+            --source-bundle "S3Bucket=$EB_BUCKET,S3Key=$S3_KEY" \
+            --no-auto-create-application > /dev/null
+          echo "Created $label"
+
+      - name: Deploy
+        run: |
+          started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          aws elasticbeanstalk update-environment \
+            --environment-name "$EB_ENVIRONMENT" \
+            --version-label "$VERSION_LABEL" > /dev/null
+          aws elasticbeanstalk wait environment-updated --environment-names "$EB_ENVIRONMENT"
+
+          show_events() {
+            aws elasticbeanstalk describe-events --environment-name "$EB_ENVIRONMENT" \
+              --start-time "$started" --query 'reverse(Events)[].[EventDate,Severity,Message]' --output text
+          }
+
+          # Health can lag a minute behind the update, so give it up to 10 minutes to turn Green.
+          for _ in $(seq 1 40); do
+            read -r status health version < <(aws elasticbeanstalk describe-environments \
+              --environment-names "$EB_ENVIRONMENT" \
+              --query 'Environments[0].[Status,Health,VersionLabel]' --output text)
+            echo "status=$status health=$health version=$version"
+            if [ "$status" = Ready ] && [ "$health" = Green ]; then break; fi
+            if [ "$status" = Ready ] && [ "$health" = Red ]; then break; fi
+            sleep 15
+          done
+
+          events=$(show_events)
+          echo "$events"
+          if [ "$version" != "$VERSION_LABEL" ] || [ "$status" != Ready ] || [ "$health" != Green ] \
+            || ! grep -q "Environment update completed successfully." <<< "$events"; then
+            echo "::error::Deploy of $VERSION_LABEL did not finish Green (status $status, health $health, running $version). See the events above."
+            exit 1
+          fi
+
+      - name: Invalidate CloudFront
+        run: |
+          id=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION" \
+            --paths '/*' --query 'Invalidation.Id' --output text)
+          echo "INVALIDATION_ID=$id" >> "$GITHUB_ENV"
+          aws cloudfront wait invalidation-completed --distribution-id "$CLOUDFRONT_DISTRIBUTION" --id "$id"
+          echo "Invalidation $id completed"
+
+      - name: Verify the live site
+        run: |
+          headers=$(curl -sSfI -H 'Accept-Encoding: br' https://tirules2.com/R_combat)
+          echo "$headers"
+          grep -qi '^content-encoding: br' <<< "$headers" || { echo "::error::R_combat is not served with Brotli"; exit 1; }
+          grep -qi '^cache-control:' <<< "$headers" || { echo "::error::R_combat has no Cache-Control"; exit 1; }
+          curl -sSf -o /dev/null https://tirules2.com/
+          curl -sSf -o /dev/null https://lite.tirules2.com/
+          {
+            echo "### Deployed $SHORT_SHA"
+            echo "- Version: \`$VERSION_LABEL\` on \`$EB_ENVIRONMENT\` (Ready, Green)"
+            echo "- CloudFront invalidation: \`$INVALIDATION_ID\`"
+            echo "- tirules2.com/R_combat served with Brotli and Cache-Control; home page and lite site load"
+          } >> "$GITHUB_STEP_SUMMARY"
