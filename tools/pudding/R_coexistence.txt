@@ -58,6 +58,7 @@ E2 RulesPal, "Can a coexisting player end coexistence and attack?": "activate th
 E7 Thunder's Edge Rulebook p. 11, Coexist: "When a unit or units coexist with another player's units, they do not trigger combat." Only units with a coexist effect avoid combat.
 @22
 E7 Thunder's Edge Rulebook p. 11, Coexist: "If a player does wish to engage coexisting units, they may optionally engage a coexisting player's units after winning a combat against the planet's owner, initiating separate combats against any coexisting player as desired."
+E6 Community consensus: "During the Invasion step of a tactical action, control is not exchanged until the Establish Control step."
 @23
 E6 Community consensus: "When you end coexistence, you end coexistence for all of your units on that planet, including structures."
 @24

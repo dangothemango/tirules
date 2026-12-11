@@ -70,6 +70,10 @@
         <ul>
         <li><b>Implicit</b>: <sup>6</sup> Community consensus: &ldquo;if you own the planet, or win ground combat against the planet&rsquo;s owner you can attack other players who were already in coexistence at the start of this turn&rdquo;</li>
         </ul></li>
+    <li>Should a player win the ground combat on a planet resulting from one of these aforementioned methods, they may start an additional ground combat against another coexisting player, if present, and may continue to do so until they decline to start another ground combat or there are no more coexisting players. Any coexisting players that they do not resolve a ground combat against remain coexisting. If they did not already control the planet, they gain control of it during the <b>Establish Control</b> step, after all of these ground combats are resolved.<sup>6,7</sup>
+        <ul>
+        <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;During the Invasion step of a tactical action, control is not exchanged until the Establish Control step.&rdquo;</li>
+        </ul></li>
     <li>When a player ends their coexistence by starting a ground combat, all of their units on that planet, including structures, stop coexisting, even if they do not win the ground combat.<sup>6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;When you end coexistence, you end coexistence for all of your units on that planet, including structures.&rdquo;</li>
