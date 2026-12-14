@@ -386,6 +386,17 @@
         <li><b>Unverified</b>: No source found.</li>
         </ul></li>
     </ol>
+    <li><i>Archon&rsquo;s Gift</i> does not let the Xxcha player cast votes with a planet&rsquo;s resource value. Casting votes is not spending influence; each planet exhausted to cast votes provides votes equal to its influence value.<sup>1</sup>
+        <ul>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 47 (Influence): &ldquo;Players spend influence to gain command tokens using the Leadership strategy card, and the influence values of planets are used to cast votes during the agenda phase.&rdquo; Voting uses influence values; it is not described as spending influence.</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 8 (Agenda Phase): &ldquo;The number of votes cast for that outcome is equal to the combined influence values of the planets that the player exhausts.&rdquo; Votes count influence values only.</li>
+        <li><b>Unverified</b>: No ruling found on Archon&rsquo;s Gift and voting (RulesPal and web searches checked Dec 14, 2026). Best reading of the card text &ldquo;You can spend resources as if it were influence.&rdquo;</li>
+        </ul></li>
+    <ol><li>In the same way, a trade good can be spent as if it were one influence, but trade goods cannot be spent to cast votes.<sup>1</sup>
+        <ul>
+        <li><b>Explicit</b>: <sup>1</sup> LRR 47.3: &ldquo;A player can spend a trade good as if it were one influence.&rdquo; 47.3a: &ldquo;Players cannot spend trade goods to cast votes during the agenda phase.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> Same wording as Archon&rsquo;s Gift (&ldquo;spend &hellip; as if it were influence&rdquo;), which does not reach voting for trade goods.</li>
+        </ul></li></ol>
     </ol>
 </article>
 <?php include __DIR__ . "/../suffix.php"?>

@@ -171,3 +171,10 @@ N No source found.
 N No source found.
 @75
 N No source found.
+@76
+I1 LRR 47 (Influence): "Players spend influence to gain command tokens using the Leadership strategy card, and the influence values of planets are used to cast votes during the agenda phase." Voting uses influence values; it is not described as spending influence.
+I1 LRR 8 (Agenda Phase): "The number of votes cast for that outcome is equal to the combined influence values of the planets that the player exhausts." Votes count influence values only.
+N No ruling found on Archon's Gift and voting (RulesPal and web searches checked Dec 14, 2026). Best reading of the card text "You can spend resources as if it were influence."
+@77
+E1 LRR 47.3: "A player can spend a trade good as if it were one influence." 47.3a: "Players cannot spend trade goods to cast votes during the agenda phase."
+I1 Same wording as Archon's Gift ("spend … as if it were influence"), which does not reach voting for trade goods.

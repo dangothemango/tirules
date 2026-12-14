@@ -135,6 +135,8 @@
         <li><i>Archon&rsquo;s Gift</i> does not apply when scoring the <i>Establish Hegemony</i> or <i>Hoard Raw Materials</i> objectives.<sup>*</sup></li>
         <li>The Xxcha player cannot use the influence value of a planet when they gain trade goods with the <i>Mining Initiative</i> action card. Other players cannot use the influence value when they gain trade goods from the <i>Uprising</i> action card if they choose to exhaust one of the Xxcha player&rsquo;s planets.<sup>*</sup></li>
     </ol>
+    <li><i>Archon&rsquo;s Gift</i> does not let the Xxcha player cast votes with a planet&rsquo;s resource value. Casting votes is not spending influence; each planet exhausted to cast votes provides votes equal to its influence value.<sup>1</sup></li>
+    <ol><li>In the same way, a trade good can be spent as if it were one influence, but trade goods cannot be spent to cast votes.<sup>1</sup></li></ol>
     </ol>
 </article>
 <?php include "suffix.php"?>
