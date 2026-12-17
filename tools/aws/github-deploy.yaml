@@ -6,6 +6,10 @@ Description: >-
   application versions in application tirules, update environment tirules-single, and invalidate the
   CloudFront distribution. Put the RoleArn output in the repo variable AWS_DEPLOY_ROLE_ARN.
 
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
 Parameters:
   CreateOidcProvider:
     Type: String
@@ -100,12 +104,20 @@ Resources:
                   - elasticbeanstalk:CheckDNSAvailability
                   - elasticbeanstalk:CreateStorageLocation
                 Resource: "*"
-              - Sid: BundleBucket
+              - Sid: BundleBucketList
                 Effect: Allow
-                Action: s3:*
-                Resource:
-                  - !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-${AWS::Region}-${AWS::AccountId}"
-                  - !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-${AWS::Region}-${AWS::AccountId}/*"
+                Action:
+                  - s3:ListBucket
+                  - s3:GetBucketLocation
+                  - s3:GetBucketAcl
+                Resource: !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-${AWS::Region}-${AWS::AccountId}"
+              - Sid: BundleBucketObjects
+                Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                  - s3:GetObjectAcl
+                Resource: !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-${AWS::Region}-${AWS::AccountId}/*"
               - Sid: CloudFrontInvalidation
                 Effect: Allow
                 Action:
@@ -117,7 +129,13 @@ Resources:
               # group and the security group from .ebextensions, and reads its own template buckets.
               - Sid: EnvironmentStack
                 Effect: Allow
-                Action: cloudformation:*
+                Action:
+                  - cloudformation:Describe*
+                  - cloudformation:Get*
+                  - cloudformation:List*
+                  - cloudformation:UpdateStack
+                  - cloudformation:CancelUpdateStack
+                  - cloudformation:ValidateTemplate
                 Resource: !Sub "arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/awseb-*"
               - Sid: BeanstalkAssets
                 Effect: Allow

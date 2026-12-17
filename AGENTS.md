@@ -133,8 +133,7 @@ Follow `style.md` for writing style and markup. Highlights:
 
 ## Committing
 
-- Commit on the current branch. Never push. Pushing or merging to `main` deploys the live site (see
-  **Deploying**).
+- Commit on the current branch. Never push.
 - Show the owner the diff of any change to note text, wording, or site behavior, and commit only
   after they approve. Citation-only and proof-only changes, and plain typo fixes, may be committed
   without asking; say what was committed.
@@ -164,12 +163,12 @@ Monitoring (about $4 a month):
 - The distribution is on the CloudFront Free flat-rate plan: no access logs (Pro plan only), and no Route 53
   health check (its polling, a request every ~2 seconds, would exceed the plan's 1M requests a month).
 
-Merging to `main` deploys the site. `.github/workflows/deploy.yml` runs steps 1 to 6 below on every push
-to `main` that changes a deployed file, and on `main` from the Actions tab (**Run workflow**). It reaches AWS
-through GitHub's OIDC token as the role `tirules-github-deploy` (stack `tirules-github-deploy`, from
-`tools/aws/github-deploy.yaml`), whose ARN is in the repo variable `AWS_DEPLOY_ROLE_ARN`; no AWS keys are
-stored in GitHub. The run's summary lists the version label and invalidation ID. If a run fails, its log
-shows the environment events. Only one deploy runs at a time; a later push waits for the one running.
+`.github/workflows/deploy.yml` deploys the site manually when triggered on `main` from the Actions tab
+(**Run workflow**), running steps 1 to 6 below. It reaches AWS through GitHub's OIDC token as the role
+`tirules-github-deploy` (stack `tirules-github-deploy`, from `tools/aws/github-deploy.yaml`), whose ARN
+is in the repo variable `AWS_DEPLOY_ROLE_ARN`; no AWS keys are stored in GitHub. The run's summary
+lists the version label and invalidation ID. If a run fails, its log shows the environment events.
+Only one deploy runs at a time; a later run waits for the one running.
 
 Agents deploy by hand only when the owner asks (for example, while the workflow is broken). Then deploy only
 committed work: commit first (per **Committing**), with a clean working tree, and deploy that commit. Use

@@ -1,31 +1,17 @@
 # Deploys main to Elastic Beanstalk and invalidates CloudFront, following the steps in AGENTS.md
-# (Deploying). Runs on every push to main that changes a deployed file, and by hand from the
-# Actions tab (Run workflow). AWS access comes from GitHub's OIDC token: the workflow assumes the
-# role in the repo variable AWS_DEPLOY_ROLE_ARN (stack tirules-github-deploy, from
-# tools/aws/github-deploy.yaml). No AWS keys are stored in GitHub.
+# (Deploying). Run manually from the Actions tab (Run workflow) on main. AWS access comes from
+# GitHub's OIDC token: the workflow assumes the role in the repo variable AWS_DEPLOY_ROLE_ARN
+# (stack tirules-github-deploy, from tools/aws/github-deploy.yaml). No AWS keys are stored in GitHub.
 name: Deploy to Elastic Beanstalk
 
 on:
-  push:
-    branches: [main]
-    # Skip pushes that change only files the bundle leaves out (see the Bundle step).
-    paths:
-      - "**"
-      - "!tools/**"
-      - "!.github/**"
-      - "!.claude/**"
-      - "!**.md"
-      - "!LICENSE"
-      - "!.gitignore"
-      - "!router.php"
-      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
   id-token: write
 
-# One deploy at a time; a later push waits for the running deploy instead of cancelling it.
+# One deploy at a time; a later run waits for the running deploy instead of cancelling it.
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -57,6 +43,13 @@ jobs:
           fi
 
       - uses: actions/checkout@v4
+
+      - name: Validate
+        run: |
+          ./tools/check_links.sh
+          while IFS= read -r -d '' f; do
+            php -l "$f" > /dev/null
+          done < <(find . -name '*.php' -not -path './tools/*' -print0)
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -105,18 +98,24 @@ jobs:
         run: |
           started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           aws elasticbeanstalk update-environment \
+            --application-name "$EB_APPLICATION" \
             --environment-name "$EB_ENVIRONMENT" \
             --version-label "$VERSION_LABEL" > /dev/null
-          aws elasticbeanstalk wait environment-updated --environment-names "$EB_ENVIRONMENT"
+          aws elasticbeanstalk wait environment-updated \
+            --application-name "$EB_APPLICATION" \
+            --environment-names "$EB_ENVIRONMENT" || true
 
           show_events() {
-            aws elasticbeanstalk describe-events --environment-name "$EB_ENVIRONMENT" \
+            aws elasticbeanstalk describe-events \
+              --application-name "$EB_APPLICATION" \
+              --environment-name "$EB_ENVIRONMENT" \
               --start-time "$started" --query 'reverse(Events)[].[EventDate,Severity,Message]' --output text
           }
 
           # Health can lag a minute behind the update, so give it up to 10 minutes to turn Green.
           for _ in $(seq 1 40); do
             read -r status health version < <(aws elasticbeanstalk describe-environments \
+              --application-name "$EB_APPLICATION" \
               --environment-names "$EB_ENVIRONMENT" \
               --query 'Environments[0].[Status,Health,VersionLabel]' --output text)
             echo "status=$status health=$health version=$version"
