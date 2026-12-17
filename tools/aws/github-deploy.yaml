@@ -110,13 +110,16 @@ Resources:
                   - s3:ListBucket
                   - s3:GetBucketLocation
                   - s3:GetBucketAcl
+                  - s3:GetBucketPolicy
                 Resource: !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-${AWS::Region}-${AWS::AccountId}"
               - Sid: BundleBucketObjects
                 Effect: Allow
                 Action:
                   - s3:PutObject
+                  - s3:PutObjectAcl
                   - s3:GetObject
                   - s3:GetObjectAcl
+                  - s3:DeleteObject
                 Resource: !Sub "arn:${AWS::Partition}:s3:::elasticbeanstalk-${AWS::Region}-${AWS::AccountId}/*"
               - Sid: CloudFrontInvalidation
                 Effect: Allow
@@ -135,6 +138,8 @@ Resources:
                   - cloudformation:List*
                   - cloudformation:UpdateStack
                   - cloudformation:CancelUpdateStack
+                  - cloudformation:ContinueUpdateRollback
+                  - cloudformation:SignalResource
                   - cloudformation:ValidateTemplate
                 Resource: !Sub "arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/awseb-*"
               - Sid: BeanstalkAssets

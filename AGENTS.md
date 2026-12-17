@@ -197,7 +197,7 @@ the AWS MCP server. Everything is in account 114397092115, `us-east-1`.
    "Environment update completed successfully." If the update failed, report the events and stop.
 5. **Invalidate CloudFront**: create an invalidation of `/*` on distribution `E34WS4EQLQWY1R`, and wait
    for it to complete. Never skip this step, even for a deploy that seems to change only code.
-6. **Verify the live site**: `curl -sI -H 'Accept-Encoding: br' https://tirules2.com/R_combat` shows
+6. **Verify the live site**: `curl -sD - -o /dev/null -H 'Accept-Encoding: br' https://tirules2.com/R_combat` shows
    `content-encoding: br` and the page `cache-control`. Spot-check that a changed page shows the
    change, and that `https://lite.tirules2.com/` still loads.
 7. **Report** the commit, version label, environment status and health, the invalidation ID, and the

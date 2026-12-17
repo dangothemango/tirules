@@ -142,15 +142,16 @@ jobs:
 
       - name: Verify the live site
         run: |
-          headers=$(curl -sSfI -H 'Accept-Encoding: br' https://tirules2.com/R_combat)
+          headers=$(curl -sSfD - -o /dev/null -H 'Accept-Encoding: br' https://tirules2.com/R_combat)
           echo "$headers"
           grep -qi '^content-encoding: br' <<< "$headers" || { echo "::error::R_combat is not served with Brotli"; exit 1; }
           grep -qi '^cache-control:' <<< "$headers" || { echo "::error::R_combat has no Cache-Control"; exit 1; }
           curl -sSf -o /dev/null https://tirules2.com/
           curl -sSf -o /dev/null https://lite.tirules2.com/
+          curl -sSf -o /dev/null https://homebrew.tirules2.com/
           {
             echo "### Deployed $SHORT_SHA"
             echo "- Version: \`$VERSION_LABEL\` on \`$EB_ENVIRONMENT\` (Ready, Green)"
             echo "- CloudFront invalidation: \`$INVALIDATION_ID\`"
-            echo "- tirules2.com/R_combat served with Brotli and Cache-Control; home page and lite site load"
+            echo "- tirules2.com/R_combat served with Brotli and Cache-Control; home page, lite site, and homebrew site load"
           } >> "$GITHUB_STEP_SUMMARY"
