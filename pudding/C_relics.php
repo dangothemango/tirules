@@ -170,6 +170,10 @@
         <ul>
         <li><b>Unverified</b>: No source found.</li>
         </ul></li>
+    <li>A ship that uses the <sc>Sustain Damage</sc> ability via <i>Metali Void Shielding</i> cannot be repaired by the <i>Duranium Armor</i> technology during the same combat round.<sup>3</sup>
+        <ul>
+        <li><b>Implicit</b>: <sup>3</sup> Learn to Play, Duranium Armor: &ldquo;repair 1 of your damaged units that did not use SUSTAIN DAMAGE during this combat round.&rdquo; A ship that uses SUSTAIN DAMAGE via Metali Void Shielding has used it that round; owner ruling on how the relic counts.</li>
+        </ul></li>
     <li>If a player owns <i>Metali Void Shielding</i>, and their opponent plays the <i>Waylay</i> action card, they may use <i>Metali Void Shielding</i> for both the <sc>Anti&ndash;Fighter Barrage</sc> and combat rolls in that round of space combat.<sup>*</sup>
         <ul>
         <li><b>Unverified</b>: No source found.</li>

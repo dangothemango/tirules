@@ -81,6 +81,7 @@
     <ol class="note">
     <li>The affected ship may be destroyed by the <i>Direct Hit</i> action card after it uses the <sc>Sustain Damage</sc> ability.<sup>*</sup></li>
     <li>A player may play the <i>Reflective Shielding</i> action card after it uses the <sc>Sustain Damage</sc> ability via <i>Metali Void Shielding</i>.<sup>*</sup></li>
+    <li>A ship that uses the <sc>Sustain Damage</sc> ability via <i>Metali Void Shielding</i> cannot be repaired by the <i>Duranium Armor</i> technology during the same combat round.<sup>3</sup></li>
     <li>If a player owns <i>Metali Void Shielding</i>, and their opponent plays the <i>Waylay</i> action card, they may use <i>Metali Void Shielding</i> for both the <sc>Anti&ndash;Fighter Barrage</sc> and combat rolls in that round of space combat.<sup>*</sup></li>
     <li><i>Metali Void Shielding</i> has no effect when the <a href="/F_argent">Argent</a> player resolves their <a href="https://twilight-imperium.fandom.com/wiki/The_Argent_Flight#Faction_Abilities:~:text=Raid%20Formation"><sc>Raid Formation</sc></a> faction ability.<sup>*</sup></li>
     <li>Other players&rsquo; ships in systems with active breaches cannot use <sc>Sustain Damage</sc> via <i>Metali Void Shielding</i> while the <a href="/F_rebellion">Rebellion</a> player&rsquo;s flagship, the <a href="https://twilight-imperium.fandom.com/wiki/The_Crimson_Rebellion#Flagship:~:text=Quietus"><i>Quietus</i></a>, is in a system with an active breach.<sup>9</sup></li>

@@ -511,6 +511,10 @@
         <ul>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play, Agenda Phase: &ldquo;3. READY PLANETS Each player readies all of their planet cards. Then, the agenda phase ends&rdquo;</li>
         </ul></li>
+    <li>A ship that uses the <sc>Sustain Damage</sc> ability via <i>Metali Void Shielding</i> cannot be repaired by the <i>Duranium Armor</i> technology during the same combat round.<sup>3</sup>
+        <ul>
+        <li><b>Implicit</b>: <sup>3</sup> Learn to Play, Duranium Armor: &ldquo;repair 1 of your damaged units that did not use SUSTAIN DAMAGE during this combat round.&rdquo; A ship that uses SUSTAIN DAMAGE via Metali Void Shielding has used it that round; owner ruling on how the relic counts.</li>
+        </ul></li>
     <li><i>The Triad</i> is also readied at the end of the agenda phase.<sup>3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play p. 21, Agenda Phase, &ldquo;3. READY PLANETS&rdquo;: &ldquo;Each player readies all of their planet cards.&rdquo;</li>
