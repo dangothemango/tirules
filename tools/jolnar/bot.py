@@ -28,6 +28,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 # Allow importing retrieval.py whether invoked as script or module
@@ -89,7 +90,7 @@ When you are ready to give your final answer (after any tool calls), respond ONL
   "confidence": "high" | "medium" | "low",
   "needs_web_search": true | false,
   "uncertainty_reason": "string (empty if high confidence)",
-  "web_search_queries": ["up to 3 focused search queries if needs_web_search is true"],
+  "web_search_queries": ["up to 3 focused search queries if needs_web_search is true (exclude tirules2.com and tirules.com)"],
   "answer_markdown": "Clear, structured Markdown answer with inline source citations like [1] or [7] and exact quotes where decisive. Clearly separate Official Proof from any Unofficial Homebrew content. Do NOT claim tirules2.com notes are proof.",
   "cited_sources": [
     {{"source_id": "1", "label": "LRR v2.0 — 63.4 PDS", "quote": "short exact quote"}}
@@ -105,6 +106,7 @@ SYSTEM_PHASE2 = f"""You are **Jol-Nar Rules Bot**, finishing a Twilight Imperium
 
 CRITICAL RULES:
 - Use Google Search to check official FFG updates/errata, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
+- NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`) or `tirules.com` as a web source or in Web Findings. Include `-site:tirules2.com -site:tirules.com` in your Google searches and completely ignore any result from those domains (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
 - Clearly separate your final answer into:
   1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**)
   2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
@@ -215,6 +217,41 @@ def _format_notes_block(rows: list[dict], include_label: bool = True) -> str:
             f"Text: {r['content']}"
         )
     return "\n\n---\n\n".join(parts)
+
+
+_EXCLUDED_WEB_RE = re.compile(
+    r"(?:^|[^a-z0-9])(?:(?:[a-z0-9-]+\.)?tirules2?\.com|tirules2)(?:$|[^a-z0-9])",
+    re.I,
+)
+
+
+def _is_excluded_web_source(title: str, uri: str) -> bool:
+    """Exclude tirules2.com (all subdomains) and tirules.com from Phase 2 web sources."""
+    raw_uri = (uri or "").strip()
+    raw_title = (title or "").strip()
+    if raw_uri:
+        host = (urllib.parse.urlparse(raw_uri).hostname or "").lower()
+        if host in ("tirules2.com", "tirules.com") or host.endswith((".tirules2.com", ".tirules.com")):
+            return True
+    if _EXCLUDED_WEB_RE.search(raw_title) or _EXCLUDED_WEB_RE.search(raw_uri):
+        return True
+    return False
+
+
+def _sanitize_web_queries(queries: list[str]) -> list[str]:
+    """Append -site:tirules2.com -site:tirules.com exclusions to suggested web queries."""
+    out = []
+    for q in queries:
+        s = str(q or "").strip()
+        if not s:
+            continue
+        low = s.lower()
+        if "-site:tirules2.com" not in low:
+            s += " -site:tirules2.com"
+        if "-site:tirules.com" not in low:
+            s += " -site:tirules.com"
+        out.append(s)
+    return out
 
 
 def _empty_usage() -> dict:
@@ -537,7 +574,7 @@ QUESTION:
 
         # Phase 2: Conditional Google Search Grounding
         if needs_web:
-            suggested = phase1_data.get("web_search_queries") or []
+            suggested = _sanitize_web_queries(phase1_data.get("web_search_queries") or [])
             emit(
                 "web_search",
                 f"Primary sources inconclusive ({uncertainty_reason or confidence + ' confidence'}) — checking web rulings…",
@@ -567,6 +604,7 @@ LOCAL CARD & COMPONENT TEXT:
 RELEVANT TIRULES2.COM REFERENCE LINKS (reference only, never proof):
 {json.dumps(tirules_links, ensure_ascii=False)}
 
+Do NOT search, quote, or cite tirules2.com or tirules.com as a web source.
 Search the web for official FFG updates, errata, BGG rulings, RulesPal, TI4 Wiki, or r/twilightimperium / SCPT / Discord discussions addressing this uncertainty, then write the final user-facing Markdown answer."""
 
             p2_payload = {
@@ -587,13 +625,23 @@ Search the web for official FFG updates, errata, BGG rulings, RulesPal, TI4 Wiki
                 gm = cand2.get("groundingMetadata") or {}
                 web_queries = list(gm.get("webSearchQueries") or [])
                 usage["web_search_queries"] += len(web_queries)
+                seen_web = set()
                 for chunk in gm.get("groundingChunks") or []:
                     web = chunk.get("web") or {}
-                    if web.get("uri"):
-                        web_sources.append({
-                            "title": web.get("title") or web["uri"],
-                            "url": web["uri"],
-                        })
+                    uri = web.get("uri") or ""
+                    if not uri:
+                        continue
+                    title = web.get("title") or uri
+                    if _is_excluded_web_source(title, uri):
+                        continue
+                    key_pair = (title, uri)
+                    if key_pair in seen_web:
+                        continue
+                    seen_web.add(key_pair)
+                    web_sources.append({
+                        "title": title,
+                        "url": uri,
+                    })
         else:
             emit("writing", "High confidence from official sources — finalizing answer…")
 
