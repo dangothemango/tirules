@@ -4,6 +4,12 @@ $path = urldecode($path ?? '/');
 
 $docRoot = realpath(__DIR__);
 
+// Canonical host: redirect www.localhost to localhost, matching rewrite.conf
+if (str_starts_with(strtolower($_SERVER['HTTP_HOST'] ?? ''), 'www.')) {
+    header('Location: http://localhost:' . $_SERVER['SERVER_PORT'] . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+    return true;
+}
+
 // homebrew.localhost:8000 serves the homebrew pages in homebrew/ at its root, as rewrite.conf
 // does for homebrew.tirules2.com. Everything else (style.css, fonts, /search, /report) comes
 // from the main folder.

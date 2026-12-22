@@ -179,7 +179,7 @@ jobs:
             {"ParameterKey":"IpDailyLimit","UsePreviousValue":true},
             {"ParameterKey":"TurnstileSecretParam","UsePreviousValue":true},
             {"ParameterKey":"TurnstileRequired","UsePreviousValue":true},
-            {"ParameterKey":"TurnstileAllowedHostnames","ParameterValue":"tirules2.com,homebrew.tirules2.com"}
+            {"ParameterKey":"TurnstileAllowedHostnames","ParameterValue":"tirules2.com,www.tirules2.com,homebrew.tirules2.com"}
           ]
           JSON
           )
@@ -234,6 +234,9 @@ jobs:
           curl -sSf -o /dev/null https://tirules2.com/
           curl -sSf -o /dev/null https://lite.tirules2.com/
           curl -sSf -o /dev/null https://homebrew.tirules2.com/
+          www_headers=$(curl -sD - -o /dev/null https://www.tirules2.com/askjolnar)
+          grep -qE '^HTTP/[0-9.]+ 301' <<< "$www_headers" || { echo "::error::www.tirules2.com/askjolnar did not return 301"; exit 1; }
+          grep -qi '^location: https://tirules2.com/askjolnar' <<< "$www_headers" || { echo "::error::www.tirules2.com/askjolnar did not redirect to https://tirules2.com/askjolnar"; exit 1; }
           ask_html=$(curl -sSf https://tirules2.com/askjolnar)
           grep -q 'challenges.cloudflare.com/turnstile/v0/api.js' <<< "$ask_html" || { echo "::error::/askjolnar is missing Turnstile script"; exit 1; }
           curl -sSf -o /dev/null https://homebrew.tirules2.com/askjolnar

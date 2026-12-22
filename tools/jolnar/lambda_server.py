@@ -44,7 +44,7 @@ TURNSTILE_ALLOWED_HOSTNAMES = {
     h.strip().lower()
     for h in os.environ.get(
         "TURNSTILE_ALLOWED_HOSTNAMES",
-        "tirules2.com,homebrew.tirules2.com",
+        "tirules2.com,www.tirules2.com,homebrew.tirules2.com",
     ).split(",")
     if h.strip()
 }
