@@ -224,3 +224,4 @@ the AWS MCP server. Everything is in account 114397092115, `us-east-1`.
    `php -S localhost:8000 router.php` and confirm they look unchanged.
 4. If you changed a page with notes (including its links or headings), run
    `./tools/build_pudding.py <page>` so its proof page matches.
+5. If you edited Jol&ndash;Nar files (`tools/jolnar/`), run `python3 -m unittest -v tools/jolnar/test_jolnar.py` (also run automatically on PRs by `.github/workflows/ci.yml`).

@@ -1,0 +1,142 @@
+# Automated checks on pull requests and pushes to main (no AWS credentials or API keys needed).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP syntax check
+        run: |
+          while IFS= read -r -d '' f; do
+            php -l "$f" > /dev/null
+          done < <(find . -name '*.php' -not -path './tools/*' -print0)
+          echo "OK: all PHP files passed php -l"
+
+      - name: Link and sitemap checks
+        run: ./tools/check_links.sh
+
+      - name: Python syntax and script permissions
+        run: |
+          python3 -m py_compile tools/*.py tools/jolnar/*.py
+          test -x tools/jolnar/run.sh
+          test -x tools/check_links.sh
+          echo "OK: Python files compiled and helper scripts are executable"
+
+      - name: Jol-Nar unit tests
+        run: python3 -m unittest -v tools/jolnar/test_jolnar.py
+
+      - name: PHP routing and rendering smoke tests
+        run: |
+          php -S 127.0.0.1:18000 router.php > /tmp/ci_php_server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 20); do
+            if python3 -c "import socket; s=socket.create_connection(('127.0.0.1',18000),0.2); s.close()" 2>/dev/null; then
+              break
+            fi
+            sleep 0.2
+          done
+
+          python3 - <<'PY'
+          import http.client
+
+          def req(host, path):
+              c = http.client.HTTPConnection("127.0.0.1", 18000, timeout=5)
+              c.request("GET", path, headers={"Host": host})
+              r = c.getresponse()
+              body = r.read().decode("utf-8", errors="replace")
+              loc = r.getheader("Location") or ""
+              c.close()
+              return r.status, loc, body
+
+          # Home pages
+          st, _, body = req("localhost:18000", "/")
+          assert st == 200 and "/askjolnar" in body, f"main / failed: {st}"
+
+          st, _, body = req("homebrew.localhost:18000", "/")
+          assert st == 200 and "/askjolnar" in body, f"homebrew / failed: {st}"
+
+          st, _, body = req("lite.localhost:18000", "/")
+          assert st == 200, f"lite / failed: {st}"
+          assert "/askjolnar" not in body, "lite / must not link to /askjolnar"
+          assert "<script" not in body.lower(), "lite / must not include <script>"
+
+          # Rule page & proof page
+          st, _, body = req("localhost:18000", "/R_combat")
+          assert st == 200, f"/R_combat failed: {st}"
+          assert '<link rel="canonical" href="https://tirules2.com/R_combat"/>' in body, "missing canonical on /R_combat"
+          assert "<h1" in body, "missing <h1> on /R_combat"
+          assert "data-src=" not in body, "data-src should be stripped from /R_combat output"
+
+          st, _, body = req("localhost:18000", "/R_combat/pudding")
+          assert st == 200 and 'content="noindex, follow"' in body, f"/R_combat/pudding failed: {st}"
+
+          # Ask Jol-Nar pages
+          for host in ("localhost:18000", "homebrew.localhost:18000"):
+              st, _, body = req(host, "/askjolnar")
+              assert st == 200, f"{host}/askjolnar failed: {st}"
+              assert 'content="noindex, follow"' in body, f"{host}/askjolnar missing noindex"
+              assert "challenges.cloudflare.com/turnstile/v0/api.js" in body, f"{host}/askjolnar missing Turnstile"
+
+          st, _, body = req("lite.localhost:18000", "/askjolnar")
+          assert st == 200, f"lite /askjolnar failed: {st}"
+          assert "<script" not in body.lower(), "lite /askjolnar must not include <script>"
+          assert "turnstile" not in body.lower(), "lite /askjolnar must not reference turnstile"
+
+          # Search page
+          st, _, body = req("localhost:18000", "/search?q=combat")
+          assert st == 200 and 'content="noindex, follow"' in body, f"/search failed: {st}"
+
+          # Redirects & 404
+          st, loc, _ = req("www.localhost:18000", "/askjolnar")
+          assert st == 301 and loc == "http://localhost:18000/askjolnar", f"www redirect failed: {st} {loc}"
+
+          st, loc, _ = req("localhost:18000", "/R_combat.php")
+          assert st == 301 and loc == "/R_combat", f".php redirect failed: {st} {loc}"
+
+          st, _, _ = req("localhost:18000", "/does_not_exist")
+          assert st == 404, f"404 check failed: {st}"
+
+          print("OK: all PHP routing and rendering smoke tests passed")
+          PY
+
+      - name: Workflow and CloudFormation YAML checks
+        run: |
+          ruby -ryaml -e '
+            Dir[".github/workflows/*.yml"].sort.each do |p|
+              d = YAML.load_file(p)
+              raise "#{p} did not parse to a Hash" unless d.is_a?(Hash)
+              puts "OK workflow YAML: #{p}"
+              (d["jobs"] || {}).each_value do |job|
+                (job["steps"] || []).each do |s|
+                  next unless s["run"]
+                  IO.popen(["bash", "-n"], "w") { |io| io.write(s["run"]) }
+                  raise "bash -n failed in #{p} step #{s["name"]}" unless $?.success?
+                end
+              end
+            end
+            # Validate CloudFormation templates while tolerating CFN short tags (!Ref, !Sub, etc.).
+            Dir["tools/aws/*.yaml"].sort.each do |p|
+              raw = File.read(p).gsub(/!(?:Ref|Sub|GetAtt|If|Equals|Join|Select|Split|FindInMap|Not|And|Or|Condition)\b/, "")
+              d = YAML.load(raw)
+              raise "#{p} did not parse to a Hash" unless d.is_a?(Hash)
+              puts "OK CloudFormation YAML: #{p}"
+            end
+          '
