@@ -90,7 +90,7 @@ When you are ready to give your final answer (after any tool calls), respond ONL
   "confidence": "high" | "medium" | "low",
   "needs_web_search": true | false,
   "uncertainty_reason": "string (empty if high confidence)",
-  "web_search_queries": ["up to 3 focused search queries if needs_web_search is true (exclude tirules2.com and tirules.com)"],
+  "web_search_queries": ["up to 3 focused search queries if needs_web_search is true (exclude tirules2.com, tirules.com, tirules forks, and LRR mirror sites)"],
   "answer_markdown": "Clear, structured Markdown answer with inline source citations like [1] or [7] and exact quotes where decisive. Clearly separate Official Proof from any Unofficial Homebrew content. Do NOT claim tirules2.com notes are proof.",
   "cited_sources": [
     {{"source_id": "1", "label": "LRR v2.0 — 63.4 PDS", "quote": "short exact quote"}}
@@ -105,8 +105,8 @@ SYSTEM_PHASE2 = f"""You are **Jol-Nar Rules Bot**, finishing a Twilight Imperium
 {SOURCE_AUTHORITY_GUIDE}
 
 CRITICAL RULES:
-- Use Google Search to check official FFG updates/errata, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
-- NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`) or `tirules.com` as a web source or in Web Findings. Include `-site:tirules2.com -site:tirules.com` in your Google searches and completely ignore any result from those domains (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
+- Use Google Search to check ONLY genuine external rulings/discussions: official FFG/Asmodee errata/updates, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and verified Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
+- NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`), `tirules.com`, any direct fork or mirror of `tirules` (e.g. GitHub/Pages/Vercel/Netlify forks like `bradleysigma/tirules`, `yjmrobert/tirules`, `ti4rules`), or any third-party site that merely reposts, mirrors, or quotes the Living Rules Reference (LRR) or rulebooks (Scribd, AnyFlip, etc. — we already have the official rulebooks locally as Sources `[1]`–`[15]`). Completely ignore any result from those sites (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
 - Clearly separate your final answer into:
   1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**)
   2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
@@ -219,37 +219,81 @@ def _format_notes_block(rows: list[dict], include_label: bool = True) -> str:
     return "\n\n---\n\n".join(parts)
 
 
+_EXCLUDED_WEB_DOMAINS = (
+    "tirules2.com",
+    "tirules.com",
+    "ti4rules.com",
+    "ti-rules.com",
+    "ti4-rules.com",
+    "scribd.com",
+    "anyflip.com",
+    "pdfcoffee.com",
+    "pubhtml5.com",
+    "fliphtml5.com",
+    "issuu.com",
+    "studylib.net",
+    "docplayer.net",
+    "pdfdrive.com",
+    "yumpu.com",
+    "calameo.com",
+)
+_OFFICIAL_RULE_HOSTS = ("fantasyflightgames.com", "asmodee.net")
 _EXCLUDED_WEB_RE = re.compile(
-    r"(?:^|[^a-z0-9])(?:(?:[a-z0-9-]+\.)?tirules2?\.com|tirules2)(?:$|[^a-z0-9])",
+    r"(?:^|[^a-z0-9])(?:tirules2?|ti4-?rules|ti-rules)(?:$|[^a-z0-9])",
     re.I,
+)
+_LRR_REPOST_RE = re.compile(r"\bliving\s+rules\s+reference\b", re.I)
+_EXCLUDED_QUERY_FLAGS = (
+    "-site:tirules2.com",
+    "-site:tirules.com",
+    "-site:ti4rules.com",
+    "-site:scribd.com",
+    "-inurl:tirules",
 )
 
 
+def _host_matches(host: str, domains: tuple[str, ...]) -> bool:
+    h = (host or "").lower().strip(".")
+    return any(h == d or h.endswith("." + d) for d in domains)
+
+
 def _is_excluded_web_source(title: str, uri: str) -> bool:
-    """Exclude tirules2.com (all subdomains) and tirules.com from Phase 2 web sources."""
+    """Exclude tirules2/tirules, forks/mirrors, and third-party LRR repost sites from web sources."""
     raw_uri = (uri or "").strip()
     raw_title = (title or "").strip()
-    if raw_uri:
-        host = (urllib.parse.urlparse(raw_uri).hostname or "").lower()
-        if host in ("tirules2.com", "tirules.com") or host.endswith((".tirules2.com", ".tirules.com")):
-            return True
+    host = (urllib.parse.urlparse(raw_uri).hostname or "").lower() if raw_uri else ""
+    title_low = raw_title.lower()
+
+    if host and _host_matches(host, _EXCLUDED_WEB_DOMAINS):
+        return True
+    if any(
+        title_low == d or title_low.endswith("." + d) or f"//{d}" in title_low or f" {d}" in title_low
+        for d in _EXCLUDED_WEB_DOMAINS
+    ):
+        return True
     if _EXCLUDED_WEB_RE.search(raw_title) or _EXCLUDED_WEB_RE.search(raw_uri):
+        return True
+
+    is_official_host = (host and _host_matches(host, _OFFICIAL_RULE_HOSTS)) or any(
+        d in title_low for d in _OFFICIAL_RULE_HOSTS
+    )
+    if not is_official_host and _LRR_REPOST_RE.search(raw_title):
         return True
     return False
 
 
 def _sanitize_web_queries(queries: list[str]) -> list[str]:
-    """Append -site:tirules2.com -site:tirules.com exclusions to suggested web queries."""
+    """Append site/url exclusions for tirules, forks, and LRR mirrors to suggested web queries."""
     out = []
     for q in queries:
         s = str(q or "").strip()
         if not s:
             continue
         low = s.lower()
-        if "-site:tirules2.com" not in low:
-            s += " -site:tirules2.com"
-        if "-site:tirules.com" not in low:
-            s += " -site:tirules.com"
+        for flag in _EXCLUDED_QUERY_FLAGS:
+            if flag not in low:
+                s += " " + flag
+                low += " " + flag
         out.append(s)
     return out
 
@@ -604,8 +648,8 @@ LOCAL CARD & COMPONENT TEXT:
 RELEVANT TIRULES2.COM REFERENCE LINKS (reference only, never proof):
 {json.dumps(tirules_links, ensure_ascii=False)}
 
-Do NOT search, quote, or cite tirules2.com or tirules.com as a web source.
-Search the web for official FFG updates, errata, BGG rulings, RulesPal, TI4 Wiki, or r/twilightimperium / SCPT / Discord discussions addressing this uncertainty, then write the final user-facing Markdown answer."""
+Do NOT search, quote, or cite tirules2.com, tirules.com, any fork/mirror of tirules (e.g. GitHub/Pages/Vercel/Netlify forks), or any third-party site that reposts or quotes the Living Rules Reference (LRR).
+Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesPal, TI4 Wiki, or r/twilightimperium / SCPT / Discord discussions addressing this uncertainty, then write the final user-facing Markdown answer."""
 
             p2_payload = {
                 "system_instruction": {"parts": [{"text": SYSTEM_PHASE2}]},

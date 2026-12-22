@@ -209,6 +209,14 @@ class TestBotHelpers(unittest.TestCase):
             ("homebrew.tirules2.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/def"),
             ("lite.tirules2.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/ghi"),
             ("tirules.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/jkl"),
+            ("ti4rules.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/mno"),
+            ("ti4rules.github.io", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/pqr"),
+            ("GitHub", "https://github.com/bradleysigma/tirules"),
+            ("GitHub", "https://github.com/yjmrobert/tirules"),
+            ("scribd.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/stu"),
+            ("anyflip.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/vwx"),
+            ("pdfcoffee.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/yz1"),
+            ("TI4 Living Rules Reference v2.0", "https://example.com/mirror"),
             ("Entropic Scar - tirules2", "https://example.com/page"),
             ("Rules", "https://tirules2.com/R_combat"),
         ]
@@ -221,6 +229,8 @@ class TestBotHelpers(unittest.TestCase):
             ("twilight-imperium.fandom.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/3"),
             ("rulespal.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/4"),
             ("fantasyflightgames.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/5"),
+            ("cdn.svc.asmodee.net", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/6"),
+            ("Living Rules Reference v2.0", "https://images-cdn.fantasyflightgames.com/lrr.pdf"),
         ]
         for title, uri in allowed:
             self.assertFalse(bot._is_excluded_web_source(title, uri), f"Expected allowed: {(title, uri)}")
@@ -228,14 +238,14 @@ class TestBotHelpers(unittest.TestCase):
     def test_sanitize_web_queries(self):
         out = bot._sanitize_web_queries([
             "TI4 entropic scar deploy ruling",
-            "TI4 graviton -site:tirules2.com",
+            "TI4 graviton -site:tirules2.com -inurl:tirules",
             "   ",
         ])
         self.assertEqual(
             out,
             [
-                "TI4 entropic scar deploy ruling -site:tirules2.com -site:tirules.com",
-                "TI4 graviton -site:tirules2.com -site:tirules.com",
+                "TI4 entropic scar deploy ruling -site:tirules2.com -site:tirules.com -site:ti4rules.com -site:scribd.com -inurl:tirules",
+                "TI4 graviton -site:tirules2.com -inurl:tirules -site:tirules.com -site:ti4rules.com -site:scribd.com",
             ],
         )
 
