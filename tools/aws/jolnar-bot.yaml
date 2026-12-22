@@ -39,7 +39,7 @@ Parameters:
     Description: Whether /api/ask requires a valid Cloudflare Turnstile token.
   TurnstileAllowedHostnames:
     Type: String
-    Default: "tirules2.com,homebrew.tirules2.com"
+    Default: "tirules2.com,www.tirules2.com,homebrew.tirules2.com"
     Description: Comma-separated hostnames accepted from Cloudflare Turnstile siteverify.
 
 Resources:
@@ -169,6 +169,7 @@ Resources:
       Cors:
         AllowOrigins:
           - https://tirules2.com
+          - https://www.tirules2.com
           - https://homebrew.tirules2.com
         AllowMethods:
           - GET
