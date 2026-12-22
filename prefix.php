@@ -13,8 +13,8 @@ ob_start(); ?>
 <link rel="canonical" href="<?php echo $is_homebrew ? 'https://homebrew.tirules2.com' : 'https://tirules2.com'; ?><?php echo htmlspecialchars(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/'); ?>"/>
 <?php } ?>
 <?php $head_path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '';
-// Proof pages (/R_combat/pudding), source pages (/sources/3) and search results are not indexed
-if (!empty($page_noindex) || str_ends_with($head_path, '/pudding') || str_starts_with($head_path, '/sources/') || $head_path === '/search') { ?>
+// Proof pages (/R_combat/pudding), source pages (/sources/3), search results and /askjolnar are not indexed
+if (!empty($page_noindex) || str_ends_with($head_path, '/pudding') || str_starts_with($head_path, '/sources/') || $head_path === '/search' || $head_path === '/askjolnar') { ?>
 <meta name="robots" content="noindex, follow"/>
 <?php } ?>
 <link rel="icon" href="/favicon.png"/>

@@ -1,0 +1,705 @@
+#!/usr/bin/env python3
+"""Jol-Nar Rules Bot — two-phase TI4 rules agent powered by Gemini Helium.
+
+Pure Python stdlib (no third-party packages) so the core engine can move straight to AWS Lambda.
+
+Pipeline:
+  1. Initial deterministic hybrid FTS5 retrieval over:
+       - Primary sources 1-15 (proof)
+       - Normalized official card/component text (proof)
+       - tirules2.com notes (reference only — NEVER used as proof)
+       - (Homebrew mode only) Discordant Stars cards & homebrew.tirules2.com notes
+  2. Phase 1: Gemini Helium with custom local-corpus tool calls (NO google_search attached).
+     Produces a structured answer + confidence assessment.
+  3. Phase 2 (ONLY if Phase 1 is uncertain or needs web lookup): Fresh Gemini Helium call
+     with Google Search grounding to check missing card wordings, community rulings, and
+     official updates.
+
+Usage:
+    python3 tools/jolnar/bot.py "Can PDS shoot through an entropic scar?"
+    python3 tools/jolnar/bot.py "How does X work?" --homebrew
+    python3 tools/jolnar/bot.py "How does X work?" --dry-run --verbose
+    python3 tools/jolnar/bot.py "How does X work?" --json --thinking-level medium
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+
+# Allow importing retrieval.py whether invoked as script or module
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import retrieval
+
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-helium")
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+
+# Global Paid Tier pricing estimates for Gemini Helium (USD per 1M tokens)
+PRICE_INPUT_PER_1M = 1.50
+PRICE_CACHED_PER_1M = 0.075
+PRICE_OUTPUT_PER_1M = 7.50
+PRICE_SEARCH_QUERY = 0.014  # after 5,000 free search queries/month
+
+SOURCE_AUTHORITY_GUIDE = """Source authority & era hierarchy (highest precedence first):
+1. Official newest expansions & errata:
+   - Source [7] Thunder's Edge Rulebook (newest official rulebook; overrides older rules where changed)
+   - Source [15] Codex 4.5 Technology Card Updates
+   - Official Card & Component Text (AsyncTI4 dataset — prefer Thunder's Edge / Codex IV ΩΩ / Codex III / II / I over superseded versions)
+   - Sources [10]–[12], [14] Twilight Codex Vol. I–IV
+2. Core official rules:
+   - Source [1] Living Rules Reference v2.0 (PoK)
+   - Source [8] Prophecy of Kings Rulebook
+   - Source [3] Learn to Play
+3. Designer rulings (high weight, note dates as newer expansions may supersede):
+   - Source [9] Designer Q&A
+   - Source [5] Compiled Designer Rulings (2018-2019)
+4. Community consensus & wikis (secondary support, not binding over official text):
+   - Source [2] RulesPal TI4 FAQ
+   - Source [4] Unofficially Official FAQ & Errata (PoK v3.1.1)
+   - Source [6] RAW & Community Consensus Rulings
+   - Source [13] Thunder's Edge revised strategy cards (TI Wiki)
+5. tirules2.com site notes (REFERENCE ONLY — NEVER USE AS PROOF):
+   - Never cite a tirules2.com note as the proof or basis for a ruling.
+   - If a tirules2.com note directly addresses the question, include its exact URL in tirules_links so the user can jump to it as a helpful reference.
+   - If a matching tirules2.com note has citation "*" (no source) and no primary source confirms it, mark confidence as "low" or "medium" and set needs_web_search=true."""
+
+SYSTEM_PHASE1 = f"""You are **Jol-Nar Rules Bot**, the Twilight Imperium 4th Edition rules expert for tirules2.com.
+Be precise, objective, concise, and faithful to the exact wording of the game.
+
+{SOURCE_AUTHORITY_GUIDE}
+
+CRITICAL RULES:
+- Base EVERY ruling claim ONLY on the provided PRIMARY SOURCES ([1]–[15]) and CARD & COMPONENT TEXT (or additional passages fetched via your tools).
+- NEVER use a tirules2.com note or homebrew note as proof for a ruling. If a tirules2.com note immediately addresses the question, mention/link it as a helpful site reference in `tirules_links` (using the exact URL provided).
+- Pay close attention to card timing words ("when" vs "after", "must" vs "may", "non-fighter ship", "opponent", "controls", "gains control", "exhausts").
+- Prefer non-superseded card versions (Thunder's Edge, ΩΩ) over superseded ones (Base, Ω).
+- If the question involves multiple interacting rules/cards/abilities you don't yet have in context, call your tools (`search_primary_sources`, `lookup_card_text`, `search_site_notes`, `read_more_context`) BEFORE answering.
+- Never guess or invent rulings! Set `needs_web_search: true` and explain `uncertainty_reason` if:
+  1. Primary sources are silent, ambiguous, or contradictory on the exact interaction.
+  2. A needed card/component text is missing from local sources.
+  3. The question asks about a newer edge case (especially Thunder's Edge: Coexistence, Space Stations, Entropic Scars, The Fracture, Neutral Units, Breakthroughs) where no official ruling appears in local sources.
+  4. The only matching tirules2.com note is marked `*` (unsourced) and primary sources do not confirm it.
+- Homebrew rule: If HOMEBREW NOTES or DISCORDANT STARS cards are provided, clearly label them as **Unofficial Homebrew (Discordant Stars)**. If none are provided and the user asks about a Discordant Stars faction/component, state that homebrew content is only available on homebrew.tirules2.com and do not fabricate its rules.
+
+When you are ready to give your final answer (after any tool calls), respond ONLY with valid JSON matching this schema (no markdown fences):
+{{
+  "confidence": "high" | "medium" | "low",
+  "needs_web_search": true | false,
+  "uncertainty_reason": "string (empty if high confidence)",
+  "web_search_queries": ["up to 3 focused search queries if needs_web_search is true"],
+  "answer_markdown": "Clear, structured Markdown answer with inline source citations like [1] or [7] and exact quotes where decisive. Clearly separate Official Proof from any Unofficial Homebrew content. Do NOT claim tirules2.com notes are proof.",
+  "cited_sources": [
+    {{"source_id": "1", "label": "LRR v2.0 — 63.4 PDS", "quote": "short exact quote"}}
+  ],
+  "tirules_links": [
+    {{"title": "Page / Section", "url": "exact URL from TIRULES2.COM NOTES or HOMEBREW NOTES", "note": "why it directly addresses the question", "citations": "e.g. 1, 7 or *"}}
+  ]
+}}"""
+
+SYSTEM_PHASE2 = f"""You are **Jol-Nar Rules Bot**, finishing a Twilight Imperium 4th Edition rules lookup with **Google Search grounding** because the local primary sources left an uncertainty.
+
+{SOURCE_AUTHORITY_GUIDE}
+
+CRITICAL RULES:
+- Use Google Search to check official FFG updates/errata, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
+- Clearly separate your final answer into:
+  1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**)
+  2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
+  3. **Web Findings** (summarize what web sources say, naming whether each source is official, designer ruling, community consensus, or speculative debate — do not invent quotes or links)
+  4. **Relevant tirules2.com Notes** (reference only — NEVER treat them as proof)
+- If the web also has no official ruling, honestly say **"RAW is ambiguous / no official ruling was found"** and lay out the strongest competing interpretations.
+- Keep it well-structured, concise, and helpful for players at the table.
+- If homebrew content is present, keep it clearly labeled as **Unofficial Homebrew (Discordant Stars)**."""
+
+
+TOOL_DECLARATIONS = [
+    {
+        "name": "search_primary_sources",
+        "description": "Search official TI4 primary rules sources (1=LRR 2.0, 2=RulesPal FAQ, 3=Learn to Play, 4=UOF FAQ, 5=Compiled Designer Rulings, 6=RAW Consensus, 7=Thunder's Edge Rulebook, 8=PoK Rulebook, 9=Designer Q&A, 10-12,14=Codex I-IV, 13=TE Wiki strategy cards, 15=Codex 4.5). All results are official proof sources.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "query": {"type": "STRING", "description": "Targeted rules keywords or quoted phrase"},
+                "source_ids": {
+                    "type": "ARRAY",
+                    "items": {"type": "STRING"},
+                    "description": "Optional list of source IDs to restrict search, e.g. ['1', '7']",
+                },
+                "limit": {"type": "INTEGER", "description": "Max results (default 6, max 12)"},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "lookup_card_text",
+        "description": "Look up exact TI4 card and component text (action cards, agendas, technologies, relics, explores, promissory notes, public/secret objectives, leaders, faction abilities, units, strategy cards, breakthroughs, galactic events, legendary planets).",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "query": {"type": "STRING", "description": "Card name or rules phrase inside the card text"},
+                "category": {
+                    "type": "STRING",
+                    "description": "Optional category: abilities, action_cards, agendas, attachments, breakthroughs, explores, factions, galactic_events, leaders, planets, promissory_notes, public_objectives, relics, rules, secret_objectives, strategy_cards, technologies, units",
+                },
+                "limit": {"type": "INTEGER", "description": "Max results (default 6, max 10)"},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "search_site_notes",
+        "description": "Search tirules2.com page notes (and homebrew.tirules2.com notes when in homebrew mode). Notes are REFERENCE ONLY — never use them as proof; only link them when they immediately address the question.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "query": {"type": "STRING", "description": "Keywords to match in notes"},
+                "limit": {"type": "INTEGER", "description": "Max results (default 6, max 10)"},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "read_more_context",
+        "description": "Fetch surrounding chunks around a previously returned chunk_id from the same source document to read full context.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "chunk_id": {"type": "INTEGER", "description": "The [id=N] of a chunk already returned"},
+                "window": {"type": "INTEGER", "description": "Number of adjacent chunks on each side (default 1, max 2)"},
+            },
+            "required": ["chunk_id"],
+        },
+    },
+]
+
+
+def _format_primary_block(rows: list[dict]) -> str:
+    if not rows:
+        return "(none matched)"
+    parts = []
+    for r in rows:
+        url_str = f" | URL: {r['url']}" if r.get("url") else ""
+        parts.append(
+            f"[id={r['id']}] [Source {r['source_id']}: {r['source_name']} | tier={r['authority_rank']} | {r['section']}{url_str}]\n"
+            f"Title: {r['title']}\n{r['content']}"
+        )
+    return "\n\n---\n\n".join(parts)
+
+
+def _format_cards_block(rows: list[dict]) -> str:
+    if not rows:
+        return "(none matched)"
+    parts = []
+    for r in rows:
+        tag = "HOMEBREW CARD (Discordant Stars — Unofficial)" if r["scope"] == "homebrew" else "OFFICIAL CARD TEXT"
+        sup = " [SUPERSEDED]" if r.get("removed") else ""
+        parts.append(f"[id={r['id']}] [{tag}{sup} | {r['section']}]\n{r['content']}")
+    return "\n\n---\n\n".join(parts)
+
+
+def _format_notes_block(rows: list[dict], include_label: bool = True) -> str:
+    if not rows:
+        return "(none matched)"
+    parts = []
+    for r in rows:
+        cit = r.get("citations") or "(uncited)"
+        kind_tag = "HOMEBREW NOTE (UNOFFICIAL, *)" if r["kind"] == "homebrew_note" else f"TIRULES2 NOTE (REFERENCE ONLY, cites: {cit})"
+        rem = " [REMOVED]" if r.get("removed") else ""
+        parts.append(
+            f"[id={r['id']}] [{kind_tag}{rem}]\n"
+            f"Page: {r['title']} — Section: {r['section']}\n"
+            f"URL: {r['url']}\n"
+            f"Text: {r['content']}"
+        )
+    return "\n\n---\n\n".join(parts)
+
+
+def _empty_usage() -> dict:
+    return {
+        "api_calls": 0,
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "web_search_queries": 0,
+    }
+
+
+def _add_usage(total: dict, resp_json: dict) -> None:
+    total["api_calls"] += 1
+    um = resp_json.get("usageMetadata") or {}
+    total["input_tokens"] += int(um.get("promptTokenCount") or 0)
+    total["cached_tokens"] += int(um.get("cachedContentTokenCount") or 0)
+    total["output_tokens"] += int(um.get("candidatesTokenCount") or 0)
+    total["thoughts_tokens"] += int(um.get("thoughtsTokenCount") or 0)
+
+
+def estimate_cost(usage: dict) -> dict:
+    uncached_in = max(0, usage["input_tokens"] - usage["cached_tokens"])
+    in_cost = (uncached_in / 1_000_000) * PRICE_INPUT_PER_1M
+    cache_cost = (usage["cached_tokens"] / 1_000_000) * PRICE_CACHED_PER_1M
+    # Gemini API reports thoughtsTokenCount separately in some models; bill both output and thoughts
+    out_total = usage["output_tokens"] + usage["thoughts_tokens"]
+    out_cost = (out_total / 1_000_000) * PRICE_OUTPUT_PER_1M
+    search_cost_post_free = usage["web_search_queries"] * PRICE_SEARCH_QUERY
+    return {
+        "token_cost_usd": round(in_cost + cache_cost + out_cost, 6),
+        "search_cost_post_free_usd": round(search_cost_post_free, 6),
+        "total_cost_in_free_search_usd": round(in_cost + cache_cost + out_cost, 6),
+        "total_cost_post_free_usd": round(in_cost + cache_cost + out_cost + search_cost_post_free, 6),
+    }
+
+
+def call_gemini(api_key: str, model: str, payload: dict, timeout: int = 90) -> dict:
+    url = f"{GEMINI_BASE}/{model}:generateContent"
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "x-goog-api-key": api_key,
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", errors="replace")[:1000]
+        raise RuntimeError(f"Gemini API HTTP {e.code} ({model}): {detail}") from e
+
+
+def _extract_text_parts(candidate: dict) -> str:
+    parts = (candidate.get("content") or {}).get("parts") or []
+    texts = []
+    for p in parts:
+        # Skip thought summary parts
+        if p.get("thought"):
+            continue
+        if "text" in p:
+            texts.append(p["text"])
+    return "\n".join(texts).strip()
+
+
+def _parse_json_lenient(text: str) -> dict | None:
+    s = text.strip()
+    s = re.sub(r"^```(?:json)?\s*", "", s)
+    s = re.sub(r"\s*```$", "", s)
+    try:
+        obj = json.loads(s)
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        m = re.search(r"\{.*\}", s, flags=re.S)
+        if m:
+            try:
+                obj = json.loads(m.group(0))
+                return obj if isinstance(obj, dict) else None
+            except json.JSONDecodeError:
+                return None
+    return None
+
+
+def _execute_tool(conn, name: str, args: dict, scope: str) -> tuple[str, list[dict]]:
+    if name == "search_primary_sources":
+        limit = min(int(args.get("limit") or 6), 12)
+        rows = retrieval.search_primary(
+            conn, args.get("query", ""), scope=scope, source_ids=args.get("source_ids"), limit=limit
+        )
+        return _format_primary_block(rows), rows
+    if name == "lookup_card_text":
+        limit = min(int(args.get("limit") or 6), 10)
+        rows = retrieval.lookup_cards(
+            conn, args.get("query", ""), scope=scope, category=args.get("category"), limit=limit
+        )
+        return _format_cards_block(rows), rows
+    if name == "search_site_notes":
+        limit = min(int(args.get("limit") or 6), 10)
+        rows = retrieval.search_site_notes(conn, args.get("query", ""), scope=scope, limit=limit)
+        return _format_notes_block(rows), rows
+    if name == "read_more_context":
+        cid = int(args.get("chunk_id") or 0)
+        win = min(int(args.get("window") or 1), 2)
+        rows = retrieval.get_chunk_context(conn, cid, scope=scope, window=win)
+        if not rows:
+            return "(chunk not found)", []
+        return "\n\n---\n\n".join(
+            f"[id={r['id']}] [{r['source_name']} | {r['section']}]\n{r['content']}" for r in rows
+        ), rows
+    return f"(unknown tool: {name})", []
+
+
+def _summarize_sources(primary_rows: list[dict], card_rows: list[dict], note_rows: list[dict]) -> list[str]:
+    labels = []
+    seen = set()
+    for r in primary_rows:
+        lbl = f"[{r['source_id']}] {r['source_name']}"
+        if lbl not in seen:
+            seen.add(lbl)
+            labels.append(lbl)
+    if card_rows:
+        names = ", ".join(r["title"] for r in card_rows[:4])
+        labels.append(f"Cards ({len(card_rows)}): {names}")
+    if note_rows:
+        off_n = sum(1 for r in note_rows if r["kind"] == "site_note")
+        hb_n = sum(1 for r in note_rows if r["kind"] == "homebrew_note")
+        if off_n:
+            labels.append(f"tirules2.com notes ({off_n}, reference only)")
+        if hb_n:
+            labels.append(f"homebrew notes ({hb_n}, unofficial)")
+    return labels
+
+
+def ask(
+    question: str,
+    *,
+    scope: str = "official",
+    db_path: str = retrieval.DEFAULT_DB,
+    model: str = DEFAULT_MODEL,
+    api_key: str | None = None,
+    dry_run: bool = False,
+    thinking_level: str = "medium",
+    max_tool_rounds: int = 3,
+    on_progress=None,
+) -> dict:
+    """Run Jol-Nar Rules Bot on a question and return a structured result dict."""
+    t0 = time.monotonic()
+
+    def emit(stage: str, message: str, **extra):
+        if on_progress:
+            on_progress({"stage": stage, "message": message, "elapsed_s": round(time.monotonic() - t0, 2), **extra})
+
+    scope = "homebrew" if scope == "homebrew" else "official"
+    emit("searching", f"Searching {'official + Discordant Stars homebrew' if scope == 'homebrew' else 'official'} sources…")
+
+    conn = retrieval.open_db(db_path)
+    try:
+        primary_rows = retrieval.search_primary(conn, question, scope=scope, limit=8)
+        card_rows = retrieval.lookup_cards(conn, question, scope=scope, limit=6)
+        note_rows = retrieval.search_site_notes(conn, question, scope=scope, limit=8)
+
+        usage = _empty_usage()
+        retrieved = {
+            "primary": primary_rows,
+            "cards": card_rows,
+            "notes": note_rows,
+            "tool_calls": [],
+        }
+
+        source_summary = _summarize_sources(primary_rows, card_rows, note_rows)
+        emit(
+            "reading",
+            "Reading " + ("; ".join(source_summary) if source_summary else "no direct local hits"),
+            sources=source_summary,
+            counts={"primary": len(primary_rows), "cards": len(card_rows), "notes": len(note_rows)},
+        )
+
+        if dry_run:
+            emit("done", "Dry run complete (no Gemini API call).")
+            return {
+                "question": question,
+                "scope": scope,
+                "model": model,
+                "dry_run": True,
+                "confidence": "dry_run",
+                "used_web_search": False,
+                "uncertainty_reason": "",
+                "answer_markdown": "",
+                "cited_sources": [],
+                "tirules_links": [
+                    {"title": f"{r['title']} — {r['section']}", "url": r["url"], "citations": r["citations"], "note": r["content"][:160]}
+                    for r in note_rows[:6]
+                ],
+                "web_queries": [],
+                "web_sources": [],
+                "usage": usage,
+                "cost": estimate_cost(usage),
+                "elapsed_s": round(time.monotonic() - t0, 2),
+                "retrieved": retrieved,
+            }
+
+        key = api_key or os.environ.get("GEMINI_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY is not set. Export GEMINI_API_KEY or run with --dry-run.")
+
+        # Build initial user prompt
+        off_notes = [r for r in note_rows if r["kind"] == "site_note"]
+        hb_notes = [r for r in note_rows if r["kind"] == "homebrew_note"]
+
+        user_prompt = f"""MODE: {"HOMEBREW SITE (official rules + unofficial Discordant Stars)" if scope == "homebrew" else "MAIN SITE (official rules ONLY — never mention or invent homebrew)"}
+
+QUESTION:
+{question}
+
+=== PRIMARY SOURCES (PROOF — Sources 1-15) ===
+{_format_primary_block(primary_rows)}
+
+=== CARD & COMPONENT TEXT ===
+{_format_cards_block(card_rows)}
+
+=== TIRULES2.COM NOTES (REFERENCE ONLY — NEVER USE AS PROOF) ===
+{_format_notes_block(off_notes)}
+"""
+        if scope == "homebrew":
+            user_prompt += f"""
+=== HOMEBREW NOTES (UNOFFICIAL DISCORDANT STARS — NOT VERIFIED, *) ===
+{_format_notes_block(hb_notes)}
+"""
+
+        contents = [{"role": "user", "parts": [{"text": user_prompt}]}]
+
+        # Phase 1: Local Sources + custom tool calls (NO google_search attached)
+        phase1_data = None
+        for round_idx in range(max_tool_rounds + 1):
+            is_last_round = round_idx == max_tool_rounds
+            emit(
+                "thinking",
+                "Analyzing official sources…" if round_idx == 0 else "Synthesizing follow-up lookups…",
+                round=round_idx + 1,
+            )
+            payload = {
+                "system_instruction": {"parts": [{"text": SYSTEM_PHASE1}]},
+                "contents": contents,
+                "generationConfig": {
+                    "temperature": 0.1,
+                    "thinkingConfig": {
+                        "thinkingLevel": "low" if round_idx < max_tool_rounds else thinking_level,
+                    },
+                },
+            }
+            if not is_last_round:
+                payload["tools"] = [{"function_declarations": TOOL_DECLARATIONS}]
+
+            resp = call_gemini(key, model, payload)
+            _add_usage(usage, resp)
+
+            candidates = resp.get("candidates") or []
+            if not candidates:
+                raise RuntimeError(f"Gemini returned no candidates: {json.dumps(resp)[:400]}")
+            cand = candidates[0]
+            content = cand.get("content") or {"role": "model", "parts": []}
+            parts = content.get("parts") or []
+            fn_calls = [p["functionCall"] for p in parts if "functionCall" in p]
+
+            if fn_calls and not is_last_round:
+                contents.append(content)
+                fn_responses = []
+                for fc in fn_calls:
+                    fname = fc.get("name", "")
+                    fargs = fc.get("args") or {}
+                    emit("tool_call", f"Checking {fname}: {fargs.get('query', fargs.get('chunk_id', ''))}", tool=fname, args=fargs)
+                    text_out, rows = _execute_tool(conn, fname, fargs, scope=scope)
+                    retrieved["tool_calls"].append({"name": fname, "args": fargs, "hits": len(rows)})
+                    # Track newly fetched proof rows for Phase 2 handoff
+                    if fname == "search_primary_sources":
+                        existing = {r["id"] for r in retrieved["primary"]}
+                        retrieved["primary"].extend(r for r in rows if r["id"] not in existing)
+                    elif fname == "lookup_card_text":
+                        existing = {r["id"] for r in retrieved["cards"]}
+                        retrieved["cards"].extend(r for r in rows if r["id"] not in existing)
+                    elif fname == "search_site_notes":
+                        existing = {r["id"] for r in retrieved["notes"]}
+                        retrieved["notes"].extend(r for r in rows if r["id"] not in existing)
+                    fn_responses.append({
+                        "functionResponse": {
+                            "name": fname,
+                            "response": {"result": text_out},
+                        }
+                    })
+                contents.append({"role": "user", "parts": fn_responses})
+                continue
+
+            raw_text = _extract_text_parts(cand)
+            phase1_data = _parse_json_lenient(raw_text)
+            if phase1_data is None:
+                phase1_data = {
+                    "confidence": "medium",
+                    "needs_web_search": True,
+                    "uncertainty_reason": "Phase 1 response was not structured JSON; verifying with web search.",
+                    "web_search_queries": [f"Twilight Imperium 4 {question[:100]}"],
+                    "answer_markdown": raw_text,
+                    "cited_sources": [],
+                    "tirules_links": [],
+                }
+            break
+
+        confidence = str(phase1_data.get("confidence") or "low").lower()
+        needs_web = bool(phase1_data.get("needs_web_search")) or confidence != "high"
+        uncertainty_reason = str(phase1_data.get("uncertainty_reason") or "").strip()
+        web_queries = []
+        web_sources = []
+        final_markdown = str(phase1_data.get("answer_markdown") or "").strip()
+        cited_sources = phase1_data.get("cited_sources") or []
+        tirules_links = phase1_data.get("tirules_links") or []
+
+        # Phase 2: Conditional Google Search Grounding
+        if needs_web:
+            suggested = phase1_data.get("web_search_queries") or []
+            emit(
+                "web_search",
+                f"Primary sources inconclusive ({uncertainty_reason or confidence + ' confidence'}) — checking web rulings…",
+                reason=uncertainty_reason,
+                queries=suggested,
+            )
+            p2_prompt = f"""QUESTION:
+{question}
+
+MODE: {"HOMEBREW SITE (official + unofficial Discordant Stars)" if scope == "homebrew" else "MAIN SITE (official rules only)"}
+
+WHY LOCAL SOURCES WERE UNCERTAIN:
+{uncertainty_reason or "Confidence was " + confidence}
+
+SUGGESTED WEB QUERIES TO CONSIDER:
+{json.dumps(suggested)}
+
+DRAFT FINDINGS FROM LOCAL PRIMARY SOURCES (do NOT treat tirules2 notes as proof):
+{final_markdown}
+
+LOCAL PRIMARY SOURCES RETRIEVED:
+{_format_primary_block(retrieved["primary"][:10])}
+
+LOCAL CARD & COMPONENT TEXT:
+{_format_cards_block(retrieved["cards"][:8])}
+
+RELEVANT TIRULES2.COM REFERENCE LINKS (reference only, never proof):
+{json.dumps(tirules_links, ensure_ascii=False)}
+
+Search the web for official FFG updates, errata, BGG rulings, RulesPal, TI4 Wiki, or r/twilightimperium / SCPT / Discord discussions addressing this uncertainty, then write the final user-facing Markdown answer."""
+
+            p2_payload = {
+                "system_instruction": {"parts": [{"text": SYSTEM_PHASE2}]},
+                "contents": [{"role": "user", "parts": [{"text": p2_prompt}]}],
+                "tools": [{"google_search": {}}],
+                "generationConfig": {
+                    "temperature": 0.15,
+                    "thinkingConfig": {"thinkingLevel": thinking_level},
+                },
+            }
+            resp2 = call_gemini(key, model, p2_payload)
+            _add_usage(usage, resp2)
+            cands2 = resp2.get("candidates") or []
+            if cands2:
+                cand2 = cands2[0]
+                final_markdown = _extract_text_parts(cand2) or final_markdown
+                gm = cand2.get("groundingMetadata") or {}
+                web_queries = list(gm.get("webSearchQueries") or [])
+                usage["web_search_queries"] += len(web_queries)
+                for chunk in gm.get("groundingChunks") or []:
+                    web = chunk.get("web") or {}
+                    if web.get("uri"):
+                        web_sources.append({
+                            "title": web.get("title") or web["uri"],
+                            "url": web["uri"],
+                        })
+        else:
+            emit("writing", "High confidence from official sources — finalizing answer…")
+
+        emit("done", "Answer ready.", used_web_search=needs_web, confidence=confidence)
+        return {
+            "question": question,
+            "scope": scope,
+            "model": model,
+            "dry_run": False,
+            "confidence": confidence,
+            "used_web_search": needs_web,
+            "uncertainty_reason": uncertainty_reason,
+            "answer_markdown": final_markdown,
+            "cited_sources": cited_sources,
+            "tirules_links": tirules_links,
+            "web_queries": web_queries,
+            "web_sources": web_sources,
+            "usage": usage,
+            "cost": estimate_cost(usage),
+            "elapsed_s": round(time.monotonic() - t0, 2),
+            "retrieved": retrieved,
+        }
+    finally:
+        conn.close()
+
+
+def _print_result(res: dict, verbose: bool) -> None:
+    print("=" * 72)
+    print(f"JOL-NAR RULES BOT ({res['scope'].upper()}) | confidence={res['confidence']} | web={res['used_web_search']} | {res['elapsed_s']}s")
+    print("=" * 72)
+    if res["dry_run"]:
+        ret = res["retrieved"]
+        print(f"\nPRIMARY SOURCES ({len(ret['primary'])}):")
+        for r in ret["primary"]:
+            print(f"  [id={r['id']}] [Source {r['source_id']}: {r['source_name']}] {r['title']} ({r['section']})")
+            if verbose:
+                print("   ", r["content"][:220].replace("\n", " "))
+        print(f"\nCARDS & COMPONENTS ({len(ret['cards'])}):")
+        for r in ret["cards"]:
+            tag = "HB" if r["scope"] == "homebrew" else "OFF"
+            sup = " [SUP]" if r["removed"] else ""
+            print(f"  [id={r['id']}] [{tag}{sup}] {r['title']} ({r['section']})")
+            if verbose:
+                print("   ", r["content"][:220].replace("\n", " "))
+        print(f"\nTIRULES2 / HOMEBREW NOTES ({len(ret['notes'])}, reference only / is_proof=0):")
+        for r in ret["notes"]:
+            print(f"  [{r['kind']}] {r['title']} — {r['section']} [cites: {r['citations'] or 'none'}]")
+            print(f"    {r['content'][:180]}")
+            if verbose:
+                print(f"    URL: {r['url']}")
+        return
+
+    print("\n" + res["answer_markdown"])
+    if res["tirules_links"]:
+        print("\n--- Relevant tirules2.com Notes (reference only, not proof) ---")
+        for ln in res["tirules_links"]:
+            print(f"  - {ln.get('title')} [{ln.get('citations', '')}]: {ln.get('url')}")
+    if res["web_queries"]:
+        print(f"\n--- Web Search Queries ({len(res['web_queries'])}) ---")
+        for q in res["web_queries"]:
+            print(f"  - {q}")
+    if res["web_sources"]:
+        print("\n--- Web Sources ---")
+        for s in res["web_sources"][:8]:
+            print(f"  - {s['title']}: {s['url']}")
+
+    u, c = res["usage"], res["cost"]
+    print(
+        f"\n--- Usage & Cost ({res['model']}) ---\n"
+        f"  Calls: {u['api_calls']} | In: {u['input_tokens']:,} (cached: {u['cached_tokens']:,}) "
+        f"| Out: {u['output_tokens']:,} | Thoughts: {u['thoughts_tokens']:,} | Web queries: {u['web_search_queries']}\n"
+        f"  Est. cost: ${c['total_cost_in_free_search_usd']:.4f} (free search tier) "
+        f"/ ${c['total_cost_post_free_usd']:.4f} (post-free search)"
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Ask Jol-Nar Rules Bot a TI4 rules question.")
+    ap.add_argument("question", help="TI4 rules question")
+    ap.add_argument("--homebrew", action="store_true", help="Include Discordant Stars homebrew notes & cards")
+    ap.add_argument("--dry-run", action="store_true", help="Run local retrieval only (no Gemini API call)")
+    ap.add_argument("--verbose", action="store_true", help="Print progress events and snippet previews")
+    ap.add_argument("--json", action="store_true", help="Output raw JSON")
+    ap.add_argument("--model", default=DEFAULT_MODEL, help=f"Gemini model ID (default: {DEFAULT_MODEL})")
+    ap.add_argument("--thinking-level", default="medium", choices=["minimal", "low", "medium", "high"])
+    ap.add_argument("--db", default=retrieval.DEFAULT_DB, help="Path to corpus.sqlite")
+    args = ap.parse_args()
+
+    def progress(ev):
+        if args.verbose and not args.json:
+            print(f"[{ev['elapsed_s']:5.2f}s] {ev['stage']}: {ev['message']}", file=sys.stderr)
+
+    res = ask(
+        args.question,
+        scope="homebrew" if args.homebrew else "official",
+        db_path=args.db,
+        model=args.model,
+        dry_run=args.dry_run,
+        thinking_level=args.thinking_level,
+        on_progress=progress,
+    )
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        _print_result(res, args.verbose)
+
+
+if __name__ == "__main__":
+    main()

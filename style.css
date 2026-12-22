@@ -398,6 +398,7 @@ p.search-link
 p.search-link a
 {
     display: inline-block;
+    margin: 0.2em 0.3em;
     padding: 0.4em 1.5em;
     font-family: slid, Futura, sans-serif;
     font-size: 200%;
@@ -539,4 +540,226 @@ p.homebrew-notice
     border-radius: 0.3em;
     padding: 0.5em 0.8em;
     margin: 1ex 0 2ex;
+}
+/* Jol-Nar Rules Bot (/askjolnar) */
+p.ask-warn
+{
+    border-left: 3px solid #d97706;
+    background: rgba(217, 119, 6, 0.1);
+    padding: 0.55em 0.85em;
+    border-radius: 0 4px 4px 0;
+    margin: 0.6em 0;
+}
+p.ask-note
+{
+    border-left: 3px solid #6b8afd;
+    background: rgba(107, 138, 253, 0.08);
+    padding: 0.55em 0.85em;
+    border-radius: 0 4px 4px 0;
+    margin: 0.6em 0;
+}
+.ask-meta
+{
+    font-size: 88%;
+    opacity: 0.85;
+}
+form.ask-form
+{
+    margin: 1em 0;
+}
+form.ask-form label
+{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5ex;
+}
+form.ask-form textarea
+{
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 4.5em;
+    padding: 0.65em;
+    font: inherit;
+    color: inherit;
+    background: var(--bg, #fff);
+    border: 1px solid #888;
+    border-radius: 4px;
+    resize: vertical;
+}
+.ask-controls
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9em;
+    align-items: center;
+    margin-top: 0.6em;
+}
+.ask-turnstile:empty
+{
+    display: none;
+}
+form.ask-form button
+{
+    padding: 0.5em 1.1em;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    background-color: #222;
+    border: 1px solid #555;
+    border-radius: 4px;
+}
+form.ask-form button:disabled
+{
+    opacity: 0.55;
+    cursor: wait;
+}
+.ask-panel
+{
+    margin-top: 1.2em;
+    padding: 0.8em 1em;
+    border: 1px solid #7774;
+    border-radius: 6px;
+    background: rgba(127, 127, 127, 0.06);
+}
+.ask-steps
+{
+    list-style: none;
+    padding-left: 0;
+    margin: 0.4em 0 0;
+    font-size: 95%;
+}
+.ask-steps li
+{
+    padding: 0.2em 0;
+}
+.ask-step-time
+{
+    opacity: 0.65;
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.5em;
+}
+.ask-step-stage
+{
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 80%;
+    margin-right: 0.4em;
+}
+.ask-badge
+{
+    display: inline-block;
+    padding: 0.15em 0.55em;
+    border-radius: 4px;
+    font-size: 0.85em;
+    border: 1px solid #8886;
+    margin-right: 0.4em;
+}
+.ask-answer
+{
+    margin-top: 0.7em;
+}
+.ask-answer p, .ask-answer li
+{
+    line-height: 1.5;
+}
+.ask-answer h2, .ask-answer h3, .ask-answer h4
+{
+    margin: 1.1em 0 0.45em;
+    line-height: 1.25;
+}
+.ask-answer ol.ask-ol, .ask-answer ul.ask-ul
+{
+    margin: 0.5em 0 0.8em;
+    padding-left: 1.6em;
+}
+.ask-answer ol.ask-ol li, .ask-answer ul.ask-ul li
+{
+    padding-bottom: 0.45em;
+    break-inside: auto;
+}
+.ask-answer ol.ask-ol ul.ask-ul, .ask-answer ul.ask-ul ul.ask-ul
+{
+    margin: 0.35em 0 0.2em;
+}
+.ask-answer blockquote.ask-quote
+{
+    margin: 0.5em 0 0.6em;
+    padding: 0.45em 0.85em;
+    border-left: 3px solid #6b8afd;
+    background: rgba(127, 127, 127, 0.08);
+    border-radius: 0 4px 4px 0;
+}
+.ask-answer blockquote.ask-quote p
+{
+    padding: 0.15em 0;
+}
+.ask-answer code
+{
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    background: rgba(127, 127, 127, 0.14);
+    font-size: 92%;
+}
+.ask-answer pre.ask-code
+{
+    padding: 0.65em 0.85em;
+    border-radius: 4px;
+    background: rgba(127, 127, 127, 0.12);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+}
+.ask-answer pre.ask-code code
+{
+    padding: 0;
+    background: none;
+}
+.ask-answer hr
+{
+    border: 0;
+    border-top: 1px solid rgba(127, 127, 127, 0.35);
+    margin: 1em 0;
+}
+.ask-links li
+{
+    margin: 0.25em 0;
+}
+.ask-page details
+{
+    margin-top: 0.9em;
+}
+.ask-page details summary
+{
+    cursor: pointer;
+    font-weight: bold;
+}
+.ask-card
+{
+    border: 1px solid #8884;
+    border-radius: 5px;
+    padding: 0.65em 0.85em;
+    margin: 0.6em 0;
+    background: rgba(127, 127, 127, 0.04);
+}
+.ask-card-head
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    align-items: baseline;
+    margin-bottom: 0.35em;
+}
+.ask-card-text
+{
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    font-family: inherit;
+    font-size: 95%;
+    line-height: 1.45;
+}
+.ask-sup
+{
+    opacity: 0.65;
 }
