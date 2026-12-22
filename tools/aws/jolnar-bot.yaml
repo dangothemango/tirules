@@ -1,0 +1,205 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Backend for Jol-Nar Rules Bot (tirules2.com/askjolnar):
+  private S3 corpus bucket, DynamoDB state table (IP rate limit, monthly budget cap,
+  answer cache), arm64 Python 3.12 Lambda with Lambda Web Adapter response streaming,
+  and Function URL restricted by CORS to tirules2.com.
+
+Parameters:
+  CodeBucket:
+    Type: String
+    Description: Existing S3 bucket containing the Lambda deployment zip.
+  CodeKey:
+    Type: String
+    Description: S3 object key for the Lambda deployment zip.
+  CorpusVersion:
+    Type: String
+    Default: "2026-12-21-v1"
+    Description: Cache-busting version string for DynamoDB answer cache.
+  GeminiModel:
+    Type: String
+    Default: "gemini-helium"
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 200
+  IpHourlyLimit:
+    Type: Number
+    Default: 15
+  IpDailyLimit:
+    Type: Number
+    Default: 40
+  TurnstileSecretParam:
+    Type: String
+    Default: /tirules/jolnar/turnstile-secret-key
+    Description: SSM SecureString parameter name storing the Cloudflare Turnstile secret key.
+  TurnstileRequired:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: Whether /api/ask requires a valid Cloudflare Turnstile token.
+  TurnstileAllowedHostnames:
+    Type: String
+    Default: "tirules2.com,homebrew.tirules2.com"
+    Description: Comma-separated hostnames accepted from Cloudflare Turnstile siteverify.
+
+Resources:
+  DataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "tirules-jolnar-data-${AWS::AccountId}"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  StateTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: tirules-jolnar-state
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+  LambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/tirules-jolnar-bot
+      RetentionInDays: 14
+
+  LambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: tirules-jolnar-lambda-role
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: JolNarBotLeastPrivilege
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: CloudWatchLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub "${LambdaLogGroup.Arn}:*"
+              - Sid: ReadCorpusFromS3
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource: !Sub "${DataBucket.Arn}/*"
+              - Sid: StateTableAccess
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                Resource: !GetAtt StateTable.Arn
+              - Sid: ReadGeminiKeyParam
+                Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/gemini-api-key"
+              - Sid: ReadTurnstileSecretParam
+                Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/turnstile-secret-key"
+
+  BotFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: LambdaLogGroup
+    Properties:
+      FunctionName: tirules-jolnar-bot
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: run.sh
+      Role: !GetAtt LambdaRole.Arn
+      MemorySize: 512
+      Timeout: 120
+      ReservedConcurrentExecutions: 10
+      Layers:
+        - !Sub "arn:aws:lambda:${AWS::Region}:753240598075:layer:LambdaAdapterLayerArm64:25"
+      Code:
+        S3Bucket: !Ref CodeBucket
+        S3Key: !Ref CodeKey
+      Environment:
+        Variables:
+          AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
+          AWS_LWA_INVOKE_MODE: response_stream
+          AWS_LWA_READINESS_CHECK_PATH: /api/status
+          PORT: "8080"
+          READINESS_CHECK_PORT: "8080"
+          CORPUS_BUCKET: !Ref DataBucket
+          CORPUS_KEY: corpus.sqlite
+          CORPUS_VERSION: !Ref CorpusVersion
+          STATE_TABLE: !Ref StateTable
+          GEMINI_KEY_PARAM: /tirules/jolnar/gemini-api-key
+          GEMINI_MODEL: !Ref GeminiModel
+          MONTHLY_BUDGET_USD: !Ref MonthlyBudgetUsd
+          IP_HOURLY_LIMIT: !Ref IpHourlyLimit
+          IP_DAILY_LIMIT: !Ref IpDailyLimit
+          TURNSTILE_SECRET_PARAM: !Ref TurnstileSecretParam
+          TURNSTILE_REQUIRED: !Ref TurnstileRequired
+          TURNSTILE_ALLOWED_HOSTNAMES: !Ref TurnstileAllowedHostnames
+
+  BotFunctionUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt BotFunction.Arn
+      AuthType: NONE
+      InvokeMode: RESPONSE_STREAM
+      Cors:
+        AllowOrigins:
+          - https://tirules2.com
+          - https://homebrew.tirules2.com
+        AllowMethods:
+          - GET
+          - POST
+        AllowHeaders:
+          - Content-Type
+        MaxAge: 3600
+
+  BotFunctionUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref BotFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: "*"
+      FunctionUrlAuthType: NONE
+
+  BotFunctionUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref BotFunction
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  FunctionUrl:
+    Description: Lambda Function URL (streaming SSE endpoint)
+    Value: !GetAtt BotFunctionUrl.FunctionUrl
+  DataBucketName:
+    Description: Private S3 bucket storing corpus.sqlite
+    Value: !Ref DataBucket
+  StateTableName:
+    Description: DynamoDB table for rate limits, budget cap, and cache
+    Value: !Ref StateTable

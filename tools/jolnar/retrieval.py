@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""Pure-stdlib SQLite FTS5 retrieval layer for Jol-Nar Rules Bot.
+
+Designed with zero third-party dependencies so it can be deployed directly to AWS Lambda
+alongside corpus.sqlite.
+
+Scope isolation is enforced in SQL WHERE clauses:
+  - scope="official" NEVER returns rows where scope = 'homebrew'.
+  - scope="homebrew" returns official primary sources, official cards, official site notes,
+    AND Discordant Stars homebrew cards and notes.
+"""
+import os
+import re
+import sqlite3
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DEFAULT_DB = os.path.join(ROOT, "scratch", "jolnar", "corpus.sqlite")
+
+# Common English stop words to drop from FTS queries while keeping rules-critical words
+# (when, after, before, must, may, can, cannot, without, only, all, each, other, etc.).
+STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "been", "being", "but", "by", "did",
+    "do", "does", "doing", "for", "from", "get", "gets", "got", "had", "has", "have",
+    "he", "her", "here", "his", "how", "i", "if", "in", "into", "is", "it", "its",
+    "just", "me", "my", "no", "not", "of", "on", "or", "our", "out", "she", "so",
+    "some", "such", "than", "that", "the", "their", "them", "then", "there", "these",
+    "they", "this", "those", "to", "too", "up", "us", "very", "was", "we", "were",
+    "what", "where", "which", "while", "who", "whom", "why", "will", "with", "would",
+    "you", "your", "say", "happens", "happen", "player", "players", "question", "mean",
+    "work", "works", "want", "wants", "able", "also", "still", "even", "already",
+    "using", "use", "used", "game", "ti4", "twilight", "imperium", "rule", "rules",
+    "ruling", "rulings", "according", "specifically", "particular", "example", "suppose",
+    "someone", "something", "anything", "one", "two", "three", "four", "first", "second",
+}
+
+# Rules-timing words we keep only in OR/ranking queries, not as strict AND requirements
+SOFT_RULE_WORDS = {
+    "when", "after", "before", "during", "must", "may", "can", "cannot", "without",
+    "only", "all", "each", "other", "another", "same", "more", "less", "instead",
+    "resolve", "resolves", "resolving", "trigger", "triggers", "still", "now", "have",
+    "give", "gives", "make", "makes", "take", "takes", "place", "places", "placed",
+    "count", "counts", "affect", "affected", "cause", "causes", "causing",
+}
+
+
+def open_db(db_path: str = DEFAULT_DB) -> sqlite3.Connection:
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def fold_text(s: str) -> str:
+    return (
+        s.replace("\u2018", "'")
+        .replace("\u2019", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u2013", "-")
+        .replace("\u2014", "-")
+    )
+
+
+def extract_terms(query: str) -> tuple[list[str], list[str]]:
+    """Return (quoted_phrases, keyword_tokens) safe for FTS5 MATCH."""
+    q = fold_text(query)
+    phrases = []
+    for m in re.finditer(r'"([^"]+)"', q):
+        ph = re.sub(r"[^A-Za-z0-9'\-\s]", " ", m.group(1)).strip()
+        ph = re.sub(r"\s+", " ", ph)
+        if ph:
+            phrases.append(ph)
+    q_nophrase = re.sub(r'"[^"]+"', " ", q)
+    # Split on punctuation except hyphens/apostrophes inside words; also expand hyphenated terms
+    raw_tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-]*", q_nophrase)
+    tokens = []
+    seen = set()
+    for tok in raw_tokens:
+        low = tok.lower().strip("'-")
+        if not low or len(low) < 2:
+            continue
+        if low in STOP_WORDS:
+            continue
+        # Strip possessive 's
+        if low.endswith("'s"):
+            low = low[:-2]
+        if low not in seen and low not in STOP_WORDS:
+            seen.add(low)
+            tokens.append(low)
+    return phrases, tokens
+
+
+def fts_quote(term: str) -> str:
+    return '"' + term.replace('"', '""') + '"'
+
+
+def build_fts_queries(query: str) -> list[str]:
+    """Return ordered FTS5 MATCH strings from strictest (AND) to relaxed (OR)."""
+    phrases, tokens = extract_terms(query)
+    core = [t for t in tokens if t not in SOFT_RULE_WORDS]
+    all_toks = tokens[:14]
+    if not phrases and not all_toks:
+        return []
+
+    queries = []
+    # 1. Strict AND of phrases + core keywords (up to 6 strongest/longest)
+    strict_parts = [fts_quote(p) for p in phrases]
+    ranked_core = sorted(core, key=lambda w: (-len(w), w))[:6]
+    strict_parts.extend(fts_quote(t) for t in ranked_core)
+    if strict_parts:
+        q_and = " AND ".join(strict_parts)
+        queries.append(q_and)
+
+    # 2. Slightly relaxed AND of phrases + top 3 longest core tokens
+    if len(ranked_core) > 3:
+        q_and3 = " AND ".join([fts_quote(p) for p in phrases] + [fts_quote(t) for t in ranked_core[:3]])
+        if q_and3 not in queries:
+            queries.append(q_and3)
+
+    # 3. OR query across all phrases + tokens (ranked cleanly by BM25)
+    or_parts = [fts_quote(p) for p in phrases] + [fts_quote(t) for t in all_toks]
+    if or_parts:
+        q_or = " OR ".join(dict.fromkeys(or_parts))
+        if q_or not in queries:
+            queries.append(q_or)
+
+    return queries
+
+
+def _row_to_dict(row: sqlite3.Row, score: float | None = None) -> dict:
+    d = dict(row)
+    if score is not None:
+        d["score"] = round(float(score), 4)
+    return d
+
+
+def _fts_search(
+    conn: sqlite3.Connection,
+    query: str,
+    where_sql: str,
+    where_params: tuple,
+    limit: int,
+    min_strict: int = 3,
+    authority_boost: bool = True,
+) -> list[dict]:
+    fts_queries = build_fts_queries(query)
+    if not fts_queries:
+        return []
+
+    results = []
+    seen_ids = set()
+
+    for idx, fq in enumerate(fts_queries):
+        if idx > 0 and len(results) >= min_strict:
+            break
+        sql = f"""
+            SELECT c.id, c.kind, c.scope, c.is_proof, c.source_id, c.source_name,
+                   c.authority_rank, c.title, c.section, c.url, c.citations,
+                   c.removed, c.chunk_index, c.content,
+                   bm25(chunks_fts, 4.5, 2.5, 1.0) AS rank_score
+            FROM chunks_fts
+            JOIN chunks c ON c.id = chunks_fts.rowid
+            WHERE chunks_fts MATCH ?
+              AND {where_sql}
+            ORDER BY rank_score {'+ (c.authority_rank * 0.12)' if authority_boost else ''}
+            LIMIT ?
+        """
+        try:
+            rows = conn.execute(sql, (fq,) + where_params + (limit * 2,)).fetchall()
+        except sqlite3.OperationalError:
+            continue
+
+        for r in rows:
+            if r["id"] in seen_ids:
+                continue
+            seen_ids.add(r["id"])
+            results.append(_row_to_dict(r, r["rank_score"]))
+            if len(results) >= limit:
+                return results
+    return results
+
+
+def search_primary(
+    conn: sqlite3.Connection,
+    query: str,
+    scope: str = "official",
+    source_ids: list[str] | None = None,
+    limit: int = 8,
+) -> list[dict]:
+    """Search official primary sources (Sources 1-15: PDFs + live FAQ/Q&A).
+
+    Primary sources are always official proof (is_proof=1, scope='official').
+    """
+    where = ["c.kind = 'primary_source'", "c.scope = 'official'"]
+    params: list = []
+    if source_ids:
+        placeholders = ",".join("?" for _ in source_ids)
+        where.append(f"c.source_id IN ({placeholders})")
+        params.extend(str(s) for s in source_ids)
+    return _fts_search(conn, query, " AND ".join(where), tuple(params), limit=limit, min_strict=4)
+
+
+def lookup_cards(
+    conn: sqlite3.Connection,
+    query: str,
+    scope: str = "official",
+    category: str | None = None,
+    limit: int = 8,
+) -> list[dict]:
+    """Search card & component text with exact/substring name match boost.
+
+    Strictly excludes homebrew cards when scope != 'homebrew'.
+    """
+    scope_sql = "c.scope IN ('official', 'homebrew')" if scope == "homebrew" else "c.scope = 'official'"
+    where = ["c.kind = 'card_text'", scope_sql]
+    params: list = []
+    if category:
+        where.append("c.section LIKE ?")
+        params.append(f"{category}%")
+    where_sql = " AND ".join(where)
+
+    results = []
+    seen = set()
+
+    # 1. Exact/substring title matches for card names mentioned in the question
+    q_low = fold_text(query).lower()
+    # Pull candidate card names that appear verbatim inside the query (>= 3 chars, e.g. PDS)
+    # Normalize curly quotes/apostrophes/dashes on both sides.
+    name_rows = conn.execute(
+        f"""
+        SELECT c.id, c.kind, c.scope, c.is_proof, c.source_id, c.source_name,
+               c.authority_rank, c.title, c.section, c.url, c.citations,
+               c.removed, c.chunk_index, c.content
+        FROM chunks c
+        WHERE {where_sql}
+          AND length(c.title) >= 3
+          AND instr(
+              ?,
+              lower(
+                  replace(replace(replace(replace(replace(replace(
+                      c.title, '’', ''''), '‘', ''''), '“', '"'), '”', '"'), '–', '-'), '—', '-')
+              )
+          ) > 0
+        ORDER BY c.removed ASC, length(c.title) DESC
+        LIMIT ?
+        """,
+        tuple(params) + (q_low, limit * 2),
+    ).fetchall()
+
+    generic_skip = {"move", "cost", "units", "ships", "fleet", "space", "action", "agenda", "combat", "planet"}
+    for r in name_rows:
+        tlow = fold_text(r["title"]).lower()
+        # Require word-boundary match so "war" doesn't match "warfare" or "sol" match "resolve"
+        if tlow in generic_skip and len(q_low.split()) > 3:
+            continue
+        if not re.search(r"(?<![a-z0-9])" + re.escape(tlow) + r"(?![a-z0-9])", q_low):
+            continue
+        if r["id"] not in seen:
+            seen.add(r["id"])
+            results.append(_row_to_dict(r, score=-99.0))
+            if len(results) >= limit:
+                return results
+
+    # 2. FTS5 search over card names & rules text
+    fts_hits = _fts_search(conn, query, where_sql, tuple(params), limit=limit, min_strict=3, authority_boost=False)
+    for h in fts_hits:
+        if h["id"] not in seen:
+            seen.add(h["id"])
+            results.append(h)
+            if len(results) >= limit:
+                break
+
+    # Prefer active (non-superseded) cards when ranking closely
+    results.sort(key=lambda r: (r["removed"], r.get("score", 0.0)))
+    return results[:limit]
+
+
+def search_site_notes(
+    conn: sqlite3.Connection,
+    query: str,
+    scope: str = "official",
+    limit: int = 8,
+) -> list[dict]:
+    """Search tirules2.com notes (is_proof=0, reference only).
+
+    Strictly excludes homebrew_note rows when scope != 'homebrew'.
+    """
+    if scope == "homebrew":
+        where_sql = "c.kind IN ('site_note', 'homebrew_note') AND c.scope IN ('official', 'homebrew')"
+    else:
+        where_sql = "c.kind = 'site_note' AND c.scope = 'official'"
+
+    hits = _fts_search(conn, query, where_sql, (), limit=limit, min_strict=3, authority_boost=False)
+
+    # On homebrew queries, ensure any directly matching homebrew note surfaces even if official notes fill top N
+    if scope == "homebrew":
+        hb_ids = {h["id"] for h in hits if h["kind"] == "homebrew_note"}
+        if len(hb_ids) < 3:
+            hb_hits = _fts_search(
+                conn, query,
+                "c.kind = 'homebrew_note' AND c.scope = 'homebrew'",
+                (), limit=4, min_strict=2, authority_boost=False,
+            )
+            seen = {h["id"] for h in hits}
+            for h in hb_hits:
+                if h["id"] not in seen:
+                    hits.append(h)
+                    seen.add(h["id"])
+    return hits
+
+
+def get_chunk_context(conn: sqlite3.Connection, chunk_id: int, scope: str = "official", window: int = 1) -> list[dict]:
+    """Return a chunk and its adjacent chunks from the same (source_id, title)."""
+    scope_sql = "scope IN ('official', 'homebrew')" if scope == "homebrew" else "scope = 'official'"
+    row = conn.execute(
+        f"SELECT source_id, title, chunk_index FROM chunks WHERE id = ? AND {scope_sql}",
+        (int(chunk_id),),
+    ).fetchone()
+    if not row:
+        return []
+    rows = conn.execute(
+        f"""
+        SELECT id, kind, scope, is_proof, source_id, source_name, authority_rank,
+               title, section, url, citations, removed, chunk_index, content
+        FROM chunks
+        WHERE source_id = ? AND title = ? AND {scope_sql}
+          AND chunk_index BETWEEN ? AND ?
+        ORDER BY chunk_index ASC
+        """,
+        (row["source_id"], row["title"], row["chunk_index"] - window, row["chunk_index"] + window),
+    ).fetchall()
+    return [_row_to_dict(r) for r in rows]
+
+
+def corpus_meta(conn: sqlite3.Connection) -> dict:
+    return {r["key"]: r["value"] for r in conn.execute("SELECT key, value FROM meta").fetchall()}
+
+
+def list_all_cards(conn: sqlite3.Connection, scope: str = "all") -> list[dict]:
+    """Return all stored card_text records from corpus.sqlite with full verbatim text.
+
+    scope: 'official', 'homebrew', or 'all' (official + homebrew).
+    """
+    if scope == "official":
+        scope_sql = "scope = 'official'"
+    elif scope == "homebrew":
+        scope_sql = "scope = 'homebrew'"
+    else:
+        scope_sql = "scope IN ('official', 'homebrew')"
+    rows = conn.execute(
+        f"""
+        SELECT id, scope, is_proof, source_id, title, section, citations, removed, content
+        FROM chunks
+        WHERE kind = 'card_text' AND {scope_sql}
+        ORDER BY scope ASC, section ASC, title ASC
+        """
+    ).fetchall()
+    out = []
+    for r in rows:
+        parts = [p.strip() for p in r["section"].split("|")]
+        category = parts[0] if len(parts) > 0 else ""
+        era = parts[1] if len(parts) > 1 else ""
+        faction = parts[2] if len(parts) > 2 else ""
+        out.append({
+            "id": r["id"],
+            "name": r["title"],
+            "category": category,
+            "era": era,
+            "faction": faction,
+            "scope": r["scope"],
+            "source_key": r["citations"],
+            "superseded": bool(r["removed"]),
+            "text": r["content"],
+        })
+    return out

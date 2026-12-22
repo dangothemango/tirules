@@ -76,6 +76,17 @@ the repo owner explicitly asks in the current task.
   script, approved by the owner, refreshes the results as the reader types by fetching the same
   page; without JavaScript, and on the lite site, the form submits normally. Results link to the
   page with a `#:~:text=` fragment. Linked from the home page; `noindex`, not in the sitemap.
+- `askjolnar.php` (`/askjolnar`) is the Jol&ndash;Nar Rules Bot UI (linked from the main and homebrew
+  home pages; excluded from `lite.tirules2.com`, `sitemap.xml`, and search indexing via `noindex`).
+  It uses owner-approved Cloudflare Turnstile (`appearance: interaction-only`, loaded only on
+  non-lite `/askjolnar`) and streams SSE answers from the `tirules-jolnar-bot` AWS Lambda stack
+  (`tools/aws/jolnar-bot.yaml`, `tools/jolnar/lambda_server.py`, `bot.py`, `retrieval.py`). Secrets
+  live in SSM SecureString parameters `/tirules/jolnar/gemini-api-key` and
+  `/tirules/jolnar/turnstile-secret-key`. Local dev runs `tools/jolnar/local_server.py` with
+  `JOLNAR_API_BASE=http://127.0.0.1:8085 TURNSTILE_SITE_KEY=""`. Query + cost logs (no PII/IP) can be
+  inspected via `python3 tools/jolnar/view_logs.py`. When primary sources, cards, or site notes
+  change, rebuild `scratch/jolnar/corpus.sqlite` (`fetch_cards.py`, `build_corpus.py`) and upload it
+  to `s3://tirules-jolnar-data-114397092115/corpus.sqlite`, then bump `CorpusVersion`.
 - Local dev: `php -S localhost:8000 router.php`.
 - `homebrew/` holds the unofficial notes on fan-made homebrew factions (currently Discordant Stars), served
   at the root of `homebrew.tirules2.com` (`/F_nokar`) so they are never mixed up with the official rules.
@@ -174,10 +185,12 @@ Monitoring (about $4 a month):
   health check (its polling, a request every ~2 seconds, would exceed the plan's 1M requests a month).
 
 `.github/workflows/deploy.yml` deploys the site manually when triggered on `main` from the Actions tab
-(**Run workflow**), running steps 1 to 6 below. It reaches AWS through GitHub's OIDC token as the role
-`tirules-github-deploy` (stack `tirules-github-deploy`, from `tools/aws/github-deploy.yaml`), whose ARN
-is in the repo variable `AWS_DEPLOY_ROLE_ARN`; no AWS keys are stored in GitHub. The run's summary
-lists the version label and invalidation ID. If a run fails, its log shows the environment events.
+(**Run workflow**), running steps 1 to 6 below and also updating the `tirules-jolnar-bot` Lambda stack
+when its code or `tools/aws/jolnar-bot.yaml` changes. It reaches AWS through GitHub's OIDC token as
+the role `tirules-github-deploy` (stack `tirules-github-deploy`, from `tools/aws/github-deploy.yaml`),
+whose ARN is in the repo variable `AWS_DEPLOY_ROLE_ARN`; no AWS keys are stored in GitHub. The run's
+summary lists the version label, Jol&ndash;Nar stack status, and invalidation ID. If a run fails,
+its log shows the environment events.
 Only one deploy runs at a time; a later run waits for the one running.
 
 Agents deploy by hand only when the owner asks (for example, while the workflow is broken). Then deploy only

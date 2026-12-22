@@ -22,6 +22,7 @@ env:
   EB_ENVIRONMENT: tirules-single
   EB_BUCKET: elasticbeanstalk-us-east-1-114397092115
   CLOUDFRONT_DISTRIBUTION: E34WS4EQLQWY1R
+  JOLNAR_STACK: tirules-jolnar-bot
 
 defaults:
   run:
@@ -50,6 +51,7 @@ jobs:
           while IFS= read -r -d '' f; do
             php -l "$f" > /dev/null
           done < <(find . -name '*.php' -not -path './tools/*' -print0)
+          python3 -m py_compile tools/jolnar/lambda_server.py tools/jolnar/bot.py tools/jolnar/retrieval.py
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -132,6 +134,89 @@ jobs:
             exit 1
           fi
 
+      - name: Deploy Jol-Nar backend
+        run: |
+          code_hash=$(python3 - <<'PY'
+          import hashlib
+          h = hashlib.sha256()
+          for fn in ("lambda_server.py", "bot.py", "retrieval.py", "run.sh"):
+              h.update(fn.encode("utf-8"))
+              with open(f"tools/jolnar/{fn}", "rb") as f:
+                  h.update(f.read())
+          print(h.hexdigest()[:12])
+          PY
+          )
+          code_key="jolnar-bot/lambda-code-${code_hash}.zip"
+          echo "JOLNAR_CODE_KEY=$code_key" >> "$GITHUB_ENV"
+
+          if ! aws s3api head-object --bucket "$EB_BUCKET" --key "$code_key" > /dev/null 2>&1; then
+            zip_path="$RUNNER_TEMP/jolnar-lambda-${code_hash}.zip"
+            python3 - "$zip_path" <<'PY'
+          import os, stat, sys, zipfile
+          out_zip = sys.argv[1]
+          with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for fn in ("lambda_server.py", "bot.py", "retrieval.py", "run.sh"):
+                  info = zipfile.ZipInfo(fn)
+                  mode = stat.S_IFREG | (0o755 if fn == "run.sh" else 0o644)
+                  info.external_attr = mode << 16
+                  with open(os.path.join("tools/jolnar", fn), "rb") as f:
+                      zf.writestr(info, f.read(), compress_type=zipfile.ZIP_DEFLATED)
+          PY
+            aws s3 cp --only-show-errors "$zip_path" "s3://$EB_BUCKET/$code_key"
+            echo "Uploaded $code_key"
+          else
+            echo "Reusing existing $code_key"
+          fi
+
+          params=$(cat <<JSON
+          [
+            {"ParameterKey":"CodeBucket","ParameterValue":"$EB_BUCKET"},
+            {"ParameterKey":"CodeKey","ParameterValue":"$code_key"},
+            {"ParameterKey":"CorpusVersion","UsePreviousValue":true},
+            {"ParameterKey":"GeminiModel","UsePreviousValue":true},
+            {"ParameterKey":"MonthlyBudgetUsd","UsePreviousValue":true},
+            {"ParameterKey":"IpHourlyLimit","UsePreviousValue":true},
+            {"ParameterKey":"IpDailyLimit","UsePreviousValue":true},
+            {"ParameterKey":"TurnstileSecretParam","UsePreviousValue":true},
+            {"ParameterKey":"TurnstileRequired","UsePreviousValue":true},
+            {"ParameterKey":"TurnstileAllowedHostnames","ParameterValue":"tirules2.com,homebrew.tirules2.com"}
+          ]
+          JSON
+          )
+
+          set +e
+          out=$(aws cloudformation update-stack \
+            --stack-name "$JOLNAR_STACK" \
+            --template-body file://tools/aws/jolnar-bot.yaml \
+            --capabilities CAPABILITY_NAMED_IAM \
+            --parameters "$params" 2>&1)
+          rc=$?
+          set -e
+
+          if [ $rc -ne 0 ]; then
+            if grep -q "No updates are to be performed" <<< "$out"; then
+              echo "Jol-Nar stack unchanged"
+              echo "JOLNAR_STATUS=unchanged" >> "$GITHUB_ENV"
+            else
+              echo "$out"
+              exit $rc
+            fi
+          else
+            echo "$out"
+            aws cloudformation wait stack-update-complete --stack-name "$JOLNAR_STACK"
+            cf_status=$(aws cloudformation describe-stacks --stack-name "$JOLNAR_STACK" --query 'Stacks[0].StackStatus' --output text)
+            echo "Jol-Nar stack status: $cf_status"
+            if [ "$cf_status" != "UPDATE_COMPLETE" ]; then
+              echo "::error::Jol-Nar stack update finished with status $cf_status"
+              exit 1
+            fi
+            echo "JOLNAR_STATUS=updated" >> "$GITHUB_ENV"
+          fi
+
+          jolnar_url=$(aws cloudformation describe-stacks --stack-name "$JOLNAR_STACK" \
+            --query "Stacks[0].Outputs[?OutputKey=='FunctionUrl'].OutputValue" --output text)
+          echo "JOLNAR_URL=${jolnar_url%/}" >> "$GITHUB_ENV"
+
       - name: Invalidate CloudFront
         run: |
           id=$(aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION" \
@@ -149,9 +234,27 @@ jobs:
           curl -sSf -o /dev/null https://tirules2.com/
           curl -sSf -o /dev/null https://lite.tirules2.com/
           curl -sSf -o /dev/null https://homebrew.tirules2.com/
+          ask_html=$(curl -sSf https://tirules2.com/askjolnar)
+          grep -q 'challenges.cloudflare.com/turnstile/v0/api.js' <<< "$ask_html" || { echo "::error::/askjolnar is missing Turnstile script"; exit 1; }
+          curl -sSf -o /dev/null https://homebrew.tirules2.com/askjolnar
+          lite_ask_html=$(curl -sSf https://lite.tirules2.com/askjolnar)
+          if grep -qi '<script' <<< "$lite_ask_html"; then
+            echo "::error::lite.tirules2.com/askjolnar must not include <script> tags"
+            exit 1
+          fi
+          status_json=$(curl -sSf "${JOLNAR_URL}/api/status")
+          echo "$status_json"
+          python3 - "$status_json" <<'PY'
+          import json, sys
+          s = json.loads(sys.argv[1])
+          for k in ("has_api_key", "turnstile_required", "has_turnstile_secret"):
+              if not s.get(k):
+                  raise SystemExit(f"Jol-Nar /api/status check failed: {k}={s.get(k)!r}")
+          PY
           {
             echo "### Deployed $SHORT_SHA"
             echo "- Version: \`$VERSION_LABEL\` on \`$EB_ENVIRONMENT\` (Ready, Green)"
+            echo "- Jol-Nar stack \`$JOLNAR_STACK\`: $JOLNAR_STATUS (\`$JOLNAR_CODE_KEY\`)"
             echo "- CloudFront invalidation: \`$INVALIDATION_ID\`"
-            echo "- tirules2.com/R_combat served with Brotli and Cache-Control; home page, lite site, and homebrew site load"
+            echo "- tirules2.com/R_combat served with Brotli and Cache-Control; home page, lite site, homebrew site, /askjolnar, and Jol-Nar /api/status checks passed"
           } >> "$GITHUB_STEP_SUMMARY"
