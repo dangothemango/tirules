@@ -301,15 +301,16 @@ def log_query(
     scope: str,
     cached: bool,
     used_web_search: bool,
-) -> None:
+) -> str:
     """Log valid query text and USD cost privately to DynamoDB (no PII/IP, no TTL) + CloudWatch."""
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    pk = f"log#{ts}#{os.urandom(3).hex()}"
+    pk = f"log#{ts}#{os.urandom(8).hex()}"
     cost_str = f"{max(0.0, float(cost_usd)):.6f}"
     sys.stderr.write(
         "[jolnar-log] "
         + json.dumps(
             {
+                "log_id": pk,
                 "ts": ts,
                 "cost_usd": float(cost_str),
                 "cached": bool(cached),
@@ -322,7 +323,7 @@ def log_query(
         + "\n"
     )
     if not STATE_TABLE:
-        return
+        return pk
     try:
         _ddb.put_item(
             TableName=STATE_TABLE,
@@ -338,6 +339,47 @@ def log_query(
         )
     except Exception as e:
         sys.stderr.write(f"[jolnar] Query log write error: {e}\n")
+    return pk
+
+
+_LOG_ID_RE = re.compile(r"^log#\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z#[0-9a-f]{6,16}$")
+
+
+def record_feedback(log_id: str, rating: str) -> tuple[bool, int, str]:
+    """Attach a thumbs up/down vote to an existing log#... item in DynamoDB."""
+    lid = str(log_id or "").strip()
+    rate = str(rating or "").strip().lower()
+    if not _LOG_ID_RE.match(lid) or rate not in ("up", "down"):
+        return False, 400, "Invalid feedback request"
+    fts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    sys.stderr.write(
+        "[jolnar-feedback] "
+        + json.dumps({"log_id": lid, "rating": rate, "ts": fts})
+        + "\n"
+    )
+    if not STATE_TABLE:
+        return True, 200, ""
+    try:
+        _ddb.update_item(
+            TableName=STATE_TABLE,
+            Key={"pk": {"S": lid}},
+            UpdateExpression="SET feedback = :fb, feedback_ts = :fts",
+            ConditionExpression="attribute_exists(pk)",
+            ExpressionAttributeValues={
+                ":fb": {"S": rate},
+                ":fts": {"S": fts},
+            },
+        )
+        return True, 200, ""
+    except ClientError as e:
+        err_code = ((getattr(e, "response", None) or {}).get("Error") or {}).get("Code", "")
+        if err_code == "ConditionalCheckFailedException":
+            return False, 404, "Query log not found"
+        sys.stderr.write(f"[jolnar] Feedback write error: {e}\n")
+        return False, 500, "Could not save feedback"
+    except Exception as e:
+        sys.stderr.write(f"[jolnar] Feedback write error: {e}\n")
+        return False, 500, "Could not save feedback"
 
 
 class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
@@ -420,6 +462,24 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/api/feedback":
+            length = int(self.headers.get("Content-Length") or "0")
+            if length <= 0 or length > 1024:
+                self._send_json(400, {"error": "Invalid request body length"})
+                return
+            try:
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+            except Exception:
+                self._send_json(400, {"error": "Invalid JSON body"})
+                return
+            rating = str(body.get("rating") or "").strip().lower()
+            ok, status, err = record_feedback(str(body.get("log_id") or ""), rating)
+            if ok:
+                self._send_json(200, {"ok": True, "rating": rating})
+            else:
+                self._send_json(status, {"error": err})
+            return
+
         if parsed.path != "/api/ask":
             self._send_json(404, {"error": "Not found"})
             return
@@ -479,13 +539,14 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
             if not no_cache:
                 cached = get_cached_answer(question, scope, thinking)
                 if cached is not None:
-                    log_query(
+                    log_id = log_query(
                         question,
                         0.0,
                         scope=scope,
                         cached=True,
                         used_web_search=bool(cached.get("used_web_search")),
                     )
+                    cached["log_id"] = log_id
                     self._send_sse("progress", {
                         "stage": "cache",
                         "message": "Serving cached answer ($0.00)…",
@@ -525,14 +586,16 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
             if not dry_run:
                 cost_usd = float((res.get("cost") or {}).get("total_cost_post_free_usd") or 0.0)
                 record_monthly_spend(cost_usd)
-                log_query(
+                log_id = log_query(
                     question,
                     cost_usd,
                     scope=scope,
                     cached=False,
                     used_web_search=bool(res.get("used_web_search")),
                 )
+                # Cache before attaching per-request log_id so cached copies don't share one log row.
                 put_cached_answer(question, scope, thinking, res)
+                res["log_id"] = log_id
             self._send_sse("result", res)
         except Exception as e:
             sys.stderr.write(f"[jolnar] ERROR during ask: {e}\n")

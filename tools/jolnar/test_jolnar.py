@@ -38,6 +38,7 @@ import bot  # noqa: E402
 import build_corpus  # noqa: E402
 import lambda_server  # noqa: E402
 import retrieval  # noqa: E402
+import view_logs  # noqa: E402
 
 
 def _make_sample_db(path: str) -> dict[str, int]:
@@ -353,6 +354,68 @@ class TestSitePageParsing(unittest.TestCase):
         self.assertGreater(len(hb_items), 0)
         self.assertTrue(all(it["url"].startswith("https://homebrew.tirules2.com/F_nokar") for it in hb_items))
         self.assertTrue(any("#:~:text=" in it["url"] for it in hb_items))
+
+
+class TestFeedbackLogging(unittest.TestCase):
+    def test_invalid_log_id_and_rating(self):
+        for bad_id in ("", "budget#2026-12", "ip#abcdef", "log#bad", "log#2026-12-22T00:00:00Z#ZZZZZZ"):
+            ok, status, _ = lambda_server.record_feedback(bad_id, "up")
+            self.assertFalse(ok)
+            self.assertEqual(status, 400)
+        valid_id = "log#2026-12-22T23:00:00Z#0123456789abcdef"
+        for bad_rating in ("", "maybe", "1"):
+            ok, status, _ = lambda_server.record_feedback(valid_id, bad_rating)
+            self.assertFalse(ok)
+            self.assertEqual(status, 400)
+
+    def test_valid_feedback_updates_existing_log(self):
+        valid_id = "log#2026-12-22T23:00:00Z#0123456789abcdef"
+        fake_ddb = mock.MagicMock()
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb):
+            for rating in ("up", "down"):
+                ok, status, err = lambda_server.record_feedback(valid_id, rating)
+                self.assertTrue(ok)
+                self.assertEqual(status, 200)
+                self.assertEqual(err, "")
+                call_kw = fake_ddb.update_item.call_args.kwargs
+                self.assertEqual(call_kw["Key"], {"pk": {"S": valid_id}})
+                self.assertEqual(call_kw["ConditionExpression"], "attribute_exists(pk)")
+                self.assertEqual(call_kw["ExpressionAttributeValues"][":fb"], {"S": rating})
+
+    def test_missing_log_returns_404(self):
+        class FakeClientError(Exception):
+            def __init__(self):
+                super().__init__("conditional check failed")
+                self.response = {"Error": {"Code": "ConditionalCheckFailedException"}}
+
+        fake_ddb = mock.MagicMock()
+        fake_ddb.update_item.side_effect = FakeClientError()
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb), \
+             mock.patch.object(lambda_server, "ClientError", FakeClientError):
+            ok, status, _ = lambda_server.record_feedback("log#2026-12-22T23:00:00Z#0123456789abcdef", "down")
+            self.assertFalse(ok)
+            self.assertEqual(status, 404)
+
+    def test_view_logs_parses_feedback_and_legacy_rows(self):
+        with_fb = view_logs._parse_item({
+            "ts": {"S": "2026-12-22T23:00:00Z"},
+            "cost_usd": {"N": "0.0123"},
+            "cached": {"BOOL": False},
+            "scope": {"S": "official"},
+            "used_web_search": {"BOOL": True},
+            "feedback": {"S": "down"},
+            "query": {"S": "Test?"},
+        })
+        self.assertEqual(with_fb["feedback"], "down")
+
+        legacy = view_logs._parse_item({
+            "ts": {"S": "2026-12-21T23:00:00Z"},
+            "cost_usd": {"N": "0.01"},
+            "query": {"S": "Old?"},
+        })
+        self.assertEqual(legacy["feedback"], "")
 
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
