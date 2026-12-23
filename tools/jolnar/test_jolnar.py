@@ -422,6 +422,15 @@ class TestLrrChunking(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build_corpus.chunk_lrr(self._pages("ABILITIES"), "u")
 
+    def test_current_card_versions_come_from_site_headings(self) -> None:
+        root = build_corpus.ROOT
+        versions = build_corpus.current_card_versions(
+            [os.path.join(root, f) for f in ("F_yin.php", "F_naalu.php", "F_xxcha.php", "C_technology.php")])
+        for card, current in (("Brother Milor", "Brother Milor ΩΩ"), ("Iconoclast TE", "Iconoclast ΩΩ"),
+                              ("Xxekir Grom", "Xxekir Grom ΩΩ"), ("Yin Spinner", "Yin Spinner Ω"),
+                              ("X-89 Bacterial Weapon ΩΩ", "X–89 Bacterial Weapon ΩΩ")):
+            self.assertEqual(versions.get(build_corpus._card_key(card)), current)
+
 
 class TestSpendMetrics(unittest.TestCase):
     def _emf_lines(self, out: str) -> list:

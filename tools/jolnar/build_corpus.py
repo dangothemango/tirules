@@ -557,6 +557,29 @@ def add_note_proofs(conn: sqlite3.Connection) -> tuple[int, int, int]:
     return notes, total, linked
 
 
+def _card_key(name: str) -> str:
+    """Card name without version marks, punctuation or case, to match site headings with card records."""
+    name = re.sub(r"\s*(?:[Ω()]+|\bomega|\bTE)\s*$", "", name)
+    return re.sub(r"[^a-z0-9]+", "", name.lower())
+
+
+def current_card_versions(paths: list[str]) -> dict[str, str]:
+    """{card key: "Name ΩΩ"} for each card the site marks as revised. The most omegas is the newest version."""
+    current: dict[str, str] = {}
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            headings = re.findall(r"<h2\b[^>]*>(.*?)</h2>", f.read(), re.S)
+        for heading in map(html_plain, headings):
+            mark = re.search(r"Ω+(?:\(Ω\))?", heading)
+            if not mark or "replaced by" in heading:
+                continue
+            name = re.split(r"\s+—\s+|\s*Ω", heading)[0].strip()
+            old = current.get(_card_key(name), "")
+            if mark.group().count("Ω") > old.count("Ω"):
+                current[_card_key(name)] = f"{name} {mark.group()}"
+    return current
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshots", default=None, help="Directory with live source snapshot .txt files (default: git origin/source-snapshots)")
@@ -660,13 +683,25 @@ def main():
                 parts.append(c["faction"])
             return " | ".join(parts)
 
+        versions = current_card_versions(sorted(
+            glob.glob(os.path.join(ROOT, "F_*.php")) + glob.glob(os.path.join(ROOT, "C_*.php"))))
+
+        def card_content(c: dict) -> str:
+            version = versions.get(_card_key(c["name"]))
+            if not version or c.get("superseded_by"):
+                return c["text"]
+            labelled.add(version)
+            return (f"{c['text']}\nCurrent version: {version}. This wording replaces every earlier printing, "
+                    "including any in a Codex.")
+
+        labelled: set[str] = set()
         off_cards = [{
             "title": c["name"],
             "section": card_section(c),
             "url": "",
             "citations": c["source_key"],
             "removed": 1 if c.get("superseded_by") else 0,
-            "content": c["text"],
+            "content": card_content(c),
         } for c in cards if c["scope"] == "official"]
         hb_cards = [{
             "title": c["name"],
@@ -679,6 +714,9 @@ def main():
         add_chunks("card_text", "official", 1, "card", "Official Card & Component Text (AsyncTI4)", 2, off_cards)
         add_chunks("card_text", "homebrew", 0, "homebrew_card", "Discordant Stars Card Text (Homebrew)", 8, hb_cards)
         print(f"  official cards: {len(off_cards)}, homebrew cards: {len(hb_cards)}")
+        print(f"  {len(labelled)} of {len(versions)} revised cards labelled with their current version")
+        for version in sorted(set(versions.values()) - labelled):
+            print(f"  WARN no card record for {version}", file=sys.stderr)
     else:
         print(f"  WARN missing {CARDS_FILE}", file=sys.stderr)
 
