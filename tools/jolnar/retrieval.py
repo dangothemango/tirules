@@ -676,7 +676,7 @@ def lookup_rule_cards(conn: sqlite3.Connection, query: str) -> list[dict]:
 _MOVES_BY_ABILITY = r"(?:\bcommit \(move\)|\b(?:may|can) (?:move|retreat|transport)\b|\bmove (?:all|any|up to|1|your)\b)"
 LINKED_RULINGS = [
     # Something that isn't a unit using a unit ability is treated as one (designer ruling [9], and [6])
-    ([("any", r"\bas if it were a unit\b|\bmetali void armaments\b|\bproxima targeting\b")],
+    ([("any", r"\bas if (?:it|they) were (?:a unit|units|(?:1|one) of your units)\b|\bmetali void armaments\b|\bproxima targeting\b|\bcustodia vigilia\b")],
      ("Unit Abilities imply Units?", "the game treats it as if a unit were using that ability")),
     # Anomaly movement rules apply to every unit, not only ships [4]
     ([("question", r"\brifts?\b|\bnebulae?\b|\bnebulas\b|\basteroids?\b|\bsupernovae?\b|\banomal(?:y|ies)\b"),

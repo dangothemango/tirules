@@ -422,6 +422,14 @@ class TestLrrChunking(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build_corpus.chunk_lrr(self._pages("ABILITIES"), "u")
 
+    def test_unit_ability_link_covers_each_card_wording(self) -> None:
+        pattern = retrieval.LINKED_RULINGS[0][0][0][1]
+        for text in ("gains PRODUCTION 1 as if it were a unit you control", "as if it were 1 of your units",
+                     "Custodia Vigilia"):
+            self.assertRegex(text.lower(), pattern)
+        for text in ("can move and retreat as if it were a ship", "as if they were ground forces"):
+            self.assertNotRegex(text, pattern)
+
     def test_current_card_versions_come_from_site_headings(self) -> None:
         root = build_corpus.ROOT
         versions = build_corpus.current_card_versions(
