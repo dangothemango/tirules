@@ -179,12 +179,102 @@ def _fts_search(
     return results
 
 
+_RULES_SYNONYM_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
+    (
+        "transport",
+        re.compile(
+            r"(?:\b(?:move|moving|carry|carrying|pick\s+up|picking\s+up|drop\s+off|load|unload|bring|take)\b"
+            r".*\b(?:infantry|fighters?|mechs?|ground\s+forces?)\b|"
+            r"\b(?:infantry|fighters?|mechs?|ground\s+forces?)\b"
+            r".*\b(?:move|moving|carry|carrying|pick\s+up|picking\s+up|drop\s+off|load|unload|bring|take)\b|"
+            r"(?=.*\bplanets?\b)(?=.*\bships?\b)(?=.*\b(?:move|moving)\b))",
+            re.I,
+        ),
+        "95 Transport capacity ground forces command token",
+    ),
+    (
+        "58 movement",
+        re.compile(
+            r"(?=.*\b(?:command\s+tokens?|activated\s+system|locked)\b)"
+            r"(?=.*\b(?:move|moving|ships?|retreat)\b)",
+            re.I,
+        ),
+        "58 Movement tactical action command token",
+    ),
+    (
+        "space cannon",
+        re.compile(
+            r"(?:\bpds\b|\b(?:shoot|shooting|fire|firing)\b.*\b(?:adjacent|ships?|wormhole|grav|plasma|entropic|through)\b)",
+            re.I,
+        ),
+        "77 Space Cannon Offense Defense",
+    ),
+    (
+        "15 bombardment",
+        re.compile(
+            r"(?=.*\b(?:bombard\w*|planetary\s+shield|war\s+sun|dreadnought)\b)"
+            r"(?=.*\b(?:planet|infantry|ground\s+forces?|shield)\b)",
+            re.I,
+        ),
+        "15 Bombardment Planetary Shield",
+    ),
+    (
+        "87 sustain",
+        re.compile(
+            r"\b(?:sustain\w*|direct\s+hit|non-euclidean|duranium|cancel\s+hit\w*|absorb\w*)\b",
+            re.I,
+        ),
+        "87 Sustain Damage",
+    ),
+    (
+        "68 production",
+        re.compile(
+            r"(?=.*\b(?:build|building|produce|producing|space\s+dock)\b)"
+            r"(?=.*\b(?:cost|resources?|fleet|capacity|infantry|ships?|limit)\b)",
+            re.I,
+        ),
+        "68 Production space dock",
+    ),
+    (
+        "49 invasion",
+        re.compile(
+            r"(?=.*\b(?:invade|invasion|land|landing|take\s+control|gain\s+control)\b)"
+            r"(?=.*\b(?:planet|ground\s+combat|coexistence)\b)",
+            re.I,
+        ),
+        "49 Invasion commit ground forces establish control",
+    ),
+    (
+        "67 retreat",
+        re.compile(r"\b(?:retreat|retreating|withdraw|flee)\b", re.I),
+        "67 Retreat space combat command token",
+    ),
+]
+
+
+def expand_rules_queries(query: str) -> list[str]:
+    """Return up to 2 supplemental LRR queries for common TI4 rule synonyms/concepts."""
+    q_low = fold_text(str(query or "")).lower()
+    if not q_low:
+        return []
+    out: list[str] = []
+    for skip_phrase, pattern, expanded in _RULES_SYNONYM_PATTERNS:
+        if skip_phrase in q_low:
+            continue
+        if pattern.search(q_low):
+            out.append(expanded)
+            if len(out) >= 2:
+                break
+    return out
+
+
 def search_primary(
     conn: sqlite3.Connection,
     query: str,
     scope: str = "official",
     source_ids: list[str] | None = None,
     limit: int = 8,
+    expand_synonyms: bool = False,
 ) -> list[dict]:
     """Search official primary sources (Sources 1-15: PDFs + live FAQ/Q&A).
 
@@ -196,7 +286,17 @@ def search_primary(
         placeholders = ",".join("?" for _ in source_ids)
         where.append(f"c.source_id IN ({placeholders})")
         params.extend(str(s) for s in source_ids)
-    return _fts_search(conn, query, " AND ".join(where), tuple(params), limit=limit, min_strict=4)
+    results = _fts_search(conn, query, " AND ".join(where), tuple(params), limit=limit, min_strict=4)
+    if expand_synonyms and source_ids is None:
+        seen_ids = {r["id"] for r in results}
+        syn_where = "c.kind = 'primary_source' AND c.scope = 'official' AND c.source_id IN ('1', '7')"
+        for sq in expand_rules_queries(query):
+            extra = _fts_search(conn, sq, syn_where, (), limit=1, min_strict=1)
+            for row in extra:
+                if row["id"] not in seen_ids:
+                    seen_ids.add(row["id"])
+                    results.append(row)
+    return results
 
 
 def lookup_cards(

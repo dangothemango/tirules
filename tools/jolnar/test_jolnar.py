@@ -1953,6 +1953,249 @@ class TestRegisterDiscordCommands(unittest.TestCase):
         self.assertEqual(val, "")
 
 
+class TestAnswerConsistency(unittest.TestCase):
+    def test_expand_rules_queries_concepts_and_cap(self):
+        # Transport + Movement command token both match; capped at 2
+        q_argent = (
+            "If I use the Argent breakthrough, can I still move infantry from planets "
+            "with the ships into and out of the relevant systems even though they have command tokens on them?"
+        )
+        exps = retrieval.expand_rules_queries(q_argent)
+        self.assertEqual(
+            exps,
+            [
+                "95 Transport capacity ground forces command token",
+                "58 Movement tactical action command token",
+            ],
+        )
+        # Skip rule when phrase already present
+        exps_skip = retrieval.expand_rules_queries("How does Transport work for moving infantry?")
+        self.assertEqual(exps_skip, [])
+        # Space Cannon trigger via PDS / shoot adjacent
+        self.assertIn(
+            "77 Space Cannon Offense Defense",
+            retrieval.expand_rules_queries("Can my PDS fire into an adjacent system?"),
+        )
+        # Multiple matches strictly capped at 2
+        many = retrieval.expand_rules_queries(
+            "Can my PDS sustain damage, bombard, retreat, and move infantry with a command token?"
+        )
+        self.assertLessEqual(len(many), 2)
+
+    def test_search_primary_expand_synonyms_appends_without_displacing(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "syn.sqlite")
+            _make_sample_db(db_path)
+            conn = sqlite3.connect(db_path)
+            conn.execute(
+                """
+                INSERT INTO chunks
+                    (kind, scope, is_proof, source_id, source_name, authority_rank,
+                     title, section, url, citations, removed, chunk_index, content)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    "primary_source", "official", 1, "1", "Living Rules Reference v2.0", 3,
+                    "95 Transport", "LRR 95 (p. 36)", "https://example.com/lrr", "", 0, 0,
+                    "Any ship with a capacity value may transport ground forces and fighters.",
+                ),
+            )
+            conn.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
+            conn.commit()
+            conn.close()
+
+            conn = retrieval.open_db(db_path)
+            try:
+                no_exp = retrieval.search_primary(
+                    conn, "Can I move infantry from a planet with a PDS?", limit=1, expand_synonyms=False
+                )
+                self.assertEqual([r["title"] for r in no_exp], ["PDS"])
+
+                with_exp = retrieval.search_primary(
+                    conn, "Can I move infantry from a planet with a PDS?", limit=1, expand_synonyms=True
+                )
+                titles = [r["title"] for r in with_exp]
+                self.assertEqual(titles[0], "PDS")
+                self.assertIn("95 Transport", titles)
+                self.assertLessEqual(len(with_exp), 3)
+            finally:
+                conn.close()
+
+    def test_calibrate_phase1_confidence(self):
+        # Secondary-only sources cap high -> medium and force web search
+        self.assertEqual(
+            bot._calibrate_phase1_confidence("high", [{"source_id": "4"}], False),
+            ("medium", True),
+        )
+        self.assertEqual(
+            bot._calibrate_phase1_confidence("high", [{"source_id": "2"}, {"source_id": "6"}], False),
+            ("medium", True),
+        )
+        # needs_web_search=True downgrades high -> medium
+        self.assertEqual(
+            bot._calibrate_phase1_confidence("high", [{"source_id": "1"}], True),
+            ("medium", True),
+        )
+        # Official + secondary stays high when no web search needed
+        self.assertEqual(
+            bot._calibrate_phase1_confidence("high", [{"source_id": "1"}, {"source_id": "4"}], False),
+            ("high", False),
+        )
+        # Card-only stays high
+        self.assertEqual(
+            bot._calibrate_phase1_confidence("high", [{"source_id": "card"}], False),
+            ("high", False),
+        )
+        # Unknown string defaults to low + needs_web
+        self.assertEqual(
+            bot._calibrate_phase1_confidence("uncertain", [], False),
+            ("low", True),
+        )
+
+    def test_extract_phase2_confidence_and_generation_configs(self):
+        conf, stripped = bot._extract_phase2_confidence(
+            "<confidence>HIGH</confidence>\n<discord_summary>**Yes.**</discord_summary>\n\nBody."
+        )
+        self.assertEqual(conf, "high")
+        self.assertNotIn("<confidence>", stripped)
+        self.assertTrue(stripped.startswith("<discord_summary>"))
+
+        no_conf, same = bot._extract_phase2_confidence("Plain response without tag.")
+        self.assertEqual(no_conf, "")
+        self.assertEqual(same, "Plain response without tag.")
+
+        # compress_for_discord also strips stray confidence tags and prepends badge even if "confidence" appears mid-sentence
+        comp = bot.compress_for_discord("<confidence>medium</confidence> Yes [1].", confidence="medium")
+        self.assertNotIn("<confidence>", comp.lower())
+        mid_conf = bot.compress_for_discord("Yes — **Medium confidence** (precedent).", confidence="medium")
+        self.assertTrue(mid_conf.startswith("\U0001f7e1 **Medium Confidence**\n\n"))
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "corpus.sqlite")
+            _make_sample_db(db_path)
+
+            tool_resp = {
+                "candidates": [{
+                    "content": {
+                        "role": "model",
+                        "parts": [{"functionCall": {"name": "search_primary_sources", "args": {"query": "PDS"}}}],
+                    }
+                }],
+                "usageMetadata": {"promptTokenCount": 50, "candidatesTokenCount": 20},
+            }
+            p1_resp = {
+                "candidates": [{
+                    "content": {
+                        "role": "model",
+                        "parts": [{
+                            "text": json.dumps({
+                                "confidence": "medium",
+                                "needs_web_search": True,
+                                "uncertainty_reason": "Verify with web.",
+                                "web_search_queries": ["TI4 PDS ruling"],
+                                "answer_markdown": "Draft.",
+                                "discord_summary": "",
+                                "cited_sources": [{"source_id": "4"}],
+                                "tirules_links": [],
+                            })
+                        }],
+                    }
+                }],
+                "usageMetadata": {"promptTokenCount": 80, "candidatesTokenCount": 40},
+            }
+            p2_with_conf = {
+                "candidates": [{
+                    "content": {
+                        "role": "model",
+                        "parts": [{
+                            "text": "<confidence>high</confidence>\n<discord_summary>**Yes.** Confirmed [1].</discord_summary>\n\n## 1. Answer & Verdict\n\nConfirmed."
+                        }],
+                    },
+                    "groundingMetadata": {"webSearchQueries": [], "groundingChunks": []},
+                }],
+                "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 50},
+            }
+            p2_without_conf = {
+                "candidates": [{
+                    "content": {
+                        "role": "model",
+                        "parts": [{
+                            "text": "<discord_summary>**Likely yes.**</discord_summary>\n\n## 1. Answer & Verdict\n\nLikely yes."
+                        }],
+                    },
+                    "groundingMetadata": {"webSearchQueries": [], "groundingChunks": []},
+                }],
+                "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 50},
+            }
+
+            with mock.patch.object(bot, "call_gemini", side_effect=[tool_resp, p1_resp, p2_with_conf]) as mock_gem:
+                res = bot.ask(
+                    "Can PDS shoot?",
+                    db_path=db_path,
+                    api_key="gem-key",
+                    brave_api_key="",
+                    thinking_level="medium",
+                )
+            # Round 0 uses temperature 0.0 and thinkingLevel="low" for cheaper tool calls
+            r0_cfg = mock_gem.call_args_list[0].args[2]["generationConfig"]
+            self.assertEqual(r0_cfg["temperature"], 0.0)
+            self.assertEqual(r0_cfg["thinkingConfig"]["thinkingLevel"], "low")
+            # Phase 2 uses temperature 0.0 and thinkingLevel="medium", and updates confidence from <confidence>high</confidence>
+            p2_cfg = mock_gem.call_args_list[2].args[2]["generationConfig"]
+            self.assertEqual(p2_cfg["temperature"], 0.0)
+            self.assertEqual(p2_cfg["thinkingConfig"]["thinkingLevel"], "medium")
+            self.assertEqual(res["confidence"], "high")
+            self.assertNotIn("<confidence>", res["answer_markdown"].lower())
+            self.assertIn("High Confidence", res["discord_summary"])
+
+            # Without <confidence> tag, Phase 1 confidence ("medium") is preserved
+            with mock.patch.object(bot, "call_gemini", side_effect=[p1_resp, p2_without_conf]):
+                res2 = bot.ask(
+                    "Can PDS shoot?",
+                    db_path=db_path,
+                    api_key="gem-key",
+                    brave_api_key="",
+                    thinking_level="medium",
+                )
+            self.assertEqual(res2["confidence"], "medium")
+
+    def test_canonical_cache_key_trivial_vs_rules_critical(self):
+        # Trivial rewordings collapse to the same key
+        base = "Can the Argent player's ship still move infantry?"
+        variants = [
+            "can argent player ship move infantry",
+            "Hey, please: can the Argent player's ship still move infantry?!",
+            "Actually, can an Argent player’s ship just move infantry...",
+            "Can the TI4 Argent player's ship already move infantry?",
+        ]
+        base_key = state._cache_key(base, "official", "medium", corpus_version="v1")
+        for v in variants:
+            self.assertEqual(
+                state._cache_key(v, "official", "medium", corpus_version="v1"),
+                base_key,
+                f"Expected same cache key for {v!r}",
+            )
+        # Contractions expand equivalently
+        self.assertEqual(
+            state._cache_key("Can't PDS shoot?", "official", "medium", corpus_version="v1"),
+            state._cache_key("Cannot PDS shoot", "official", "medium", corpus_version="v1"),
+        )
+        # Rules-critical differences MUST produce different keys
+        distinct_pairs = [
+            ("When you activate a system", "After you activate a system"),
+            ("Can ships move", "Can't ships move"),
+            ("Move ships into the system", "Move ships out of the system"),
+            ("PDS destroys ship", "ship destroys PDS"),
+            ("Fire into adjacent system", "Fire into active system"),
+        ]
+        for a, b in distinct_pairs:
+            self.assertNotEqual(
+                state._cache_key(a, "official", "medium", corpus_version="v1"),
+                state._cache_key(b, "official", "medium", corpus_version="v1"),
+                f"Expected distinct cache keys for {a!r} vs {b!r}",
+            )
+
+
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
 class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
     def test_official_vs_homebrew_isolation_on_local_corpus(self):
@@ -1968,6 +2211,15 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
             1 for r in hb["retrieved"]["notes"] if r["kind"] == "homebrew_note"
         )
         self.assertGreater(hb_in_hb, 0)
+
+    def test_argent_breakthrough_includes_lrr_transport_on_turn_zero(self):
+        q = (
+            "If I use the Argent breakthrough, can I still move infantry from planets "
+            "with the ships into and out of the relevant systems even though they have command tokens on them?"
+        )
+        res = bot.ask(q, scope="official", dry_run=True)
+        primary_titles = [r["title"] for r in res["retrieved"]["primary"]]
+        self.assertIn("95 Transport", primary_titles)
 
 
 if __name__ == "__main__":
