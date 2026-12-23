@@ -2195,6 +2195,26 @@ class TestAnswerConsistency(unittest.TestCase):
                 f"Expected distinct cache keys for {a!r} vs {b!r}",
             )
 
+    def test_ambiguous_verdict_requires_both_interpretations(self):
+        # Both prompts explicitly require both competing interpretations when medium/low
+        self.assertIn("both competing interpretations", bot.SYSTEM_PHASE1.lower())
+        self.assertIn("both competing interpretations", bot.SYSTEM_PHASE2.lower())
+        self.assertIn("this exact interaction", bot.SYSTEM_PHASE2.lower())
+        self.assertIn("prevailing / consensus interpretation", bot.SYSTEM_PHASE2.lower())
+        self.assertIn("strict raw / competing interpretation", bot.SYSTEM_PHASE2.lower())
+
+        # compress_for_discord preserves a 2-bullet both-interpretations summary cleanly
+        raw_both = (
+            "**Probably yes** by community consensus, though **no official ruling** settles *Wing Transfer*.\n\n"
+            "- **Consensus:** PoK hero precedent allows transporting out of CT systems (infantry stay in space).\n"
+            "- **Strict RAW:** LRR 95.3 bars picking up ground forces from non-active CT systems."
+        )
+        out = bot.compress_for_discord("", confidence="medium", raw_summary=raw_both)
+        self.assertLess(len(out), 500)
+        self.assertTrue(out.startswith("\U0001f7e1 **Medium Confidence**\n\n"))
+        self.assertIn("\n\u2022 **Consensus:**", out)
+        self.assertIn("\n\u2022 **Strict RAW:**", out)
+
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
 class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
