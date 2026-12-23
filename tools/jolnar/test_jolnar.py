@@ -212,6 +212,25 @@ class TestRetrievalAndIsolation(unittest.TestCase):
 
 
 class TestBotHelpers(unittest.TestCase):
+    def test_safe_tirules_links_rejects_untrusted_urls(self):
+        links = [
+            {"title": "Combat", "url": "https://tirules2.com/R_combat#:~:text=x"},
+            {"title": "Nokar", "url": "https://homebrew.tirules2.com/F_nokar"},
+            {"title": "js", "url": "javascript:alert(1)"},
+            {"title": "http", "url": "http://tirules2.com/R_combat"},
+            {"title": "other host", "url": "https://evil.example/R_combat"},
+            {"title": "userinfo", "url": "https://tirules2.com@evil.example/"},
+            {"title": "userinfo on site", "url": "https://user@tirules2.com/R_combat"},
+            {"title": "port", "url": "https://tirules2.com:8443/R_combat"},
+            "not a dict",
+        ]
+        kept = [l["title"] for l in bot._safe_tirules_links(links)]
+        self.assertEqual(kept, ["Combat", "Nokar"])
+        self.assertEqual(bot._safe_tirules_links(None), [])
+        self.assertTrue(bot._is_http_url("https://boardgamegeek.com/thread/1"))
+        self.assertFalse(bot._is_http_url("javascript:alert(1)"))
+        self.assertFalse(bot._is_http_url("data:text/html,x"))
+
     def test_excluded_web_sources(self):
         excluded = [
             ("tirules2.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc"),
@@ -362,6 +381,54 @@ class TestSitePageParsing(unittest.TestCase):
         self.assertGreater(len(hb_items), 0)
         self.assertTrue(all(it["url"].startswith("https://homebrew.tirules2.com/F_nokar") for it in hb_items))
         self.assertTrue(any("#:~:text=" in it["url"] for it in hb_items))
+
+
+class TestLrrChunking(unittest.TestCase):
+    @staticmethod
+    def _pages(first_heading: str) -> list:
+        front = [[1, "cover"], [2, "contents"], [3, "errata"], [4, "SETUP\n\nIntro text before the glossary."]]
+        topics = [first_heading + "\n\nCards have abilities.\n\n1.6\nIf an ability uses the word cannot, it is absolute."]
+        topics += [f"{n} TOPIC {n}\n\nRule text {n}." for n in range(2, build_corpus.LRR_TOPIC_COUNT + 1)]
+        return front + [[5, "\n\n".join(topics)]]
+
+    def test_split_line_topic_heading_is_kept(self):
+        chunks = build_corpus.chunk_lrr(self._pages("1\nABILITIES"), "u")
+        first = [c for c in chunks if c["title"] == "1 Abilities"]
+        self.assertTrue(first)
+        self.assertIn("uses the word cannot", first[0]["content"])
+        self.assertTrue(any("Intro text before the glossary" in c["content"] for c in chunks))
+
+    def test_missing_topic_fails_build(self):
+        with self.assertRaises(SystemExit):
+            build_corpus.chunk_lrr(self._pages("ABILITIES"), "u")
+
+
+class TestSpendMetrics(unittest.TestCase):
+    def _emf_lines(self, out: str) -> list:
+        return [json.loads(ln) for ln in out.splitlines() if '"_aws"' in ln]
+
+    def test_record_spend_emits_emf_with_month_total(self):
+        fake_ddb = mock.MagicMock()
+        fake_ddb.update_item.return_value = {"Attributes": {"spent_microdollars": {"N": "12500000"}}}
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            state.record_monthly_spend(0.034, table="t", ddb=fake_ddb)
+        self.assertEqual(fake_ddb.update_item.call_args.kwargs["ReturnValues"], "UPDATED_NEW")
+        (line,) = self._emf_lines(out.getvalue())
+        self.assertEqual(line["GeminiSpendUsd"], 0.034)
+        self.assertEqual(line["MonthToDateSpendUsd"], 12.5)
+        cwm = line["_aws"]["CloudWatchMetrics"][0]
+        self.assertEqual(cwm["Namespace"], "tirules/JolNar")
+        self.assertEqual({m["Name"] for m in cwm["Metrics"]}, {"GeminiSpendUsd", "MonthToDateSpendUsd"})
+
+    def test_record_spend_still_emits_cost_when_ddb_fails(self):
+        fake_ddb = mock.MagicMock()
+        fake_ddb.update_item.side_effect = RuntimeError("throttled")
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as out, \
+             mock.patch("sys.stderr", new_callable=io.StringIO):
+            state.record_monthly_spend(0.02, table="t", ddb=fake_ddb)
+        (line,) = self._emf_lines(out.getvalue())
+        self.assertEqual(line["GeminiSpendUsd"], 0.02)
+        self.assertNotIn("MonthToDateSpendUsd", line)
 
 
 class TestFeedbackLogging(unittest.TestCase):

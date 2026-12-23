@@ -598,6 +598,34 @@ def _extract_phase2_confidence(text: str) -> tuple[str, str]:
     return conf, stripped
 
 
+TIRULES_LINK_HOSTS = {"tirules2.com", "www.tirules2.com", "homebrew.tirules2.com"}
+
+
+def _is_http_url(url) -> bool:
+    try:
+        parts = urllib.parse.urlsplit(str(url or "").strip())
+    except ValueError:
+        return False
+    return parts.scheme in ("http", "https") and bool(parts.netloc)
+
+
+def _safe_tirules_links(links) -> list[dict]:
+    """Keep only model-supplied note links that point at https://tirules2.com hosts."""
+    safe = []
+    for link in links if isinstance(links, list) else []:
+        if not isinstance(link, dict):
+            continue
+        url = str(link.get("url") or "").strip()
+        try:
+            parts = urllib.parse.urlsplit(url)
+        except ValueError:
+            continue
+        # netloc, not hostname: also rejects userinfo ("user@tirules2.com") and ports, like isSiteUrl() in askjolnar.php
+        if parts.scheme == "https" and parts.netloc.lower() in TIRULES_LINK_HOSTS:
+            safe.append({**link, "url": url})
+    return safe
+
+
 def _calibrate_phase1_confidence(
     confidence: str,
     cited_sources: list,
@@ -965,7 +993,7 @@ QUESTION:
             break
 
         cited_sources = phase1_data.get("cited_sources") or []
-        tirules_links = phase1_data.get("tirules_links") or []
+        tirules_links = _safe_tirules_links(phase1_data.get("tirules_links"))
         confidence, needs_web = _calibrate_phase1_confidence(
             phase1_data.get("confidence"),
             cited_sources,
@@ -1137,7 +1165,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
             "cited_sources": cited_sources,
             "tirules_links": tirules_links,
             "web_queries": web_queries,
-            "web_sources": web_sources,
+            "web_sources": [s for s in web_sources if _is_http_url(s.get("url"))],
             "usage": usage,
             "cost": estimate_cost(usage),
             "elapsed_s": round(time.monotonic() - t0, 2),
