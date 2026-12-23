@@ -2271,7 +2271,7 @@ class TestAnswerConsistency(unittest.TestCase):
         many = retrieval.expand_rules_queries(
             "Can my PDS sustain damage, bombard, retreat, and move infantry with a command token?"
         )
-        self.assertLessEqual(len(many), 2)
+        self.assertLessEqual(len(many), 5)
 
     def test_search_primary_expand_synonyms_appends_without_displacing(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -2382,7 +2382,7 @@ class TestAnswerConsistency(unittest.TestCase):
         self.assertNotIn("776", opposing[0]["ruled_out_by"])
         parts = [{"part": "1", "score": 4}, {"part": "2", "score": 5}, {"part": "3", "score": 5}]
         score, capped = bot._cap_unrefuted(4, parts, opposing)
-        self.assertEqual((score, [p["score"] for p in capped]), (2, [4, 2, 5]))
+        self.assertEqual((score, [p["score"] for p in capped]), (3, [4, 3, 5]))
         md = bot._counterarguments_markdown(opposing, bot._score_fields(score, capped))
         self.assertIn("### Counterargument considered", md)
         self.assertIn("**Part 1:** A wormhole is not a unit.\n  **Ruled out by:**", md)
@@ -2391,9 +2391,9 @@ class TestAnswerConsistency(unittest.TestCase):
         conf, rest = bot._extract_phase2_confidence(
             '<opposing>[{"part": "2", "reading": "x", "ruled_out_by": ""}]</opposing>\n'
             '<confidence parts="Part 1:4, 2:4">4</confidence>\nBody.')
-        self.assertEqual(([(p["part"], p["score"]) for p in conf["confidence_parts"]], rest), ([("1", 4), ("2", 2)], "Body."))
+        self.assertEqual(([(p["part"], p["score"]) for p in conf["confidence_parts"]], rest), ([("1", 4), ("2", 3)], "Body."))
         # One-part question, and malformed or absent readings
-        self.assertEqual(bot._cap_unrefuted(5, [], [{"part": "", "reading": "x", "ruled_out_by": ""}]), (2, []))
+        self.assertEqual(bot._cap_unrefuted(5, [], [{"part": "", "reading": "x", "ruled_out_by": ""}]), (3, []))
         self.assertEqual(bot._parse_opposing('<opposing>[{"part": "1", oops]</opposing>'), [])
         self.assertEqual(bot._counterarguments_markdown([], bot._score_fields(5, [])), "")
 
@@ -2573,14 +2573,13 @@ class TestAnswerConsistency(unittest.TestCase):
             )
 
     def test_ambiguous_verdict_requires_both_interpretations(self):
-        # Both prompts explicitly require both competing interpretations when medium/low
-        self.assertIn("both competing interpretations", bot.SYSTEM_PHASE1.lower())
-        self.assertIn("both competing interpretations", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("this exact interaction", bot.SYSTEM_PHASE2.lower())
+        # Both passes share one rulebook: every reading that holds up, neutrally named, none invented
         for prompt in (bot.SYSTEM_PHASE1, bot.SYSTEM_PHASE2):
-            self.assertIn("do not call a reading prevailing", prompt.lower())
-            self.assertIn("strongest opposing reading", prompt.lower())
-            self.assertNotIn("{READINGS_RULE}", prompt)
+            self.assertIn(bot.RULEBOOK, prompt)
+            self.assertIn("give every reading that holds up, even if that is only one", prompt)
+            self.assertIn("Don't call a reading prevailing", prompt)
+            self.assertIn("strongest opposing reading", prompt)
+            self.assertIn("this exact interaction", prompt)
             self.assertNotIn("Prevailing / Consensus Interpretation", prompt)
 
         # compress_for_discord preserves a 2-bullet both-interpretations summary cleanly
@@ -2745,13 +2744,14 @@ class TestAuditDrivenFixes(unittest.TestCase):
 
     def test_prompts_cover_off_topic_conciseness_and_era_hygiene(self):
         self.assertIn("off-topic", bot.SYSTEM_PHASE1.lower())
+        for rule in ("Completeness beats brevity", "don't call the question settled", "tirules2.com notes are never proof",
+                     "already updated in place for Codex errata", "never add an `Ω`"):
+            self.assertIn(rule, bot.RULEBOOK)
+        self.assertIn("don't list tirules2.com notes or links", bot.SYSTEM_PHASE2)
+        # Keep the prompts short: add a rule by rewording one, not by piling on
         for prompt in (bot.SYSTEM_PHASE1, bot.SYSTEM_PHASE2):
-            self.assertIn("completeness beats brevity", prompt.lower())
-            self.assertIn("instead of inventing a weak second reading", prompt.lower())
-        self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE1.lower())
-        self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("do not add a section for tirules2.com notes", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("updates official codex/errata card text in place", bot.SOURCE_AUTHORITY_GUIDE.lower())
+            self.assertLess(len(prompt.split()), 1000)
+            self.assertLess(max(len(line.split()) for line in prompt.splitlines()), 80)
 
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")

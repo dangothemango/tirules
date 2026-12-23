@@ -254,7 +254,7 @@ _RULES_SYNONYM_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
 
 
 def expand_rules_queries(query: str) -> list[str]:
-    """Return up to 2 supplemental LRR queries for common TI4 rule synonyms/concepts."""
+    """Return up to 5 supplemental LRR queries for common TI4 rule synonyms/concepts."""
     q_low = fold_text(str(query or "")).lower()
     if not q_low:
         return []
@@ -264,7 +264,7 @@ def expand_rules_queries(query: str) -> list[str]:
             continue
         if pattern.search(q_low):
             out.append(expanded)
-            if len(out) >= 2:
+            if len(out) >= 5:
                 break
     return out
 
