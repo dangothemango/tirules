@@ -51,7 +51,7 @@ jobs:
           while IFS= read -r -d '' f; do
             php -l "$f" > /dev/null
           done < <(find . -name '*.php' -not -path './tools/*' -print0)
-          python3 -m py_compile tools/jolnar/lambda_server.py tools/jolnar/state.py tools/jolnar/bot.py tools/jolnar/retrieval.py tools/jolnar/discord_format.py tools/jolnar/discord_ack.py tools/jolnar/discord_worker.py
+          python3 -m py_compile tools/jolnar/lambda_server.py tools/jolnar/state.py tools/jolnar/bot.py tools/jolnar/retrieval.py tools/jolnar/forum_search.py tools/jolnar/discord_format.py tools/jolnar/discord_ack.py tools/jolnar/discord_worker.py
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -139,7 +139,7 @@ jobs:
           code_hash=$(python3 - <<'PY'
           import hashlib
           h = hashlib.sha256()
-          for fn in ("lambda_server.py", "state.py", "bot.py", "retrieval.py", "discord_format.py", "discord_ack.py", "discord_worker.py", "run.sh"):
+          for fn in ("lambda_server.py", "state.py", "bot.py", "retrieval.py", "forum_search.py", "discord_format.py", "discord_ack.py", "discord_worker.py", "run.sh"):
               h.update(fn.encode("utf-8"))
               with open(f"tools/jolnar/{fn}", "rb") as f:
                   h.update(f.read())
@@ -155,7 +155,7 @@ jobs:
           import os, stat, sys, zipfile
           out_zip = sys.argv[1]
           with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-              for fn in ("lambda_server.py", "state.py", "bot.py", "retrieval.py", "discord_format.py", "discord_ack.py", "discord_worker.py", "run.sh"):
+              for fn in ("lambda_server.py", "state.py", "bot.py", "retrieval.py", "forum_search.py", "discord_format.py", "discord_ack.py", "discord_worker.py", "run.sh"):
                   info = zipfile.ZipInfo(fn)
                   mode = stat.S_IFREG | (0o755 if fn == "run.sh" else 0o644)
                   info.external_attr = mode << 16
@@ -192,6 +192,8 @@ jobs:
               "DiscordUserHourlyLimit",
               "DiscordUserDailyLimit",
               "DiscordGuildDailyLimit",
+              "BggTokenParam",
+              "BraveKeyParam",
           ]
           for name in optional_prev:
               if name in existing:

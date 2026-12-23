@@ -40,6 +40,8 @@ CORPUS_VERSION = os.environ.get("CORPUS_VERSION", "v1")
 STATE_TABLE = os.environ.get("STATE_TABLE", "")
 GEMINI_KEY_PARAM = os.environ.get("GEMINI_KEY_PARAM", "/tirules/jolnar/gemini-api-key")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-helium")
+BGG_TOKEN_PARAM = os.environ.get("BGG_TOKEN_PARAM", "/tirules/jolnar/bgg-api-token")
+BRAVE_KEY_PARAM = os.environ.get("BRAVE_KEY_PARAM", "/tirules/jolnar/brave-api-key")
 TURNSTILE_SECRET_PARAM = os.environ.get("TURNSTILE_SECRET_PARAM", "/tirules/jolnar/turnstile-secret-key")
 TURNSTILE_REQUIRED = os.environ.get("TURNSTILE_REQUIRED", "true").strip().lower() in ("1", "true", "yes")
 TURNSTILE_ALLOWED_HOSTNAMES = {
@@ -93,6 +95,16 @@ def get_turnstile_secret() -> str:
     if val:
         _cached_turnstile_secret = val
     return val
+
+
+def get_bgg_token() -> str:
+    """Lazy-load BGG XML API2 bearer token from SSM; cached in state once configured."""
+    return state.get_bgg_token(param_name=BGG_TOKEN_PARAM, ssm=_ssm)
+
+
+def get_brave_api_key() -> str:
+    """Lazy-load Brave Search API key from SSM; cached in state once configured."""
+    return state.get_brave_api_key(param_name=BRAVE_KEY_PARAM, ssm=_ssm)
 
 
 def verify_turnstile_token(token: str, remote_ip: str) -> tuple[bool, str]:
@@ -286,6 +298,8 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
                 "ip_daily_limit": IP_DAILY_LIMIT,
                 "turnstile_required": TURNSTILE_REQUIRED,
                 "has_turnstile_secret": bool(get_turnstile_secret()),
+                "has_brave_key": bool(get_brave_api_key()),
+                "has_bgg_token": bool(get_bgg_token()),
             })
             return
 
@@ -437,6 +451,10 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
                 db_path=CORPUS_LOCAL,
                 model=GEMINI_MODEL,
                 api_key=api_key,
+                brave_api_key=get_brave_api_key(),
+                bgg_token=get_bgg_token(),
+                bgg_cache_get=lambda tid: state.get_cached_bgg_thread(tid, table=STATE_TABLE, ddb=_ddb),
+                bgg_cache_put=lambda tid, data: state.put_cached_bgg_thread(tid, data, table=STATE_TABLE, ddb=_ddb),
                 dry_run=dry_run,
                 thinking_level=thinking,
                 on_progress=lambda ev: self._send_sse("progress", ev),

@@ -31,8 +31,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-# Allow importing retrieval.py whether invoked as script or module
+# Allow importing local helpers whether invoked as script or module
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import forum_search
 import retrieval
 
 DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-helium")
@@ -108,6 +109,7 @@ SYSTEM_PHASE2 = f"""You are **Jol-Nar Rules Bot**, finishing a Twilight Imperium
 
 CRITICAL RULES:
 - Use Google Search to check ONLY genuine external rulings/discussions: official FFG/Asmodee errata/updates, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and verified Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
+- If a `BOARDGAMEGEEK FORUM THREADS RETRIEVED` section is provided below, weigh those post excerpts carefully as BGG community discussion (or verified designer ruling ONLY when tagged `[DESIGNER]`), cross-check their dates, and never let an older forum post override newer official proof such as Source `[7]` (Thunder's Edge) or `[15]` (Codex 4.5).
 - NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`), `tirules.com`, any direct fork or mirror of `tirules` (e.g. GitHub/Pages/Vercel/Netlify forks like `bradleysigma/tirules`, `yjmrobert/tirules`, `ti4rules`), or any third-party site that merely reposts, mirrors, or quotes the Living Rules Reference (LRR) or rulebooks (Scribd, AnyFlip, etc. — we already have the official rulebooks locally as Sources `[1]`–`[15]`). Completely ignore any result from those sites (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
 - Begin your response with a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters). Format it for quick scanning: line 1 is the direct verdict sentence (state confidence level as High/Medium/Low if unclear), followed by a blank line and 1-2 short `- ` bullet points with the core reasoning. Use simple **bold**/*italic* only; no headings or tables. Follow it with the full 4-section Markdown answer below.
 - Clearly separate your final answer into:
@@ -640,6 +642,10 @@ def ask(
     db_path: str = retrieval.DEFAULT_DB,
     model: str = DEFAULT_MODEL,
     api_key: str | None = None,
+    brave_api_key: str | None = None,
+    bgg_token: str | None = None,
+    bgg_cache_get=None,
+    bgg_cache_put=None,
     dry_run: bool = False,
     thinking_level: str = "medium",
     max_tool_rounds: int = 3,
@@ -817,15 +823,62 @@ QUESTION:
         cited_sources = phase1_data.get("cited_sources") or []
         tirules_links = phase1_data.get("tirules_links") or []
 
-        # Phase 2: Conditional Google Search Grounding
+        # Phase 2: Conditional BGG forum backup + Google Search Grounding
         if needs_web:
             suggested = _sanitize_web_queries(phase1_data.get("web_search_queries") or [])
+            eff_brave_key = (
+                os.environ.get("BRAVE_API_KEY", "").strip()
+                if brave_api_key is None
+                else str(brave_api_key).strip()
+            )
+            eff_bgg_token = (
+                os.environ.get("BGG_API_TOKEN", "").strip()
+                if bgg_token is None
+                else str(bgg_token).strip()
+            )
+            bgg_threads: list[dict] = []
+            forum_sources: list[dict] = []
+            if eff_brave_key:
+                emit("forum_search", "Searching BoardGameGeek rules forums…")
+                try:
+                    bgg_threads, forum_sources = forum_search.gather_bgg_forum_context(
+                        question,
+                        suggested_queries=suggested,
+                        brave_api_key=eff_brave_key,
+                        bgg_token=eff_bgg_token,
+                        max_threads=3,
+                        cache_get=bgg_cache_get,
+                        cache_put=bgg_cache_put,
+                    )
+                except Exception as e:
+                    sys.stderr.write(f"[jolnar] BGG forum search error: {e}\n")
+                    bgg_threads, forum_sources = [], []
+            if bgg_threads:
+                retrieved["bgg_threads"] = [
+                    {
+                        "thread_id": str(t.get("thread_id") or ""),
+                        "title": str(t.get("title") or ""),
+                        "url": str(t.get("url") or ""),
+                        "num_articles": int(t.get("num_articles") or 0),
+                        "has_designer_post": bool(t.get("has_designer_post")),
+                        "fetched": bool(t.get("fetched")),
+                        "post_count": len(t.get("posts") or []),
+                    }
+                    for t in bgg_threads
+                ]
+
             emit(
                 "web_search",
                 f"Primary sources inconclusive ({uncertainty_reason or confidence + ' confidence'}) — checking web rulings…",
                 reason=uncertainty_reason,
                 queries=suggested,
             )
+            bgg_section = ""
+            if bgg_threads:
+                bgg_section = (
+                    "\n=== BOARDGAMEGEEK FORUM THREADS RETRIEVED ===\n"
+                    f"{forum_search.format_bgg_threads_block(bgg_threads)}\n"
+                )
             p2_prompt = f"""QUESTION:
 {question}
 
@@ -845,7 +898,7 @@ LOCAL PRIMARY SOURCES RETRIEVED:
 
 LOCAL CARD & COMPONENT TEXT:
 {_format_cards_block(retrieved["cards"][:8])}
-
+{bgg_section}
 RELEVANT TIRULES2.COM REFERENCE LINKS (reference only, never proof):
 {json.dumps(tirules_links, ensure_ascii=False)}
 
@@ -864,6 +917,18 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
             resp2 = call_gemini(key, model, p2_payload)
             _add_usage(usage, resp2)
             cands2 = resp2.get("candidates") or []
+            seen_web = set()
+            seen_urls = set()
+            for fs in forum_sources:
+                f_url = str(fs.get("url") or "").strip()
+                f_title = str(fs.get("title") or f_url).strip()
+                if not f_url or _is_excluded_web_source(f_title, f_url):
+                    continue
+                if f_url in seen_urls:
+                    continue
+                seen_urls.add(f_url)
+                seen_web.add((f_title, f_url))
+                web_sources.append({"title": f_title, "url": f_url})
             if cands2:
                 cand2 = cands2[0]
                 p2_raw = _extract_text_parts(cand2)
@@ -874,7 +939,6 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                 gm = cand2.get("groundingMetadata") or {}
                 web_queries = list(gm.get("webSearchQueries") or [])
                 usage["web_search_queries"] += len(web_queries)
-                seen_web = set()
                 for chunk in gm.get("groundingChunks") or []:
                     web = chunk.get("web") or {}
                     uri = web.get("uri") or ""
@@ -883,10 +947,13 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                     title = web.get("title") or uri
                     if _is_excluded_web_source(title, uri):
                         continue
+                    norm_uri = uri.rstrip("/")
                     key_pair = (title, uri)
-                    if key_pair in seen_web:
+                    if key_pair in seen_web or uri in seen_urls or norm_uri in seen_urls:
                         continue
                     seen_web.add(key_pair)
+                    seen_urls.add(uri)
+                    seen_urls.add(norm_uri)
                     web_sources.append({
                         "title": title,
                         "url": uri,

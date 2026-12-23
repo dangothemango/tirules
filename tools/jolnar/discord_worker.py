@@ -164,6 +164,10 @@ def _handle_tirules(event: dict, app_id: str, token: str) -> None:
         db_path=state.CORPUS_LOCAL,
         model=state.GEMINI_MODEL,
         api_key=api_key,
+        brave_api_key=state.get_brave_api_key(),
+        bgg_token=state.get_bgg_token(),
+        bgg_cache_get=state.get_cached_bgg_thread,
+        bgg_cache_put=state.put_cached_bgg_thread,
         thinking_level=thinking,
         on_progress=on_progress,
     )

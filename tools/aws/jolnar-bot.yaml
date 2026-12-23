@@ -62,6 +62,14 @@ Parameters:
     Type: Number
     Default: 500
     Description: Daily /tirules limit per Discord server (guild).
+  BggTokenParam:
+    Type: String
+    Default: /tirules/jolnar/bgg-api-token
+    Description: SSM SecureString parameter storing the BoardGameGeek XML API2 bearer token.
+  BraveKeyParam:
+    Type: String
+    Default: /tirules/jolnar/brave-api-key
+    Description: SSM SecureString parameter storing the Brave Search API key.
 
 Resources:
   DataBucket:
@@ -165,6 +173,13 @@ Resources:
                 Resource:
                   - !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/discord-public-key"
                   - !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/discord-app-id"
+              - Sid: ReadForumSearchParams
+                Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                Resource:
+                  - !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/bgg-api-token"
+                  - !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/brave-api-key"
               - Sid: InvokeDiscordWorker
                 Effect: Allow
                 Action:
@@ -207,6 +222,8 @@ Resources:
           TURNSTILE_SECRET_PARAM: !Ref TurnstileSecretParam
           TURNSTILE_REQUIRED: !Ref TurnstileRequired
           TURNSTILE_ALLOWED_HOSTNAMES: !Ref TurnstileAllowedHostnames
+          BGG_TOKEN_PARAM: !Ref BggTokenParam
+          BRAVE_KEY_PARAM: !Ref BraveKeyParam
 
   BotFunctionUrl:
     Type: AWS::Lambda::Url
@@ -318,6 +335,8 @@ Resources:
           GEMINI_MODEL: !Ref GeminiModel
           MONTHLY_BUDGET_USD: !Ref MonthlyBudgetUsd
           DISCORD_APP_ID_PARAM: !Ref DiscordAppIdParam
+          BGG_TOKEN_PARAM: !Ref BggTokenParam
+          BRAVE_KEY_PARAM: !Ref BraveKeyParam
 
 Outputs:
   FunctionUrl:
