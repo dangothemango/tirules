@@ -2768,6 +2768,23 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
         finally:
             conn.close()
 
+    def test_rule_cards_included_when_named_cards_fill_the_limit(self):
+        q = ("Muaat has Stellar Genesis, Prototype War Sun II and Light/Wave Deflector. Creuss has 1 infantry "
+             "coexisting on Avernus from Exchange Program, and Particle Synthesis. Avernus is in an entropic scar.")
+        titles = [r["title"] for r in bot.ask(q, scope="official", dry_run=True)["retrieved"]["cards"]]
+        self.assertIn("Coexist", titles)
+        self.assertIn("Entropic Scar Anomaly", titles)
+        self.assertEqual(len(titles), len(set(titles)) + titles.count("Prototype War Sun II") - 1)
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            self.assertEqual(retrieval.lookup_rule_cards(conn, "How does ground combat work?"), [])
+            for title in retrieval.RULE_CARD_PATTERNS:
+                self.assertTrue(conn.execute(
+                    "SELECT 1 FROM chunks WHERE kind = 'card_text' AND section LIKE 'rules%' AND title = ?", (title,)
+                ).fetchone(), title)
+        finally:
+            conn.close()
+
 
 if __name__ == "__main__":
     unittest.main()

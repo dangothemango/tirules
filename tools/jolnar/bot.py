@@ -929,6 +929,8 @@ def ask(
     try:
         primary_rows = retrieval.search_primary(conn, question, scope=scope, limit=8, expand_synonyms=True)
         card_rows = retrieval.lookup_cards(conn, question, scope=scope, limit=6)
+        seen_cards = {r["id"] for r in card_rows}
+        card_rows += [r for r in retrieval.lookup_rule_cards(conn, question) if r["id"] not in seen_cards]
         note_rows = retrieval.search_site_notes(conn, question, scope=scope, limit=8)
 
         usage = _empty_usage()

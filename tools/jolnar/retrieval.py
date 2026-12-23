@@ -642,6 +642,33 @@ def lookup_cards(
     return results[:limit]
 
 
+# Thunder's Edge rule cards, by the words players use for their mechanic. Questions rarely use the
+# card's title ("coexisting", not "Coexist"), and named cards can fill every slot in lookup_cards().
+RULE_CARD_PATTERNS = {
+    "Coexist": r"\bco-?exist",
+    "Entropic Scar Anomaly": r"\bentropic scars?\b",
+    "The Fracture Overview": r"\bfracture\b",
+    "Other Fracture Rules/Notes": r"\bfracture\b",
+    "Rules for placing Ingress Tokens": r"\bingress\b",
+    "Neutral Units": r"\bneutral (?:units?|ships?|infantry|ground forces?|fighters?|mechs?|dreadnoughts?|cruisers?|destroyers?|carriers?)\b",
+    "Thunder's Edge Expedition": r"\bexpeditions?\b",
+    "Breakthroughs and Synergy": r"\b(?:breakthroughs?|synergy|synergies)\b",
+}
+
+
+def lookup_rule_cards(conn: sqlite3.Connection, query: str) -> list[dict]:
+    """Return the rule card of every Thunder's Edge mechanic the question mentions."""
+    q = fold_text(query).lower()
+    titles = {t.lower() for t, pat in RULE_CARD_PATTERNS.items() if re.search(pat, q)}
+    if not titles:
+        return []
+    rows = conn.execute(
+        "SELECT * FROM chunks WHERE kind = 'card_text' AND scope = 'official' AND removed = 0"
+        " AND section LIKE 'rules%' ORDER BY id"
+    ).fetchall()
+    return [_row_to_dict(r) for r in rows if fold_text(r["title"]).lower() in titles]
+
+
 def search_site_notes(
     conn: sqlite3.Connection,
     query: str,
