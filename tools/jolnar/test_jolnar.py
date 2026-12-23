@@ -7,6 +7,7 @@ pre-built scratch/jolnar/corpus.sqlite file.
 Run:
     python3 -m unittest -v tools/jolnar/test_jolnar.py
 """
+import base64
 import io
 import json
 import os
@@ -36,8 +37,13 @@ if "botocore.exceptions" not in sys.modules:
 
 import bot  # noqa: E402
 import build_corpus  # noqa: E402
+import discord_ack  # noqa: E402
+import discord_format  # noqa: E402
+import discord_worker  # noqa: E402
 import lambda_server  # noqa: E402
+import register_discord_commands  # noqa: E402
 import retrieval  # noqa: E402
+import state  # noqa: E402
 import view_logs  # noqa: E402
 
 
@@ -449,8 +455,1178 @@ class TestFeedbackLogging(unittest.TestCase):
         self.assertNotIn("retrieved", item)
         parsed = view_logs._parse_item(item)
         self.assertEqual(parsed["confidence"], "medium")
+        self.assertEqual(parsed["source"], "web")
         self.assertEqual(parsed["web_sources"], [{"title": "BGG", "url": "https://boardgamegeek.com/thread/1"}])
         self.assertEqual(parsed["tirules_links"][0]["title"], "Coexistence")
+
+    def test_log_query_source_and_view_logs_counts(self):
+        fake_ddb = mock.MagicMock()
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb):
+            lambda_server.log_query(
+                "Discord question?",
+                0.01,
+                scope="official",
+                cached=False,
+                used_web_search=False,
+                source="discord",
+            )
+        item = fake_ddb.put_item.call_args.kwargs["Item"]
+        self.assertEqual(item["source"]["S"], "discord")
+        # Reserved keyword "source" must be aliased in compact projection
+        self.assertEqual(view_logs._COMPACT_ATTR_NAMES["#src"], "source")
+        self.assertIn("#src", view_logs._COMPACT_PROJECTION)
+        # Parse item with multi-user counts
+        item["feedback_up"] = {"N": "3"}
+        item["feedback_down"] = {"N": "1"}
+        parsed = view_logs._parse_item(item)
+        self.assertEqual(parsed["source"], "discord")
+        self.assertEqual(parsed["feedback_up"], 3)
+        self.assertEqual(parsed["feedback_down"], 1)
+        self.assertEqual(view_logs._format_vote(parsed), "+3/-1")
+        # Legacy item without source/counts defaults safely
+        legacy = view_logs._parse_item({"ts": {"S": "2026-12-20T00:00:00Z"}, "query": {"S": "Old?"}})
+        self.assertEqual(legacy["source"], "web")
+        self.assertEqual(legacy["feedback_up"], 0)
+        self.assertEqual(legacy["feedback_down"], 0)
+        self.assertEqual(view_logs._format_vote(legacy), "-")
+
+
+class TestDiscordSummaryAndCompression(unittest.TestCase):
+    def test_phase1_summary_preserved_and_under_500(self):
+        raw = "**Confidence: High** — Yes, PDS can fire Space Cannon Offense into an adjacent system if upgraded to PDS II [1]. The scar does not block Space Cannon [7]."
+        out = bot.compress_for_discord("Longer answer text...", confidence="high", raw_summary=raw)
+        self.assertLess(len(out), 500)
+        self.assertEqual(out, raw)
+
+    def test_phase2_tag_extracted_and_stripped(self):
+        p2_text = (
+            "<discord_summary>\n"
+            "**Confidence: Medium** — Likely no, though Thunder's Edge does not explicitly state this [7]. "
+            "Players generally treat the ability as cancelled.\n"
+            "</discord_summary>\n\n"
+            "## 1. Answer & Verdict\n\nDetailed breakdown here."
+        )
+        summary, body = bot._extract_discord_summary_tag(p2_text)
+        self.assertIn("Confidence: Medium", summary)
+        self.assertNotIn("<discord_summary>", body)
+        self.assertTrue(body.startswith("## 1. Answer & Verdict"))
+        compressed = bot.compress_for_discord(body, confidence="medium", raw_summary=summary)
+        self.assertLess(len(compressed), 500)
+        self.assertIn("Medium", compressed)
+
+        no_tag_s, no_tag_b = bot._extract_discord_summary_tag("Plain markdown answer")
+        self.assertEqual(no_tag_s, "")
+        self.assertEqual(no_tag_b, "Plain markdown answer")
+
+    def test_fallback_strips_headings_tables_and_adds_confidence(self):
+        md = (
+            "## 1. Answer & Verdict\n\n"
+            "Yes, you may produce units after gaining control [1].\n\n"
+            "| Step | Allowed |\n"
+            "| --- | --- |\n"
+            "| Establish Control | Yes |\n\n"
+            "Because Integrated Economy triggers immediately after gaining control, "
+            + ("additional reasoning sentence. " * 25)
+        )
+        out = bot.compress_for_discord(md, confidence="high")
+        self.assertLess(len(out), 500)
+        self.assertIn("Confidence: High", out)
+        self.assertNotIn("##", out)
+        self.assertNotIn("| --- |", out)
+        self.assertIn("Establish Control; Yes", out)
+
+    def test_oversized_raw_summary_truncated_cleanly(self):
+        raw = "Yes, this works under rule 63.4. " + ("Here is a detailed explanation of why it works. " * 20)
+        out = bot.compress_for_discord("", confidence="low", raw_summary=raw)
+        self.assertLess(len(out), 500)
+        self.assertIn("Confidence: Low", out)
+        self.assertTrue(out.endswith((".", "\u2026")))
+
+
+class TestSharedAnswers(unittest.TestCase):
+    def test_save_and_get_permanent_shared_answer(self):
+        stored = {}
+        fake_ddb = mock.MagicMock()
+
+        def fake_put_item(TableName, Item):
+            stored[Item["pk"]["S"]] = Item
+
+        def fake_get_item(TableName, Key):
+            item = stored.get(Key["pk"]["S"])
+            return {"Item": item} if item else {}
+
+        fake_ddb.put_item.side_effect = fake_put_item
+        fake_ddb.get_item.side_effect = fake_get_item
+
+        result = {
+            "question": "Can PDS shoot through an entropic scar?",
+            "scope": "official",
+            "model": "gemini-helium",
+            "confidence": "high",
+            "used_web_search": False,
+            "answer_markdown": "Yes [1].",
+            "tirules_links": [{"title": "PDS", "url": "https://tirules2.com/R_pds", "citations": "1"}],
+            "web_sources": [],
+            "elapsed_s": 2.5,
+            "cached": False,
+            "log_id": "log#2026-12-22T23:00:00Z#0123456789abcdef",
+            "retrieved": {"primary": [], "cards": [], "notes": []},
+        }
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb):
+            sid = lambda_server.save_shared_answer(result, source="discord")
+            self.assertRegex(sid, lambda_server._SHARE_ID_RE)
+            raw_item = stored[f"share#{sid}"]
+            self.assertNotIn("ttl", raw_item)
+            self.assertEqual(raw_item["source"]["S"], "discord")
+
+            loaded = lambda_server.get_shared_answer(sid)
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded["share_id"], sid)
+            self.assertEqual(loaded["question"], result["question"])
+            self.assertEqual(loaded["source"], "discord")
+            self.assertIn("Confidence: High", loaded["discord_summary"])
+            self.assertLess(len(loaded["discord_summary"]), 500)
+
+            self.assertIsNone(lambda_server.get_shared_answer("bad"))
+            self.assertIsNone(lambda_server.get_shared_answer("A" * 22))
+
+    def test_save_shared_answer_trims_large_payload(self):
+        fake_ddb = mock.MagicMock()
+        result = {
+            "question": "Huge payload?",
+            "scope": "official",
+            "confidence": "medium",
+            "answer_markdown": "Answer text.",
+            "retrieved": {
+                "primary": [{"id": i, "content": "X" * 40_000} for i in range(12)],
+                "cards": [],
+                "notes": [{"id": 1, "content": "Y" * 100_000}],
+            },
+        }
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb):
+            sid = lambda_server.save_shared_answer(result, source="discord")
+        self.assertRegex(sid, lambda_server._SHARE_ID_RE)
+        payload = fake_ddb.put_item.call_args.kwargs["Item"]["payload"]["S"]
+        self.assertLessEqual(len(payload.encode("utf-8")), 380_000)
+
+
+class TestDiscordFeedbackCounts(unittest.TestCase):
+    def test_deduplicated_votes_and_counts(self):
+        class FakeClientError(Exception):
+            def __init__(self, code):
+                super().__init__(code)
+                self.response = {"Error": {"Code": code}}
+
+        votes = set()
+        counts = {"feedback_up": 0, "feedback_down": 0}
+        valid_id = "log#2026-12-22T23:00:00Z#0123456789abcdef"
+        fake_ddb = mock.MagicMock()
+
+        def fake_put_item(TableName, Item, ConditionExpression=None):
+            pk = Item["pk"]["S"]
+            if ConditionExpression == "attribute_not_exists(pk)" and pk in votes:
+                raise FakeClientError("ConditionalCheckFailedException")
+            votes.add(pk)
+
+        def fake_update_item(**kw):
+            if "feedback_up" in kw["UpdateExpression"]:
+                counts["feedback_up"] += 1
+            else:
+                counts["feedback_down"] += 1
+            return {
+                "Attributes": {
+                    "feedback_up": {"N": str(counts["feedback_up"])},
+                    "feedback_down": {"N": str(counts["feedback_down"])},
+                }
+            }
+
+        fake_ddb.put_item.side_effect = fake_put_item
+        fake_ddb.update_item.side_effect = fake_update_item
+
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb), \
+             mock.patch.object(lambda_server, "ClientError", FakeClientError):
+            ok, st, _, c = lambda_server.record_discord_feedback(valid_id, "up", "user-1")
+            self.assertTrue(ok)
+            self.assertEqual(st, 200)
+            self.assertEqual(c, {"up": 1, "down": 0})
+
+            # Duplicate vote by same user -> 409, no increment
+            ok, st, _, c = lambda_server.record_discord_feedback(valid_id, "down", "user-1")
+            self.assertFalse(ok)
+            self.assertEqual(st, 409)
+            self.assertEqual(counts, {"feedback_up": 1, "feedback_down": 0})
+
+            # Different user -> increments down
+            ok, st, _, c = lambda_server.record_discord_feedback(valid_id, "down", "user-2")
+            self.assertTrue(ok)
+            self.assertEqual(st, 200)
+            self.assertEqual(c, {"up": 1, "down": 1})
+
+            # Raw user ID must never appear in DynamoDB keys
+            self.assertTrue(all("user-1" not in pk and "user-2" not in pk for pk in votes))
+
+            # Invalid user_id -> 400
+            ok, st, _, _ = lambda_server.record_discord_feedback(valid_id, "up", "")
+            self.assertFalse(ok)
+            self.assertEqual(st, 400)
+
+    def test_discord_feedback_missing_log_returns_404(self):
+        class FakeClientError(Exception):
+            def __init__(self, code):
+                super().__init__(code)
+                self.response = {"Error": {"Code": code}}
+
+        fake_ddb = mock.MagicMock()
+        fake_ddb.update_item.side_effect = FakeClientError("ConditionalCheckFailedException")
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb), \
+             mock.patch.object(lambda_server, "ClientError", FakeClientError):
+            ok, st, _, _ = lambda_server.record_discord_feedback(
+                "log#2026-12-22T23:00:00Z#0123456789abcdef", "up", "user-9"
+            )
+            self.assertFalse(ok)
+            self.assertEqual(st, 404)
+
+
+class TestDiscordFormat(unittest.TestCase):
+    def test_confidence_colors_and_fallback(self):
+        expected = {
+            "high": discord_format.COLOR_CONFIDENCE["high"],
+            "medium": discord_format.COLOR_CONFIDENCE["medium"],
+            "low": discord_format.COLOR_CONFIDENCE["low"],
+            "unknown": discord_format.COLOR_DEFAULT,
+        }
+        for conf, color in expected.items():
+            msgs = discord_format.format_answer_messages({
+                "question": "Test?",
+                "confidence": conf,
+                "answer_markdown": "Answer body [1].",
+                "elapsed_s": 1.2,
+            })
+            self.assertEqual(len(msgs), 1)
+            self.assertEqual(msgs[0]["embeds"][0]["color"], color)
+            self.assertEqual(msgs[0]["allowed_mentions"], {"parse": []})
+
+    def test_description_under_500_chars_and_uses_fallback(self):
+        long_summary = "Yes, this applies. " + ("Extra detailed reasoning sentence here. " * 20)
+        msgs = discord_format.format_answer_messages({
+            "question": "Long summary test?",
+            "confidence": "high",
+            "discord_summary": long_summary,
+            "answer_markdown": "Full answer [1].",
+        })
+        desc = msgs[0]["embeds"][0]["description"]
+        self.assertLess(len(desc), 500)
+        self.assertIn("Confidence: High", desc)
+
+        msgs_missing = discord_format.format_answer_messages({
+            "question": "Missing summary test?",
+            "confidence": "low",
+            "answer_markdown": "## 1. Answer & Verdict\n\nNo official ruling exists yet [7].",
+        })
+        desc_missing = msgs_missing[0]["embeds"][0]["description"]
+        self.assertLess(len(desc_missing), 500)
+        self.assertIn("Confidence: Low", desc_missing)
+        self.assertNotIn("##", desc_missing)
+
+    def test_link_fields_escaping_and_footer_disclaimer(self):
+        msgs = discord_format.format_answer_messages(
+            {
+                "question": "How does X work?",
+                "scope": "homebrew",
+                "confidence": "medium",
+                "discord_summary": "**Confidence: Medium** — Likely yes [7].",
+                "cached": True,
+                "used_web_search": True,
+                "elapsed_s": 3.456,
+                "tirules_links": [
+                    {
+                        "title": "PDS [Space Cannon]",
+                        "url": "https://tirules2.com/R_pds#:~:text=Space%20Cannon%20(Defense)",
+                        "citations": "1, 7",
+                    }
+                ],
+                "web_sources": [
+                    {
+                        "title": "BGG Thread [Unofficial]",
+                        "url": "https://boardgamegeek.com/thread/12345 (ruling)",
+                    }
+                ],
+            },
+            share_id="abcdefghijklmnopqrstuv",
+            log_id="log#2026-12-22T23:00:00Z#0123456789abcdef",
+        )
+        self.assertEqual(len(msgs), 1)
+        emb = msgs[0]["embeds"][0]
+        field_map = {f["name"]: f["value"] for f in emb["fields"]}
+        self.assertIn("Relevant tirules2.com Notes (reference only)", field_map)
+        self.assertIn("[PDS (Space Cannon)](https://tirules2.com/R_pds#:~:text=Space%20Cannon%20%28Defense%29) [1, 7]", field_map["Relevant tirules2.com Notes (reference only)"])
+        self.assertIn("Web Sources Checked", field_map)
+        self.assertIn("[BGG Thread (Unofficial)](https://boardgamegeek.com/thread/12345%20%28ruling%29)", field_map["Web Sources Checked"])
+
+        footer = emb["footer"]["text"]
+        self.assertIn("Unofficial Discordant Stars homebrew", footer)
+        self.assertIn("Cached", footer)
+        self.assertIn("3.5s", footer)
+        self.assertIn("Web search", footer)
+
+        btns = msgs[0]["components"][0]["components"]
+        self.assertEqual(emb["url"], "https://homebrew.tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv")
+        self.assertEqual(btns[2]["url"], "https://homebrew.tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv")
+
+        off_msgs = discord_format.format_answer_messages(
+            {"question": "Official?", "scope": "official", "confidence": "high", "discord_summary": "**Confidence: High** — Yes [1]."},
+            share_id="abcdefghijklmnopqrstuv",
+        )
+        self.assertIn("official sources", off_msgs[0]["embeds"][0]["footer"]["text"])
+        self.assertNotIn("homebrew", off_msgs[0]["embeds"][0]["footer"]["text"].lower())
+        self.assertEqual(off_msgs[0]["embeds"][0]["url"], "https://tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv")
+        self.assertEqual(off_msgs[0]["components"][0]["components"][0]["url"], "https://tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv")
+
+    def test_components_vote_counts_and_omission(self):
+        log_id = "log#2026-12-22T23:00:00Z#0123456789abcdef"
+        rows = discord_format.build_answer_components(
+            log_id,
+            "https://tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv",
+            vote_counts={"up": 3, "down": 1},
+        )
+        self.assertEqual(len(rows), 1)
+        btns = rows[0]["components"]
+        self.assertEqual(len(btns), 3)
+        self.assertEqual(btns[0]["custom_id"], f"fb:up:{log_id}")
+        self.assertEqual(btns[1]["custom_id"], f"fb:down:{log_id}")
+        self.assertLessEqual(len(btns[0]["custom_id"]), discord_format.CUSTOM_ID_MAX)
+        self.assertLessEqual(len(btns[1]["custom_id"]), discord_format.CUSTOM_ID_MAX)
+        self.assertEqual(btns[0]["label"], "Helpful (3)")
+        self.assertEqual(btns[1]["label"], "Incorrect (1)")
+        self.assertEqual(btns[2]["style"], 5)
+        self.assertNotIn("custom_id", btns[2])
+
+        self.assertEqual(discord_format.build_answer_components("", ""), [])
+
+    def test_overflow_splits_into_followup_messages_within_discord_limits(self):
+        many_tirules = [
+            {
+                "title": f"Rule Note Section {i} with a moderately long descriptive heading",
+                "url": f"https://tirules2.com/R_combat#:~:text=section_{i}_" + ("x" * 60),
+                "citations": "1, 7",
+            }
+            for i in range(45)
+        ]
+        many_web = [
+            {
+                "title": f"BoardGameGeek Discussion Thread {i} on Edge Case Interaction",
+                "url": f"https://boardgamegeek.com/thread/{100000 + i}/edge-case-" + ("y" * 50),
+            }
+            for i in range(40)
+        ]
+        msgs = discord_format.format_answer_messages(
+            {
+                "question": "Q" * 400,
+                "scope": "official",
+                "confidence": "medium",
+                "discord_summary": "**Confidence: Medium** — Complex edge case with many references [7].",
+                "tirules_links": many_tirules,
+                "web_sources": many_web,
+                "used_web_search": True,
+            },
+            share_id="abcdefghijklmnopqrstuv",
+            log_id="log#2026-12-22T23:00:00Z#0123456789abcdef",
+            ephemeral=True,
+        )
+        self.assertGreater(len(msgs), 1)
+        self.assertIn("components", msgs[0])
+        for idx, msg in enumerate(msgs):
+            self.assertEqual(msg["allowed_mentions"], {"parse": []})
+            self.assertEqual(msg.get("flags"), discord_format.FLAG_EPHEMERAL)
+            if idx > 0:
+                self.assertNotIn("components", msg)
+            embeds = msg["embeds"]
+            self.assertLessEqual(len(embeds), discord_format.EMBED_MAX_PER_MESSAGE)
+            total_chars = 0
+            for emb in embeds:
+                self.assertLessEqual(len(emb.get("title", "")), discord_format.EMBED_TITLE_MAX)
+                self.assertLessEqual(len(emb.get("description", "")), discord_format.EMBED_DESC_MAX)
+                fields = emb.get("fields") or []
+                self.assertLessEqual(len(fields), discord_format.EMBED_MAX_FIELDS)
+                for f in fields:
+                    self.assertLessEqual(len(f["name"]), discord_format.EMBED_FIELD_NAME_MAX)
+                    self.assertLessEqual(len(f["value"]), discord_format.EMBED_FIELD_VALUE_MAX)
+                total_chars += discord_format.embed_char_count(emb)
+            self.assertLessEqual(total_chars, discord_format.EMBED_TOTAL_MAX)
+
+    def test_split_text_chunks_and_utility_messages(self):
+        long_text = ("Paragraph line one. Paragraph line two.\n\n" * 120).strip()
+        chunks = discord_format.split_text_chunks(long_text, max_len=500)
+        self.assertGreater(len(chunks), 2)
+        self.assertTrue(all(len(c) <= 500 for c in chunks))
+
+        err_msg = discord_format.format_error_message("Rate limit exceeded.")
+        self.assertEqual(err_msg["flags"], discord_format.FLAG_EPHEMERAL)
+        self.assertEqual(err_msg["embeds"][0]["color"], discord_format.COLOR_ERROR)
+        self.assertEqual(err_msg["allowed_mentions"], {"parse": []})
+
+        st_msg = discord_format.format_status_message("Checking web rulings…")
+        self.assertEqual(st_msg["embeds"][0]["color"], discord_format.COLOR_INFO)
+        self.assertNotIn("flags", st_msg)
+        self.assertEqual(st_msg["allowed_mentions"], {"parse": []})
+
+
+class TestCardAutocompleteAndFormat(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db_path = os.path.join(self.tmp.name, "test_corpus.sqlite")
+        self.ids = _make_sample_db(self.db_path)
+        self.conn = retrieval.open_db(self.db_path)
+
+    def tearDown(self):
+        self.conn.close()
+        self.tmp.cleanup()
+
+    def test_autocomplete_homebrew_off_by_default(self):
+        off_hits = retrieval.autocomplete_cards(self.conn, "Industry", scope="official")
+        self.assertEqual([c["name"] for c in off_hits], [])
+        off_all = retrieval.autocomplete_cards(self.conn, "", scope="official")
+        self.assertTrue(all(c["scope"] == "official" for c in off_all))
+
+        hb_hits = retrieval.autocomplete_cards(self.conn, "Industry", scope="homebrew")
+        self.assertEqual([c["name"] for c in hb_hits], ["Industry Secrets"])
+        self.assertEqual(hb_hits[0]["scope"], "homebrew")
+        # Homebrew mode includes BOTH official and homebrew cards
+        hb_all = retrieval.autocomplete_cards(self.conn, "", scope="homebrew")
+        hb_scopes = {c["scope"] for c in hb_all}
+        self.assertEqual(hb_scopes, {"official", "homebrew"})
+
+    def test_autocomplete_ranking_tiers_and_active_before_superseded(self):
+        # Word-prefix match ("bacterial") hits active ΩΩ before superseded base
+        hits = retrieval.autocomplete_cards(self.conn, "bacterial", scope="official")
+        self.assertGreaterEqual(len(hits), 2)
+        self.assertFalse(hits[0]["superseded"])
+        self.assertIn("\u03a9\u03a9", hits[0]["name"])
+        self.assertTrue(hits[1]["superseded"])
+
+        # Exact match beats longer prefix/substring matches
+        trade = retrieval.autocomplete_cards(self.conn, "trade", scope="official")
+        self.assertEqual(trade[0]["name"], "Trade")
+
+        # Multi-token faction + category search works in homebrew scope
+        axis = retrieval.autocomplete_cards(self.conn, "axis promissory", scope="homebrew")
+        self.assertEqual([c["name"] for c in axis], ["Industry Secrets"])
+
+    def test_get_card_by_id_and_resolve_card(self):
+        hb_id = self.ids["card_text:Industry Secrets"]
+        self.assertIsNone(retrieval.get_card_by_id(self.conn, hb_id, scope="official"))
+        hb_card = retrieval.get_card_by_id(self.conn, hb_id, scope="homebrew")
+        self.assertIsNotNone(hb_card)
+        self.assertEqual(hb_card["name"], "Industry Secrets")
+
+        # resolve_card by ID string, name, and text snippet
+        self.assertIsNone(retrieval.resolve_card(self.conn, str(hb_id), scope="official"))
+        self.assertEqual(retrieval.resolve_card(self.conn, str(hb_id), scope="homebrew")["name"], "Industry Secrets")
+        self.assertEqual(retrieval.resolve_card(self.conn, "dok 'n pic", scope="official")["name"], "Dok \u2019N Pic\u2019s Salvage Yard")
+        self.assertEqual(retrieval.resolve_card(self.conn, "Replenish commodities trade goods", scope="official")["name"], "Trade")
+        self.assertIsNone(retrieval.resolve_card(self.conn, "nonexistent xyzzy quux", scope="official"))
+
+    def test_autocomplete_choices_cap_and_tags(self):
+        many = [
+            {
+                "id": i,
+                "name": f"Very Long Card Name Number {i} " + ("Alpha " * 15),
+                "category": "technologies",
+                "era": "Thunder's Edge",
+                "faction": "The Universities of Jol-Nar",
+                "scope": "homebrew" if i % 2 == 0 else "official",
+                "superseded": i % 3 == 0,
+            }
+            for i in range(40)
+        ]
+        choices = discord_format.format_card_autocomplete_choices(many)
+        self.assertEqual(len(choices), discord_format.AUTOCOMPLETE_MAX_CHOICES)
+        for ch in choices:
+            self.assertLessEqual(len(ch["name"]), discord_format.AUTOCOMPLETE_NAME_MAX)
+            self.assertLessEqual(len(ch["value"]), discord_format.AUTOCOMPLETE_VALUE_MAX)
+        resp = discord_format.format_autocomplete_response(choices)
+        self.assertEqual(resp["type"], 8)
+        self.assertEqual(len(resp["data"]["choices"]), 25)
+
+        hb_choice = discord_format.format_card_autocomplete_choices([
+            {
+                "id": 99,
+                "name": "Industry Secrets",
+                "category": "promissory_notes",
+                "era": "",
+                "faction": "Shipwrights of Axis",
+                "scope": "homebrew",
+                "superseded": True,
+            }
+        ])[0]
+        self.assertIn("[Homebrew]", hb_choice["name"])
+        self.assertIn("[Superseded]", hb_choice["name"])
+        self.assertEqual(hb_choice["value"], "99")
+
+    def test_format_card_messages_styles_and_overflow(self):
+        off_card = retrieval.resolve_card(self.conn, "Trade", scope="official")
+        off_msgs = discord_format.format_card_messages(off_card)
+        self.assertEqual(len(off_msgs), 1)
+        emb = off_msgs[0]["embeds"][0]
+        self.assertEqual(emb["color"], discord_format._CATEGORY_COLORS["strategy_cards"])
+        self.assertEqual(emb["author"]["name"], "Strategy Card \u00b7 base")
+        self.assertEqual(emb["url"], "https://tirules2.com/R_strategy_card")
+        self.assertIn("Official TI4", emb["footer"]["text"])
+        self.assertEqual(off_msgs[0]["components"][0]["components"][0]["style"], 5)
+        self.assertIn("tirules2.com/search?q=Trade", off_msgs[0]["components"][0]["components"][0]["url"])
+
+        hb_card = retrieval.resolve_card(self.conn, "Industry Secrets", scope="homebrew")
+        hb_msgs = discord_format.format_card_messages(hb_card, ephemeral=True)
+        hb_emb = hb_msgs[0]["embeds"][0]
+        self.assertEqual(hb_emb["color"], discord_format.COLOR_CARD_HOMEBREW)
+        self.assertIn("Homebrew", hb_emb["author"]["name"])
+        self.assertNotIn("(axis)", hb_emb["author"]["name"])
+        self.assertIn("homebrew.tirules2.com/search?q=Industry+Secrets", hb_emb["url"])
+        self.assertIn("Unofficial Homebrew (Discordant Stars)", hb_emb["footer"]["text"])
+        self.assertEqual(hb_msgs[0]["flags"], discord_format.FLAG_EPHEMERAL)
+
+        # Superseded card + very long verbatim text (> 6,500 chars) overflows cleanly
+        huge_card = {
+            "id": 500,
+            "name": "Massive Rule Card",
+            "category": "rules",
+            "era": "Thunder's Edge",
+            "faction": "",
+            "scope": "official",
+            "superseded": True,
+            "text": ("Rule paragraph sentence explaining interaction clearly.\n\n" * 130).strip(),
+        }
+        huge_msgs = discord_format.format_card_messages(huge_card)
+        self.assertGreater(len(huge_msgs), 1)
+        self.assertEqual(huge_msgs[0]["embeds"][0]["color"], discord_format.COLOR_CARD_SUPERSEDED)
+        self.assertIn("[Superseded]", huge_msgs[0]["embeds"][0]["title"])
+        self.assertIn("Superseded version", huge_msgs[0]["embeds"][0]["footer"]["text"])
+        self.assertIn("components", huge_msgs[0])
+        for idx, msg in enumerate(huge_msgs):
+            if idx > 0:
+                self.assertNotIn("components", msg)
+            total = sum(discord_format.embed_char_count(e) for e in msg["embeds"])
+            self.assertLessEqual(total, discord_format.EMBED_TOTAL_MAX)
+            for e in msg["embeds"]:
+                self.assertLessEqual(len(e.get("description", "")), discord_format.EMBED_DESC_MAX)
+
+    def test_format_card_category_aware_layouts(self):
+        # Technology: colored Biotic bar + prereq dots + stripped RAG header
+        tech = {
+            "name": "X-89 Bacterial Weapon \u03a9\u03a9",
+            "category": "technologies",
+            "era": "Codex IV: Liberation",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Codex IV: Liberation] Technology: X-89 Bacterial Weapon \u03a9\u03a9 (BIOTIC; Prerequisites: GGG)\n"
+                "Double the hits produced by your units' BOMBARDMENT and ground combat rolls.\n"
+                "Exhaust each planet you use BOMBARDMENT against."
+            ),
+        }
+        te = discord_format.format_card_messages(tech)[0]["embeds"][0]
+        self.assertEqual(te["color"], 0x2E7D32)
+        self.assertEqual(te["author"]["name"], "Technology \u00b7 Codex IV: Liberation")
+        self.assertIn("\U0001f7e2 Biotic", te["description"])
+        self.assertIn("\U0001f7e2\U0001f7e2\U0001f7e2", te["description"])
+        self.assertNotIn("[Codex IV: Liberation]", te["description"])
+        self.assertIn("Double the hits produced", te["description"])
+
+        # Unit: stat bar + keywords, slug stripped
+        unit = {
+            "name": "The Alastor",
+            "category": "units",
+            "era": "Base Game",
+            "faction": "The Nekro Virus (nekro)",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Base Game] Unit: The Alastor (type: flagship)\n"
+                "Faction: The Nekro Virus (nekro)\n"
+                "Cost 8 | Combat 9x2 | Move 1 | Capacity 3 | SUSTAIN DAMAGE | Ship\n"
+                "At the start of a space combat, choose any number of your ground forces."
+            ),
+        }
+        ue = discord_format.format_card_messages(unit)[0]["embeds"][0]
+        self.assertEqual(ue["author"]["name"], "Unit \u00b7 Flagship \u00b7 The Nekro Virus")
+        self.assertIn("**Cost** `8`", ue["description"])
+        self.assertIn("**Combat** `9\u00d72`", ue["description"])
+        self.assertIn("`SUSTAIN DAMAGE`", ue["description"])
+        self.assertNotIn("(nekro)", ue["description"])
+        self.assertNotIn("Ship", ue["description"])
+
+        # Strategy card: initiative in author + bulleted Primary/Secondary
+        strat = {
+            "name": "Leadership",
+            "category": "strategy_cards",
+            "era": "Base Game",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Base Game] Strategy Card (1): Leadership\n"
+                "Primary: - Gain 3 command tokens. - Spend influence for tokens.\n"
+                "Secondary: - Spend influence for tokens."
+            ),
+        }
+        se = discord_format.format_card_messages(strat)[0]["embeds"][0]
+        self.assertEqual(se["author"]["name"], "Strategy Card \u00b7 Initiative 1 \u00b7 Base Game")
+        self.assertIn("**Primary**\n\u2022 Gain 3 command tokens.\n\u2022 Spend influence for tokens.", se["description"])
+        self.assertIn("**Secondary**\n\u2022 Spend influence for tokens.", se["description"])
+
+        # Leader: role eyebrow + epithet + bolded Unlock/ACTION
+        leader = {
+            "name": "Ta Zern",
+            "category": "leaders",
+            "era": "Thunder's Edge",
+            "faction": "The Deepwrought Scholarate (deepwrought)",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Thunder's Edge] Hero: Ta Zern (Scholarate Founder) \u2014 Wave Function Collapse\n"
+                "Faction: The Deepwrought Scholarate (deepwrought)\n"
+                "Unlock: Have 3 scored objectives.\n"
+                "ACTION: Purge this card."
+            ),
+        }
+        le = discord_format.format_card_messages(leader)[0]["embeds"][0]
+        self.assertEqual(le["author"]["name"], "Hero \u00b7 The Deepwrought Scholarate")
+        self.assertIn("*Scholarate Founder \u2014 Wave Function Collapse*", le["description"])
+        self.assertIn("**Unlock:** Have 3 scored objectives.", le["description"])
+        self.assertIn("**ACTION:** Purge this card.", le["description"])
+        self.assertNotIn("(deepwrought)", le["author"]["name"])
+
+        # Agenda: Law/Directive subtype, deduplicated Elect, separated For/Against
+        ag_law = {
+            "name": "Anti-Intellectual Revolution",
+            "category": "agendas",
+            "era": "Base Game",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Base Game] Agenda (Law): Anti-Intellectual Revolution\n"
+                "Elect: For/Against\n"
+                "For: Destroy 1 non-fighter ship.\n"
+                "Against: Exhaust 1 planet per tech."
+            ),
+        }
+        ae = discord_format.format_card_messages(ag_law)[0]["embeds"][0]
+        self.assertEqual(ae["author"]["name"], "Agenda \u00b7 Law \u00b7 Base Game")
+        self.assertIn("**For:** Destroy 1 non-fighter ship.\n\n**Against:** Exhaust 1 planet per tech.", ae["description"])
+
+        ag_dir = {
+            "name": "Archived Secret",
+            "category": "agendas",
+            "era": "Base Game",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": "[Base Game] Agenda (Directive): Archived Secret\nElect: Elect Player\nThe elected player draws 1 secret objective.",
+        }
+        ad = discord_format.format_card_messages(ag_dir)[0]["embeds"][0]
+        self.assertIn("**Elect:** Player", ad["description"])
+        self.assertNotIn("Elect: Elect Player", ad["description"])
+
+        # Planet: stats + trait + tech specialty
+        planet = {
+            "name": "Andeara",
+            "category": "planets",
+            "era": "Thunder's Edge",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": "[Thunder's Edge] Planet: Andeara\nResources 1 | Influence 1 | Trait: INDUSTRIAL | Tech specialty: PROPULSION",
+        }
+        pe = discord_format.format_card_messages(planet)[0]["embeds"][0]
+        self.assertIn("**Resources** 1 \u00b7 **Influence** 1 \u00b7 **Trait** Industrial \u00b7 **Tech Specialty** \U0001f535 Propulsion", pe["description"])
+
+        # Faction sheet: structured fields + expanded Starting Fleet
+        fac = {
+            "name": "The Universities of Jol-Nar",
+            "category": "factions",
+            "era": "Base Game",
+            "faction": "The Universities of Jol-Nar (jolnar)",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Base Game] Faction Sheet: The Universities of Jol-Nar\n"
+                "Commodities: 4\n"
+                "Starting fleet: dn,2 cv,ff,2 inf j,sd n,pds j,pds n\n"
+                "Home planets: Jol, Nar"
+            ),
+        }
+        fe = discord_format.format_card_messages(fac)[0]["embeds"][0]
+        fmap = {f["name"]: f["value"] for f in fe["fields"]}
+        self.assertEqual(fmap["Starting fleet"], "1 Dreadnought, 2 Carriers, 1 Fighter, 2 Infantry, 1 Space Dock, 2 PDS")
+        self.assertEqual(fmap["Commodities"], "4")
+        self.assertEqual(fmap["Home planets"], "Jol, Nar")
+
+
+class TestDiscordRateLimits(unittest.TestCase):
+    def test_web_and_discord_rate_limits_with_hashed_keys(self):
+        counters = {}
+        fake_ddb = mock.MagicMock()
+
+        def fake_update_item(**kw):
+            pk = kw["Key"]["pk"]["S"]
+            counters[pk] = counters.get(pk, 0) + 1
+            return {"Attributes": {"cnt": {"N": str(counters[pk])}}}
+
+        fake_ddb.update_item.side_effect = fake_update_item
+
+        # Web IP limit stays intact (default 15/hr, 40/day)
+        ok, _ = state.check_and_increment_rate_limit("1.2.3.4", hourly_limit=2, daily_limit=5, table="tbl", ddb=fake_ddb)
+        self.assertTrue(ok)
+        ok, _ = state.check_and_increment_rate_limit("1.2.3.4", hourly_limit=2, daily_limit=5, table="tbl", ddb=fake_ddb)
+        self.assertTrue(ok)
+        ok, msg = state.check_and_increment_rate_limit("1.2.3.4", hourly_limit=2, daily_limit=5, table="tbl", ddb=fake_ddb)
+        self.assertFalse(ok)
+        self.assertIn("Hourly", msg)
+
+        # Discord default guild limit is 500/day
+        self.assertEqual(state.DISCORD_GUILD_DAILY_LIMIT, 500)
+
+        # Discord per-user hourly limit
+        ok, _ = state.check_and_increment_discord_rate_limit(
+            "discord-user-1", "discord-guild-1",
+            user_hourly_limit=2, user_daily_limit=10, guild_daily_limit=500,
+            table="tbl", ddb=fake_ddb,
+        )
+        self.assertTrue(ok)
+        ok, _ = state.check_and_increment_discord_rate_limit(
+            "discord-user-1", "discord-guild-1",
+            user_hourly_limit=2, user_daily_limit=10, guild_daily_limit=500,
+            table="tbl", ddb=fake_ddb,
+        )
+        self.assertTrue(ok)
+        ok, msg = state.check_and_increment_discord_rate_limit(
+            "discord-user-1", "discord-guild-1",
+            user_hourly_limit=2, user_daily_limit=10, guild_daily_limit=500,
+            table="tbl", ddb=fake_ddb,
+        )
+        self.assertFalse(ok)
+        self.assertIn("per user", msg)
+
+        # Discord per-guild daily limit (tested with 2)
+        ok, _ = state.check_and_increment_discord_rate_limit(
+            "u-a", "guild-cap", user_hourly_limit=10, user_daily_limit=10, guild_daily_limit=2, table="tbl", ddb=fake_ddb
+        )
+        self.assertTrue(ok)
+        ok, _ = state.check_and_increment_discord_rate_limit(
+            "u-b", "guild-cap", user_hourly_limit=10, user_daily_limit=10, guild_daily_limit=2, table="tbl", ddb=fake_ddb
+        )
+        self.assertTrue(ok)
+        ok, msg = state.check_and_increment_discord_rate_limit(
+            "u-c", "guild-cap", user_hourly_limit=10, user_daily_limit=10, guild_daily_limit=2, table="tbl", ddb=fake_ddb
+        )
+        self.assertFalse(ok)
+        self.assertIn("server", msg.lower())
+
+        # DM without guild_id skips guild counter
+        before_guild_keys = {k for k in counters if k.startswith("dguild#")}
+        ok, _ = state.check_and_increment_discord_rate_limit(
+            "dm-user", "", user_hourly_limit=10, user_daily_limit=10, guild_daily_limit=1, table="tbl", ddb=fake_ddb
+        )
+        self.assertTrue(ok)
+        after_guild_keys = {k for k in counters if k.startswith("dguild#")}
+        self.assertEqual(before_guild_keys, after_guild_keys)
+
+        # No raw user/guild IDs or IPs stored in DynamoDB keys
+        for k in counters:
+            self.assertNotIn("1.2.3.4", k)
+            self.assertNotIn("discord-user-1", k)
+            self.assertNotIn("discord-guild-1", k)
+
+
+class TestDiscordCryptoAndAck(unittest.TestCase):
+    # Official RFC 8032 Section 7.1 Test Vectors 1 & 2
+    VEC1_PUB = "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+    VEC1_SIG = (
+        "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155"
+        "5fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"
+    )
+    VEC2_PUB = "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"
+    VEC2_MSG = bytes.fromhex("72")
+    VEC2_SIG = (
+        "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da"
+        "085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"
+    )
+
+    def test_pure_ed25519_rfc8032_vectors(self):
+        self.assertTrue(discord_ack._verify_ed25519_pure(bytes.fromhex(self.VEC1_PUB), bytes.fromhex(self.VEC1_SIG), b""))
+        self.assertTrue(discord_ack._verify_ed25519_pure(bytes.fromhex(self.VEC2_PUB), bytes.fromhex(self.VEC2_SIG), self.VEC2_MSG))
+        self.assertFalse(discord_ack._verify_ed25519_pure(bytes.fromhex(self.VEC2_PUB), bytes.fromhex(self.VEC2_SIG), b"x"))
+        self.assertFalse(discord_ack._verify_ed25519_pure(bytes.fromhex(self.VEC1_PUB), bytes.fromhex(self.VEC2_SIG), b""))
+
+    def test_health_and_signature_rejection(self):
+        with mock.patch.object(discord_ack.state, "get_discord_public_key", return_value=self.VEC1_PUB), \
+             mock.patch.object(discord_ack, "WORKER_FUNCTION_NAME", "tirules-jolnar-discord-worker"):
+            resp = discord_ack.lambda_handler({"requestContext": {"http": {"method": "GET", "path": "/health"}}})
+            self.assertEqual(resp["statusCode"], 200)
+            body = json.loads(resp["body"])
+            self.assertTrue(body["ok"])
+            self.assertTrue(body["has_public_key"])
+            self.assertTrue(body["has_worker"])
+
+            # Invalid signature -> 401
+            bad = discord_ack.lambda_handler({
+                "requestContext": {"http": {"method": "POST", "path": "/"}},
+                "headers": {"x-signature-ed25519": "00" * 64, "x-signature-timestamp": "12345"},
+                "body": '{"type":1}',
+            })
+            self.assertEqual(bad["statusCode"], 401)
+
+    def test_ping_autocomplete_card_jolnar_and_buttons(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        db_path = os.path.join(tmp.name, "test.sqlite")
+        ids = _make_sample_db(db_path)
+        conn = retrieval.open_db(db_path)
+        idx = retrieval.load_card_index(conn, scope="all")
+        conn.close()
+
+        def call_ack(payload: dict, *, b64: bool = False):
+            raw = json.dumps(payload).encode("utf-8")
+            body = base64.b64encode(raw).decode("ascii") if b64 else raw.decode("utf-8")
+            return discord_ack.lambda_handler({
+                "requestContext": {"http": {"method": "POST", "path": "/"}},
+                "headers": {"x-signature-ed25519": "aa" * 64, "x-signature-timestamp": "999"},
+                "isBase64Encoded": b64,
+                "body": body,
+            })
+
+        fake_lambda = mock.MagicMock()
+        with mock.patch.object(discord_ack.state, "get_discord_public_key", return_value=self.VEC1_PUB), \
+             mock.patch.object(discord_ack, "verify_discord_signature", return_value=True), \
+             mock.patch.object(discord_ack, "_cached_card_index", idx), \
+             mock.patch.object(discord_ack.state, "CORPUS_LOCAL", db_path), \
+             mock.patch.object(discord_ack.state, "ensure_corpus", return_value=True), \
+             mock.patch.object(discord_ack, "WORKER_FUNCTION_NAME", "worker-fn"), \
+             mock.patch.object(discord_ack, "_get_lambda", return_value=fake_lambda):
+
+            # PING (with base64-encoded body)
+            r_ping = call_ack({"type": 1}, b64=True)
+            self.assertEqual(r_ping["statusCode"], 200)
+            self.assertEqual(json.loads(r_ping["body"]), {"type": 1})
+
+            # /card autocomplete: homebrew off by default vs true
+            r_ac_off = call_ack({
+                "type": 4,
+                "data": {"name": "card", "options": [{"name": "name", "value": "industry", "focused": True}]},
+            })
+            self.assertEqual(json.loads(r_ac_off["body"])["data"]["choices"], [])
+
+            r_ac_hb = call_ack({
+                "type": 4,
+                "data": {
+                    "name": "card",
+                    "options": [
+                        {"name": "name", "value": "industry", "focused": True},
+                        {"name": "homebrew", "value": True},
+                    ],
+                },
+            })
+            hb_choices = json.loads(r_ac_hb["body"])["data"]["choices"]
+            self.assertEqual(len(hb_choices), 1)
+            self.assertIn("Industry Secrets", hb_choices[0]["name"])
+
+            # /card execution: official refuses homebrew ID, homebrew returns card
+            hb_id = str(ids["card_text:Industry Secrets"])
+            r_card_miss = call_ack({
+                "type": 2,
+                "data": {"name": "card", "options": [{"name": "name", "value": hb_id}]},
+            })
+            miss_body = json.loads(r_card_miss["body"])
+            self.assertEqual(miss_body["type"], 4)
+            self.assertEqual(miss_body["data"]["flags"], discord_format.FLAG_EPHEMERAL)
+            self.assertIn("homebrew: true", miss_body["data"]["embeds"][0]["description"])
+
+            r_card_ok = call_ack({
+                "type": 2,
+                "data": {
+                    "name": "card",
+                    "options": [
+                        {"name": "name", "value": hb_id},
+                        {"name": "homebrew", "value": True},
+                        {"name": "private", "value": True},
+                    ],
+                },
+            })
+            ok_body = json.loads(r_card_ok["body"])
+            self.assertEqual(ok_body["type"], 4)
+            self.assertEqual(ok_body["data"]["flags"], discord_format.FLAG_EPHEMERAL)
+            self.assertEqual(ok_body["data"]["embeds"][0]["title"], "Industry Secrets")
+
+            # /jolnar rate limit exceeded -> ephemeral error, worker NOT invoked
+            with mock.patch.object(
+                discord_ack.state, "check_and_increment_discord_rate_limit",
+                return_value=(False, "Hourly limit reached."),
+            ):
+                r_rl = call_ack({
+                    "type": 2,
+                    "application_id": "app1",
+                    "token": "tok1",
+                    "guild_id": "g1",
+                    "member": {"user": {"id": "u1"}},
+                    "data": {"name": "jolnar", "options": [{"name": "question", "value": "PDS?"}]},
+                })
+                rl_body = json.loads(r_rl["body"])
+                self.assertEqual(rl_body["type"], 4)
+                self.assertEqual(rl_body["data"]["flags"], discord_format.FLAG_EPHEMERAL)
+                fake_lambda.invoke.assert_not_called()
+
+            # /jolnar allowed -> async Event invoke + public type 5 by default (or flags: 64 if private)
+            with mock.patch.object(
+                discord_ack.state, "check_and_increment_discord_rate_limit",
+                return_value=(True, ""),
+            ):
+                r_pub = call_ack({
+                    "type": 2,
+                    "application_id": "app1",
+                    "token": "tok1",
+                    "guild_id": "g1",
+                    "member": {"user": {"id": "u1"}},
+                    "data": {"name": "jolnar", "options": [{"name": "question", "value": "PDS?"}]},
+                })
+                self.assertEqual(json.loads(r_pub["body"]), {"type": 5})
+                inv_kw = fake_lambda.invoke.call_args.kwargs
+                self.assertEqual(inv_kw["InvocationType"], "Event")
+                inv_payload = json.loads(inv_kw["Payload"].decode("utf-8"))
+                self.assertEqual(inv_payload["scope"], "official")
+                self.assertFalse(inv_payload["private"])
+
+                r_priv = call_ack({
+                    "type": 2,
+                    "application_id": "app1",
+                    "token": "tok2",
+                    "member": {"user": {"id": "u1"}},
+                    "data": {
+                        "name": "jolnar",
+                        "options": [
+                            {"name": "question", "value": "Axis?"},
+                            {"name": "homebrew", "value": True},
+                            {"name": "private", "value": True},
+                        ],
+                    },
+                })
+                self.assertEqual(json.loads(r_priv["body"]), {"type": 5, "data": {"flags": 64}})
+                inv2 = json.loads(fake_lambda.invoke.call_args.kwargs["Payload"].decode("utf-8"))
+                self.assertEqual(inv2["scope"], "homebrew")
+                self.assertTrue(inv2["private"])
+
+            # Feedback buttons: first vote -> type 7 updating counts; duplicate -> type 4 ephemeral
+            log_id = "log#2026-12-22T23:00:00Z#0123456789abcdef"
+            share_url = "https://tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv"
+            fb_interaction = {
+                "type": 3,
+                "member": {"user": {"id": "u9"}},
+                "data": {"custom_id": f"fb:up:{log_id}"},
+                "message": {"components": discord_format.build_answer_components(log_id, share_url)},
+            }
+            with mock.patch.object(
+                discord_ack.state, "record_discord_feedback",
+                return_value=(True, 200, "", {"up": 2, "down": 1}),
+            ):
+                r_fb = call_ack(fb_interaction)
+                fb_body = json.loads(r_fb["body"])
+                self.assertEqual(fb_body["type"], 7)
+                btns = fb_body["data"]["components"][0]["components"]
+                self.assertEqual(btns[0]["label"], "Helpful (2)")
+                self.assertEqual(btns[1]["label"], "Incorrect (1)")
+                self.assertEqual(btns[2]["url"], share_url)
+
+            with mock.patch.object(
+                discord_ack.state, "record_discord_feedback",
+                return_value=(False, 409, "You have already voted on this answer.", {}),
+            ):
+                r_dup = call_ack(fb_interaction)
+                dup_body = json.loads(r_dup["body"])
+                self.assertEqual(dup_body["type"], 4)
+                self.assertEqual(dup_body["data"]["flags"], discord_format.FLAG_EPHEMERAL)
+                self.assertIn("already voted", dup_body["data"]["content"].lower())
+
+
+class TestDiscordWorker(unittest.TestCase):
+    def test_cache_hit_and_live_ask_with_overflow_and_errors(self):
+        sent = []
+
+        def fake_req(method, url, payload, timeout=15):
+            sent.append((method, url, payload))
+            return {}
+
+        cached_res = {
+            "question": "Can PDS fire?",
+            "scope": "official",
+            "confidence": "high",
+            "discord_summary": "**Confidence: High** — Yes [1].",
+            "answer_markdown": "Yes [1].",
+            "used_web_search": False,
+            "tirules_links": [],
+            "web_sources": [],
+            "elapsed_s": 1.1,
+            "cached": True,
+        }
+        # 1. Cache hit -> no Gemini call, logs source="discord", saves share#, PATCHes @original (no flags)
+        with mock.patch.object(discord_worker.state, "ensure_corpus", return_value=True), \
+             mock.patch.object(discord_worker.state, "get_cached_answer", return_value=dict(cached_res)), \
+             mock.patch.object(discord_worker.state, "log_query", return_value="log#2026-12-22T23:00:00Z#0123456789abcdef") as mock_log, \
+             mock.patch.object(discord_worker.state, "save_shared_answer", return_value="shareid1234567890abcde") as mock_share, \
+             mock.patch.object(discord_worker.bot, "ask") as mock_ask, \
+             mock.patch.object(discord_worker, "_discord_webhook_request", side_effect=fake_req):
+            out = discord_worker.lambda_handler({
+                "action": "jolnar",
+                "application_id": "app1",
+                "token": "tok1",
+                "question": "Can PDS fire?",
+                "scope": "official",
+                "private": True,
+            })
+            self.assertTrue(out["ok"])
+            mock_ask.assert_not_called()
+            self.assertEqual(mock_log.call_args.kwargs["source"], "discord")
+            self.assertTrue(mock_log.call_args.kwargs["cached"])
+            self.assertEqual(mock_share.call_args.kwargs["source"], "discord")
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(sent[0][0], "PATCH")
+            self.assertNotIn("flags", sent[0][2])
+
+        # 2. Live bot.ask() with web_search progress PATCH + overflow follow-up POST
+        sent.clear()
+        many_links = [
+            {"title": f"Note {i} " + ("long " * 8), "url": f"https://tirules2.com/R_combat#:~:text=n{i}_" + ("x" * 60), "citations": "1"}
+            for i in range(45)
+        ]
+
+        def fake_ask(q, **kw):
+            kw["on_progress"]({"stage": "web_search", "message": "Checking web..."})
+            return {
+                "question": q,
+                "scope": "official",
+                "confidence": "medium",
+                "discord_summary": "**Confidence: Medium** — Likely yes [7].",
+                "answer_markdown": "Detailed answer [7].",
+                "used_web_search": True,
+                "tirules_links": many_links,
+                "web_sources": [],
+                "cost": {"total_cost_post_free_usd": 0.02},
+                "elapsed_s": 6.2,
+            }
+
+        with mock.patch.object(discord_worker.state, "ensure_corpus", return_value=True), \
+             mock.patch.object(discord_worker.state, "get_cached_answer", return_value=None), \
+             mock.patch.object(discord_worker.state, "get_monthly_spend_usd", return_value=1.0), \
+             mock.patch.object(discord_worker.state, "MONTHLY_BUDGET_USD", 200.0), \
+             mock.patch.object(discord_worker.state, "get_gemini_key", return_value="fake-key"), \
+             mock.patch.object(discord_worker.state, "record_monthly_spend") as mock_spend, \
+             mock.patch.object(discord_worker.state, "log_query", return_value="log#2026-12-22T23:00:00Z#abcdef0123456789") as mock_log, \
+             mock.patch.object(discord_worker.state, "put_cached_answer") as mock_cache, \
+             mock.patch.object(discord_worker.state, "save_shared_answer", return_value="shareid1234567890abcde"), \
+             mock.patch.object(discord_worker.bot, "ask", side_effect=fake_ask), \
+             mock.patch.object(discord_worker, "_discord_webhook_request", side_effect=fake_req):
+            out = discord_worker.lambda_handler({
+                "action": "jolnar",
+                "application_id": "app1",
+                "token": "tok2",
+                "question": "Complex question?",
+                "scope": "official",
+                "private": True,
+            })
+            self.assertTrue(out["ok"])
+            mock_spend.assert_called_once_with(0.02)
+            self.assertEqual(mock_log.call_args.kwargs["source"], "discord")
+            mock_cache.assert_called_once()
+            # Expect: 1 progress PATCH + 1 final PATCH + >=1 follow-up POST (with flags: 64)
+            self.assertEqual(sent[0][0], "PATCH")
+            self.assertIn("checking web", sent[0][2]["embeds"][0]["description"].lower())
+            self.assertEqual(sent[1][0], "PATCH")
+            self.assertIn("components", sent[1][2])
+            self.assertTrue(any(m == "POST" and p.get("flags") == 64 for m, _, p in sent[2:]))
+
+        # 3. Budget exceeded PATCHes error embed cleanly
+        sent.clear()
+        with mock.patch.object(discord_worker.state, "ensure_corpus", return_value=True), \
+             mock.patch.object(discord_worker.state, "get_cached_answer", return_value=None), \
+             mock.patch.object(discord_worker.state, "get_monthly_spend_usd", return_value=250.0), \
+             mock.patch.object(discord_worker.state, "MONTHLY_BUDGET_USD", 200.0), \
+             mock.patch.object(discord_worker, "_discord_webhook_request", side_effect=fake_req):
+            out = discord_worker.lambda_handler({
+                "action": "jolnar",
+                "application_id": "app1",
+                "token": "tok3",
+                "question": "Over budget?",
+            })
+            self.assertTrue(out["ok"])
+            self.assertEqual(sent[0][0], "PATCH")
+            self.assertIn("budget cap", sent[0][2]["embeds"][0]["description"].lower())
+
+        # 4. Unhandled exception still PATCHes error embed
+        sent.clear()
+        with mock.patch.object(discord_worker.state, "ensure_corpus", return_value=True), \
+             mock.patch.object(discord_worker.state, "get_cached_answer", return_value=None), \
+             mock.patch.object(discord_worker.state, "get_monthly_spend_usd", side_effect=RuntimeError("boom")), \
+             mock.patch.object(discord_worker, "_discord_webhook_request", side_effect=fake_req):
+            out = discord_worker.lambda_handler({
+                "action": "jolnar",
+                "application_id": "app1",
+                "token": "tok4",
+                "question": "Crash?",
+            })
+            self.assertFalse(out["ok"])
+            self.assertEqual(sent[0][0], "PATCH")
+            self.assertEqual(sent[0][2]["embeds"][0]["color"], discord_format.COLOR_ERROR)
+
+
+class TestRegisterDiscordCommands(unittest.TestCase):
+    def test_command_schemas(self):
+        cmds = {c["name"]: c for c in register_discord_commands.COMMANDS}
+        self.assertEqual(set(cmds.keys()), {"jolnar", "card"})
+
+        jolnar_opts = {o["name"]: o for o in cmds["jolnar"]["options"]}
+        self.assertTrue(jolnar_opts["question"]["required"])
+        self.assertEqual(jolnar_opts["homebrew"]["type"], 5)
+        self.assertFalse(jolnar_opts["homebrew"]["required"])
+        self.assertEqual(jolnar_opts["private"]["type"], 5)
+        self.assertFalse(jolnar_opts["private"]["required"])
+
+        card_opts = {o["name"]: o for o in cmds["card"]["options"]}
+        self.assertTrue(card_opts["name"]["required"])
+        self.assertTrue(card_opts["name"]["autocomplete"])
+        self.assertEqual(card_opts["homebrew"]["type"], 5)
+        self.assertFalse(card_opts["homebrew"]["required"])
+        self.assertEqual(card_opts["private"]["type"], 5)
+        self.assertFalse(card_opts["private"]["required"])
+
+    def test_resolve_credential_falls_back_to_aws_cli(self):
+        fake_proc = mock.MagicMock(returncode=0, stdout="123456789012345678\n", stderr="")
+        with mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch.dict(sys.modules, {"boto3": None}), \
+             mock.patch.object(register_discord_commands.shutil, "which", return_value="/opt/homebrew/bin/aws"), \
+             mock.patch.object(register_discord_commands.subprocess, "run", return_value=fake_proc) as mock_run:
+            val = register_discord_commands._resolve_credential(
+                "", "DISCORD_APP_ID", "/tirules/jolnar/discord-app-id", region="us-east-1"
+            )
+        self.assertEqual(val, "123456789012345678")
+        cmd = mock_run.call_args.args[0]
+        self.assertEqual(cmd[:3], ["/opt/homebrew/bin/aws", "ssm", "get-parameter"])
+        self.assertIn("--with-decryption", cmd)
+        self.assertIn("/tirules/jolnar/discord-app-id", cmd)
+
+        unconf_proc = mock.MagicMock(returncode=0, stdout="UNCONFIGURED\n", stderr="")
+        with mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch.dict(sys.modules, {"boto3": None}), \
+             mock.patch.object(register_discord_commands.shutil, "which", return_value="/opt/homebrew/bin/aws"), \
+             mock.patch.object(register_discord_commands.subprocess, "run", return_value=unconf_proc):
+            val = register_discord_commands._resolve_credential(
+                "", "DISCORD_BOT_TOKEN", "/tirules/jolnar/discord-bot-token", region="us-east-1"
+            )
+        self.assertEqual(val, "")
 
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")

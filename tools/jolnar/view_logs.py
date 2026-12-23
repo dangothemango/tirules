@@ -35,8 +35,11 @@ def _parse_item(raw: dict) -> dict:
         "cost_usd": float((raw.get("cost_usd") or {}).get("N", "0")),
         "cached": bool((raw.get("cached") or {}).get("BOOL", False)),
         "scope": (raw.get("scope") or {}).get("S", "official"),
+        "source": (raw.get("source") or {}).get("S", "web") or "web",
         "used_web_search": bool((raw.get("used_web_search") or {}).get("BOOL", False)),
         "feedback": (raw.get("feedback") or {}).get("S", ""),
+        "feedback_up": int((raw.get("feedback_up") or {}).get("N", "0")),
+        "feedback_down": int((raw.get("feedback_down") or {}).get("N", "0")),
         "confidence": (raw.get("confidence") or {}).get("S", ""),
         "uncertainty_reason": (raw.get("uncertainty_reason") or {}).get("S", ""),
         "answer_markdown": (raw.get("answer_markdown") or {}).get("S", ""),
@@ -46,8 +49,16 @@ def _parse_item(raw: dict) -> dict:
     }
 
 
-_COMPACT_PROJECTION = "pk, #ts, cost_usd, cached, #sc, used_web_search, feedback, confidence, #q"
-_COMPACT_ATTR_NAMES = {"#ts": "ts", "#sc": "scope", "#q": "query"}
+_COMPACT_PROJECTION = "pk, #ts, cost_usd, cached, #sc, #src, used_web_search, feedback, feedback_up, feedback_down, confidence, #q"
+_COMPACT_ATTR_NAMES = {"#ts": "ts", "#sc": "scope", "#src": "source", "#q": "query"}
+
+
+def _format_vote(r: dict) -> str:
+    up = int(r.get("feedback_up") or 0)
+    down = int(r.get("feedback_down") or 0)
+    if up or down:
+        return f"+{up}/-{down}"
+    return r.get("feedback") or "-"
 
 
 def _fetch_logs_boto3(table: str, region: str, include_answers: bool = False) -> list[dict]:
@@ -130,6 +141,7 @@ def main():
     ap.add_argument("--table", default="tirules-jolnar-state")
     ap.add_argument("--region", default="us-east-1")
     ap.add_argument("--limit", type=int, default=100, help="Max rows to print (0 = all)")
+    ap.add_argument("--source", choices=["web", "discord"], default=None, help="Filter to web or discord rows")
     ap.add_argument("--feedback", choices=["up", "down"], default=None, help="Filter to thumbs up or down rows")
     ap.add_argument("-a", "--show-answers", action="store_true", help="Fetch and print full saved answers")
     ap.add_argument("--csv", dest="csv_path", default=None, help="Optional path to export all rows as CSV")
@@ -139,18 +151,24 @@ def main():
     rows = fetch_logs(args.table, args.region, include_answers=include_answers)
     total_cost = sum(r["cost_usd"] for r in rows)
     cached_cnt = sum(1 for r in rows if r["cached"])
-    up_cnt = sum(1 for r in rows if r["feedback"] == "up")
-    down_cnt = sum(1 for r in rows if r["feedback"] == "down")
+    discord_cnt = sum(1 for r in rows if r["source"] == "discord")
+    up_cnt = sum(1 for r in rows if r["feedback"] == "up" or r["feedback_up"] > 0)
+    down_cnt = sum(1 for r in rows if r["feedback"] == "down" or r["feedback_down"] > 0)
     print(
-        f"Total logged queries: {len(rows)} (cached: {cached_cnt}, up: {up_cnt}, down: {down_cnt}) "
+        f"Total logged queries: {len(rows)} (discord: {discord_cnt}, cached: {cached_cnt}, up: {up_cnt}, down: {down_cnt}) "
         f"| Total cost: ${total_cost:.4f}\n"
     )
 
-    if args.feedback:
-        rows = [r for r in rows if r["feedback"] == args.feedback]
+    if args.source:
+        rows = [r for r in rows if r["source"] == args.source]
+
+    if args.feedback == "up":
+        rows = [r for r in rows if r["feedback"] == "up" or r["feedback_up"] > 0]
+    elif args.feedback == "down":
+        rows = [r for r in rows if r["feedback"] == "down" or r["feedback_down"] > 0]
 
     if args.csv_path:
-        csv_fields = ["ts", "cost_usd", "cached", "scope", "used_web_search", "confidence", "feedback", "query", "answer_markdown"]
+        csv_fields = ["ts", "cost_usd", "cached", "scope", "source", "used_web_search", "confidence", "feedback", "feedback_up", "feedback_down", "query", "answer_markdown"]
         with open(args.csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=csv_fields, extrasaction="ignore")
             writer.writeheader()
@@ -164,11 +182,11 @@ def main():
 
     if args.show_answers:
         for r in shown:
-            vote = r["feedback"] or "-"
+            vote = _format_vote(r)
             conf = r["confidence"] or "-"
             print("=" * 80)
             print(
-                f"{r['ts']} | ${r['cost_usd']:.4f} | scope={r['scope']} | conf={conf} "
+                f"{r['ts']} | ${r['cost_usd']:.4f} | src={r['source']} | scope={r['scope']} | conf={conf} "
                 f"| vote={vote} | cache={'yes' if r['cached'] else 'no'} | web={'yes' if r['used_web_search'] else 'no'}"
             )
             print(f"Q: {r['query']}")
@@ -188,15 +206,15 @@ def main():
             print()
         return
 
-    print(f"{'TIMESTAMP':20s} | {'COST':>8s} | {'CACHE':5s} | {'SCOPE':8s} | {'WEB':3s} | {'CONF':6s} | {'VOTE':4s} | QUERY")
-    print("-" * 116)
+    print(f"{'TIMESTAMP':20s} | {'COST':>8s} | {'CACHE':5s} | {'SOURCE':7s} | {'SCOPE':8s} | {'WEB':3s} | {'CONF':6s} | {'VOTE':7s} | QUERY")
+    print("-" * 129)
     for r in shown:
         q = r["query"].replace("\n", " ")
-        vote = r["feedback"] or "-"
+        vote = _format_vote(r)
         conf = r["confidence"] or "-"
         print(
             f"{r['ts']:20s} | ${r['cost_usd']:7.4f} | {'yes' if r['cached'] else 'no':5s} | "
-            f"{r['scope']:8s} | {'yes' if r['used_web_search'] else 'no':3s} | {conf:6s} | {vote:4s} | {q}"
+            f"{r['source']:7s} | {r['scope']:8s} | {'yes' if r['used_web_search'] else 'no':3s} | {conf:6s} | {vote:7s} | {q}"
         )
 
 

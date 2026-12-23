@@ -1,9 +1,10 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  Backend for Jol-Nar Rules Bot (tirules2.com/askjolnar):
-  private S3 corpus bucket, DynamoDB state table (IP rate limit, monthly budget cap,
-  answer cache), arm64 Python 3.12 Lambda with Lambda Web Adapter response streaming,
-  and Function URL restricted by CORS to tirules2.com.
+  Backend for Jol-Nar Rules Bot (tirules2.com/askjolnar + Discord slash commands):
+  private S3 corpus bucket, DynamoDB state table (web IP & Discord rate limits, monthly
+  budget cap, answer cache, permanent share links, logs), arm64 Python 3.12 web Lambda
+  with Lambda Web Adapter response streaming, Discord Interactions Ack Lambda, and async
+  Discord Worker Lambda.
 
 Parameters:
   CodeBucket:
@@ -41,6 +42,26 @@ Parameters:
     Type: String
     Default: "tirules2.com,www.tirules2.com,homebrew.tirules2.com"
     Description: Comma-separated hostnames accepted from Cloudflare Turnstile siteverify.
+  DiscordPublicKeyParam:
+    Type: String
+    Default: /tirules/jolnar/discord-public-key
+    Description: SSM parameter storing the Discord application's Ed25519 public key (hex).
+  DiscordAppIdParam:
+    Type: String
+    Default: /tirules/jolnar/discord-app-id
+    Description: SSM parameter storing the Discord application ID.
+  DiscordUserHourlyLimit:
+    Type: Number
+    Default: 15
+    Description: Hourly /jolnar limit per Discord user.
+  DiscordUserDailyLimit:
+    Type: Number
+    Default: 40
+    Description: Daily /jolnar limit per Discord user.
+  DiscordGuildDailyLimit:
+    Type: Number
+    Default: 500
+    Description: Daily /jolnar limit per Discord server (guild).
 
 Resources:
   DataBucket:
@@ -78,6 +99,18 @@ Resources:
       LogGroupName: /aws/lambda/tirules-jolnar-bot
       RetentionInDays: 14
 
+  DiscordAckLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/tirules-jolnar-discord-ack
+      RetentionInDays: 14
+
+  DiscordWorkerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/tirules-jolnar-discord-worker
+      RetentionInDays: 14
+
   LambdaRole:
     Type: AWS::IAM::Role
     Properties:
@@ -99,7 +132,10 @@ Resources:
                 Action:
                   - logs:CreateLogStream
                   - logs:PutLogEvents
-                Resource: !Sub "${LambdaLogGroup.Arn}:*"
+                Resource:
+                  - !Sub "${LambdaLogGroup.Arn}:*"
+                  - !Sub "${DiscordAckLogGroup.Arn}:*"
+                  - !Sub "${DiscordWorkerLogGroup.Arn}:*"
               - Sid: ReadCorpusFromS3
                 Effect: Allow
                 Action:
@@ -122,6 +158,18 @@ Resources:
                 Action:
                   - ssm:GetParameter
                 Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/turnstile-secret-key"
+              - Sid: ReadDiscordParams
+                Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                Resource:
+                  - !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/discord-public-key"
+                  - !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/discord-app-id"
+              - Sid: InvokeDiscordWorker
+                Effect: Allow
+                Action:
+                  - lambda:InvokeFunction
+                Resource: !Sub "arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:tirules-jolnar-discord-worker"
 
   BotFunction:
     Type: AWS::Lambda::Function
@@ -194,10 +242,93 @@ Resources:
       Principal: "*"
       InvokedViaFunctionUrl: true
 
+  DiscordAckFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: DiscordAckLogGroup
+    Properties:
+      FunctionName: tirules-jolnar-discord-ack
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: discord_ack.lambda_handler
+      Role: !GetAtt LambdaRole.Arn
+      MemorySize: 256
+      Timeout: 10
+      ReservedConcurrentExecutions: 10
+      Code:
+        S3Bucket: !Ref CodeBucket
+        S3Key: !Ref CodeKey
+      Environment:
+        Variables:
+          CORPUS_BUCKET: !Ref DataBucket
+          CORPUS_KEY: corpus.sqlite
+          CORPUS_VERSION: !Ref CorpusVersion
+          STATE_TABLE: !Ref StateTable
+          DISCORD_PUBLIC_KEY_PARAM: !Ref DiscordPublicKeyParam
+          DISCORD_APP_ID_PARAM: !Ref DiscordAppIdParam
+          DISCORD_USER_HOURLY_LIMIT: !Ref DiscordUserHourlyLimit
+          DISCORD_USER_DAILY_LIMIT: !Ref DiscordUserDailyLimit
+          DISCORD_GUILD_DAILY_LIMIT: !Ref DiscordGuildDailyLimit
+          WORKER_FUNCTION_NAME: tirules-jolnar-discord-worker
+
+  DiscordAckFunctionUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt DiscordAckFunction.Arn
+      AuthType: NONE
+      InvokeMode: BUFFERED
+
+  DiscordAckFunctionUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref DiscordAckFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: "*"
+      FunctionUrlAuthType: NONE
+
+  DiscordAckFunctionUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref DiscordAckFunction
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+  DiscordWorkerFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: DiscordWorkerLogGroup
+    Properties:
+      FunctionName: tirules-jolnar-discord-worker
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: discord_worker.lambda_handler
+      Role: !GetAtt LambdaRole.Arn
+      MemorySize: 512
+      Timeout: 120
+      ReservedConcurrentExecutions: 10
+      Code:
+        S3Bucket: !Ref CodeBucket
+        S3Key: !Ref CodeKey
+      Environment:
+        Variables:
+          CORPUS_BUCKET: !Ref DataBucket
+          CORPUS_KEY: corpus.sqlite
+          CORPUS_VERSION: !Ref CorpusVersion
+          STATE_TABLE: !Ref StateTable
+          GEMINI_KEY_PARAM: /tirules/jolnar/gemini-api-key
+          GEMINI_MODEL: !Ref GeminiModel
+          MONTHLY_BUDGET_USD: !Ref MonthlyBudgetUsd
+          DISCORD_APP_ID_PARAM: !Ref DiscordAppIdParam
+
 Outputs:
   FunctionUrl:
     Description: Lambda Function URL (streaming SSE endpoint)
     Value: !GetAtt BotFunctionUrl.FunctionUrl
+  DiscordInteractionsUrl:
+    Description: Discord Interactions Endpoint URL (set in Discord Developer Portal)
+    Value: !GetAtt DiscordAckFunctionUrl.FunctionUrl
+  DiscordWorkerFunctionName:
+    Description: Async Discord Worker Lambda function name
+    Value: !Ref DiscordWorkerFunction
   DataBucketName:
     Description: Private S3 bucket storing corpus.sqlite
     Value: !Ref DataBucket

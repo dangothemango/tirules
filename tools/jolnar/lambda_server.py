@@ -17,6 +17,7 @@ import http.server
 import json
 import os
 import re
+import secrets
 import sys
 import time
 import urllib.error
@@ -29,6 +30,7 @@ from botocore.exceptions import ClientError
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bot
 import retrieval
+import state
 
 PORT = int(os.environ.get("PORT", "8080"))
 CORPUS_BUCKET = os.environ.get("CORPUS_BUCKET", "")
@@ -65,23 +67,10 @@ _db_ready = False
 
 def ensure_corpus() -> bool:
     global _db_ready
-    if _db_ready and os.path.exists(CORPUS_LOCAL) and os.path.getsize(CORPUS_LOCAL) > 0:
-        return True
-    if not CORPUS_BUCKET:
-        return os.path.exists(CORPUS_LOCAL)
-    tmp = CORPUS_LOCAL + ".dl"
-    try:
-        t0 = time.monotonic()
-        _s3.download_file(CORPUS_BUCKET, CORPUS_KEY, tmp)
-        os.replace(tmp, CORPUS_LOCAL)
+    ok = state.ensure_corpus(bucket=CORPUS_BUCKET, key=CORPUS_KEY, local_path=CORPUS_LOCAL, s3=_s3)
+    if ok:
         _db_ready = True
-        sys.stderr.write(
-            f"[jolnar] Downloaded s3://{CORPUS_BUCKET}/{CORPUS_KEY} in {time.monotonic() - t0:.2f}s\n"
-        )
-        return True
-    except Exception as e:
-        sys.stderr.write(f"[jolnar] ERROR downloading corpus: {e}\n")
-        return False
+    return ok
 
 
 def get_gemini_key() -> str:
@@ -89,21 +78,10 @@ def get_gemini_key() -> str:
     global _cached_gemini_key
     if _cached_gemini_key:
         return _cached_gemini_key
-    env_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if env_key and env_key != "UNCONFIGURED":
-        _cached_gemini_key = env_key
-        return env_key
-    if not GEMINI_KEY_PARAM:
-        return ""
-    try:
-        resp = _ssm.get_parameter(Name=GEMINI_KEY_PARAM, WithDecryption=True)
-        val = (resp.get("Parameter") or {}).get("Value", "").strip()
-        if val and val != "UNCONFIGURED":
-            _cached_gemini_key = val
-            return val
-    except ClientError as e:
-        sys.stderr.write(f"[jolnar] SSM key read error: {e}\n")
-    return ""
+    val = state.get_gemini_key(param_name=GEMINI_KEY_PARAM, ssm=_ssm)
+    if val:
+        _cached_gemini_key = val
+    return val
 
 
 def get_turnstile_secret() -> str:
@@ -111,21 +89,10 @@ def get_turnstile_secret() -> str:
     global _cached_turnstile_secret
     if _cached_turnstile_secret:
         return _cached_turnstile_secret
-    env_key = os.environ.get("TURNSTILE_SECRET_KEY", "").strip()
-    if env_key and env_key != "UNCONFIGURED":
-        _cached_turnstile_secret = env_key
-        return env_key
-    if not TURNSTILE_SECRET_PARAM:
-        return ""
-    try:
-        resp = _ssm.get_parameter(Name=TURNSTILE_SECRET_PARAM, WithDecryption=True)
-        val = (resp.get("Parameter") or {}).get("Value", "").strip()
-        if val and val != "UNCONFIGURED":
-            _cached_turnstile_secret = val
-            return val
-    except ClientError as e:
-        sys.stderr.write(f"[jolnar] SSM Turnstile secret read error: {e}\n")
-    return ""
+    val = state.get_ssm_secret(TURNSTILE_SECRET_PARAM, env_var="TURNSTILE_SECRET_KEY", ssm=_ssm)
+    if val:
+        _cached_turnstile_secret = val
+    return val
 
 
 def verify_turnstile_token(token: str, remote_ip: str) -> tuple[bool, str]:
@@ -166,135 +133,61 @@ def verify_turnstile_token(token: str, remote_ip: str) -> tuple[bool, str]:
 
 
 def _month_key() -> str:
-    return "budget#" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m")
+    return state._month_key()
 
 
 def get_monthly_spend_usd() -> float:
-    if not STATE_TABLE:
-        return 0.0
-    try:
-        resp = _ddb.get_item(TableName=STATE_TABLE, Key={"pk": {"S": _month_key()}})
-        item = resp.get("Item") or {}
-        micro = int((item.get("spent_microdollars") or {}).get("N", "0"))
-        return micro / 1_000_000.0
-    except Exception as e:
-        sys.stderr.write(f"[jolnar] Budget read error: {e}\n")
-        return 0.0
+    return state.get_monthly_spend_usd(table=STATE_TABLE, ddb=_ddb)
 
 
 def record_monthly_spend(cost_usd: float) -> None:
-    if not STATE_TABLE:
-        return
-    micro = max(0, int(round(cost_usd * 1_000_000)))
-    try:
-        _ddb.update_item(
-            TableName=STATE_TABLE,
-            Key={"pk": {"S": _month_key()}},
-            UpdateExpression="ADD spent_microdollars :m, query_count :one",
-            ExpressionAttributeValues={
-                ":m": {"N": str(micro)},
-                ":one": {"N": "1"},
-            },
-        )
-    except Exception as e:
-        sys.stderr.write(f"[jolnar] Budget write error: {e}\n")
+    state.record_monthly_spend(cost_usd, table=STATE_TABLE, ddb=_ddb)
 
 
 def check_and_increment_rate_limit(client_ip: str) -> tuple[bool, str]:
-    if not STATE_TABLE:
-        return True, ""
-    ip_hash = hashlib.sha256((client_ip or "unknown").encode("utf-8")).hexdigest()[:24]
-    now = datetime.datetime.now(datetime.timezone.utc)
-    ttl = int(now.timestamp()) + 2 * 86400
-    hour_pk = f"ip#{ip_hash}#{now.strftime('%Y-%m-%d-%H')}"
-    day_pk = f"ipday#{ip_hash}#{now.strftime('%Y-%m-%d')}"
-    try:
-        r_hour = _ddb.update_item(
-            TableName=STATE_TABLE,
-            Key={"pk": {"S": hour_pk}},
-            UpdateExpression="ADD cnt :one SET #t = if_not_exists(#t, :ttl)",
-            ExpressionAttributeNames={"#t": "ttl"},
-            ExpressionAttributeValues={":one": {"N": "1"}, ":ttl": {"N": str(ttl)}},
-            ReturnValues="UPDATED_NEW",
-        )
-        hour_cnt = int(r_hour["Attributes"]["cnt"]["N"])
-        if hour_cnt > IP_HOURLY_LIMIT:
-            return False, f"Hourly rate limit reached ({IP_HOURLY_LIMIT} questions/hour). Please try again later."
-
-        r_day = _ddb.update_item(
-            TableName=STATE_TABLE,
-            Key={"pk": {"S": day_pk}},
-            UpdateExpression="ADD cnt :one SET #t = if_not_exists(#t, :ttl)",
-            ExpressionAttributeNames={"#t": "ttl"},
-            ExpressionAttributeValues={":one": {"N": "1"}, ":ttl": {"N": str(ttl)}},
-            ReturnValues="UPDATED_NEW",
-        )
-        day_cnt = int(r_day["Attributes"]["cnt"]["N"])
-        if day_cnt > IP_DAILY_LIMIT:
-            return False, f"Daily rate limit reached ({IP_DAILY_LIMIT} questions/day). Please try again tomorrow."
-        return True, ""
-    except Exception as e:
-        sys.stderr.write(f"[jolnar] Rate limit error: {e}\n")
-        return True, ""
+    return state.check_and_increment_rate_limit(
+        client_ip,
+        hourly_limit=IP_HOURLY_LIMIT,
+        daily_limit=IP_DAILY_LIMIT,
+        table=STATE_TABLE,
+        ddb=_ddb,
+    )
 
 
 def _cache_key(question: str, scope: str, thinking: str) -> str:
-    norm = re.sub(r"\s+", " ", question.strip().lower())
-    qh = hashlib.sha256(norm.encode("utf-8")).hexdigest()[:32]
-    return f"cache#{CORPUS_VERSION}#{scope}#{thinking}#{qh}"
+    return state._cache_key(question, scope, thinking, corpus_version=CORPUS_VERSION)
 
 
 def get_cached_answer(question: str, scope: str, thinking: str) -> dict | None:
-    if not STATE_TABLE:
-        return None
-    pk = _cache_key(question, scope, thinking)
-    try:
-        resp = _ddb.get_item(TableName=STATE_TABLE, Key={"pk": {"S": pk}})
-        item = resp.get("Item") or {}
-        if not item:
-            return None
-        ttl = int((item.get("ttl") or {}).get("N", "0"))
-        if ttl and ttl < int(time.time()):
-            return None
-        raw = (item.get("payload") or {}).get("S", "")
-        if not raw:
-            return None
-        data = json.loads(raw)
-        data["cached"] = True
-        return data
-    except Exception as e:
-        sys.stderr.write(f"[jolnar] Cache read error: {e}\n")
-        return None
+    return state.get_cached_answer(
+        question, scope, thinking, corpus_version=CORPUS_VERSION, table=STATE_TABLE, ddb=_ddb
+    )
+
+
+def _slim_payload_for_ddb(data: dict) -> str | None:
+    return state._slim_payload_for_ddb(data)
 
 
 def put_cached_answer(question: str, scope: str, thinking: str, result: dict) -> None:
-    if not STATE_TABLE or result.get("dry_run"):
-        return
-    pk = _cache_key(question, scope, thinking)
-    # Trim bulky raw text only if item approaches DynamoDB's 400 KB limit
-    payload = json.dumps(result, ensure_ascii=False)
-    if len(payload.encode("utf-8")) > 350_000:
-        slim = dict(result)
-        ret = dict(result.get("retrieved") or {})
-        ret["primary"] = [dict(r, content=r["content"][:1200]) for r in ret.get("primary", [])[:8]]
-        slim["retrieved"] = ret
-        payload = json.dumps(slim, ensure_ascii=False)
-    if len(payload.encode("utf-8")) > 380_000:
-        return
-    try:
-        _ddb.put_item(
-            TableName=STATE_TABLE,
-            Item={
-                "pk": {"S": pk},
-                "payload": {"S": payload},
-                "ttl": {"N": str(int(time.time()) + CACHE_TTL_SECONDS)},
-            },
-        )
-    except Exception as e:
-        sys.stderr.write(f"[jolnar] Cache write error: {e}\n")
+    state.put_cached_answer(
+        question, scope, thinking, result, corpus_version=CORPUS_VERSION, table=STATE_TABLE, ddb=_ddb
+    )
 
 
-MAX_LOG_ANSWER_CHARS = 24_000
+_SHARE_ID_RE = state._SHARE_ID_RE
+
+
+def save_shared_answer(result: dict, *, source: str = "web") -> str:
+    return state.save_shared_answer(
+        result, source=source, model=GEMINI_MODEL, table=STATE_TABLE, ddb=_ddb
+    )
+
+
+def get_shared_answer(share_id: str) -> dict | None:
+    return state.get_shared_answer(share_id, table=STATE_TABLE, ddb=_ddb)
+
+
+MAX_LOG_ANSWER_CHARS = state.MAX_LOG_ANSWER_CHARS
 
 
 def log_query(
@@ -305,119 +198,34 @@ def log_query(
     cached: bool,
     used_web_search: bool,
     result: dict | None = None,
+    source: str = "web",
 ) -> str:
-    """Log valid query text, cost, and compact answer privately to DynamoDB (no PII/IP, no TTL)."""
-    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    pk = f"log#{ts}#{os.urandom(8).hex()}"
-    cost_str = f"{max(0.0, float(cost_usd)):.6f}"
-
-    answer_markdown = ""
-    confidence = ""
-    uncertainty_reason = ""
-    web_sources_compact: list[dict] = []
-    tirules_links_compact: list[dict] = []
-    if isinstance(result, dict):
-        answer_markdown = str(result.get("answer_markdown") or "").strip()[:MAX_LOG_ANSWER_CHARS]
-        confidence = str(result.get("confidence") or "").strip()[:32]
-        uncertainty_reason = str(result.get("uncertainty_reason") or "").strip()[:500]
-        for s in (result.get("web_sources") or [])[:10]:
-            if isinstance(s, dict) and s.get("url"):
-                web_sources_compact.append({
-                    "title": str(s.get("title") or s["url"])[:160],
-                    "url": str(s["url"])[:500],
-                })
-        for ln in (result.get("tirules_links") or [])[:10]:
-            if isinstance(ln, dict) and ln.get("url"):
-                tirules_links_compact.append({
-                    "title": str(ln.get("title") or ln["url"])[:160],
-                    "url": str(ln["url"])[:500],
-                    "citations": str(ln.get("citations") or "")[:64],
-                })
-
-    sys.stderr.write(
-        "[jolnar-log] "
-        + json.dumps(
-            {
-                "log_id": pk,
-                "ts": ts,
-                "cost_usd": float(cost_str),
-                "cached": bool(cached),
-                "scope": scope,
-                "used_web_search": bool(used_web_search),
-                "confidence": confidence,
-                "answer_len": len(answer_markdown),
-                "query": question,
-            },
-            ensure_ascii=False,
-        )
-        + "\n"
+    return state.log_query(
+        question,
+        cost_usd,
+        scope=scope,
+        cached=cached,
+        used_web_search=used_web_search,
+        result=result,
+        source=source,
+        table=STATE_TABLE,
+        ddb=_ddb,
     )
-    if not STATE_TABLE:
-        return pk
-    item = {
-        "pk": {"S": pk},
-        "ts": {"S": ts},
-        "query": {"S": question},
-        "cost_usd": {"N": cost_str},
-        "cached": {"BOOL": bool(cached)},
-        "scope": {"S": scope},
-        "used_web_search": {"BOOL": bool(used_web_search)},
-    }
-    if answer_markdown:
-        item["answer_markdown"] = {"S": answer_markdown}
-    if confidence:
-        item["confidence"] = {"S": confidence}
-    if uncertainty_reason:
-        item["uncertainty_reason"] = {"S": uncertainty_reason}
-    if web_sources_compact:
-        item["web_sources"] = {"S": json.dumps(web_sources_compact, ensure_ascii=False)}
-    if tirules_links_compact:
-        item["tirules_links"] = {"S": json.dumps(tirules_links_compact, ensure_ascii=False)}
-    try:
-        _ddb.put_item(TableName=STATE_TABLE, Item=item)
-    except Exception as e:
-        sys.stderr.write(f"[jolnar] Query log write error: {e}\n")
-    return pk
 
 
-_LOG_ID_RE = re.compile(r"^log#\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z#[0-9a-f]{6,16}$")
+_LOG_ID_RE = state._LOG_ID_RE
 
 
 def record_feedback(log_id: str, rating: str) -> tuple[bool, int, str]:
-    """Attach a thumbs up/down vote to an existing log#... item in DynamoDB."""
-    lid = str(log_id or "").strip()
-    rate = str(rating or "").strip().lower()
-    if not _LOG_ID_RE.match(lid) or rate not in ("up", "down"):
-        return False, 400, "Invalid feedback request"
-    fts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    sys.stderr.write(
-        "[jolnar-feedback] "
-        + json.dumps({"log_id": lid, "rating": rate, "ts": fts})
-        + "\n"
+    return state.record_feedback(
+        log_id, rating, table=STATE_TABLE, ddb=_ddb, client_error=ClientError
     )
-    if not STATE_TABLE:
-        return True, 200, ""
-    try:
-        _ddb.update_item(
-            TableName=STATE_TABLE,
-            Key={"pk": {"S": lid}},
-            UpdateExpression="SET feedback = :fb, feedback_ts = :fts",
-            ConditionExpression="attribute_exists(pk)",
-            ExpressionAttributeValues={
-                ":fb": {"S": rate},
-                ":fts": {"S": fts},
-            },
-        )
-        return True, 200, ""
-    except ClientError as e:
-        err_code = ((getattr(e, "response", None) or {}).get("Error") or {}).get("Code", "")
-        if err_code == "ConditionalCheckFailedException":
-            return False, 404, "Query log not found"
-        sys.stderr.write(f"[jolnar] Feedback write error: {e}\n")
-        return False, 500, "Could not save feedback"
-    except Exception as e:
-        sys.stderr.write(f"[jolnar] Feedback write error: {e}\n")
-        return False, 500, "Could not save feedback"
+
+
+def record_discord_feedback(log_id: str, rating: str, user_id: str) -> tuple[bool, int, str, dict]:
+    return state.record_discord_feedback(
+        log_id, rating, user_id, table=STATE_TABLE, ddb=_ddb, client_error=ClientError
+    )
 
 
 class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
@@ -479,6 +287,18 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
                 "turnstile_required": TURNSTILE_REQUIRED,
                 "has_turnstile_secret": bool(get_turnstile_secret()),
             })
+            return
+
+        if path == "/api/answer":
+            share_id = (qs.get("id") or [""])[0].strip()
+            if not _SHARE_ID_RE.match(share_id):
+                self._send_json(400, {"error": "Invalid answer id"})
+                return
+            saved = get_shared_answer(share_id)
+            if saved is None:
+                self._send_json(404, {"error": "Saved answer not found"})
+                return
+            self._send_json(200, saved)
             return
 
         if path == "/api/cards":
