@@ -18,6 +18,17 @@ import subprocess
 import sys
 
 
+def _parse_json_list(raw: dict | None) -> list[dict]:
+    s = (raw or {}).get("S", "")
+    if not s:
+        return []
+    try:
+        val = json.loads(s)
+        return val if isinstance(val, list) else []
+    except json.JSONDecodeError:
+        return []
+
+
 def _parse_item(raw: dict) -> dict:
     return {
         "ts": (raw.get("ts") or {}).get("S", ""),
@@ -26,11 +37,20 @@ def _parse_item(raw: dict) -> dict:
         "scope": (raw.get("scope") or {}).get("S", "official"),
         "used_web_search": bool((raw.get("used_web_search") or {}).get("BOOL", False)),
         "feedback": (raw.get("feedback") or {}).get("S", ""),
+        "confidence": (raw.get("confidence") or {}).get("S", ""),
+        "uncertainty_reason": (raw.get("uncertainty_reason") or {}).get("S", ""),
+        "answer_markdown": (raw.get("answer_markdown") or {}).get("S", ""),
+        "web_sources": _parse_json_list(raw.get("web_sources")),
+        "tirules_links": _parse_json_list(raw.get("tirules_links")),
         "query": (raw.get("query") or {}).get("S", ""),
     }
 
 
-def _fetch_logs_boto3(table: str, region: str) -> list[dict]:
+_COMPACT_PROJECTION = "pk, #ts, cost_usd, cached, #sc, used_web_search, feedback, confidence, #q"
+_COMPACT_ATTR_NAMES = {"#ts": "ts", "#sc": "scope", "#q": "query"}
+
+
+def _fetch_logs_boto3(table: str, region: str, include_answers: bool = False) -> list[dict]:
     import boto3
 
     ddb = boto3.client("dynamodb", region_name=region)
@@ -40,6 +60,9 @@ def _fetch_logs_boto3(table: str, region: str) -> list[dict]:
         "FilterExpression": "begins_with(pk, :prefix)",
         "ExpressionAttributeValues": {":prefix": {"S": "log#"}},
     }
+    if not include_answers:
+        kwargs["ProjectionExpression"] = _COMPACT_PROJECTION
+        kwargs["ExpressionAttributeNames"] = _COMPACT_ATTR_NAMES
     while True:
         resp = ddb.scan(**kwargs)
         for raw in resp.get("Items", []):
@@ -51,7 +74,7 @@ def _fetch_logs_boto3(table: str, region: str) -> list[dict]:
     return items
 
 
-def _fetch_logs_cli(table: str, region: str) -> list[dict]:
+def _fetch_logs_cli(table: str, region: str, include_answers: bool = False) -> list[dict]:
     aws_bin = shutil.which("aws")
     if not aws_bin:
         sys.exit(
@@ -61,6 +84,7 @@ def _fetch_logs_cli(table: str, region: str) -> list[dict]:
         )
     items = []
     expr_vals = json.dumps({":prefix": {"S": "log#"}})
+    attr_names = json.dumps(_COMPACT_ATTR_NAMES)
     last_key = None
     while True:
         cmd = [
@@ -71,6 +95,11 @@ def _fetch_logs_cli(table: str, region: str) -> list[dict]:
             "--expression-attribute-values", expr_vals,
             "--output", "json",
         ]
+        if not include_answers:
+            cmd.extend([
+                "--projection-expression", _COMPACT_PROJECTION,
+                "--expression-attribute-names", attr_names,
+            ])
         if last_key is not None:
             cmd.extend(["--exclusive-start-key", json.dumps(last_key)])
         proc = subprocess.run(cmd, capture_output=True, text=True)
@@ -86,12 +115,12 @@ def _fetch_logs_cli(table: str, region: str) -> list[dict]:
     return items
 
 
-def fetch_logs(table: str, region: str) -> list[dict]:
+def fetch_logs(table: str, region: str, include_answers: bool = False) -> list[dict]:
     try:
         import boto3  # noqa: F401
-        items = _fetch_logs_boto3(table, region)
+        items = _fetch_logs_boto3(table, region, include_answers=include_answers)
     except ImportError:
-        items = _fetch_logs_cli(table, region)
+        items = _fetch_logs_cli(table, region, include_answers=include_answers)
     items.sort(key=lambda r: r["ts"], reverse=True)
     return items
 
@@ -102,10 +131,12 @@ def main():
     ap.add_argument("--region", default="us-east-1")
     ap.add_argument("--limit", type=int, default=100, help="Max rows to print (0 = all)")
     ap.add_argument("--feedback", choices=["up", "down"], default=None, help="Filter to thumbs up or down rows")
+    ap.add_argument("-a", "--show-answers", action="store_true", help="Fetch and print full saved answers")
     ap.add_argument("--csv", dest="csv_path", default=None, help="Optional path to export all rows as CSV")
     args = ap.parse_args()
 
-    rows = fetch_logs(args.table, args.region)
+    include_answers = bool(args.show_answers or args.csv_path)
+    rows = fetch_logs(args.table, args.region, include_answers=include_answers)
     total_cost = sum(r["cost_usd"] for r in rows)
     cached_cnt = sum(1 for r in rows if r["cached"])
     up_cnt = sum(1 for r in rows if r["feedback"] == "up")
@@ -119,10 +150,9 @@ def main():
         rows = [r for r in rows if r["feedback"] == args.feedback]
 
     if args.csv_path:
+        csv_fields = ["ts", "cost_usd", "cached", "scope", "used_web_search", "confidence", "feedback", "query", "answer_markdown"]
         with open(args.csv_path, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(
-                f, fieldnames=["ts", "cost_usd", "cached", "scope", "used_web_search", "feedback", "query"]
-            )
+            writer = csv.DictWriter(f, fieldnames=csv_fields, extrasaction="ignore")
             writer.writeheader()
             writer.writerows(rows)
         print(f"Exported {len(rows)} rows to {args.csv_path}\n")
@@ -132,14 +162,41 @@ def main():
         print("(No matching logged queries.)")
         return
 
-    print(f"{'TIMESTAMP':20s} | {'COST':>8s} | {'CACHE':5s} | {'SCOPE':8s} | {'WEB':3s} | {'VOTE':4s} | QUERY")
-    print("-" * 107)
+    if args.show_answers:
+        for r in shown:
+            vote = r["feedback"] or "-"
+            conf = r["confidence"] or "-"
+            print("=" * 80)
+            print(
+                f"{r['ts']} | ${r['cost_usd']:.4f} | scope={r['scope']} | conf={conf} "
+                f"| vote={vote} | cache={'yes' if r['cached'] else 'no'} | web={'yes' if r['used_web_search'] else 'no'}"
+            )
+            print(f"Q: {r['query']}")
+            if r["uncertainty_reason"]:
+                print(f"Uncertainty: {r['uncertainty_reason']}")
+            print("-" * 80)
+            print(r["answer_markdown"] or "(no saved answer for this row)")
+            if r["web_sources"]:
+                print("\nWeb sources:")
+                for s in r["web_sources"]:
+                    print(f"  - {s.get('title', '')}: {s.get('url', '')}")
+            if r["tirules_links"]:
+                print("\ntirules2.com reference links:")
+                for ln in r["tirules_links"]:
+                    cit = f" [{ln['citations']}]" if ln.get("citations") else ""
+                    print(f"  - {ln.get('title', '')}{cit}: {ln.get('url', '')}")
+            print()
+        return
+
+    print(f"{'TIMESTAMP':20s} | {'COST':>8s} | {'CACHE':5s} | {'SCOPE':8s} | {'WEB':3s} | {'CONF':6s} | {'VOTE':4s} | QUERY")
+    print("-" * 116)
     for r in shown:
         q = r["query"].replace("\n", " ")
         vote = r["feedback"] or "-"
+        conf = r["confidence"] or "-"
         print(
             f"{r['ts']:20s} | ${r['cost_usd']:7.4f} | {'yes' if r['cached'] else 'no':5s} | "
-            f"{r['scope']:8s} | {'yes' if r['used_web_search'] else 'no':3s} | {vote:4s} | {q}"
+            f"{r['scope']:8s} | {'yes' if r['used_web_search'] else 'no':3s} | {conf:6s} | {vote:4s} | {q}"
         )
 
 

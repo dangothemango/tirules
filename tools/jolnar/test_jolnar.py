@@ -416,6 +416,41 @@ class TestFeedbackLogging(unittest.TestCase):
             "query": {"S": "Old?"},
         })
         self.assertEqual(legacy["feedback"], "")
+        self.assertEqual(legacy["answer_markdown"], "")
+        self.assertEqual(legacy["web_sources"], [])
+        self.assertEqual(legacy["tirules_links"], [])
+
+    def test_log_query_stores_compact_answer_without_retrieved(self):
+        fake_ddb = mock.MagicMock()
+        long_ans = "A" * (lambda_server.MAX_LOG_ANSWER_CHARS + 500)
+        res = {
+            "answer_markdown": long_ans,
+            "confidence": "medium",
+            "uncertainty_reason": "Edge case unresolved",
+            "web_sources": [{"title": "BGG", "url": "https://boardgamegeek.com/thread/1"}],
+            "tirules_links": [{"title": "Coexistence", "url": "https://tirules2.com/R_coexistence", "citations": "7"}],
+            "retrieved": {"primary": [{"content": "huge blob"}], "cards": []},
+        }
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb):
+            lid = lambda_server.log_query(
+                "Test question?",
+                0.025,
+                scope="official",
+                cached=False,
+                used_web_search=True,
+                result=res,
+            )
+        self.assertRegex(lid, lambda_server._LOG_ID_RE)
+        item = fake_ddb.put_item.call_args.kwargs["Item"]
+        self.assertEqual(len(item["answer_markdown"]["S"]), lambda_server.MAX_LOG_ANSWER_CHARS)
+        self.assertEqual(item["confidence"]["S"], "medium")
+        self.assertEqual(item["uncertainty_reason"]["S"], "Edge case unresolved")
+        self.assertNotIn("retrieved", item)
+        parsed = view_logs._parse_item(item)
+        self.assertEqual(parsed["confidence"], "medium")
+        self.assertEqual(parsed["web_sources"], [{"title": "BGG", "url": "https://boardgamegeek.com/thread/1"}])
+        self.assertEqual(parsed["tirules_links"][0]["title"], "Coexistence")
 
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
