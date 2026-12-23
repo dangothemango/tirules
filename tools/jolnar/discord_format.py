@@ -489,6 +489,7 @@ def format_answer_messages(
         description = bot.compress_for_discord(
             str(result.get("answer_markdown") or ""),
             confidence=confidence,
+            confidence_text=str(result.get("confidence_text") or ""),
             raw_summary=raw_summary,
         )
     else:

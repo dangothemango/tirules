@@ -2323,16 +2323,60 @@ class TestAnswerConsistency(unittest.TestCase):
             ("low", True),
         )
 
+    def test_confidence_scale(self):
+        one = bot._score_fields(4, [])
+        self.assertEqual((one["confidence"], one["confidence_score"]), ("high", 4))
+        self.assertEqual(one["confidence_text"], "4/5 \u00b7 Follows from official rules")
+        self.assertEqual([bot._score_fields(n, [])["confidence"] for n in (5, 3, 2, 1)], ["high", "medium", "medium", "low"])
+        # Bad scores are ignored, not guessed
+        self.assertEqual([bot._parse_score(v) for v in (0, 6, "82%", None, True, "4/5", 3)], [None] * 5 + [4, 3])
+        # Parts: the range is shown, and the lowest part drives the legacy value
+        mixed, rest = bot._extract_phase2_confidence('<confidence parts="1:2, 2:4, 3:4">2</confidence>\nBody.')
+        self.assertEqual(rest, "Body.")
+        self.assertEqual(mixed["confidence_text"], "2\u20134/5 \u00b7 Varies by part")
+        self.assertEqual(mixed["confidence"], "medium")
+        self.assertEqual(mixed["confidence_parts"][0], {"part": "1", "score": 2, "label": "Disputed"})
+        self.assertEqual(bot._score_fields(5, [{"part": "1", "score": 4}, {"part": "2", "score": 4}])["confidence_parts"], [])
+        # Community-only citations can't score above 3; 3 and below search the web
+        self.assertEqual(bot._calibrate_scores(5, [{"part": "1", "score": 4}], [{"source_id": "6"}], False), (3, [{"part": "1", "score": 3}], True))
+        self.assertEqual(bot._calibrate_scores(4, [], [{"source_id": "1"}], False), (4, [], False))
+        self.assertEqual(bot._calibrate_scores(4, [{"part": "2", "score": 2}], [{"source_id": "1"}], False)[2], True)
+
+    def test_confidence_scale_discord_header(self):
+        kw = {"confidence": "medium", "confidence_text": "2/5 \u00b7 Disputed"}
+        out = bot.compress_for_discord("", raw_summary="**Unclear.**\n\n- A\n- B", **kw)
+        self.assertTrue(out.startswith("\U0001f7e0 **Confidence 2/5 \u00b7 Disputed**\n\n**Unclear.**"))
+        self.assertEqual(bot.compress_for_discord("", raw_summary=out, **kw), out)
+
+    def test_ask_uses_scores_from_phase1(self):
+        def resp(**data):
+            data = {"answer_markdown": "Yes [1].", "discord_summary": "**Yes.**", "cited_sources": [{"source_id": "1"}], **data}
+            return {"candidates": [{"content": {"role": "model", "parts": [{"text": json.dumps(data)}]}}], "usageMetadata": {}}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "corpus.sqlite")
+            _make_sample_db(db_path)
+            kw = {"db_path": db_path, "api_key": "k", "brave_api_key": ""}
+            with mock.patch.object(bot, "call_gemini", side_effect=[resp(confidence_score=4, needs_web_search=False)]):
+                res = bot.ask("Can PDS shoot?", **kw)
+            self.assertEqual((res["confidence_score"], res["confidence"], res["used_web_search"]), (4, "high", False))
+            self.assertIn("Confidence 4/5", res["discord_summary"])
+            p2 = {"candidates": [{"content": {"parts": [{"text": '<confidence parts="1:5, 2:2">2</confidence>\nAnswer.'}]}}], "usageMetadata": {}}
+            with mock.patch.object(bot, "call_gemini", side_effect=[resp(confidence_score=2, needs_web_search=False), p2]):
+                res = bot.ask("Can PDS shoot?", **kw)
+            self.assertTrue(res["used_web_search"])
+            self.assertEqual(res["confidence_text"], "2\u20135/5 \u00b7 Varies by part")
+            self.assertEqual(res["answer_markdown"], "Answer.")
+
     def test_extract_phase2_confidence_and_generation_configs(self):
         conf, stripped = bot._extract_phase2_confidence(
             "<confidence>HIGH</confidence>\n<discord_summary>**Yes.**</discord_summary>\n\nBody."
         )
-        self.assertEqual(conf, "high")
+        self.assertEqual((conf["confidence"], conf["confidence_score"], conf["confidence_text"]), ("high", None, ""))
         self.assertNotIn("<confidence>", stripped)
         self.assertTrue(stripped.startswith("<discord_summary>"))
 
         no_conf, same = bot._extract_phase2_confidence("Plain response without tag.")
-        self.assertEqual(no_conf, "")
+        self.assertEqual(no_conf, {})
         self.assertEqual(same, "Plain response without tag.")
 
         # compress_for_discord also strips stray confidence tags and prepends badge even if "confidence" appears mid-sentence

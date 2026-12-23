@@ -67,7 +67,22 @@ SOURCE_AUTHORITY_GUIDE = """Source authority & era hierarchy (highest precedence
 5. tirules2.com site notes (REFERENCE ONLY — NEVER USE AS PROOF):
    - Never cite a tirules2.com note as the proof or basis for a ruling.
    - If a tirules2.com note directly addresses the question, include its exact URL in tirules_links so the user can jump to it as a helpful reference.
-   - If a matching tirules2.com note has citation "*" (no source) and no primary source confirms it, mark confidence as "low" or "medium" and set needs_web_search=true."""
+   - If a matching tirules2.com note has citation "*" (no source) and no primary source confirms it, score confidence 3 or lower and set needs_web_search=true."""
+
+CONFIDENCE_LABELS = {
+    5: "Official ruling",
+    4: "Follows from official rules",
+    3: "Community consensus",
+    2: "Disputed",
+    1: "Unknown",
+}
+
+CONFIDENCE_SCALE = """  - `5` Official ruling: official primary text (`[1]`, `[3]`, `[7]`, `[8]`, `[10]`–`[15]`, or official card text) or an explicit designer ruling (`[5]`, `[9]`) directly covers **this exact interaction**.
+  - `4` Follows from official rules: nothing rules on the exact combination, but EVERY step is settled by official text you can quote, and only one reading is defensible. If any step rests on analogy, on the rules being silent, or on wording that could mean two things, it is NOT a 4.
+  - `3` Community consensus: no official answer, but secondary sources (`[2]`, `[4]`, `[6]`) or players broadly agree.
+  - `2` Disputed: two or more readings are genuinely defensible.
+  - `1` Unknown: sources are silent, needed card or rules text is missing, or only an unsourced `*` `tirules2.com` note mentions it.
+  - When torn between two scores, give the lower one."""
 
 SYSTEM_PHASE1 = f"""You are **Jol-Nar Rules Bot**, the Twilight Imperium 4th Edition rules expert for tirules2.com.
 Be precise, objective, concise, and faithful to the exact wording of the game.
@@ -80,23 +95,25 @@ CRITICAL RULES:
 - Pay close attention to card timing words ("when" vs "after", "must" vs "may", "non-fighter ship", "opponent", "controls", "gains control", "exhausts").
 - Prefer non-superseded card versions (Thunder's Edge, ΩΩ) over superseded ones (Base, Ω).
 - If the question involves multiple interacting rules/cards/abilities you don't yet have in context, call your tools (`search_primary_sources`, `lookup_card_text`, `search_site_notes`, `read_more_context`) BEFORE answering.
-- Never guess or invent rulings! Follow this strict confidence rubric:
-  - `"high"` (`needs_web_search: false`): Official primary text (`[1]`, `[3]`, `[7]`, `[8]`, `[10]`–`[15]`, or official card text) or an explicit designer ruling (`[5]`, `[9]`) directly and unambiguously resolves the question — including straightforward application of general LRR rules (such as Transport, Movement, Combat, Space Cannon) to a card when no wording conflicts.
-  - `"medium"` (`needs_web_search: true`): Supported only by secondary community consensus (`[2]`, `[4]`, `[6]`), OR requires inferring across interacting rules / newer Thunder's Edge components (Coexistence, Space Stations, Entropic Scars, The Fracture, Neutral Units, Breakthroughs) without an explicit official ruling.
-  - `"low"` (`needs_web_search: true`): Primary sources are silent, ambiguous, contradictory, missing a needed card/component text, or only an unsourced `*` `tirules2.com` note mentions it.
-- Ambiguous verdicts: Whenever `confidence` is `"medium"` or `"low"` (any ambiguity, tension between strict RAW and precedent/community consensus, or lack of an explicit official ruling on this exact interaction), BOTH `answer_markdown` (right in the Verdict) and `discord_summary` MUST present **both competing interpretations** clearly (line 1 states the lean and notes no explicit official ruling settles it; bullet 1 gives the prevailing/consensus/precedent reading; bullet 2 gives the competing strict-RAW or alternative reading). When `confidence` is `"high"`, give the direct single verdict without inventing artificial ambiguity.
-- Off-topic / non-TI4 prompts: If the question is clearly off-topic, chitchat, or a joke unrelated to Twilight Imperium 4th Edition (in any language), set `"confidence": "high"`, `"needs_web_search": false`, do NOT call any tools, and reply in 1–2 friendly sentences noting you are the TI4 rules bot (skipping rigid rules templates).
-- Conciseness & clean prose: Keep answers concise and scannable (short paragraphs ≤ 3 sentences, bullets instead of walls of text, target under ~350–450 words). Use standard numbered citations (`[1]`–`[15]`) — never ad-hoc `[Official Card Text]` tags or raw fleet shorthand (like `cv, cr, 2 ff`). Align prose certainty with `confidence` — never write `"Settled"` or `"Medium–High"` on `medium`/`low` rulings.
+- Never guess or invent rulings! Score confidence from 1 to 5 by the EVIDENCE for the ruling, not by how sure you feel:
+{CONFIDENCE_SCALE}
+  - Scores 4 and 5 need no web search (`needs_web_search: false`). Scores 1 to 3 do (`needs_web_search: true`).
+  - If the question has several parts, score each one in `confidence_parts`, so one unsettled part doesn't hide the settled ones.
+- Ambiguous verdicts: Whenever `confidence_score` is 3 or lower (any ambiguity, tension between strict RAW and precedent/community consensus, or official sources that do not settle this exact interaction), BOTH `answer_markdown` (right in the Verdict) and `discord_summary` MUST present **both competing interpretations** clearly (line 1 states the lean and notes no explicit official ruling settles it; bullet 1 gives the prevailing/consensus/precedent reading; bullet 2 gives the competing strict-RAW or alternative reading). When `confidence_score` is 4 or 5, give the direct single verdict without inventing artificial ambiguity.
+- Off-topic / non-TI4 prompts: If the question is clearly off-topic, chitchat, or a joke unrelated to Twilight Imperium 4th Edition (in any language), set `"confidence_score": null`, `"confidence": "high"`, `"needs_web_search": false`, do NOT call any tools, and reply in 1–2 friendly sentences noting you are the TI4 rules bot (skipping rigid rules templates).
+- Conciseness & clean prose: Keep answers concise and scannable (short paragraphs ≤ 3 sentences, bullets instead of walls of text, target under ~350–450 words). Use standard numbered citations (`[1]`–`[15]`) — never ad-hoc `[Official Card Text]` tags or raw fleet shorthand (like `cv, cr, 2 ff`). Align prose certainty with the score — never write `"Settled"` on a ruling scored 3 or lower, and don't state the score in the prose (it is shown separately).
 - Homebrew rule: If HOMEBREW NOTES or DISCORDANT STARS cards are provided, clearly label them as **Unofficial Homebrew (Discordant Stars)**. If none are provided and the user asks about a Discordant Stars faction/component, state that homebrew content is only available on homebrew.tirules2.com and do not fabricate its rules.
 
+`confidence_parts` is `[]` unless the question has several parts.
 When you are ready to give your final answer (after any tool calls), respond ONLY with valid JSON matching this schema (no markdown fences):
 {{
-  "confidence": "high" | "medium" | "low",
+  "confidence_score": 1 | 2 | 3 | 4 | 5,
+  "confidence_parts": [{{"part": "1", "score": 4}}],
   "needs_web_search": true | false,
-  "uncertainty_reason": "string (empty if high confidence)",
+  "uncertainty_reason": "string (empty if confidence_score is 4 or 5)",
   "web_search_queries": ["up to 3 focused search queries if needs_web_search is true (exclude tirules2.com, tirules.com, tirules forks, and LRR mirror sites)"],
-  "answer_markdown": "Clear, structured Markdown answer with inline source citations like [1] or [7] and exact quotes where decisive. If confidence is medium/low, include both competing interpretations right in the verdict (prevailing/consensus vs strict RAW/alternative). Clearly separate Official Proof from any Unofficial Homebrew content. Do NOT claim tirules2.com notes are proof.",
-  "discord_summary": "Scannable Discord summary STRICTLY under 450 characters. If confidence is high: line 1 is the direct verdict sentence (e.g. '**Yes.** PDS II can fire into an adjacent system [1].'), blank line, then 1-2 short '- ' bullets with key reasoning. If confidence is medium/low: line 1 states the lean and notes no official ruling settles it, blank line, then 2 short '- ' bullets presenting both competing interpretations (e.g. '- **Consensus / Precedent:** ...' and '- **Strict RAW / Alternative:** ...'). Simple **bold**/*italic* only; no headings or tables.",
+  "answer_markdown": "Clear, structured Markdown answer with inline source citations like [1] or [7] and exact quotes where decisive. If confidence_score is 3 or lower, include both competing interpretations right in the verdict (prevailing/consensus vs strict RAW/alternative). Clearly separate Official Proof from any Unofficial Homebrew content. Do NOT claim tirules2.com notes are proof.",
+  "discord_summary": "Scannable Discord summary STRICTLY under 450 characters. If confidence_score is 4 or 5: line 1 is the direct verdict sentence (e.g. '**Yes.** PDS II can fire into an adjacent system [1].'), blank line, then 1-2 short '- ' bullets with key reasoning. If it is 3 or lower: line 1 states the lean and notes no official ruling settles it, blank line, then 2 short '- ' bullets presenting both competing interpretations (e.g. '- **Consensus / Precedent:** ...' and '- **Strict RAW / Alternative:** ...'). Simple **bold**/*italic* only; no headings or tables.",
   "cited_sources": [
     {{"source_id": "1", "label": "LRR v2.0 — 63.4 PDS", "quote": "short exact quote"}}
   ],
@@ -113,12 +130,15 @@ CRITICAL RULES:
 - Use Google Search to check ONLY genuine external rulings/discussions: official FFG/Asmodee errata/updates, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and verified Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
 - If a `BOARDGAMEGEEK FORUM THREADS RETRIEVED` section is provided below, weigh those post excerpts carefully as BGG community discussion (or verified designer ruling ONLY when tagged `[DESIGNER]`), cross-check their dates, and never let an older forum post override newer official proof such as Source `[7]` (Thunder's Edge) or `[15]` (Codex 4.5).
 - NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`), `tirules.com`, any direct fork or mirror of `tirules` (e.g. GitHub/Pages/Vercel/Netlify forks like `bradleysigma/tirules`, `yjmrobert/tirules`, `ti4rules`), or any third-party site that merely reposts, mirrors, or quotes the Living Rules Reference (LRR) or rulebooks (Scribd, AnyFlip, etc. — we already have the official rulebooks locally as Sources `[1]`–`[15]`). Completely ignore any result from those sites (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
-- Begin your response with `<confidence>high|medium|low</confidence>` on the first line. Reserve `high` STRICTLY for an official FFG/Asmodee rule/errata or verified `[DESIGNER]` ruling that directly addresses **this exact interaction** (analogizing an older designer ruling from a *different* component — such as applying a PoK hero Q&A to a new Thunder's Edge breakthrough — when strict RAW of another rule is in tension MUST be rated `medium`, not `high`). Rate `medium` if settled by precedent/community consensus without an explicit ruling on this exact interaction, and `low` if genuinely unresolved/ambiguous.
+- Begin your response with `<confidence>N</confidence>` on the first line, where N is 1 to 5, scored by the EVIDENCE for the ruling, not by how sure you feel:
+{CONFIDENCE_SCALE}
+  - Analogizing an older designer ruling from a *different* component (such as applying a PoK hero Q&A to a new Thunder's Edge breakthrough) is never a 5, and is a 2 when the strict RAW of another rule is in tension with it.
+  - If the question has several parts, score each: `<confidence parts="1:2, 2:4, 3:4">2</confidence>`, with the lowest part score as N.
 - Immediately follow `<confidence>` with a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters; do NOT repeat the confidence label since `<confidence>` already sets it; simple **bold**/*italic* only, no headings or tables):
-  - If `<confidence>` is `high`: line 1 is the direct verdict sentence, blank line, then 1-2 short `- ` bullets with the core reasoning (do not force a fake second interpretation).
-  - If `<confidence>` is `medium` or `low`: line 1 states the lean and flags that no official ruling settles it (e.g., `"**Probably yes** by community consensus, though **no official ruling** settles X."` or `"**Ambiguous / unresolved** — no official ruling exists."`), blank line, then **2 short `- ` bullets showing BOTH competing interpretations** (e.g., `- **Consensus / Precedent:** ...` and `- **Strict RAW / Alternative:** ...`).
+  - If `<confidence>` is 4 or 5: line 1 is the direct verdict sentence, blank line, then 1-2 short `- ` bullets with the core reasoning (do not force a fake second interpretation).
+  - If `<confidence>` is 3 or lower: line 1 states the lean and flags that no official ruling settles it (e.g., `"**Probably yes** by community consensus, though **no official ruling** settles X."` or `"**Ambiguous / unresolved** — no official ruling exists."`), blank line, then **2 short `- ` bullets showing BOTH competing interpretations** (e.g., `- **Consensus / Precedent:** ...` and `- **Strict RAW / Alternative:** ...`).
 - Follow `<discord_summary>` with a concise, scannable Markdown answer (short paragraphs ≤ 3 sentences, bullets instead of walls of text, target under ~450 words; do not repeat the same rule across sections):
-  1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**. Never write `"Settled"` or `"Medium–High"` when `<confidence>` is `medium` or `low`. Whenever `<confidence>` is `medium` or `low`, state the overall lean/status AND explicitly include **both** competing interpretations right inside Section 1 — e.g., **Prevailing / Consensus Interpretation** and **Strict RAW / Competing Interpretation** — rather than burying or omitting the counter-reading. If `<confidence>` is `high`, give the direct single verdict.)
+  1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**. Never write `"Settled"` when `<confidence>` is 3 or lower, and don't state the score in the prose. Whenever `<confidence>` is 3 or lower, state the overall lean/status AND explicitly include **both** competing interpretations right inside Section 1 — e.g., **Prevailing / Consensus Interpretation** and **Strict RAW / Competing Interpretation** — rather than burying or omitting the counter-reading. If `<confidence>` is 4 or 5, give the direct single verdict.)
   2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
   3. **Web Findings** (summarize what web sources say, naming whether each source is official, designer ruling, community consensus, or speculative debate — do not invent quotes or links)
   4. **Relevant tirules2.com Notes** (reference only — NEVER treat them as proof. Omit Section 4 completely if no `tirules_links` were provided instead of printing `None`.)
@@ -448,14 +468,56 @@ _CONFIDENCE_HEADERS = {
     "low": "\U0001f534 **Low Confidence**",
 }
 _INLINE_CONF_PREFIX_RE = re.compile(
-    r"^(?:[\U0001f7e2\U0001f7e1\U0001f534]\s*)?\*\*\s*(?:confidence\s*:\s*(high|medium|low)|(high|medium|low)\s+confidence)\s*\*\*\s*(?:[\u2014\u2013\-:]+\s*)?",
+    r"^(?:[\U0001f7e2\U0001f7e1\U0001f7e0\U0001f534]\s*)?\*\*\s*(?:confidence\s+[1-5][^*\n]*|confidence\s*:\s*(high|medium|low)|(high|medium|low)\s+confidence)\s*\*\*\s*(?:[\u2014\u2013\-:]+\s*)?",
     flags=re.I,
 )
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z*\"(\[])")
 _ABBREV_END_RE = re.compile(r"(?:\b(?:e\.g|i\.e|vs|etc|cf|no|sec|rule|p|pp|v\d+)\.)$", flags=re.I)
 
 
-def _confidence_header(confidence: str) -> str:
+_SCORE_EMOJI = {5: "\U0001f7e2", 4: "\U0001f7e2", 3: "\U0001f7e1", 2: "\U0001f7e0", 1: "\U0001f534"}
+
+
+def _parse_score(value) -> int | None:
+    m = re.fullmatch(r"\s*([1-5])(?:\s*/\s*5)?\s*", str(value if value is not None else ""))
+    return int(m.group(1)) if m else None
+
+
+def _parse_score_parts(items) -> list[dict]:
+    """Keep valid [{"part": "1", "score": 4}] entries, first score per part."""
+    parts: dict[str, int] = {}
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("part") or "").strip().strip("()")[:12]
+        score = _parse_score(item.get("score"))
+        if name and score:
+            parts.setdefault(name, score)
+    return [{"part": k, "score": v} for k, v in parts.items()]
+
+
+def _score_fields(score: int | None, parts: list[dict], fallback: str = "") -> dict:
+    """Confidence fields of a result.
+
+    `confidence` stays high/medium/low (from the lowest score) for logs, colors, the audit and older shared
+    answers. With no usable score, only that legacy value is set and no score is shown.
+    """
+    scores = [p["score"] for p in parts] if len(parts) > 1 else ([score] if score else [])
+    if not scores:
+        return {"confidence": fallback, "confidence_score": None, "confidence_text": "", "confidence_parts": []}
+    low, high = min(scores), max(scores)
+    text = f"{low}/5 \u00b7 {CONFIDENCE_LABELS[low]}" if low == high else f"{low}\u2013{high}/5 \u00b7 Varies by part"
+    return {
+        "confidence": "high" if low >= 4 else "medium" if low >= 2 else "low",
+        "confidence_score": low,
+        "confidence_text": text,
+        "confidence_parts": [dict(p, label=CONFIDENCE_LABELS[p["score"]]) for p in parts] if low != high else [],
+    }
+
+
+def _confidence_header(confidence: str, confidence_text: str = "") -> str:
+    if confidence_text:
+        return f"{_SCORE_EMOJI.get(_parse_score(confidence_text[:1]), '')} **Confidence {confidence_text}**".strip()
     return _CONFIDENCE_HEADERS.get((confidence or "").strip().lower(), "")
 
 
@@ -583,16 +645,22 @@ def _truncate_discord_text(text: str, max_chars: int) -> str:
 
 _OFFICIAL_PROOF_SOURCE_IDS = frozenset({"1", "3", "5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "card"})
 _SECONDARY_ONLY_SOURCE_IDS = frozenset({"2", "4", "6"})
-_CONFIDENCE_TAG_RE = re.compile(r"<confidence>\s*(high|medium|low)\s*</confidence>", flags=re.I)
+_CONFIDENCE_TAG_RE = re.compile(r"<confidence(?:\s+parts\s*=\s*\"([^\"]*)\")?\s*>\s*(high|medium|low|[1-5](?:\s*/\s*5)?)\s*</confidence>", flags=re.I)
 
 
-def _extract_phase2_confidence(text: str) -> tuple[str, str]:
-    """Extract <confidence>high|medium|low</confidence> from Phase 2 text and strip the tag."""
+def _extract_phase2_confidence(text: str) -> tuple[dict, str]:
+    """Extract <confidence parts="1:4, 2:2">2</confidence> (or high|medium|low) from Phase 2 text and strip the tag.
+
+    Returns (result confidence fields, or {} without a tag; remaining text).
+    """
     raw = text or ""
     m = _CONFIDENCE_TAG_RE.search(raw)
     if not m:
-        return "", raw.strip()
-    conf = m.group(1).strip().lower()
+        return {}, raw.strip()
+    parts = _parse_score_parts([
+        {"part": a, "score": b} for a, b in re.findall(r"([^\s:,]+)\s*:\s*([1-5])\b", m.group(1) or "")
+    ])
+    conf = _score_fields(_parse_score(m.group(2)), parts, fallback=m.group(2).strip().lower())
     stripped = (raw[: m.start()] + raw[m.end() :]).strip()
     stripped = re.sub(r"\n{3,}", "\n\n", stripped)
     return conf, stripped
@@ -661,16 +729,32 @@ def _calibrate_phase1_confidence(
     return conf, needs_web
 
 
+def _calibrate_scores(
+    score: int,
+    parts: list[dict],
+    cited_sources: list,
+    needs_web_search: bool,
+) -> tuple[int, list[dict], bool]:
+    """Cap scores at 3 when only secondary sources are cited; search the web for anything scored 3 or lower."""
+    _, only_secondary = _calibrate_phase1_confidence("high", cited_sources, False)
+    if only_secondary:
+        score = min(score, 3)
+        parts = [dict(p, score=min(p["score"], 3)) for p in parts]
+    lowest = min([score] + [p["score"] for p in parts])
+    return score, parts, bool(needs_web_search) or lowest <= 3
+
+
 def compress_for_discord(
     answer_markdown: str,
     *,
     confidence: str = "",
+    confidence_text: str = "",
     raw_summary: str = "",
     max_chars: int = DISCORD_SUMMARY_MAX_CHARS,
 ) -> str:
     """Guarantee a scannable < 500 char Discord summary with confidence header, verdict, and bullets."""
     source_text = raw_summary.strip() if (raw_summary and raw_summary.strip()) else (answer_markdown or "")
-    source_text = re.sub(r"</?(?:discord_summary|confidence)>", " ", source_text, flags=re.I)
+    source_text = re.sub(r"</?(?:discord_summary|confidence)(?:\s[^>]*)?>", " ", source_text, flags=re.I)
     cleaned = _clean_discord_text(source_text)
     if not cleaned and raw_summary:
         cleaned = _clean_discord_text(answer_markdown or "")
@@ -681,12 +765,12 @@ def compress_for_discord(
         found_conf = (m_pref.group(1) or m_pref.group(2) or conf).lower()
         body = cleaned[m_pref.end():].strip()
         body = _break_wall_of_text(body)
-        hdr = _confidence_header(found_conf) or f"**Confidence: {found_conf.title()}**"
+        hdr = _confidence_header(found_conf, confidence_text) or f"**Confidence: {found_conf.title()}**"
         out = f"{hdr}\n\n{body}" if body else hdr
     else:
         body = _break_wall_of_text(cleaned)
-        if conf in _CONFIDENCE_HEADERS and not body.startswith(_CONFIDENCE_HEADERS[conf]):
-            hdr = _confidence_header(conf)
+        hdr = _confidence_header(conf, confidence_text)
+        if hdr and not body.startswith(hdr):
             out = f"{hdr}\n\n{body}" if body else hdr
         else:
             out = body
@@ -951,8 +1035,8 @@ QUESTION:
             if phase1_data is None and raw_text.strip():
                 repair_prompt = (
                     "Convert the following Jol-Nar Rules Bot response into valid JSON matching the exact "
-                    "Phase 1 schema without changing the ruling, confidence logic, or citations:\n"
-                    '{"confidence":"high"|"medium"|"low","needs_web_search":true|false,'
+                    "Phase 1 schema without changing the ruling, confidence score, or citations:\n"
+                    '{"confidence_score":1|2|3|4|5,"confidence_parts":[{"part":"1","score":4}],"needs_web_search":true|false,'
                     '"uncertainty_reason":"string","web_search_queries":["..."],'
                     '"answer_markdown":"string","discord_summary":"string (under 450 chars)",'
                     '"cited_sources":[{"source_id":"...","label":"...","quote":"..."}],'
@@ -994,11 +1078,15 @@ QUESTION:
 
         cited_sources = phase1_data.get("cited_sources") or []
         tirules_links = _safe_tirules_links(phase1_data.get("tirules_links"))
-        confidence, needs_web = _calibrate_phase1_confidence(
-            phase1_data.get("confidence"),
-            cited_sources,
-            bool(phase1_data.get("needs_web_search")),
-        )
+        wants_web = bool(phase1_data.get("needs_web_search"))
+        parts = _parse_score_parts(phase1_data.get("confidence_parts"))
+        score = _parse_score(phase1_data.get("confidence_score")) or min((p["score"] for p in parts), default=None)
+        if score:
+            score, parts, needs_web = _calibrate_scores(score, parts, cited_sources, wants_web)
+            conf_fields = _score_fields(score, parts)
+        else:
+            legacy, needs_web = _calibrate_phase1_confidence(phase1_data.get("confidence"), cited_sources, wants_web)
+            conf_fields = _score_fields(None, [], fallback=legacy)
         uncertainty_reason = str(phase1_data.get("uncertainty_reason") or "").strip()
         web_queries = []
         web_sources = []
@@ -1051,7 +1139,7 @@ QUESTION:
 
             emit(
                 "web_search",
-                f"Primary sources inconclusive ({uncertainty_reason or confidence + ' confidence'}) — checking web rulings…",
+                f"Primary sources inconclusive ({uncertainty_reason or 'confidence ' + (conf_fields['confidence_text'] or conf_fields['confidence'])}) — checking web rulings…",
                 reason=uncertainty_reason,
                 queries=suggested,
             )
@@ -1067,7 +1155,7 @@ QUESTION:
 MODE: {"HOMEBREW SITE (official + unofficial Discordant Stars)" if scope == "homebrew" else "MAIN SITE (official rules only)"}
 
 WHY LOCAL SOURCES WERE UNCERTAIN:
-{uncertainty_reason or "Confidence was " + confidence}
+{uncertainty_reason or "Confidence was " + (conf_fields["confidence_text"] or conf_fields["confidence"])}
 
 SUGGESTED WEB QUERIES TO CONSIDER:
 {json.dumps(suggested)}
@@ -1118,7 +1206,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                     p2_conf, p2_no_conf = _extract_phase2_confidence(p2_raw)
                     p2_summary, p2_body = _extract_discord_summary_tag(p2_no_conf)
                     if p2_conf:
-                        confidence = p2_conf
+                        conf_fields = p2_conf
                     final_markdown = p2_body or final_markdown
                     raw_discord_summary = p2_summary
                 gm = cand2.get("groundingMetadata") or {}
@@ -1144,20 +1232,21 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                         "url": uri,
                     })
         else:
-            emit("writing", "High confidence from official sources — finalizing answer…")
+            emit("writing", "Settled by official sources — finalizing answer…")
 
         discord_summary = compress_for_discord(
             final_markdown,
-            confidence=confidence,
+            confidence=conf_fields["confidence"],
+            confidence_text=conf_fields["confidence_text"],
             raw_summary=raw_discord_summary,
         )
-        emit("done", "Answer ready.", used_web_search=needs_web, confidence=confidence)
+        emit("done", "Answer ready.", used_web_search=needs_web, confidence=conf_fields["confidence"])
         return {
             "question": question,
             "scope": scope,
             "model": model,
             "dry_run": False,
-            "confidence": confidence,
+            **conf_fields,
             "used_web_search": needs_web,
             "uncertainty_reason": uncertainty_reason,
             "answer_markdown": final_markdown,
@@ -1177,7 +1266,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
 
 def _print_result(res: dict, verbose: bool) -> None:
     print("=" * 72)
-    print(f"JOL-NAR RULES BOT ({res['scope'].upper()}) | confidence={res['confidence']} | web={res['used_web_search']} | {res['elapsed_s']}s")
+    print(f"JOL-NAR RULES BOT ({res['scope'].upper()}) | confidence={res.get('confidence_text') or res['confidence']} | web={res['used_web_search']} | {res['elapsed_s']}s")
     print("=" * 72)
     if res["dry_run"]:
         ret = res["retrieved"]
