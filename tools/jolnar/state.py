@@ -34,6 +34,8 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-helium")
 DISCORD_PUBLIC_KEY_PARAM = os.environ.get("DISCORD_PUBLIC_KEY_PARAM", "/tirules/jolnar/discord-public-key")
 DISCORD_APP_ID_PARAM = os.environ.get("DISCORD_APP_ID_PARAM", "/tirules/jolnar/discord-app-id")
 DISCORD_BOT_TOKEN_PARAM = os.environ.get("DISCORD_BOT_TOKEN_PARAM", "/tirules/jolnar/discord-bot-token")
+BGG_TOKEN_PARAM = os.environ.get("BGG_TOKEN_PARAM", "/tirules/jolnar/bgg-api-token")
+BRAVE_KEY_PARAM = os.environ.get("BRAVE_KEY_PARAM", "/tirules/jolnar/brave-api-key")
 
 MONTHLY_BUDGET_USD = float(os.environ.get("MONTHLY_BUDGET_USD", "200"))
 IP_HOURLY_LIMIT = int(os.environ.get("IP_HOURLY_LIMIT", "15"))
@@ -43,10 +45,12 @@ DISCORD_USER_DAILY_LIMIT = int(os.environ.get("DISCORD_USER_DAILY_LIMIT", "40"))
 DISCORD_GUILD_DAILY_LIMIT = int(os.environ.get("DISCORD_GUILD_DAILY_LIMIT", "500"))
 
 CACHE_TTL_SECONDS = 7 * 86400
+BGG_CACHE_TTL_SECONDS = 14 * 86400
 MAX_LOG_ANSWER_CHARS = 24_000
 
 _LOG_ID_RE = re.compile(r"^log#\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z#[0-9a-f]{6,16}$")
 _SHARE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{16,32}$")
+_BGG_THREAD_ID_RE = re.compile(r"^\d{1,12}$")
 
 _s3 = None
 _ssm = None
@@ -162,6 +166,22 @@ def get_discord_bot_token(*, param_name: str | None = None, ssm=None) -> str:
     return get_ssm_secret(
         DISCORD_BOT_TOKEN_PARAM if param_name is None else param_name,
         env_var="DISCORD_BOT_TOKEN",
+        ssm=ssm,
+    )
+
+
+def get_bgg_token(*, param_name: str | None = None, ssm=None) -> str:
+    return get_ssm_secret(
+        BGG_TOKEN_PARAM if param_name is None else param_name,
+        env_var="BGG_API_TOKEN",
+        ssm=ssm,
+    )
+
+
+def get_brave_api_key(*, param_name: str | None = None, ssm=None) -> str:
+    return get_ssm_secret(
+        BRAVE_KEY_PARAM if param_name is None else param_name,
+        env_var="BRAVE_API_KEY",
         ssm=ssm,
     )
 
@@ -374,6 +394,52 @@ def put_cached_answer(
         )
     except Exception as e:
         sys.stderr.write(f"[jolnar] Cache write error: {e}\n")
+
+
+def get_cached_bgg_thread(thread_id: str, *, table: str | None = None, ddb=None) -> dict | None:
+    """Read a cached parsed BGG thread record under bgg#<thread_id>."""
+    eff_table = STATE_TABLE if table is None else table
+    tid = str(thread_id or "").strip()
+    if not eff_table or not _BGG_THREAD_ID_RE.match(tid):
+        return None
+    try:
+        resp = (ddb or _get_ddb()).get_item(TableName=eff_table, Key={"pk": {"S": f"bgg#{tid}"}})
+        item = resp.get("Item") or {}
+        if not item:
+            return None
+        ttl = int((item.get("ttl") or {}).get("N", "0"))
+        if ttl and ttl < int(time.time()):
+            return None
+        raw = (item.get("payload") or {}).get("S", "")
+        if not raw:
+            return None
+        data = json.loads(raw)
+        return data if isinstance(data, dict) else None
+    except Exception as e:
+        sys.stderr.write(f"[jolnar] BGG cache read error ({tid}): {e}\n")
+        return None
+
+
+def put_cached_bgg_thread(thread_id: str, thread_data: dict, *, table: str | None = None, ddb=None) -> None:
+    """Cache a parsed BGG thread record under bgg#<thread_id> with a 14-day TTL."""
+    eff_table = STATE_TABLE if table is None else table
+    tid = str(thread_id or "").strip()
+    if not eff_table or not _BGG_THREAD_ID_RE.match(tid) or not isinstance(thread_data, dict):
+        return
+    payload = json.dumps(thread_data, ensure_ascii=False)
+    if len(payload.encode("utf-8")) > 350_000:
+        return
+    try:
+        (ddb or _get_ddb()).put_item(
+            TableName=eff_table,
+            Item={
+                "pk": {"S": f"bgg#{tid}"},
+                "payload": {"S": payload},
+                "ttl": {"N": str(int(time.time()) + BGG_CACHE_TTL_SECONDS)},
+            },
+        )
+    except Exception as e:
+        sys.stderr.write(f"[jolnar] BGG cache write error ({tid}): {e}\n")
 
 
 def save_shared_answer(

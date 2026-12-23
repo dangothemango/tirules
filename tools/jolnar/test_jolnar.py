@@ -40,6 +40,7 @@ import build_corpus  # noqa: E402
 import discord_ack  # noqa: E402
 import discord_format  # noqa: E402
 import discord_worker  # noqa: E402
+import forum_search  # noqa: E402
 import lambda_server  # noqa: E402
 import register_discord_commands  # noqa: E402
 import retrieval  # noqa: E402
@@ -1608,6 +1609,302 @@ class TestDiscordWorker(unittest.TestCase):
             self.assertFalse(out["ok"])
             self.assertEqual(sent[0][0], "PATCH")
             self.assertEqual(sent[0][2]["embeds"][0]["color"], discord_format.COLOR_ERROR)
+
+
+class TestForumSearchAndBggBackup(unittest.TestCase):
+    @staticmethod
+    def _fake_http_resp(body_bytes: bytes, *, status: int = 200, headers: dict | None = None):
+        resp = mock.MagicMock()
+        resp.status = status
+        resp.headers = headers or {}
+        resp.read.return_value = body_bytes
+        resp.__enter__.return_value = resp
+        resp.__exit__.return_value = False
+        return resp
+
+    def test_build_bgg_query(self):
+        q = forum_search._build_bgg_query(
+            "Can PDS shoot through an entropic scar?",
+            suggested_queries=[
+                "Twilight Imperium 4 entropic scar space cannon -site:tirules2.com -inurl:tirules",
+                "fallback query",
+            ],
+        )
+        self.assertEqual(
+            q,
+            'site:boardgamegeek.com/thread "twilight imperium" entropic scar space cannon',
+        )
+        # Fallback to question when suggested queries are empty/only operators
+        q2 = forum_search._build_bgg_query("TI4: Coexistence with Space Docks?")
+        self.assertEqual(
+            q2,
+            'site:boardgamegeek.com/thread "twilight imperium" Coexistence with Space Docks',
+        )
+        # Long queries clamped <= 260 chars
+        q3 = forum_search._build_bgg_query("word " * 100)
+        self.assertLessEqual(len(q3), 260)
+        self.assertTrue(q3.startswith('site:boardgamegeek.com/thread "twilight imperium"'))
+
+    def test_search_bgg_threads_plain_and_gzip_and_dedup(self):
+        import gzip as _gzip
+
+        payload = json.dumps({
+            "web": {
+                "results": [
+                    {
+                        "title": "Entropic Scar & PDS | BoardGameGeek",
+                        "url": "https://boardgamegeek.com/thread/123456/entropic-scar-pds",
+                        "description": "<b>Yes</b>, space cannon ignores the scar.",
+                    },
+                    {
+                        "title": "Duplicate page 2 | BoardGameGeek",
+                        "url": "https://www.boardgamegeek.com/thread/123456/page/2",
+                        "description": "Should be deduplicated.",
+                    },
+                    {
+                        "title": "Non-thread page | BoardGameGeek",
+                        "url": "https://boardgamegeek.com/boardgame/233078/twilight-imperium-fourth-edition",
+                        "description": "Should be ignored.",
+                    },
+                    {
+                        "title": "Second Thread | BoardGameGeek",
+                        "url": "https://boardgamegeek.com/thread/789012/second",
+                        "description": "See [quote=Bob]old text[/quote] new reply.",
+                    },
+                ]
+            }
+        }).encode("utf-8")
+
+        # Plain JSON
+        with mock.patch.object(
+            forum_search.urllib.request, "urlopen",
+            return_value=self._fake_http_resp(payload),
+        ):
+            hits = forum_search.search_bgg_threads("query", "brave-key", limit=3)
+        self.assertEqual(len(hits), 2)
+        self.assertEqual(hits[0]["thread_id"], "123456")
+        self.assertEqual(hits[0]["url"], "https://boardgamegeek.com/thread/123456")
+        self.assertEqual(hits[0]["title"], "Entropic Scar & PDS")
+        self.assertIn("Yes", hits[0]["snippet"])
+        self.assertEqual(hits[1]["thread_id"], "789012")
+        self.assertNotIn("old text", hits[1]["snippet"])
+
+        # Gzip-encoded JSON
+        gz_payload = _gzip.compress(payload)
+        with mock.patch.object(
+            forum_search.urllib.request, "urlopen",
+            return_value=self._fake_http_resp(gz_payload, headers={"Content-Encoding": "gzip"}),
+        ):
+            hits_gz = forum_search.search_bgg_threads("query", "brave-key", limit=1)
+        self.assertEqual(len(hits_gz), 1)
+        self.assertEqual(hits_gz[0]["thread_id"], "123456")
+
+        # Missing key returns [] without HTTP call
+        with mock.patch.object(forum_search.urllib.request, "urlopen") as mock_open:
+            self.assertEqual(forum_search.search_bgg_threads("query", ""), [])
+            mock_open.assert_not_called()
+
+    def test_parse_bgg_thread_xml_strips_quotes_and_tags_designer(self):
+        xml_text = """<?xml version="1.0" encoding="utf-8"?>
+<thread id="999" numarticles="8">
+  <subject>Entropic Scar &amp; Space Cannon</subject>
+  <articles>
+    <article id="1" username="alice" postdate="2025-11-01T10:00:00-05:00" thumbs="1">
+      <body>Can PDS II shoot into an &lt;b&gt;entropic scar&lt;/b&gt;?&lt;br/&gt;Thanks!</body>
+    </article>
+    <article id="2" username="bob" postdate="2025-11-01T11:00:00-05:00" thumbs="0">
+      <body>[quote=alice][quote=other]nested quote[/quote]original question[/quote]Maybe.</body>
+    </article>
+    <article id="3" username="DaneBeltrami" postdate="2025-11-02T09:00:00-05:00" thumbs="12">
+      <body>&lt;blockquote&gt;quoted text&lt;/blockquote&gt;[b]Yes[/b], LRR 63.4 applies unless restricted.</body>
+    </article>
+    <article id="4" username="carol" postdate="2025-11-03T12:00:00-05:00" thumbs="5">
+      <body>Good catch — checking Thunder's Edge rulebook confirms Space Cannon Offense works normally.</body>
+    </article>
+  </articles>
+</thread>"""
+        parsed = forum_search.parse_bgg_thread_xml(xml_text, "999", max_posts=3)
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed["title"], "Entropic Scar & Space Cannon")
+        self.assertEqual(parsed["num_articles"], 8)
+        self.assertTrue(parsed["has_designer_post"])
+        # Always includes OP + designer post, plus top remaining post (carol, thumbs=5)
+        usernames = [p["username"] for p in parsed["posts"]]
+        self.assertEqual(usernames, ["alice", "DaneBeltrami", "carol"])
+        self.assertTrue(parsed["posts"][0]["is_op"])
+        self.assertFalse(parsed["posts"][0]["is_designer"])
+        self.assertTrue(parsed["posts"][1]["is_designer"])
+        self.assertNotIn("quoted text", parsed["posts"][1]["body"])
+        self.assertNotIn("[b]", parsed["posts"][1]["body"])
+
+        formatted = forum_search.format_bgg_threads_block([parsed])
+        self.assertIn("[DESIGNER]", formatted)
+        self.assertIn("[OP]", formatted)
+        self.assertNotIn("carol [DESIGNER]", formatted)
+        self.assertIn("https://boardgamegeek.com/thread/999", formatted)
+
+    def test_fetch_bgg_thread_cache_202_retry_and_429(self):
+        import urllib.error as _uerr
+
+        sample_xml = b'<thread id="55"><subject>Test</subject><articles><article id="1" username="op" postdate="2025-01-01" thumbs="0"><body>Hello rules.</body></article></articles></thread>'
+
+        # Cache hit avoids HTTP
+        cached_doc = {"thread_id": "55", "title": "Cached", "url": "https://boardgamegeek.com/thread/55", "num_articles": 1, "has_designer_post": False, "posts": []}
+        with mock.patch.object(forum_search.urllib.request, "urlopen") as mock_open:
+            got = forum_search.fetch_bgg_thread("55", "tok", cache_get=lambda tid: cached_doc)
+        self.assertEqual(got, cached_doc)
+        mock_open.assert_not_called()
+
+        # HTTP 202 retries once and stores in cache
+        saved = {}
+        with mock.patch.object(
+            forum_search.urllib.request, "urlopen",
+            side_effect=[self._fake_http_resp(b"", status=202), self._fake_http_resp(sample_xml, status=200)],
+        ) as mock_open, mock.patch.object(forum_search.time, "sleep") as mock_sleep:
+            got = forum_search.fetch_bgg_thread(
+                "55", "bgg-tok",
+                cache_get=lambda tid: None,
+                cache_put=lambda tid, data: saved.__setitem__(tid, data),
+            )
+        self.assertIsNotNone(got)
+        self.assertEqual(got["title"], "Test")
+        self.assertEqual(mock_open.call_count, 2)
+        mock_sleep.assert_called_once_with(1.0)
+        self.assertIn("55", saved)
+        req_sent = mock_open.call_args.args[0]
+        self.assertEqual(req_sent.get_header("Authorization"), "Bearer bgg-tok")
+
+        # HTTP 429 degrades gracefully to None
+        err429 = _uerr.HTTPError("https://boardgamegeek.com/xmlapi2/thread?id=55", 429, "Too Many Requests", {}, None)
+        with mock.patch.object(forum_search.urllib.request, "urlopen", side_effect=err429):
+            self.assertIsNone(forum_search.fetch_bgg_thread("55", "bgg-tok"))
+
+    def test_gather_bgg_fallback_snippet_when_no_token_or_fetch_fails(self):
+        hit = [{"thread_id": "321", "title": "Scar Thread", "url": "https://boardgamegeek.com/thread/321", "snippet": "Fallback snippet"}]
+        with mock.patch.object(forum_search, "search_bgg_threads", return_value=hit):
+            threads, sources = forum_search.gather_bgg_forum_context(
+                "entropic scar", brave_api_key="brave", bgg_token=""
+            )
+        self.assertEqual(len(threads), 1)
+        self.assertFalse(threads[0]["fetched"])
+        self.assertEqual(threads[0]["snippet"], "Fallback snippet")
+        self.assertEqual(sources, [{"title": "BGG: Scar Thread", "url": "https://boardgamegeek.com/thread/321"}])
+        blk = forum_search.format_bgg_threads_block(threads)
+        self.assertIn("search snippet only", blk)
+        self.assertIn("Fallback snippet", blk)
+
+    def test_state_bgg_cache_14_day_ttl(self):
+        stored = {}
+        fake_ddb = mock.MagicMock()
+        fake_ddb.put_item.side_effect = lambda TableName, Item: stored.__setitem__(Item["pk"]["S"], Item)
+        fake_ddb.get_item.side_effect = lambda TableName, Key: (
+            {"Item": stored[Key["pk"]["S"]]} if Key["pk"]["S"] in stored else {}
+        )
+        doc = {"thread_id": "42", "title": "Rule Q", "url": "https://boardgamegeek.com/thread/42", "posts": []}
+        with mock.patch.object(state, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(state, "_ddb", fake_ddb):
+            state.put_cached_bgg_thread("42", doc)
+            self.assertIn("bgg#42", stored)
+            ttl = int(stored["bgg#42"]["ttl"]["N"])
+            self.assertGreater(ttl, 13 * 86400)
+            self.assertEqual(state.get_cached_bgg_thread("42"), doc)
+            # Invalid thread IDs ignored
+            state.put_cached_bgg_thread("bad-id", doc)
+            self.assertNotIn("bgg#bad-id", stored)
+            self.assertIsNone(state.get_cached_bgg_thread("bad-id"))
+
+    def test_bot_ask_phase2_includes_bgg_context_and_dedups_sources(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "corpus.sqlite")
+            _make_sample_db(db_path)
+
+            p1_resp = {
+                "candidates": [{
+                    "content": {
+                        "role": "model",
+                        "parts": [{
+                            "text": json.dumps({
+                                "confidence": "medium",
+                                "needs_web_search": True,
+                                "uncertainty_reason": "Need external ruling.",
+                                "web_search_queries": ["TI4 PDS entropic scar"],
+                                "answer_markdown": "Draft.",
+                                "discord_summary": "",
+                                "cited_sources": [],
+                                "tirules_links": [],
+                            })
+                        }],
+                    }
+                }],
+                "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 50},
+            }
+            p2_resp = {
+                "candidates": [{
+                    "content": {
+                        "role": "model",
+                        "parts": [{"text": "<discord_summary>**Confidence: Medium** — Likely yes.\n\n- BGG agrees.</discord_summary>\n\n## 1. Answer & Verdict\n\nLikely yes."}],
+                    },
+                    "groundingMetadata": {
+                        "webSearchQueries": ["TI4 PDS entropic scar"],
+                        "groundingChunks": [
+                            {"web": {"title": "boardgamegeek.com", "uri": "https://boardgamegeek.com/thread/999"}},
+                            {"web": {"title": "reddit.com", "uri": "https://www.reddit.com/r/twilightimperium/comments/abc"}},
+                        ],
+                    },
+                }],
+                "usageMetadata": {"promptTokenCount": 150, "candidatesTokenCount": 80},
+            }
+            fake_thread = {
+                "thread_id": "999",
+                "title": "Entropic Scar PDS",
+                "url": "https://boardgamegeek.com/thread/999",
+                "num_articles": 4,
+                "has_designer_post": False,
+                "fetched": True,
+                "posts": [{"id": "1", "username": "alice", "postdate": "2025-11-01", "thumbs": 2, "is_designer": False, "is_op": True, "body": "Does PDS work?"}],
+            }
+            fake_sources = [{"title": "BGG: Entropic Scar PDS", "url": "https://boardgamegeek.com/thread/999"}]
+
+            # With Brave key: BGG block injected and thread URL deduplicated against groundingChunks
+            stages = []
+            with mock.patch.object(bot, "call_gemini", side_effect=[p1_resp, p2_resp]) as mock_gem, \
+                 mock.patch.object(forum_search, "gather_bgg_forum_context", return_value=([fake_thread], fake_sources)) as mock_bgg:
+                res = bot.ask(
+                    "Can PDS shoot through an entropic scar?",
+                    db_path=db_path,
+                    api_key="gem-key",
+                    brave_api_key="brave-key",
+                    bgg_token="bgg-tok",
+                    on_progress=lambda ev: stages.append(ev["stage"]),
+                )
+            self.assertIn("forum_search", stages)
+            mock_bgg.assert_called_once()
+            p2_sent = mock_gem.call_args_list[1].args[2]["contents"][0]["parts"][0]["text"]
+            self.assertIn("BOARDGAMEGEEK FORUM THREADS RETRIEVED", p2_sent)
+            self.assertIn("Entropic Scar PDS", p2_sent)
+            self.assertEqual(len(res["retrieved"]["bgg_threads"]), 1)
+            # BGG source prepended, duplicate URL skipped, Reddit kept
+            self.assertEqual(len(res["web_sources"]), 2)
+            self.assertEqual(res["web_sources"][0]["title"], "BGG: Entropic Scar PDS")
+            self.assertEqual(res["web_sources"][1]["title"], "reddit.com")
+
+            # Without Brave key: skips forum_search cleanly
+            stages_no_key = []
+            with mock.patch.object(bot, "call_gemini", side_effect=[p1_resp, p2_resp]) as mock_gem2, \
+                 mock.patch.object(forum_search, "gather_bgg_forum_context") as mock_bgg2:
+                res2 = bot.ask(
+                    "Can PDS shoot through an entropic scar?",
+                    db_path=db_path,
+                    api_key="gem-key",
+                    brave_api_key="",
+                    bgg_token="",
+                    on_progress=lambda ev: stages_no_key.append(ev["stage"]),
+                )
+            self.assertNotIn("forum_search", stages_no_key)
+            mock_bgg2.assert_not_called()
+            p2_sent2 = mock_gem2.call_args_list[1].args[2]["contents"][0]["parts"][0]["text"]
+            self.assertNotIn("BOARDGAMEGEEK FORUM THREADS RETRIEVED", p2_sent2)
+            self.assertNotIn("bgg_threads", res2["retrieved"])
 
 
 class TestRegisterDiscordCommands(unittest.TestCase):
