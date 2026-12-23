@@ -36,6 +36,7 @@ if "botocore.exceptions" not in sys.modules:
 
 import bot  # noqa: E402
 import build_corpus  # noqa: E402
+import discord_format  # noqa: E402
 import lambda_server  # noqa: E402
 import retrieval  # noqa: E402
 import view_logs  # noqa: E402
@@ -684,6 +685,190 @@ class TestDiscordFeedbackCounts(unittest.TestCase):
             )
             self.assertFalse(ok)
             self.assertEqual(st, 404)
+
+
+class TestDiscordFormat(unittest.TestCase):
+    def test_confidence_colors_and_fallback(self):
+        expected = {
+            "high": discord_format.COLOR_CONFIDENCE["high"],
+            "medium": discord_format.COLOR_CONFIDENCE["medium"],
+            "low": discord_format.COLOR_CONFIDENCE["low"],
+            "unknown": discord_format.COLOR_DEFAULT,
+        }
+        for conf, color in expected.items():
+            msgs = discord_format.format_answer_messages({
+                "question": "Test?",
+                "confidence": conf,
+                "answer_markdown": "Answer body [1].",
+                "elapsed_s": 1.2,
+            })
+            self.assertEqual(len(msgs), 1)
+            self.assertEqual(msgs[0]["embeds"][0]["color"], color)
+            self.assertEqual(msgs[0]["allowed_mentions"], {"parse": []})
+
+    def test_description_under_500_chars_and_uses_fallback(self):
+        long_summary = "Yes, this applies. " + ("Extra detailed reasoning sentence here. " * 20)
+        msgs = discord_format.format_answer_messages({
+            "question": "Long summary test?",
+            "confidence": "high",
+            "discord_summary": long_summary,
+            "answer_markdown": "Full answer [1].",
+        })
+        desc = msgs[0]["embeds"][0]["description"]
+        self.assertLess(len(desc), 500)
+        self.assertIn("Confidence: High", desc)
+
+        msgs_missing = discord_format.format_answer_messages({
+            "question": "Missing summary test?",
+            "confidence": "low",
+            "answer_markdown": "## 1. Answer & Verdict\n\nNo official ruling exists yet [7].",
+        })
+        desc_missing = msgs_missing[0]["embeds"][0]["description"]
+        self.assertLess(len(desc_missing), 500)
+        self.assertIn("Confidence: Low", desc_missing)
+        self.assertNotIn("##", desc_missing)
+
+    def test_link_fields_escaping_and_footer_disclaimer(self):
+        msgs = discord_format.format_answer_messages(
+            {
+                "question": "How does X work?",
+                "scope": "homebrew",
+                "confidence": "medium",
+                "discord_summary": "**Confidence: Medium** — Likely yes [7].",
+                "cached": True,
+                "used_web_search": True,
+                "elapsed_s": 3.456,
+                "tirules_links": [
+                    {
+                        "title": "PDS [Space Cannon]",
+                        "url": "https://tirules2.com/R_pds#:~:text=Space%20Cannon%20(Defense)",
+                        "citations": "1, 7",
+                    }
+                ],
+                "web_sources": [
+                    {
+                        "title": "BGG Thread [Unofficial]",
+                        "url": "https://boardgamegeek.com/thread/12345 (ruling)",
+                    }
+                ],
+            },
+            share_id="abcdefghijklmnopqrstuv",
+            log_id="log#2026-12-22T23:00:00Z#0123456789abcdef",
+        )
+        self.assertEqual(len(msgs), 1)
+        emb = msgs[0]["embeds"][0]
+        field_map = {f["name"]: f["value"] for f in emb["fields"]}
+        self.assertIn("Relevant tirules2.com Notes (reference only)", field_map)
+        self.assertIn("[PDS (Space Cannon)](https://tirules2.com/R_pds#:~:text=Space%20Cannon%20%28Defense%29) [1, 7]", field_map["Relevant tirules2.com Notes (reference only)"])
+        self.assertIn("Web Sources Checked", field_map)
+        self.assertIn("[BGG Thread (Unofficial)](https://boardgamegeek.com/thread/12345%20%28ruling%29)", field_map["Web Sources Checked"])
+
+        footer = emb["footer"]["text"]
+        self.assertIn("Unofficial Discordant Stars homebrew", footer)
+        self.assertIn("Cached", footer)
+        self.assertIn("3.5s", footer)
+        self.assertIn("Web search", footer)
+
+        btns = msgs[0]["components"][0]["components"]
+        self.assertEqual(emb["url"], "https://homebrew.tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv")
+        self.assertEqual(btns[2]["url"], "https://homebrew.tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv")
+
+        off_msgs = discord_format.format_answer_messages(
+            {"question": "Official?", "scope": "official", "confidence": "high", "discord_summary": "**Confidence: High** — Yes [1]."},
+            share_id="abcdefghijklmnopqrstuv",
+        )
+        self.assertIn("official sources", off_msgs[0]["embeds"][0]["footer"]["text"])
+        self.assertNotIn("homebrew", off_msgs[0]["embeds"][0]["footer"]["text"].lower())
+        self.assertEqual(off_msgs[0]["embeds"][0]["url"], "https://tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv")
+        self.assertEqual(off_msgs[0]["components"][0]["components"][0]["url"], "https://tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv")
+
+    def test_components_vote_counts_and_omission(self):
+        log_id = "log#2026-12-22T23:00:00Z#0123456789abcdef"
+        rows = discord_format.build_answer_components(
+            log_id,
+            "https://tirules2.com/askjolnar?id=abcdefghijklmnopqrstuv",
+            vote_counts={"up": 3, "down": 1},
+        )
+        self.assertEqual(len(rows), 1)
+        btns = rows[0]["components"]
+        self.assertEqual(len(btns), 3)
+        self.assertEqual(btns[0]["custom_id"], f"fb:up:{log_id}")
+        self.assertEqual(btns[1]["custom_id"], f"fb:down:{log_id}")
+        self.assertLessEqual(len(btns[0]["custom_id"]), discord_format.CUSTOM_ID_MAX)
+        self.assertLessEqual(len(btns[1]["custom_id"]), discord_format.CUSTOM_ID_MAX)
+        self.assertEqual(btns[0]["label"], "Helpful (3)")
+        self.assertEqual(btns[1]["label"], "Incorrect (1)")
+        self.assertEqual(btns[2]["style"], 5)
+        self.assertNotIn("custom_id", btns[2])
+
+        self.assertEqual(discord_format.build_answer_components("", ""), [])
+
+    def test_overflow_splits_into_followup_messages_within_discord_limits(self):
+        many_tirules = [
+            {
+                "title": f"Rule Note Section {i} with a moderately long descriptive heading",
+                "url": f"https://tirules2.com/R_combat#:~:text=section_{i}_" + ("x" * 60),
+                "citations": "1, 7",
+            }
+            for i in range(45)
+        ]
+        many_web = [
+            {
+                "title": f"BoardGameGeek Discussion Thread {i} on Edge Case Interaction",
+                "url": f"https://boardgamegeek.com/thread/{100000 + i}/edge-case-" + ("y" * 50),
+            }
+            for i in range(40)
+        ]
+        msgs = discord_format.format_answer_messages(
+            {
+                "question": "Q" * 400,
+                "scope": "official",
+                "confidence": "medium",
+                "discord_summary": "**Confidence: Medium** — Complex edge case with many references [7].",
+                "tirules_links": many_tirules,
+                "web_sources": many_web,
+                "used_web_search": True,
+            },
+            share_id="abcdefghijklmnopqrstuv",
+            log_id="log#2026-12-22T23:00:00Z#0123456789abcdef",
+            ephemeral=True,
+        )
+        self.assertGreater(len(msgs), 1)
+        self.assertIn("components", msgs[0])
+        for idx, msg in enumerate(msgs):
+            self.assertEqual(msg["allowed_mentions"], {"parse": []})
+            self.assertEqual(msg.get("flags"), discord_format.FLAG_EPHEMERAL)
+            if idx > 0:
+                self.assertNotIn("components", msg)
+            embeds = msg["embeds"]
+            self.assertLessEqual(len(embeds), discord_format.EMBED_MAX_PER_MESSAGE)
+            total_chars = 0
+            for emb in embeds:
+                self.assertLessEqual(len(emb.get("title", "")), discord_format.EMBED_TITLE_MAX)
+                self.assertLessEqual(len(emb.get("description", "")), discord_format.EMBED_DESC_MAX)
+                fields = emb.get("fields") or []
+                self.assertLessEqual(len(fields), discord_format.EMBED_MAX_FIELDS)
+                for f in fields:
+                    self.assertLessEqual(len(f["name"]), discord_format.EMBED_FIELD_NAME_MAX)
+                    self.assertLessEqual(len(f["value"]), discord_format.EMBED_FIELD_VALUE_MAX)
+                total_chars += discord_format.embed_char_count(emb)
+            self.assertLessEqual(total_chars, discord_format.EMBED_TOTAL_MAX)
+
+    def test_split_text_chunks_and_utility_messages(self):
+        long_text = ("Paragraph line one. Paragraph line two.\n\n" * 120).strip()
+        chunks = discord_format.split_text_chunks(long_text, max_len=500)
+        self.assertGreater(len(chunks), 2)
+        self.assertTrue(all(len(c) <= 500 for c in chunks))
+
+        err_msg = discord_format.format_error_message("Rate limit exceeded.")
+        self.assertEqual(err_msg["flags"], discord_format.FLAG_EPHEMERAL)
+        self.assertEqual(err_msg["embeds"][0]["color"], discord_format.COLOR_ERROR)
+        self.assertEqual(err_msg["allowed_mentions"], {"parse": []})
+
+        st_msg = discord_format.format_status_message("Checking web rulings…")
+        self.assertEqual(st_msg["embeds"][0]["color"], discord_format.COLOR_INFO)
+        self.assertNotIn("flags", st_msg)
+        self.assertEqual(st_msg["allowed_mentions"], {"parse": []})
 
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
