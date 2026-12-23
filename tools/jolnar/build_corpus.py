@@ -506,6 +506,57 @@ def parse_tirules_page(filepath: str, is_homebrew: bool) -> list[dict]:
     return items
 
 
+# --- Proofs behind the site's notes (tools/pudding/*.txt) ---
+
+def _match_text(s: str) -> str:
+    """Letters and digits only, so quotes match despite typography, line breaks and hyphenation."""
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+
+def add_note_proofs(conn: sqlite3.Connection) -> tuple[int, int, int]:
+    """Index every sourced site note with its proofs, and link each proof to the source passage it quotes.
+
+    Notes state general principles in players' words, so they lead to rulings a word search misses. The
+    proofs are what the bot may cite; the note is only the way in.
+    Returns (notes, proofs, proofs linked to a passage).
+    """
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build_pudding
+
+    passages: dict[str, list[tuple[int, str]]] = {}
+    for cid, sid, content in conn.execute("SELECT id, source_id, content FROM chunks WHERE kind = 'primary_source'"):
+        passages.setdefault(sid, []).append((cid, _match_text(content)))
+
+    conn.execute("DROP TABLE IF EXISTS note_proofs")
+    conn.execute("DROP TABLE IF EXISTS note_proofs_fts")
+    conn.execute("CREATE TABLE note_proofs (id INTEGER PRIMARY KEY, title TEXT NOT NULL, note TEXT NOT NULL, proofs TEXT NOT NULL)")
+    conn.execute("CREATE VIRTUAL TABLE note_proofs_fts USING fts5(title, note, proof, tokenize='porter unicode61')")
+    notes = total = linked = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, "tools", "pudding", "*.txt"))):
+        title, records = build_pudding.build(os.path.basename(path).removesuffix(".txt"), write=False)
+        title = html_plain(title)
+        for markup, raw in records:
+            proofs = []
+            for kind, sid, text in raw:
+                if kind == "N" or not sid:
+                    continue
+                # The longest quoted stretches (split at omissions) identify the passage
+                quotes = [q for m in re.findall(r'"([^"]+)"|\u201c([^\u201d]+)\u201d', text) for q in re.split(r"\u2026|\.\.\.", m[0] or m[1])]
+                keys = sorted((k for k in map(_match_text, quotes) if len(k) >= 20), key=len, reverse=True)
+                chunk_id = next((cid for k in keys for cid, body in passages.get(sid, []) if k in body), None)
+                proofs.append({"kind": kind, "source_id": sid, "text": text, "chunk_id": chunk_id})
+                total += 1
+                linked += chunk_id is not None
+            if not proofs:
+                continue
+            notes += 1
+            note = html_plain(markup)
+            conn.execute("INSERT INTO note_proofs VALUES (?, ?, ?, ?)", (notes, title, note, json.dumps(proofs, ensure_ascii=False)))
+            conn.execute("INSERT INTO note_proofs_fts(rowid, title, note, proof) VALUES (?, ?, ?, ?)",
+                         (notes, title, note, " ".join(p["text"] for p in proofs)))
+    return notes, total, linked
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshots", default=None, help="Directory with live source snapshot .txt files (default: git origin/source-snapshots)")
@@ -661,6 +712,8 @@ def main():
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, rows)
     conn.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
+    print("\nIndexing the proofs behind the site's notes...")
+    print("  {} notes, {} proofs, {} linked to their source passage".format(*add_note_proofs(conn)))
 
     git_sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
     total_chars = sum(len(r[12]) for r in rows)

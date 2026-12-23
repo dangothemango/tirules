@@ -38,6 +38,7 @@ import retrieval
 
 DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-helium")
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+MAX_PROOF_PASSAGES = 5  # full source passages added through the site notes' proofs
 DISCORD_SUMMARY_MAX_CHARS = 900
 
 # Global Paid Tier pricing estimates for Gemini Helium (USD per 1M tokens)
@@ -286,6 +287,25 @@ def _format_cards_block(rows: list[dict], handles: bool = True) -> str:
         content = humanize_starting_fleet(r["content"])
         parts.append(f"{_chunk_handle(r, handles)}[{tag}{sup} | {r['section']}]\n{content}")
     return "\n\n---\n\n".join(parts)
+
+
+def _question_parts(question: str) -> list[str]:
+    """Split "(1) ... (2) ..." questions, so each part gets its own search."""
+    parts = [p.strip() for p in re.split(r"(?:^|\s)\(?\d{1,2}[).]\s+", question) if len(p.strip()) > 15]
+    return parts if len(parts) > 1 else [question]
+
+
+def _format_proofs_block(found: list[dict], shown_ids: set[int]) -> str:
+    """Source quotes reached through site notes. The note itself is left out: only the sources are proof."""
+    lines = []
+    for f in found:
+        for p in f["proofs"]:
+            line = f"- [Source {p['source_id']}] {p['text']}"
+            if p["chunk_id"] in shown_ids:
+                line += " (full passage above)"
+            if line not in lines:
+                lines.append(line)
+    return "\n".join(lines) or "(none matched)"
 
 
 def _format_notes_block(rows: list[dict], include_label: bool = True) -> str:
@@ -977,6 +997,7 @@ def ask(
     thinking_level: str = "medium",
     max_tool_rounds: int = 2,
     on_progress=None,
+    note_search: bool = True,
 ) -> dict:
     """Run Jol-Nar Rules Bot on a question and return a structured result dict."""
     t0 = time.monotonic()
@@ -1000,10 +1021,22 @@ def ask(
         note_rows = retrieval.search_site_notes(conn, question, scope=scope, limit=8)
 
         usage = _empty_usage()
+        # The site's notes use players' words, so they lead to rulings a search of the sources misses:
+        # search them, then hand over the source quotes in their proofs
+        proof_rows = []
+        if note_search:
+            proof_rows = retrieval.search_note_proofs(conn, _question_parts(question))
+            seen_primary = {r["id"] for r in primary_rows}
+            passages = dict.fromkeys(
+                p["chunk_id"] for f in proof_rows for p in f["proofs"][:2]
+                if p["chunk_id"] is not None and p["chunk_id"] not in seen_primary
+            )
+            primary_rows = primary_rows + retrieval.get_chunks(conn, list(passages)[:MAX_PROOF_PASSAGES])
         retrieved = {
             "primary": primary_rows,
             "cards": card_rows,
             "notes": note_rows,
+            "proofs": proof_rows,
             "tool_calls": [],
         }
 
@@ -1048,6 +1081,7 @@ def ask(
         off_notes = [r for r in note_rows if r["kind"] == "site_note"]
         hb_notes = [r for r in note_rows if r["kind"] == "homebrew_note"]
 
+        proofs_block = _format_proofs_block(proof_rows, {r["id"] for r in primary_rows})
         user_prompt = f"""MODE: {"HOMEBREW SITE (official rules + unofficial Discordant Stars)" if scope == "homebrew" else "MAIN SITE (official rules ONLY — never mention or invent homebrew)"}
 
 QUESTION:
@@ -1055,6 +1089,9 @@ QUESTION:
 
 === PRIMARY SOURCES (PROOF — Sources 1-15) ===
 {_format_primary_block(primary_rows)}
+
+=== SOURCE QUOTES FOR RELATED RULINGS (PROOF: cite the source number; many are about other components, so check that the principle carries over) ===
+{proofs_block}
 
 === CARD & COMPONENT TEXT ===
 {_format_cards_block(card_rows)}
@@ -1276,6 +1313,9 @@ DRAFT FINDINGS FROM LOCAL PRIMARY SOURCES (do NOT treat tirules2 notes as proof)
 
 LOCAL PRIMARY SOURCES RETRIEVED:
 {_format_primary_block(retrieved["primary"][:12], handles=False)}
+
+SOURCE QUOTES FOR RELATED RULINGS (many are about other components, so check that the principle carries over):
+{_format_proofs_block(proof_rows, set())}
 
 LOCAL CARD & COMPONENT TEXT:
 {_format_cards_block(retrieved["cards"][:12], handles=False)}

@@ -11,6 +11,7 @@ import base64
 import io
 import json
 import os
+import shutil
 import sqlite3
 import sys
 import tempfile
@@ -2793,6 +2794,33 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
                 )
         finally:
             conn.close()
+
+    def test_note_proofs_lead_to_source_passages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "corpus.sqlite")
+            shutil.copy(retrieval.DEFAULT_DB, path)
+            conn = sqlite3.connect(path)
+            notes, total, linked = build_corpus.add_note_proofs(conn)
+            conn.commit()
+            conn.close()
+            self.assertGreater(notes, 1500)
+            self.assertGreater(linked / total, 0.9)
+            q = "Saar blew up their own home system with a relic. Can they still get points for public objectives?"
+            got = bot.ask(q, db_path=path, dry_run=True)["retrieved"]
+            self.assertIn("unaffected by the negative", bot._format_proofs_block(got["proofs"], set()))
+            self.assertTrue(any("unaffected by the negative" in r["content"] for r in got["primary"]))
+            ids = [r["id"] for r in got["primary"]]
+            self.assertEqual(len(ids), len(set(ids)))
+            # Only the sources are handed over as proof, never the note
+            block = bot._format_proofs_block([{"title": "T", "note": "NOTE TEXT", "proofs": [
+                {"kind": "E", "source_id": "9", "text": "Quote.", "chunk_id": 5}]}], {5})
+            self.assertEqual(block, "- [Source 9] Quote. (full passage above)")
+            self.assertEqual(bot.ask(q, db_path=path, dry_run=True, note_search=False)["retrieved"]["proofs"], [])
+        # A corpus built before proofs were indexed still works
+        conn = sqlite3.connect(":memory:")
+        self.assertEqual(retrieval.search_note_proofs(conn, ["Saar home system"]), [])
+        self.assertEqual(bot._question_parts("Setup here for all.\n(1) First part of it?\n(2) Second part of it?"),
+                         ["Setup here for all.", "First part of it?", "Second part of it?"])
 
     def test_rule_cards_included_when_named_cards_fill_the_limit(self):
         q = ("Muaat has Stellar Genesis, Prototype War Sun II and Light/Wave Deflector. Creuss has 1 infantry "

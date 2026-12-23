@@ -9,6 +9,7 @@ Scope isolation is enforced in SQL WHERE clauses:
   - scope="homebrew" returns official primary sources, official cards, official site notes,
     AND Discordant Stars homebrew cards and notes.
 """
+import json
 import os
 import re
 import sqlite3
@@ -726,6 +727,37 @@ def search_site_notes(
                     hits.append(h)
                     seen.add(h["id"])
     return hits
+
+
+def has_note_proofs(conn: sqlite3.Connection) -> bool:
+    return bool(conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'note_proofs_fts'").fetchone())
+
+
+def search_note_proofs(conn: sqlite3.Connection, queries: list[str], per_query: int = 4, limit: int = 14) -> list[dict]:
+    """Find sourced site notes for several queries. Returns [{"title", "note", "proofs"}], best of each query first."""
+    if not has_note_proofs(conn):
+        return []  # corpus built before proofs were indexed
+    ranked: list[list[int]] = []
+    for q in queries:
+        phrases, tokens = extract_terms(q)
+        terms = list(dict.fromkeys(phrases + tokens))[:60]
+        if terms:
+            ranked.append([r[0] for r in conn.execute(
+                "SELECT rowid FROM note_proofs_fts WHERE note_proofs_fts MATCH ? ORDER BY bm25(note_proofs_fts, 1.5, 1.0, 0.7) LIMIT ?",
+                (" OR ".join(fts_quote(t) for t in terms), per_query),
+            )])
+    order = dict.fromkeys(ids[i] for i in range(per_query) for ids in ranked if i < len(ids))
+    out = []
+    for nid in list(order)[:limit]:
+        r = conn.execute("SELECT title, note, proofs FROM note_proofs WHERE id = ?", (nid,)).fetchone()
+        out.append({"title": r["title"], "note": r["note"], "proofs": json.loads(r["proofs"])})
+    return out
+
+
+def get_chunks(conn: sqlite3.Connection, ids: list[int]) -> list[dict]:
+    rows = {r["id"]: _row_to_dict(r) for r in conn.execute(
+        f"SELECT * FROM chunks WHERE id IN ({','.join('?' * len(ids))})", ids)}
+    return [rows[i] for i in ids if i in rows]
 
 
 def get_chunk_context(conn: sqlite3.Connection, chunk_id: int, scope: str = "official", window: int = 1) -> list[dict]:
