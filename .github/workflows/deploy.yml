@@ -179,8 +179,8 @@ jobs:
               {"ParameterKey": "CodeKey", "ParameterValue": key},
               {"ParameterKey": "TurnstileAllowedHostnames", "ParameterValue": "tirules2.com,www.tirules2.com,homebrew.tirules2.com"},
           ]
+          # CorpusVersion is left out on purpose, so the default in jolnar-bot.yaml applies.
           optional_prev = [
-              "CorpusVersion",
               "GeminiModel",
               "MonthlyBudgetUsd",
               "IpHourlyLimit",

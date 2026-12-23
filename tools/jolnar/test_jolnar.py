@@ -220,6 +220,8 @@ class TestBotHelpers(unittest.TestCase):
             {"title": "http", "url": "http://tirules2.com/R_combat"},
             {"title": "other host", "url": "https://evil.example/R_combat"},
             {"title": "userinfo", "url": "https://tirules2.com@evil.example/"},
+            {"title": "userinfo on site", "url": "https://user@tirules2.com/R_combat"},
+            {"title": "port", "url": "https://tirules2.com:8443/R_combat"},
             "not a dict",
         ]
         kept = [l["title"] for l in bot._safe_tirules_links(links)]

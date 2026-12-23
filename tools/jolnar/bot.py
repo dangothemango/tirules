@@ -620,7 +620,8 @@ def _safe_tirules_links(links) -> list[dict]:
             parts = urllib.parse.urlsplit(url)
         except ValueError:
             continue
-        if parts.scheme == "https" and (parts.hostname or "") in TIRULES_LINK_HOSTS:
+        # netloc, not hostname: also rejects userinfo ("user@tirules2.com") and ports, like isSiteUrl() in askjolnar.php
+        if parts.scheme == "https" and parts.netloc.lower() in TIRULES_LINK_HOSTS:
             safe.append({**link, "url": url})
     return safe
 
