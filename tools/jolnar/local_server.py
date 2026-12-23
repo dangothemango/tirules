@@ -21,6 +21,7 @@ import json
 import mimetypes
 import os
 import re
+import secrets
 import sys
 import urllib.parse
 
@@ -29,6 +30,8 @@ import bot
 import retrieval
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_SHARE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{16,32}$")
+_SHARED_ANSWERS: dict[str, dict] = {}
 
 INDEX_HTML = r"""<!DOCTYPE html>
 <html lang="en">
@@ -798,6 +801,18 @@ class JolNarHandler(http.server.BaseHTTPRequestHandler):
         if path == "/cards":
             self._send_bytes(200, "text/html; charset=utf-8", CARDS_HTML.encode("utf-8"))
             return
+        if path == "/api/answer":
+            share_id = (qs.get("id") or [""])[0].strip()
+            if not _SHARE_ID_RE.match(share_id):
+                self._send_bytes(400, "application/json; charset=utf-8", b'{"error":"Invalid answer id"}')
+                return
+            saved = _SHARED_ANSWERS.get(share_id)
+            if saved is None:
+                self._send_bytes(404, "application/json; charset=utf-8", b'{"error":"Saved answer not found"}')
+                return
+            data = json.dumps(saved, ensure_ascii=False).encode("utf-8")
+            self._send_bytes(200, "application/json; charset=utf-8", data)
+            return
         if path == "/api/cards":
             scope = (qs.get("scope") or ["official"])[0]
             if scope not in ("official", "homebrew", "all"):
@@ -894,6 +909,13 @@ class JolNarHandler(http.server.BaseHTTPRequestHandler):
             if not dry_run:
                 ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 res["log_id"] = f"log#{ts}#{os.urandom(8).hex()}"
+                share_id = secrets.token_urlsafe(16)
+                saved = dict(res)
+                saved["share_id"] = share_id
+                saved["source"] = "web"
+                saved["created_at"] = ts
+                _SHARED_ANSWERS[share_id] = saved
+                res["share_id"] = share_id
             self._send_sse("result", res)
         except Exception as e:
             self._send_sse("error", {"error": str(e)})

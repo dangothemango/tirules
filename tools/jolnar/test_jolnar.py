@@ -449,8 +449,241 @@ class TestFeedbackLogging(unittest.TestCase):
         self.assertNotIn("retrieved", item)
         parsed = view_logs._parse_item(item)
         self.assertEqual(parsed["confidence"], "medium")
+        self.assertEqual(parsed["source"], "web")
         self.assertEqual(parsed["web_sources"], [{"title": "BGG", "url": "https://boardgamegeek.com/thread/1"}])
         self.assertEqual(parsed["tirules_links"][0]["title"], "Coexistence")
+
+    def test_log_query_source_and_view_logs_counts(self):
+        fake_ddb = mock.MagicMock()
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb):
+            lambda_server.log_query(
+                "Discord question?",
+                0.01,
+                scope="official",
+                cached=False,
+                used_web_search=False,
+                source="discord",
+            )
+        item = fake_ddb.put_item.call_args.kwargs["Item"]
+        self.assertEqual(item["source"]["S"], "discord")
+        # Reserved keyword "source" must be aliased in compact projection
+        self.assertEqual(view_logs._COMPACT_ATTR_NAMES["#src"], "source")
+        self.assertIn("#src", view_logs._COMPACT_PROJECTION)
+        # Parse item with multi-user counts
+        item["feedback_up"] = {"N": "3"}
+        item["feedback_down"] = {"N": "1"}
+        parsed = view_logs._parse_item(item)
+        self.assertEqual(parsed["source"], "discord")
+        self.assertEqual(parsed["feedback_up"], 3)
+        self.assertEqual(parsed["feedback_down"], 1)
+        self.assertEqual(view_logs._format_vote(parsed), "+3/-1")
+        # Legacy item without source/counts defaults safely
+        legacy = view_logs._parse_item({"ts": {"S": "2026-12-20T00:00:00Z"}, "query": {"S": "Old?"}})
+        self.assertEqual(legacy["source"], "web")
+        self.assertEqual(legacy["feedback_up"], 0)
+        self.assertEqual(legacy["feedback_down"], 0)
+        self.assertEqual(view_logs._format_vote(legacy), "-")
+
+
+class TestDiscordSummaryAndCompression(unittest.TestCase):
+    def test_phase1_summary_preserved_and_under_500(self):
+        raw = "**Confidence: High** — Yes, PDS can fire Space Cannon Offense into an adjacent system if upgraded to PDS II [1]. The scar does not block Space Cannon [7]."
+        out = bot.compress_for_discord("Longer answer text...", confidence="high", raw_summary=raw)
+        self.assertLess(len(out), 500)
+        self.assertEqual(out, raw)
+
+    def test_phase2_tag_extracted_and_stripped(self):
+        p2_text = (
+            "<discord_summary>\n"
+            "**Confidence: Medium** — Likely no, though Thunder's Edge does not explicitly state this [7]. "
+            "Players generally treat the ability as cancelled.\n"
+            "</discord_summary>\n\n"
+            "## 1. Answer & Verdict\n\nDetailed breakdown here."
+        )
+        summary, body = bot._extract_discord_summary_tag(p2_text)
+        self.assertIn("Confidence: Medium", summary)
+        self.assertNotIn("<discord_summary>", body)
+        self.assertTrue(body.startswith("## 1. Answer & Verdict"))
+        compressed = bot.compress_for_discord(body, confidence="medium", raw_summary=summary)
+        self.assertLess(len(compressed), 500)
+        self.assertIn("Medium", compressed)
+
+        no_tag_s, no_tag_b = bot._extract_discord_summary_tag("Plain markdown answer")
+        self.assertEqual(no_tag_s, "")
+        self.assertEqual(no_tag_b, "Plain markdown answer")
+
+    def test_fallback_strips_headings_tables_and_adds_confidence(self):
+        md = (
+            "## 1. Answer & Verdict\n\n"
+            "Yes, you may produce units after gaining control [1].\n\n"
+            "| Step | Allowed |\n"
+            "| --- | --- |\n"
+            "| Establish Control | Yes |\n\n"
+            "Because Integrated Economy triggers immediately after gaining control, "
+            + ("additional reasoning sentence. " * 25)
+        )
+        out = bot.compress_for_discord(md, confidence="high")
+        self.assertLess(len(out), 500)
+        self.assertIn("Confidence: High", out)
+        self.assertNotIn("##", out)
+        self.assertNotIn("| --- |", out)
+        self.assertIn("Establish Control; Yes", out)
+
+    def test_oversized_raw_summary_truncated_cleanly(self):
+        raw = "Yes, this works under rule 63.4. " + ("Here is a detailed explanation of why it works. " * 20)
+        out = bot.compress_for_discord("", confidence="low", raw_summary=raw)
+        self.assertLess(len(out), 500)
+        self.assertIn("Confidence: Low", out)
+        self.assertTrue(out.endswith((".", "\u2026")))
+
+
+class TestSharedAnswers(unittest.TestCase):
+    def test_save_and_get_permanent_shared_answer(self):
+        stored = {}
+        fake_ddb = mock.MagicMock()
+
+        def fake_put_item(TableName, Item):
+            stored[Item["pk"]["S"]] = Item
+
+        def fake_get_item(TableName, Key):
+            item = stored.get(Key["pk"]["S"])
+            return {"Item": item} if item else {}
+
+        fake_ddb.put_item.side_effect = fake_put_item
+        fake_ddb.get_item.side_effect = fake_get_item
+
+        result = {
+            "question": "Can PDS shoot through an entropic scar?",
+            "scope": "official",
+            "model": "gemini-helium",
+            "confidence": "high",
+            "used_web_search": False,
+            "answer_markdown": "Yes [1].",
+            "tirules_links": [{"title": "PDS", "url": "https://tirules2.com/R_pds", "citations": "1"}],
+            "web_sources": [],
+            "elapsed_s": 2.5,
+            "cached": False,
+            "log_id": "log#2026-12-22T23:00:00Z#0123456789abcdef",
+            "retrieved": {"primary": [], "cards": [], "notes": []},
+        }
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb):
+            sid = lambda_server.save_shared_answer(result, source="discord")
+            self.assertRegex(sid, lambda_server._SHARE_ID_RE)
+            raw_item = stored[f"share#{sid}"]
+            self.assertNotIn("ttl", raw_item)
+            self.assertEqual(raw_item["source"]["S"], "discord")
+
+            loaded = lambda_server.get_shared_answer(sid)
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded["share_id"], sid)
+            self.assertEqual(loaded["question"], result["question"])
+            self.assertEqual(loaded["source"], "discord")
+            self.assertIn("Confidence: High", loaded["discord_summary"])
+            self.assertLess(len(loaded["discord_summary"]), 500)
+
+            self.assertIsNone(lambda_server.get_shared_answer("bad"))
+            self.assertIsNone(lambda_server.get_shared_answer("A" * 22))
+
+    def test_save_shared_answer_trims_large_payload(self):
+        fake_ddb = mock.MagicMock()
+        result = {
+            "question": "Huge payload?",
+            "scope": "official",
+            "confidence": "medium",
+            "answer_markdown": "Answer text.",
+            "retrieved": {
+                "primary": [{"id": i, "content": "X" * 40_000} for i in range(12)],
+                "cards": [],
+                "notes": [{"id": 1, "content": "Y" * 100_000}],
+            },
+        }
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb):
+            sid = lambda_server.save_shared_answer(result, source="discord")
+        self.assertRegex(sid, lambda_server._SHARE_ID_RE)
+        payload = fake_ddb.put_item.call_args.kwargs["Item"]["payload"]["S"]
+        self.assertLessEqual(len(payload.encode("utf-8")), 380_000)
+
+
+class TestDiscordFeedbackCounts(unittest.TestCase):
+    def test_deduplicated_votes_and_counts(self):
+        class FakeClientError(Exception):
+            def __init__(self, code):
+                super().__init__(code)
+                self.response = {"Error": {"Code": code}}
+
+        votes = set()
+        counts = {"feedback_up": 0, "feedback_down": 0}
+        valid_id = "log#2026-12-22T23:00:00Z#0123456789abcdef"
+        fake_ddb = mock.MagicMock()
+
+        def fake_put_item(TableName, Item, ConditionExpression=None):
+            pk = Item["pk"]["S"]
+            if ConditionExpression == "attribute_not_exists(pk)" and pk in votes:
+                raise FakeClientError("ConditionalCheckFailedException")
+            votes.add(pk)
+
+        def fake_update_item(**kw):
+            if "feedback_up" in kw["UpdateExpression"]:
+                counts["feedback_up"] += 1
+            else:
+                counts["feedback_down"] += 1
+            return {
+                "Attributes": {
+                    "feedback_up": {"N": str(counts["feedback_up"])},
+                    "feedback_down": {"N": str(counts["feedback_down"])},
+                }
+            }
+
+        fake_ddb.put_item.side_effect = fake_put_item
+        fake_ddb.update_item.side_effect = fake_update_item
+
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb), \
+             mock.patch.object(lambda_server, "ClientError", FakeClientError):
+            ok, st, _, c = lambda_server.record_discord_feedback(valid_id, "up", "user-1")
+            self.assertTrue(ok)
+            self.assertEqual(st, 200)
+            self.assertEqual(c, {"up": 1, "down": 0})
+
+            # Duplicate vote by same user -> 409, no increment
+            ok, st, _, c = lambda_server.record_discord_feedback(valid_id, "down", "user-1")
+            self.assertFalse(ok)
+            self.assertEqual(st, 409)
+            self.assertEqual(counts, {"feedback_up": 1, "feedback_down": 0})
+
+            # Different user -> increments down
+            ok, st, _, c = lambda_server.record_discord_feedback(valid_id, "down", "user-2")
+            self.assertTrue(ok)
+            self.assertEqual(st, 200)
+            self.assertEqual(c, {"up": 1, "down": 1})
+
+            # Raw user ID must never appear in DynamoDB keys
+            self.assertTrue(all("user-1" not in pk and "user-2" not in pk for pk in votes))
+
+            # Invalid user_id -> 400
+            ok, st, _, _ = lambda_server.record_discord_feedback(valid_id, "up", "")
+            self.assertFalse(ok)
+            self.assertEqual(st, 400)
+
+    def test_discord_feedback_missing_log_returns_404(self):
+        class FakeClientError(Exception):
+            def __init__(self, code):
+                super().__init__(code)
+                self.response = {"Error": {"Code": code}}
+
+        fake_ddb = mock.MagicMock()
+        fake_ddb.update_item.side_effect = FakeClientError("ConditionalCheckFailedException")
+        with mock.patch.object(lambda_server, "STATE_TABLE", "tirules-jolnar-state"), \
+             mock.patch.object(lambda_server, "_ddb", fake_ddb), \
+             mock.patch.object(lambda_server, "ClientError", FakeClientError):
+            ok, st, _, _ = lambda_server.record_discord_feedback(
+                "log#2026-12-22T23:00:00Z#0123456789abcdef", "up", "user-9"
+            )
+            self.assertFalse(ok)
+            self.assertEqual(st, 404)
 
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")

@@ -17,6 +17,7 @@ import http.server
 import json
 import os
 import re
+import secrets
 import sys
 import time
 import urllib.error
@@ -267,19 +268,33 @@ def get_cached_answer(question: str, scope: str, thinking: str) -> dict | None:
         return None
 
 
-def put_cached_answer(question: str, scope: str, thinking: str, result: dict) -> None:
-    if not STATE_TABLE or result.get("dry_run"):
-        return
-    pk = _cache_key(question, scope, thinking)
-    # Trim bulky raw text only if item approaches DynamoDB's 400 KB limit
-    payload = json.dumps(result, ensure_ascii=False)
+def _slim_payload_for_ddb(data: dict) -> str | None:
+    """Serialize data for DynamoDB, trimming bulky retrieved text to stay under the 400 KB limit."""
+    payload = json.dumps(data, ensure_ascii=False)
     if len(payload.encode("utf-8")) > 350_000:
-        slim = dict(result)
-        ret = dict(result.get("retrieved") or {})
+        slim = dict(data)
+        ret = dict(data.get("retrieved") or {})
         ret["primary"] = [dict(r, content=r["content"][:1200]) for r in ret.get("primary", [])[:8]]
         slim["retrieved"] = ret
         payload = json.dumps(slim, ensure_ascii=False)
     if len(payload.encode("utf-8")) > 380_000:
+        slim = dict(data)
+        ret = dict(data.get("retrieved") or {})
+        ret["primary"] = []
+        ret["notes"] = []
+        slim["retrieved"] = ret
+        payload = json.dumps(slim, ensure_ascii=False)
+    if len(payload.encode("utf-8")) > 380_000:
+        return None
+    return payload
+
+
+def put_cached_answer(question: str, scope: str, thinking: str, result: dict) -> None:
+    if not STATE_TABLE or result.get("dry_run"):
+        return
+    pk = _cache_key(question, scope, thinking)
+    payload = _slim_payload_for_ddb(result)
+    if payload is None:
         return
     try:
         _ddb.put_item(
@@ -294,6 +309,81 @@ def put_cached_answer(question: str, scope: str, thinking: str, result: dict) ->
         sys.stderr.write(f"[jolnar] Cache write error: {e}\n")
 
 
+_SHARE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{16,32}$")
+
+
+def save_shared_answer(result: dict, *, source: str = "web") -> str:
+    """Persist a permanent (no TTL) shareable answer record under share#<id>."""
+    share_id = secrets.token_urlsafe(16)
+    src = "discord" if source == "discord" else "web"
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    answer_markdown = str(result.get("answer_markdown") or "")
+    confidence = str(result.get("confidence") or "")
+    discord_summary = str(result.get("discord_summary") or "").strip()
+    if not discord_summary and answer_markdown:
+        discord_summary = bot.compress_for_discord(answer_markdown, confidence=confidence)
+    share_doc = {
+        "question": str(result.get("question") or ""),
+        "scope": "homebrew" if result.get("scope") == "homebrew" else "official",
+        "model": str(result.get("model") or GEMINI_MODEL),
+        "confidence": confidence,
+        "used_web_search": bool(result.get("used_web_search")),
+        "uncertainty_reason": str(result.get("uncertainty_reason") or ""),
+        "answer_markdown": answer_markdown,
+        "discord_summary": discord_summary,
+        "cited_sources": result.get("cited_sources") or [],
+        "tirules_links": result.get("tirules_links") or [],
+        "web_queries": result.get("web_queries") or [],
+        "web_sources": result.get("web_sources") or [],
+        "elapsed_s": result.get("elapsed_s", 0),
+        "cached": bool(result.get("cached")),
+        "log_id": str(result.get("log_id") or ""),
+        "retrieved": result.get("retrieved") or {"primary": [], "cards": [], "notes": []},
+        "source": src,
+        "created_at": ts,
+    }
+    if not STATE_TABLE:
+        return share_id
+    payload = _slim_payload_for_ddb(share_doc)
+    if payload is None:
+        return ""
+    try:
+        _ddb.put_item(
+            TableName=STATE_TABLE,
+            Item={
+                "pk": {"S": f"share#{share_id}"},
+                "payload": {"S": payload},
+                "ts": {"S": ts},
+                "source": {"S": src},
+            },
+        )
+        return share_id
+    except Exception as e:
+        sys.stderr.write(f"[jolnar] Share save error: {e}\n")
+        return ""
+
+
+def get_shared_answer(share_id: str) -> dict | None:
+    """Fetch a saved shared answer by share_id, or None if invalid/missing."""
+    sid = str(share_id or "").strip()
+    if not _SHARE_ID_RE.match(sid) or not STATE_TABLE:
+        return None
+    try:
+        resp = _ddb.get_item(TableName=STATE_TABLE, Key={"pk": {"S": f"share#{sid}"}})
+        item = resp.get("Item") or {}
+        raw = (item.get("payload") or {}).get("S", "")
+        if not raw:
+            return None
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            return None
+        data["share_id"] = sid
+        return data
+    except Exception as e:
+        sys.stderr.write(f"[jolnar] Share read error: {e}\n")
+        return None
+
+
 MAX_LOG_ANSWER_CHARS = 24_000
 
 
@@ -305,8 +395,10 @@ def log_query(
     cached: bool,
     used_web_search: bool,
     result: dict | None = None,
+    source: str = "web",
 ) -> str:
     """Log valid query text, cost, and compact answer privately to DynamoDB (no PII/IP, no TTL)."""
+    src = "discord" if source == "discord" else "web"
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     pk = f"log#{ts}#{os.urandom(8).hex()}"
     cost_str = f"{max(0.0, float(cost_usd)):.6f}"
@@ -343,6 +435,7 @@ def log_query(
                 "cost_usd": float(cost_str),
                 "cached": bool(cached),
                 "scope": scope,
+                "source": src,
                 "used_web_search": bool(used_web_search),
                 "confidence": confidence,
                 "answer_len": len(answer_markdown),
@@ -361,6 +454,7 @@ def log_query(
         "cost_usd": {"N": cost_str},
         "cached": {"BOOL": bool(cached)},
         "scope": {"S": scope},
+        "source": {"S": src},
         "used_web_search": {"BOOL": bool(used_web_search)},
     }
     if answer_markdown:
@@ -418,6 +512,80 @@ def record_feedback(log_id: str, rating: str) -> tuple[bool, int, str]:
     except Exception as e:
         sys.stderr.write(f"[jolnar] Feedback write error: {e}\n")
         return False, 500, "Could not save feedback"
+
+
+def record_discord_feedback(log_id: str, rating: str, user_id: str) -> tuple[bool, int, str, dict]:
+    """Record a deduplicated per-user Discord vote and increment feedback_up/feedback_down counts."""
+    lid = str(log_id or "").strip()
+    rate = str(rating or "").strip().lower()
+    uid = str(user_id or "").strip()
+    if not _LOG_ID_RE.match(lid) or rate not in ("up", "down") or not uid:
+        return False, 400, "Invalid feedback request", {}
+    voter_hash = hashlib.sha256(uid.encode("utf-8")).hexdigest()[:16]
+    fts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if not STATE_TABLE:
+        counts = {"up": 1 if rate == "up" else 0, "down": 1 if rate == "down" else 0}
+        sys.stderr.write(
+            "[jolnar-feedback] "
+            + json.dumps({"log_id": lid, "rating": rate, "source": "discord", "counts": counts, "ts": fts})
+            + "\n"
+        )
+        return True, 200, "", counts
+
+    vote_pk = f"vote#{lid}#{voter_hash}"
+    try:
+        _ddb.put_item(
+            TableName=STATE_TABLE,
+            Item={
+                "pk": {"S": vote_pk},
+                "rating": {"S": rate},
+                "ts": {"S": fts},
+            },
+            ConditionExpression="attribute_not_exists(pk)",
+        )
+    except ClientError as e:
+        err_code = ((getattr(e, "response", None) or {}).get("Error") or {}).get("Code", "")
+        if err_code == "ConditionalCheckFailedException":
+            return False, 409, "You have already voted on this answer.", {}
+        sys.stderr.write(f"[jolnar] Discord vote dedup write error: {e}\n")
+        return False, 500, "Could not save feedback", {}
+    except Exception as e:
+        sys.stderr.write(f"[jolnar] Discord vote dedup write error: {e}\n")
+        return False, 500, "Could not save feedback", {}
+
+    counter_attr = "feedback_up" if rate == "up" else "feedback_down"
+    try:
+        resp = _ddb.update_item(
+            TableName=STATE_TABLE,
+            Key={"pk": {"S": lid}},
+            UpdateExpression=f"ADD {counter_attr} :one SET feedback_ts = :fts",
+            ConditionExpression="attribute_exists(pk)",
+            ExpressionAttributeValues={
+                ":one": {"N": "1"},
+                ":fts": {"S": fts},
+            },
+            ReturnValues="ALL_NEW",
+        )
+        attrs = resp.get("Attributes") or {}
+        counts = {
+            "up": int((attrs.get("feedback_up") or {}).get("N", "0")),
+            "down": int((attrs.get("feedback_down") or {}).get("N", "0")),
+        }
+        sys.stderr.write(
+            "[jolnar-feedback] "
+            + json.dumps({"log_id": lid, "rating": rate, "source": "discord", "counts": counts, "ts": fts})
+            + "\n"
+        )
+        return True, 200, "", counts
+    except ClientError as e:
+        err_code = ((getattr(e, "response", None) or {}).get("Error") or {}).get("Code", "")
+        if err_code == "ConditionalCheckFailedException":
+            return False, 404, "Query log not found", {}
+        sys.stderr.write(f"[jolnar] Discord feedback count write error: {e}\n")
+        return False, 500, "Could not save feedback", {}
+    except Exception as e:
+        sys.stderr.write(f"[jolnar] Discord feedback count write error: {e}\n")
+        return False, 500, "Could not save feedback", {}
 
 
 class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
@@ -479,6 +647,18 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
                 "turnstile_required": TURNSTILE_REQUIRED,
                 "has_turnstile_secret": bool(get_turnstile_secret()),
             })
+            return
+
+        if path == "/api/answer":
+            share_id = (qs.get("id") or [""])[0].strip()
+            if not _SHARE_ID_RE.match(share_id):
+                self._send_json(400, {"error": "Invalid answer id"})
+                return
+            saved = get_shared_answer(share_id)
+            if saved is None:
+                self._send_json(404, {"error": "Saved answer not found"})
+                return
+            self._send_json(200, saved)
             return
 
         if path == "/api/cards":

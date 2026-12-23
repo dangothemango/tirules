@@ -37,6 +37,7 @@ import retrieval
 
 DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-helium")
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+DISCORD_SUMMARY_MAX_CHARS = 490
 
 # Global Paid Tier pricing estimates for Gemini Helium (USD per 1M tokens)
 PRICE_INPUT_PER_1M = 1.50
@@ -92,6 +93,7 @@ When you are ready to give your final answer (after any tool calls), respond ONL
   "uncertainty_reason": "string (empty if high confidence)",
   "web_search_queries": ["up to 3 focused search queries if needs_web_search is true (exclude tirules2.com, tirules.com, tirules forks, and LRR mirror sites)"],
   "answer_markdown": "Clear, structured Markdown answer with inline source citations like [1] or [7] and exact quotes where decisive. Clearly separate Official Proof from any Unofficial Homebrew content. Do NOT claim tirules2.com notes are proof.",
+  "discord_summary": "Concise summary STRICTLY under 450 characters for Discord: include the confidence level (High/Medium/Low), clear verdict, and 1-2 sentences of core reasoning with key inline citation like [1] or [7]. Use plain text or simple **bold**/*italic* only (no tables or headings).",
   "cited_sources": [
     {{"source_id": "1", "label": "LRR v2.0 — 63.4 PDS", "quote": "short exact quote"}}
   ],
@@ -107,6 +109,7 @@ SYSTEM_PHASE2 = f"""You are **Jol-Nar Rules Bot**, finishing a Twilight Imperium
 CRITICAL RULES:
 - Use Google Search to check ONLY genuine external rulings/discussions: official FFG/Asmodee errata/updates, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and verified Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
 - NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`), `tirules.com`, any direct fork or mirror of `tirules` (e.g. GitHub/Pages/Vercel/Netlify forks like `bradleysigma/tirules`, `yjmrobert/tirules`, `ti4rules`), or any third-party site that merely reposts, mirrors, or quotes the Living Rules Reference (LRR) or rulebooks (Scribd, AnyFlip, etc. — we already have the official rulebooks locally as Sources `[1]`–`[15]`). Completely ignore any result from those sites (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
+- Begin your response with a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters: state the confidence level, clear verdict, and 1-2 sentences of core reasoning using plain text or simple **bold**/*italic* only, no tables or headings). Follow it with the full 4-section Markdown answer below.
 - Clearly separate your final answer into:
   1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**)
   2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
@@ -366,6 +369,130 @@ def _extract_text_parts(candidate: dict) -> str:
     return "\n".join(texts).strip()
 
 
+_DISCORD_SUMMARY_TAG_RE = re.compile(
+    r"<discord_summary>\s*(.*?)\s*</discord_summary>",
+    flags=re.I | re.S,
+)
+_SECTION_HEADER_LINE_RE = re.compile(
+    r"^(?:\d+\.\s*)?(?:\*\*|__)?(?:answer\s*&\s*verdict|verdict|summary|tl;?dr|primary\s+sources.*|web\s+findings.*|relevant\s+tirules.*)(?:\*\*|__)?\s*:?\s*$",
+    flags=re.I,
+)
+
+
+def _extract_discord_summary_tag(text: str) -> tuple[str, str]:
+    """Extract <discord_summary>...</discord_summary> from text.
+
+    Returns (summary_text, stripped_markdown).
+    """
+    m = _DISCORD_SUMMARY_TAG_RE.search(text or "")
+    if not m:
+        return "", (text or "").strip()
+    summary = m.group(1).strip()
+    stripped = (text[: m.start()] + text[m.end() :]).strip()
+    stripped = re.sub(r"\n{3,}", "\n\n", stripped)
+    return summary, stripped
+
+
+def _clean_discord_text(text: str) -> str:
+    """Strip unsupported Discord Markdown (code blocks, tables, rules, headings) cleanly."""
+    # Remove fenced code blocks
+    s = re.sub(r"```[\s\S]*?```", " ", str(text or ""))
+    lines_out: list[str] = []
+    for raw_ln in s.replace("\r\n", "\n").replace("\r", "\n").splitlines():
+        ln = raw_ln.strip()
+        if not ln:
+            continue
+        # Skip horizontal rules
+        if re.match(r"^(?:---+|\*\*\*+|___+)\s*$", ln):
+            continue
+        # Skip markdown table separator rows like | --- | --- |
+        if re.match(r"^\|?[\s:|\-]+\|[\s:|\-]*$", ln) and "-" in ln:
+            continue
+        # Convert table rows into compact semicolon-separated text
+        if ln.startswith("|") and ln.endswith("|") and ln.count("|") >= 2:
+            cells = [c.strip() for c in ln.strip("|").split("|") if c.strip()]
+            ln = "; ".join(cells)
+        # Strip leading markdown heading markers
+        ln = re.sub(r"^#{1,6}\s+", "", ln)
+        # Strip blockquote markers
+        ln = re.sub(r"^>\s?", "", ln)
+        # Convert markdown links [label](url) -> label
+        ln = re.sub(r"\[([^\]]+)\]\((?:https?://[^\s)]+)\)", r"\1", ln)
+        # Skip bare section header lines when extracting fallback summary
+        if _SECTION_HEADER_LINE_RE.match(ln):
+            continue
+        # Strip numbered/bulleted list prefix for smooth prose summary
+        ln = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", ln)
+        if ln:
+            lines_out.append(ln)
+    collapsed = " ".join(lines_out)
+    return re.sub(r"\s+", " ", collapsed).strip()
+
+
+def _truncate_discord_text(text: str, max_chars: int) -> str:
+    """Truncate text to <= max_chars at a clean sentence or word boundary."""
+    if len(text) <= max_chars:
+        return text
+    budget = max(1, max_chars - 1)  # reserve 1 char for ellipsis
+    window = text[:budget]
+    # Try last sentence boundary keeping at least 60% of max_chars
+    min_sentence_end = int(max_chars * 0.6)
+    best_sent = -1
+    for m in re.finditer(r"[.!?](?:\s|$)", window):
+        end_idx = m.start() + 1
+        if end_idx >= min_sentence_end:
+            best_sent = end_idx
+    if best_sent != -1:
+        clipped = window[:best_sent].rstrip()
+        if len(clipped) <= max_chars:
+            return clipped
+
+    # Fall back to last whitespace boundary
+    ws = window.rfind(" ")
+    if ws > 0:
+        clipped = window[:ws]
+    else:
+        clipped = window
+    clipped = clipped.rstrip(" ,;:-*`_")
+    # Balance simple unclosed markdown emphasis markers if cut mid-span
+    for marker in ("**", "`", "*"):
+        if marker == "*":
+            single_cnt = len(re.findall(r"(?<!\*)\*(?!\*)", clipped))
+            if single_cnt % 2 == 1:
+                idx = clipped.rfind("*")
+                if idx != -1:
+                    clipped = clipped[:idx] + clipped[idx + 1 :]
+        elif clipped.count(marker) % 2 == 1:
+            idx = clipped.rfind(marker)
+            if idx != -1:
+                clipped = clipped[:idx] + clipped[idx + len(marker) :]
+    clipped = clipped.rstrip(" ,;:-")
+    return (clipped + "\u2026")[:max_chars]
+
+
+def compress_for_discord(
+    answer_markdown: str,
+    *,
+    confidence: str = "",
+    raw_summary: str = "",
+    max_chars: int = DISCORD_SUMMARY_MAX_CHARS,
+) -> str:
+    """Guarantee a readable < 500 char Discord summary with confidence, verdict, and reasoning."""
+    source_text = raw_summary.strip() if (raw_summary and raw_summary.strip()) else (answer_markdown or "")
+    # If raw_summary itself contained XML tags, strip them cleanly
+    source_text = re.sub(r"</?discord_summary>", " ", source_text, flags=re.I)
+    cleaned = _clean_discord_text(source_text)
+    if not cleaned and raw_summary:
+        cleaned = _clean_discord_text(answer_markdown or "")
+
+    conf = (confidence or "").strip().lower()
+    if conf in ("high", "medium", "low") and "confidence" not in cleaned.lower():
+        prefix = f"**Confidence: {conf.title()}** \u2014 "
+        cleaned = prefix + cleaned if cleaned else f"**Confidence: {conf.title()}**"
+
+    return _truncate_discord_text(cleaned, max_chars)
+
+
 def _parse_json_lenient(text: str) -> dict | None:
     s = text.strip()
     s = re.sub(r"^```(?:json)?\s*", "", s)
@@ -489,6 +616,7 @@ def ask(
                 "used_web_search": False,
                 "uncertainty_reason": "",
                 "answer_markdown": "",
+                "discord_summary": "",
                 "cited_sources": [],
                 "tirules_links": [
                     {"title": f"{r['title']} — {r['section']}", "url": r["url"], "citations": r["citations"], "note": r["content"][:160]}
@@ -613,6 +741,7 @@ QUESTION:
         web_queries = []
         web_sources = []
         final_markdown = str(phase1_data.get("answer_markdown") or "").strip()
+        raw_discord_summary = str(phase1_data.get("discord_summary") or "").strip()
         cited_sources = phase1_data.get("cited_sources") or []
         tirules_links = phase1_data.get("tirules_links") or []
 
@@ -665,7 +794,11 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
             cands2 = resp2.get("candidates") or []
             if cands2:
                 cand2 = cands2[0]
-                final_markdown = _extract_text_parts(cand2) or final_markdown
+                p2_raw = _extract_text_parts(cand2)
+                if p2_raw:
+                    p2_summary, p2_body = _extract_discord_summary_tag(p2_raw)
+                    final_markdown = p2_body or final_markdown
+                    raw_discord_summary = p2_summary
                 gm = cand2.get("groundingMetadata") or {}
                 web_queries = list(gm.get("webSearchQueries") or [])
                 usage["web_search_queries"] += len(web_queries)
@@ -689,6 +822,11 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
         else:
             emit("writing", "High confidence from official sources — finalizing answer…")
 
+        discord_summary = compress_for_discord(
+            final_markdown,
+            confidence=confidence,
+            raw_summary=raw_discord_summary,
+        )
         emit("done", "Answer ready.", used_web_search=needs_web, confidence=confidence)
         return {
             "question": question,
@@ -699,6 +837,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
             "used_web_search": needs_web,
             "uncertainty_reason": uncertainty_reason,
             "answer_markdown": final_markdown,
+            "discord_summary": discord_summary,
             "cited_sources": cited_sources,
             "tirules_links": tirules_links,
             "web_queries": web_queries,

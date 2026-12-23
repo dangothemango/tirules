@@ -422,6 +422,9 @@ if ($ask_turnstile_site_key === false) {
   }
 
   function submitQuestion(q, token) {
+    if (window.history && window.history.replaceState && window.location.search.indexOf('id=') !== -1) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
     btn.disabled = true;
     setTsStatus('');
     resetFeedback();
@@ -594,6 +597,31 @@ if ($ask_turnstile_site_key === false) {
         }).join('') + '</ul>';
     }
   }
+
+  function loadSharedAnswer() {
+    if (!window.URLSearchParams) return;
+    var params = new URLSearchParams(window.location.search);
+    var shareId = (params.get('id') || '').trim();
+    if (!shareId || !/^[A-Za-z0-9_-]{16,32}$/.test(shareId)) return;
+    resPanel.hidden = false;
+    badgesEl.innerHTML = '';
+    linksEl.innerHTML = '';
+    webEl.innerHTML = '';
+    cardsBody.innerHTML = '';
+    sourcesBody.innerHTML = '';
+    resetFeedback();
+    answerEl.innerHTML = '<p class="ask-meta">Loading saved answer\u2026</p>';
+    fetch(API_BASE + '/api/answer?id=' + encodeURIComponent(shareId)).then(function (resp) {
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.json();
+    }).then(function (data) {
+      if (data && data.question && qEl) qEl.value = data.question;
+      showResult(data);
+    }).catch(function () {
+      showError('Saved answer could not be found or is no longer available.');
+    });
+  }
+  loadSharedAnswer();
 })();
 </script>
 <?php if ($ask_turnstile_site_key !== '') { ?>
