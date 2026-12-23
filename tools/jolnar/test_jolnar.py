@@ -1364,7 +1364,7 @@ class TestDiscordCryptoAndAck(unittest.TestCase):
             self.assertEqual(ok_body["data"]["flags"], discord_format.FLAG_EPHEMERAL)
             self.assertEqual(ok_body["data"]["embeds"][0]["title"], "Industry Secrets")
 
-            # /jolnar rate limit exceeded -> ephemeral error, worker NOT invoked
+            # /tirules rate limit exceeded -> ephemeral error, worker NOT invoked
             with mock.patch.object(
                 discord_ack.state, "check_and_increment_discord_rate_limit",
                 return_value=(False, "Hourly limit reached."),
@@ -1375,14 +1375,14 @@ class TestDiscordCryptoAndAck(unittest.TestCase):
                     "token": "tok1",
                     "guild_id": "g1",
                     "member": {"user": {"id": "u1"}},
-                    "data": {"name": "jolnar", "options": [{"name": "question", "value": "PDS?"}]},
+                    "data": {"name": "tirules", "options": [{"name": "question", "value": "PDS?"}]},
                 })
                 rl_body = json.loads(r_rl["body"])
                 self.assertEqual(rl_body["type"], 4)
                 self.assertEqual(rl_body["data"]["flags"], discord_format.FLAG_EPHEMERAL)
                 fake_lambda.invoke.assert_not_called()
 
-            # /jolnar allowed -> async Event invoke + public type 5 by default (or flags: 64 if private)
+            # /tirules allowed -> async Event invoke + public type 5 by default (or flags: 64 if private)
             with mock.patch.object(
                 discord_ack.state, "check_and_increment_discord_rate_limit",
                 return_value=(True, ""),
@@ -1393,15 +1393,17 @@ class TestDiscordCryptoAndAck(unittest.TestCase):
                     "token": "tok1",
                     "guild_id": "g1",
                     "member": {"user": {"id": "u1"}},
-                    "data": {"name": "jolnar", "options": [{"name": "question", "value": "PDS?"}]},
+                    "data": {"name": "tirules", "options": [{"name": "question", "value": "PDS?"}]},
                 })
                 self.assertEqual(json.loads(r_pub["body"]), {"type": 5})
                 inv_kw = fake_lambda.invoke.call_args.kwargs
                 self.assertEqual(inv_kw["InvocationType"], "Event")
                 inv_payload = json.loads(inv_kw["Payload"].decode("utf-8"))
+                self.assertEqual(inv_payload["action"], "tirules")
                 self.assertEqual(inv_payload["scope"], "official")
                 self.assertFalse(inv_payload["private"])
 
+                # Legacy /jolnar name still routes cleanly during Discord cache propagation
                 r_priv = call_ack({
                     "type": 2,
                     "application_id": "app1",
@@ -1418,6 +1420,7 @@ class TestDiscordCryptoAndAck(unittest.TestCase):
                 })
                 self.assertEqual(json.loads(r_priv["body"]), {"type": 5, "data": {"flags": 64}})
                 inv2 = json.loads(fake_lambda.invoke.call_args.kwargs["Payload"].decode("utf-8"))
+                self.assertEqual(inv2["action"], "tirules")
                 self.assertEqual(inv2["scope"], "homebrew")
                 self.assertTrue(inv2["private"])
 
@@ -1481,7 +1484,7 @@ class TestDiscordWorker(unittest.TestCase):
              mock.patch.object(discord_worker.bot, "ask") as mock_ask, \
              mock.patch.object(discord_worker, "_discord_webhook_request", side_effect=fake_req):
             out = discord_worker.lambda_handler({
-                "action": "jolnar",
+                "action": "tirules",
                 "application_id": "app1",
                 "token": "tok1",
                 "question": "Can PDS fire?",
@@ -1531,7 +1534,7 @@ class TestDiscordWorker(unittest.TestCase):
              mock.patch.object(discord_worker.bot, "ask", side_effect=fake_ask), \
              mock.patch.object(discord_worker, "_discord_webhook_request", side_effect=fake_req):
             out = discord_worker.lambda_handler({
-                "action": "jolnar",
+                "action": "tirules",
                 "application_id": "app1",
                 "token": "tok2",
                 "question": "Complex question?",
@@ -1557,7 +1560,7 @@ class TestDiscordWorker(unittest.TestCase):
              mock.patch.object(discord_worker.state, "MONTHLY_BUDGET_USD", 200.0), \
              mock.patch.object(discord_worker, "_discord_webhook_request", side_effect=fake_req):
             out = discord_worker.lambda_handler({
-                "action": "jolnar",
+                "action": "tirules",
                 "application_id": "app1",
                 "token": "tok3",
                 "question": "Over budget?",
@@ -1573,7 +1576,7 @@ class TestDiscordWorker(unittest.TestCase):
              mock.patch.object(discord_worker.state, "get_monthly_spend_usd", side_effect=RuntimeError("boom")), \
              mock.patch.object(discord_worker, "_discord_webhook_request", side_effect=fake_req):
             out = discord_worker.lambda_handler({
-                "action": "jolnar",
+                "action": "tirules",
                 "application_id": "app1",
                 "token": "tok4",
                 "question": "Crash?",
@@ -1586,14 +1589,14 @@ class TestDiscordWorker(unittest.TestCase):
 class TestRegisterDiscordCommands(unittest.TestCase):
     def test_command_schemas(self):
         cmds = {c["name"]: c for c in register_discord_commands.COMMANDS}
-        self.assertEqual(set(cmds.keys()), {"jolnar", "card"})
+        self.assertEqual(set(cmds.keys()), {"tirules", "card"})
 
-        jolnar_opts = {o["name"]: o for o in cmds["jolnar"]["options"]}
-        self.assertTrue(jolnar_opts["question"]["required"])
-        self.assertEqual(jolnar_opts["homebrew"]["type"], 5)
-        self.assertFalse(jolnar_opts["homebrew"]["required"])
-        self.assertEqual(jolnar_opts["private"]["type"], 5)
-        self.assertFalse(jolnar_opts["private"]["required"])
+        tirules_opts = {o["name"]: o for o in cmds["tirules"]["options"]}
+        self.assertTrue(tirules_opts["question"]["required"])
+        self.assertEqual(tirules_opts["homebrew"]["type"], 5)
+        self.assertFalse(tirules_opts["homebrew"]["required"])
+        self.assertEqual(tirules_opts["private"]["type"], 5)
+        self.assertFalse(tirules_opts["private"]["required"])
 
         card_opts = {o["name"]: o for o in cmds["card"]["options"]}
         self.assertTrue(card_opts["name"]["required"])

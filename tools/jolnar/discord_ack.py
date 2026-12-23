@@ -7,7 +7,7 @@ Handles all interactions well inside Discord's 3-second deadline:
   - AUTOCOMPLETE (type 4)      -> /card live suggestions (homebrew off by default)
   - MESSAGE_COMPONENT (type 3) -> deduplicated feedback buttons (live count update)
   - /card (type 2)             -> instant verbatim card embed (overflows to worker if needed)
-  - /jolnar (type 2)           -> checks Discord rate limits, invokes worker async, returns type 5
+  - /tirules (type 2)          -> checks Discord rate limits, invokes worker async, returns type 5
 """
 import base64
 import hashlib
@@ -354,7 +354,7 @@ def _handle_card_command(interaction: dict, opts: dict) -> dict:
     return _json_response(200, {"type": 4, "data": messages[0]})
 
 
-def _handle_jolnar_command(interaction: dict, opts: dict) -> dict:
+def _handle_tirules_command(interaction: dict, opts: dict) -> dict:
     question = str(opts.get("question") or "").strip()[:1200]
     if not question:
         return _ephemeral_reply(discord_format.format_error_message("Please provide a rules question."))
@@ -370,7 +370,7 @@ def _handle_jolnar_command(interaction: dict, opts: dict) -> dict:
 
     try:
         _invoke_worker({
-            "action": "jolnar",
+            "action": "tirules",
             "application_id": str(interaction.get("application_id") or ""),
             "token": str(interaction.get("token") or ""),
             "question": question,
@@ -443,8 +443,8 @@ def lambda_handler(event: dict, context=None) -> dict:
         opts, _ = _parse_options(data)
         if cmd_name == "card":
             return _handle_card_command(interaction, opts)
-        if cmd_name == "jolnar":
-            return _handle_jolnar_command(interaction, opts)
+        if cmd_name in ("tirules", "jolnar"):
+            return _handle_tirules_command(interaction, opts)
         return _ephemeral_reply(discord_format.format_error_message(f"Unknown command: /{cmd_name}"))
 
     return _json_response(400, {"error": "Unsupported interaction type"})

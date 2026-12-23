@@ -16,6 +16,7 @@ if ($ask_turnstile_site_key === false) {
 ?>
 <header><h1>Jol&ndash;Nar Rules Bot</h1></header>
 <article class="ask-page">
+<p class="ask-discord-link"><a href="/discord">I&rsquo;m a Discord bot!</a></p>
 <?php if (!empty($is_lite)) { ?>
 <p>Jol&ndash;Nar Rules Bot requires JavaScript to stream live progress and is only available on the full site. You can <a href="<?php echo htmlspecialchars(lite_url(false, '/askjolnar')); ?>">open Jol&ndash;Nar Rules Bot on the full site</a>, or <a href="/search">search the rules</a> here.</p>
 <?php } else { ?>

@@ -541,7 +541,23 @@ p.homebrew-notice
     padding: 0.5em 0.8em;
     margin: 1ex 0 2ex;
 }
-/* Jol-Nar Rules Bot (/askjolnar) */
+/* Jol-Nar Rules Bot (/askjolnar) and Discord bot readme (/discord) */
+p.ask-discord-link
+{
+    margin: -0.6em 0 1em;
+    font-size: 92%;
+}
+p.ask-discord-link a
+{
+    font-weight: bold;
+}
+.discord-page code
+{
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    background: rgba(127, 127, 127, 0.14);
+    font-size: 92%;
+}
 p.ask-warn
 {
     border-left: 3px solid #d97706;

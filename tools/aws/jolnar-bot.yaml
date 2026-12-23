@@ -53,15 +53,15 @@ Parameters:
   DiscordUserHourlyLimit:
     Type: Number
     Default: 15
-    Description: Hourly /jolnar limit per Discord user.
+    Description: Hourly /tirules limit per Discord user.
   DiscordUserDailyLimit:
     Type: Number
     Default: 40
-    Description: Daily /jolnar limit per Discord user.
+    Description: Daily /tirules limit per Discord user.
   DiscordGuildDailyLimit:
     Type: Number
     Default: 500
-    Description: Daily /jolnar limit per Discord server (guild).
+    Description: Daily /tirules limit per Discord server (guild).
 
 Resources:
   DataBucket:
