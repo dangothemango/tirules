@@ -335,6 +335,38 @@ def corpus_meta(conn: sqlite3.Connection) -> dict:
     return {r["key"]: r["value"] for r in conn.execute("SELECT key, value FROM meta").fetchall()}
 
 
+CARD_CATEGORY_LABELS = {
+    "abilities": "Faction Ability",
+    "action_cards": "Action Card",
+    "agendas": "Agenda",
+    "attachments": "Attachment",
+    "breakthroughs": "Breakthrough",
+    "explores": "Exploration",
+    "factions": "Faction",
+    "galactic_events": "Galactic Event",
+    "genericcards": "Component",
+    "leaders": "Leader",
+    "ocean_cards": "Ocean Card",
+    "planets": "Planet",
+    "promissory_notes": "Promissory Note",
+    "public_objectives": "Public Objective",
+    "relics": "Relic",
+    "rules": "Rule Card",
+    "secret_objectives": "Secret Objective",
+    "strategy_cards": "Strategy Card",
+    "technologies": "Technology",
+    "units": "Unit",
+}
+
+
+def _parse_card_section(section: str) -> tuple[str, str, str]:
+    parts = [p.strip() for p in str(section or "").split("|")]
+    category = parts[0] if len(parts) > 0 else ""
+    era = parts[1] if len(parts) > 1 else ""
+    faction = parts[2] if len(parts) > 2 else ""
+    return category, era, faction
+
+
 def list_all_cards(conn: sqlite3.Connection, scope: str = "all") -> list[dict]:
     """Return all stored card_text records from corpus.sqlite with full verbatim text.
 
@@ -356,10 +388,7 @@ def list_all_cards(conn: sqlite3.Connection, scope: str = "all") -> list[dict]:
     ).fetchall()
     out = []
     for r in rows:
-        parts = [p.strip() for p in r["section"].split("|")]
-        category = parts[0] if len(parts) > 0 else ""
-        era = parts[1] if len(parts) > 1 else ""
-        faction = parts[2] if len(parts) > 2 else ""
+        category, era, faction = _parse_card_section(r["section"])
         out.append({
             "id": r["id"],
             "name": r["title"],
@@ -372,3 +401,147 @@ def list_all_cards(conn: sqlite3.Connection, scope: str = "all") -> list[dict]:
             "text": r["content"],
         })
     return out
+
+
+def load_card_index(conn: sqlite3.Connection, scope: str = "all") -> list[dict]:
+    """Load lightweight card metadata for fast Discord autocomplete (omits full text)."""
+    if scope == "official":
+        scope_sql = "scope = 'official'"
+    elif scope == "homebrew":
+        scope_sql = "scope = 'homebrew'"
+    else:
+        scope_sql = "scope IN ('official', 'homebrew')"
+    rows = conn.execute(
+        f"""
+        SELECT id, scope, title, section, removed
+        FROM chunks
+        WHERE kind = 'card_text' AND {scope_sql}
+        ORDER BY removed ASC, scope DESC, title ASC
+        """
+    ).fetchall()
+    index: list[dict] = []
+    for r in rows:
+        name = str(r["title"] or "")
+        category, era, faction = _parse_card_section(r["section"])
+        name_folded = fold_text(name).lower().strip()
+        cat_label = CARD_CATEGORY_LABELS.get(category, category.replace("_", " "))
+        blob_parts = [name_folded, cat_label.lower(), category.replace("_", " ").lower(), faction.lower(), era.lower()]
+        search_blob = fold_text(" ".join(p for p in blob_parts if p)).lower()
+        index.append({
+            "id": int(r["id"]),
+            "name": name,
+            "name_folded": name_folded,
+            "category": category,
+            "era": era,
+            "faction": faction,
+            "scope": r["scope"],
+            "superseded": bool(r["removed"]),
+            "search_blob": search_blob,
+        })
+    return index
+
+
+def autocomplete_cards(
+    index_or_conn: list[dict] | sqlite3.Connection,
+    query: str,
+    *,
+    scope: str = "official",
+    limit: int = 25,
+) -> list[dict]:
+    """Rank cards for Discord autocomplete. Strictly excludes homebrew unless scope == 'homebrew'."""
+    eff_scope = "homebrew" if scope == "homebrew" else "official"
+    eff_limit = min(max(1, int(limit)), 25)
+    if isinstance(index_or_conn, sqlite3.Connection):
+        load_scope = "all" if eff_scope == "homebrew" else "official"
+        cards = load_card_index(index_or_conn, scope=load_scope)
+    else:
+        cards = [c for c in index_or_conn if eff_scope == "homebrew" or c.get("scope") == "official"]
+
+    q = fold_text(str(query or "")).lower().strip()
+    if not q:
+        cards_sorted = sorted(
+            cards,
+            key=lambda c: (bool(c.get("superseded")), c.get("scope") != "official", c.get("name_folded") or ""),
+        )
+        return cards_sorted[:eff_limit]
+
+    q_tokens = [t for t in re.split(r"[\s\-_]+", q) if t]
+    scored: list[tuple] = []
+    for c in cards:
+        nf = c.get("name_folded") or fold_text(c.get("name") or "").lower().strip()
+        words = [w for w in re.split(r"[^a-z0-9]+", nf) if w]
+        blob = c.get("search_blob") or nf
+        blob_norm = re.sub(r"[^a-z0-9]+", " ", blob)
+        tier: int | None = None
+
+        if nf == q:
+            tier = 0
+        elif nf.startswith(q):
+            tier = 1
+        elif any(w.startswith(q) for w in words):
+            tier = 2
+        elif q in nf:
+            tier = 3
+        elif q_tokens and all(tok in blob or tok in blob_norm for tok in q_tokens):
+            tier = 4
+
+        if tier is not None:
+            scored.append((
+                tier,
+                bool(c.get("superseded")),
+                c.get("scope") != "official",
+                len(nf),
+                nf,
+                c,
+            ))
+
+    scored.sort(key=lambda item: item[:5])
+    return [item[5] for item in scored[:eff_limit]]
+
+
+def get_card_by_id(conn: sqlite3.Connection, card_id: int, *, scope: str = "official") -> dict | None:
+    """Fetch a single card_text record by ID. Strictly enforces official isolation unless scope == 'homebrew'."""
+    eff_scope = "homebrew" if scope == "homebrew" else "official"
+    scope_sql = "scope IN ('official', 'homebrew')" if eff_scope == "homebrew" else "scope = 'official'"
+    row = conn.execute(
+        f"""
+        SELECT id, scope, is_proof, source_id, title, section, citations, removed, content
+        FROM chunks
+        WHERE kind = 'card_text' AND id = ? AND {scope_sql}
+        LIMIT 1
+        """,
+        (int(card_id),),
+    ).fetchone()
+    if not row:
+        return None
+    category, era, faction = _parse_card_section(row["section"])
+    return {
+        "id": int(row["id"]),
+        "name": row["title"],
+        "category": category,
+        "era": era,
+        "faction": faction,
+        "scope": row["scope"],
+        "source_key": row["citations"],
+        "superseded": bool(row["removed"]),
+        "text": row["content"],
+    }
+
+
+def resolve_card(conn: sqlite3.Connection, query_or_id: str, *, scope: str = "official") -> dict | None:
+    """Resolve a card from an autocomplete ID string, card name query, or rules-text snippet."""
+    eff_scope = "homebrew" if scope == "homebrew" else "official"
+    raw = str(query_or_id or "").strip()
+    if not raw:
+        return None
+    if raw.isdigit():
+        return get_card_by_id(conn, int(raw), scope=eff_scope)
+    ac_hits = autocomplete_cards(conn, raw, scope=eff_scope, limit=1)
+    if ac_hits:
+        card = get_card_by_id(conn, int(ac_hits[0]["id"]), scope=eff_scope)
+        if card is not None:
+            return card
+    fts_hits = lookup_cards(conn, raw, scope=eff_scope, limit=1)
+    if fts_hits:
+        return get_card_by_id(conn, int(fts_hits[0]["id"]), scope=eff_scope)
+    return None

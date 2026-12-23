@@ -14,9 +14,11 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bot
+import retrieval
 
 # Discord API v10 embed & component limits
 EMBED_TITLE_MAX = 256
@@ -38,6 +40,30 @@ COLOR_CONFIDENCE = {
 COLOR_DEFAULT = 0x546E7A
 COLOR_ERROR = 0xC62828
 COLOR_INFO = 0x1565C0
+
+AUTOCOMPLETE_MAX_CHOICES = 25
+AUTOCOMPLETE_NAME_MAX = 100
+AUTOCOMPLETE_VALUE_MAX = 100
+
+COLOR_CARD_OFFICIAL = 0x1565C0
+COLOR_CARD_HOMEBREW = 0x6A1B9A
+COLOR_CARD_SUPERSEDED = 0x757575
+
+CARD_CATEGORY_PAGES = {
+    "action_cards": "https://tirules2.com/C_action_cards",
+    "agendas": "https://tirules2.com/C_agendas",
+    "breakthroughs": "https://tirules2.com/R_breakthroughs",
+    "explores": "https://tirules2.com/C_exploration_cards",
+    "galactic_events": "https://tirules2.com/C_events",
+    "leaders": "https://tirules2.com/R_leaders",
+    "promissory_notes": "https://tirules2.com/C_promissory_notes",
+    "public_objectives": "https://tirules2.com/C_objectives",
+    "relics": "https://tirules2.com/C_relics",
+    "secret_objectives": "https://tirules2.com/C_objectives",
+    "strategy_cards": "https://tirules2.com/R_strategy_card",
+    "technologies": "https://tirules2.com/C_technology",
+    "units": "https://tirules2.com/C_units",
+}
 
 
 def truncate_text(text: str, max_len: int) -> str:
@@ -501,12 +527,163 @@ def format_status_message(
     return _make_message([embed])
 
 
+def format_card_autocomplete_choices(cards: list[dict]) -> list[dict]:
+    """Format card index entries into Discord autocomplete choice dicts (max 25, <= 100 chars each)."""
+    choices: list[dict] = []
+    for c in (cards or [])[:AUTOCOMPLETE_MAX_CHOICES]:
+        name = str(c.get("name") or "").strip()
+        if not name:
+            continue
+        category = str(c.get("category") or "")
+        cat_label = retrieval.CARD_CATEGORY_LABELS.get(category, category.replace("_", " ").title())
+        detail_source = str(c.get("faction") or "").strip() or str(c.get("era") or "").strip()
+        meta_parts = [p for p in (cat_label, detail_source) if p]
+        tags: list[str] = []
+        if c.get("scope") == "homebrew":
+            tags.append("[Homebrew]")
+        if c.get("superseded"):
+            tags.append("[Superseded]")
+        suffix = ""
+        if meta_parts:
+            suffix = " (" + " \u00b7 ".join(meta_parts) + ")"
+        if tags:
+            suffix += " " + " ".join(tags)
+        label = truncate_text(name + suffix, AUTOCOMPLETE_NAME_MAX)
+        val = str(c.get("id") if c.get("id") is not None else name)[:AUTOCOMPLETE_VALUE_MAX]
+        choices.append({"name": label, "value": val})
+    return choices
+
+
+def format_autocomplete_response(choices: list[dict]) -> dict:
+    """Wrap autocomplete choices in a Discord type 8 interaction response."""
+    return {
+        "type": 8,
+        "data": {
+            "choices": list(choices or [])[:AUTOCOMPLETE_MAX_CHOICES],
+        },
+    }
+
+
+def build_card_search_url(card_name: str, scope: str = "official") -> str:
+    """Build a search link for the card on tirules2.com or homebrew.tirules2.com."""
+    host = "homebrew.tirules2.com" if scope == "homebrew" else "tirules2.com"
+    q = urllib.parse.quote_plus(str(card_name or "").strip())
+    return f"https://{host}/search?q={q}"
+
+
+def format_card_messages(card: dict, *, ephemeral: bool = False) -> list[dict]:
+    """Format a verbatim card/component lookup into Discord webhook/interaction message payloads."""
+    scope = "homebrew" if card.get("scope") == "homebrew" else "official"
+    superseded = bool(card.get("superseded"))
+    if superseded:
+        color = COLOR_CARD_SUPERSEDED
+    elif scope == "homebrew":
+        color = COLOR_CARD_HOMEBREW
+    else:
+        color = COLOR_CARD_OFFICIAL
+
+    name = str(card.get("name") or "Unknown Card").strip()
+    title = truncate_text(name + (" [Superseded]" if superseded else ""), EMBED_TITLE_MAX)
+    category = str(card.get("category") or "")
+    cat_label = retrieval.CARD_CATEGORY_LABELS.get(category, category.replace("_", " ").title())
+    era = str(card.get("era") or "").strip()
+    faction = str(card.get("faction") or "").strip()
+
+    search_url = build_card_search_url(name, scope=scope)
+    embed_url = CARD_CATEGORY_PAGES.get(category, search_url) if scope == "official" else search_url
+
+    meta_fields: list[dict] = []
+    if cat_label:
+        meta_fields.append({"name": "Category", "value": truncate_text(cat_label, EMBED_FIELD_VALUE_MAX), "inline": True})
+    if era:
+        meta_fields.append({"name": "Era", "value": truncate_text(era, EMBED_FIELD_VALUE_MAX), "inline": True})
+    if faction:
+        meta_fields.append({"name": "Faction", "value": truncate_text(faction, EMBED_FIELD_VALUE_MAX), "inline": True})
+
+    footer_base = (
+        "Unofficial Homebrew (Discordant Stars) \u00b7 Verbatim card text"
+        if scope == "homebrew"
+        else "Official TI4 Component Text \u00b7 tirules2.com"
+    )
+    if superseded:
+        footer_base += " \u00b7 Superseded version"
+    footer_text = truncate_text(footer_base, EMBED_FOOTER_MAX)
+
+    raw_text = str(card.get("text") or "(no text available)").strip()
+    desc_chunks = split_text_chunks(raw_text, max_len=EMBED_DESC_MAX) or ["(no text available)"]
+
+    embeds: list[dict] = []
+    for idx, chunk in enumerate(desc_chunks):
+        if idx == 0:
+            emb: dict = {
+                "title": title,
+                "url": embed_url,
+                "description": chunk,
+                "color": color,
+                "footer": {"text": footer_text},
+            }
+            if meta_fields:
+                emb["fields"] = meta_fields
+        else:
+            emb = {
+                "title": truncate_text(f"{name} (continued)", EMBED_TITLE_MAX),
+                "description": chunk,
+                "color": color,
+                "footer": {"text": truncate_text(f"Continued ({idx + 1}/{len(desc_chunks)})", EMBED_FOOTER_MAX)},
+            }
+        embeds.append(emb)
+
+    btn_label = "Search on homebrew.tirules2.com" if scope == "homebrew" else "Search on tirules2.com"
+    components = [
+        {
+            "type": 1,
+            "components": [
+                {
+                    "type": 2,
+                    "style": 5,
+                    "label": btn_label,
+                    "url": search_url,
+                }
+            ],
+        }
+    ]
+    return pack_overflow_embeds(embeds, components=components, ephemeral=ephemeral)
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Format a bot.py --json payload into Discord message JSON.")
+    ap = argparse.ArgumentParser(description="Format a bot.py --json payload, /card lookup, or autocomplete response as Discord JSON.")
     ap.add_argument("--share-id", default="", help="Optional share_id for the Full Answer & Follow Up link button")
     ap.add_argument("--log-id", default="", help="Optional log_id for feedback buttons")
     ap.add_argument("--ephemeral", action="store_true", help="Include ephemeral flag (64) on message payloads")
+    ap.add_argument("--card", default="", help="Look up and format a card embed from corpus.sqlite")
+    ap.add_argument("--autocomplete", default=None, help="Return Discord autocomplete JSON (type 8) for a query")
+    ap.add_argument("--homebrew", action="store_true", help="Include Discordant Stars homebrew cards (off by default)")
+    ap.add_argument("--db", default=retrieval.DEFAULT_DB, help="Path to corpus.sqlite")
     args = ap.parse_args()
+
+    scope = "homebrew" if args.homebrew else "official"
+    if args.autocomplete is not None:
+        conn = retrieval.open_db(args.db)
+        try:
+            hits = retrieval.autocomplete_cards(conn, args.autocomplete, scope=scope, limit=25)
+        finally:
+            conn.close()
+        resp = format_autocomplete_response(format_card_autocomplete_choices(hits))
+        print(json.dumps(resp, ensure_ascii=False, indent=2))
+        return
+
+    if args.card:
+        conn = retrieval.open_db(args.db)
+        try:
+            card = retrieval.resolve_card(conn, args.card, scope=scope)
+        finally:
+            conn.close()
+        if card is None:
+            print(json.dumps(format_error_message(f"No card found matching '{args.card}'."), ensure_ascii=False, indent=2))
+            sys.exit(1)
+        messages = format_card_messages(card, ephemeral=args.ephemeral)
+        print(json.dumps(messages, ensure_ascii=False, indent=2))
+        return
 
     data = json.load(sys.stdin)
     messages = format_answer_messages(

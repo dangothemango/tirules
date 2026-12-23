@@ -871,6 +871,143 @@ class TestDiscordFormat(unittest.TestCase):
         self.assertEqual(st_msg["allowed_mentions"], {"parse": []})
 
 
+class TestCardAutocompleteAndFormat(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db_path = os.path.join(self.tmp.name, "test_corpus.sqlite")
+        self.ids = _make_sample_db(self.db_path)
+        self.conn = retrieval.open_db(self.db_path)
+
+    def tearDown(self):
+        self.conn.close()
+        self.tmp.cleanup()
+
+    def test_autocomplete_homebrew_off_by_default(self):
+        off_hits = retrieval.autocomplete_cards(self.conn, "Industry", scope="official")
+        self.assertEqual([c["name"] for c in off_hits], [])
+        off_all = retrieval.autocomplete_cards(self.conn, "", scope="official")
+        self.assertTrue(all(c["scope"] == "official" for c in off_all))
+
+        hb_hits = retrieval.autocomplete_cards(self.conn, "Industry", scope="homebrew")
+        self.assertEqual([c["name"] for c in hb_hits], ["Industry Secrets"])
+        self.assertEqual(hb_hits[0]["scope"], "homebrew")
+        # Homebrew mode includes BOTH official and homebrew cards
+        hb_all = retrieval.autocomplete_cards(self.conn, "", scope="homebrew")
+        hb_scopes = {c["scope"] for c in hb_all}
+        self.assertEqual(hb_scopes, {"official", "homebrew"})
+
+    def test_autocomplete_ranking_tiers_and_active_before_superseded(self):
+        # Word-prefix match ("bacterial") hits active ΩΩ before superseded base
+        hits = retrieval.autocomplete_cards(self.conn, "bacterial", scope="official")
+        self.assertGreaterEqual(len(hits), 2)
+        self.assertFalse(hits[0]["superseded"])
+        self.assertIn("\u03a9\u03a9", hits[0]["name"])
+        self.assertTrue(hits[1]["superseded"])
+
+        # Exact match beats longer prefix/substring matches
+        trade = retrieval.autocomplete_cards(self.conn, "trade", scope="official")
+        self.assertEqual(trade[0]["name"], "Trade")
+
+        # Multi-token faction + category search works in homebrew scope
+        axis = retrieval.autocomplete_cards(self.conn, "axis promissory", scope="homebrew")
+        self.assertEqual([c["name"] for c in axis], ["Industry Secrets"])
+
+    def test_get_card_by_id_and_resolve_card(self):
+        hb_id = self.ids["card_text:Industry Secrets"]
+        self.assertIsNone(retrieval.get_card_by_id(self.conn, hb_id, scope="official"))
+        hb_card = retrieval.get_card_by_id(self.conn, hb_id, scope="homebrew")
+        self.assertIsNotNone(hb_card)
+        self.assertEqual(hb_card["name"], "Industry Secrets")
+
+        # resolve_card by ID string, name, and text snippet
+        self.assertIsNone(retrieval.resolve_card(self.conn, str(hb_id), scope="official"))
+        self.assertEqual(retrieval.resolve_card(self.conn, str(hb_id), scope="homebrew")["name"], "Industry Secrets")
+        self.assertEqual(retrieval.resolve_card(self.conn, "dok 'n pic", scope="official")["name"], "Dok \u2019N Pic\u2019s Salvage Yard")
+        self.assertEqual(retrieval.resolve_card(self.conn, "Replenish commodities trade goods", scope="official")["name"], "Trade")
+        self.assertIsNone(retrieval.resolve_card(self.conn, "nonexistent xyzzy quux", scope="official"))
+
+    def test_autocomplete_choices_cap_and_tags(self):
+        many = [
+            {
+                "id": i,
+                "name": f"Very Long Card Name Number {i} " + ("Alpha " * 15),
+                "category": "technologies",
+                "era": "Thunder's Edge",
+                "faction": "The Universities of Jol-Nar",
+                "scope": "homebrew" if i % 2 == 0 else "official",
+                "superseded": i % 3 == 0,
+            }
+            for i in range(40)
+        ]
+        choices = discord_format.format_card_autocomplete_choices(many)
+        self.assertEqual(len(choices), discord_format.AUTOCOMPLETE_MAX_CHOICES)
+        for ch in choices:
+            self.assertLessEqual(len(ch["name"]), discord_format.AUTOCOMPLETE_NAME_MAX)
+            self.assertLessEqual(len(ch["value"]), discord_format.AUTOCOMPLETE_VALUE_MAX)
+        resp = discord_format.format_autocomplete_response(choices)
+        self.assertEqual(resp["type"], 8)
+        self.assertEqual(len(resp["data"]["choices"]), 25)
+
+        hb_choice = discord_format.format_card_autocomplete_choices([
+            {
+                "id": 99,
+                "name": "Industry Secrets",
+                "category": "promissory_notes",
+                "era": "",
+                "faction": "Shipwrights of Axis",
+                "scope": "homebrew",
+                "superseded": True,
+            }
+        ])[0]
+        self.assertIn("[Homebrew]", hb_choice["name"])
+        self.assertIn("[Superseded]", hb_choice["name"])
+        self.assertEqual(hb_choice["value"], "99")
+
+    def test_format_card_messages_styles_and_overflow(self):
+        off_card = retrieval.resolve_card(self.conn, "Trade", scope="official")
+        off_msgs = discord_format.format_card_messages(off_card)
+        self.assertEqual(len(off_msgs), 1)
+        emb = off_msgs[0]["embeds"][0]
+        self.assertEqual(emb["color"], discord_format.COLOR_CARD_OFFICIAL)
+        self.assertEqual(emb["url"], "https://tirules2.com/R_strategy_card")
+        self.assertIn("Official TI4 Component Text", emb["footer"]["text"])
+        self.assertEqual(off_msgs[0]["components"][0]["components"][0]["style"], 5)
+        self.assertIn("tirules2.com/search?q=Trade", off_msgs[0]["components"][0]["components"][0]["url"])
+
+        hb_card = retrieval.resolve_card(self.conn, "Industry Secrets", scope="homebrew")
+        hb_msgs = discord_format.format_card_messages(hb_card, ephemeral=True)
+        hb_emb = hb_msgs[0]["embeds"][0]
+        self.assertEqual(hb_emb["color"], discord_format.COLOR_CARD_HOMEBREW)
+        self.assertIn("homebrew.tirules2.com/search?q=Industry+Secrets", hb_emb["url"])
+        self.assertIn("Unofficial Homebrew (Discordant Stars)", hb_emb["footer"]["text"])
+        self.assertEqual(hb_msgs[0]["flags"], discord_format.FLAG_EPHEMERAL)
+
+        # Superseded card + very long verbatim text (> 6,500 chars) overflows cleanly
+        huge_card = {
+            "id": 500,
+            "name": "Massive Rule Card",
+            "category": "rules",
+            "era": "Thunder's Edge",
+            "faction": "",
+            "scope": "official",
+            "superseded": True,
+            "text": ("Rule paragraph sentence explaining interaction clearly.\n\n" * 130).strip(),
+        }
+        huge_msgs = discord_format.format_card_messages(huge_card)
+        self.assertGreater(len(huge_msgs), 1)
+        self.assertEqual(huge_msgs[0]["embeds"][0]["color"], discord_format.COLOR_CARD_SUPERSEDED)
+        self.assertIn("[Superseded]", huge_msgs[0]["embeds"][0]["title"])
+        self.assertIn("Superseded version", huge_msgs[0]["embeds"][0]["footer"]["text"])
+        self.assertIn("components", huge_msgs[0])
+        for idx, msg in enumerate(huge_msgs):
+            if idx > 0:
+                self.assertNotIn("components", msg)
+            total = sum(discord_format.embed_char_count(e) for e in msg["embeds"])
+            self.assertLessEqual(total, discord_format.EMBED_TOTAL_MAX)
+            for e in msg["embeds"]:
+                self.assertLessEqual(len(e.get("description", "")), discord_format.EMBED_DESC_MAX)
+
+
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
 class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
     def test_official_vs_homebrew_isolation_on_local_corpus(self):
