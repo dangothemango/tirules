@@ -294,6 +294,9 @@ def put_cached_answer(question: str, scope: str, thinking: str, result: dict) ->
         sys.stderr.write(f"[jolnar] Cache write error: {e}\n")
 
 
+MAX_LOG_ANSWER_CHARS = 24_000
+
+
 def log_query(
     question: str,
     cost_usd: float,
@@ -301,11 +304,36 @@ def log_query(
     scope: str,
     cached: bool,
     used_web_search: bool,
+    result: dict | None = None,
 ) -> str:
-    """Log valid query text and USD cost privately to DynamoDB (no PII/IP, no TTL) + CloudWatch."""
+    """Log valid query text, cost, and compact answer privately to DynamoDB (no PII/IP, no TTL)."""
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     pk = f"log#{ts}#{os.urandom(8).hex()}"
     cost_str = f"{max(0.0, float(cost_usd)):.6f}"
+
+    answer_markdown = ""
+    confidence = ""
+    uncertainty_reason = ""
+    web_sources_compact: list[dict] = []
+    tirules_links_compact: list[dict] = []
+    if isinstance(result, dict):
+        answer_markdown = str(result.get("answer_markdown") or "").strip()[:MAX_LOG_ANSWER_CHARS]
+        confidence = str(result.get("confidence") or "").strip()[:32]
+        uncertainty_reason = str(result.get("uncertainty_reason") or "").strip()[:500]
+        for s in (result.get("web_sources") or [])[:10]:
+            if isinstance(s, dict) and s.get("url"):
+                web_sources_compact.append({
+                    "title": str(s.get("title") or s["url"])[:160],
+                    "url": str(s["url"])[:500],
+                })
+        for ln in (result.get("tirules_links") or [])[:10]:
+            if isinstance(ln, dict) and ln.get("url"):
+                tirules_links_compact.append({
+                    "title": str(ln.get("title") or ln["url"])[:160],
+                    "url": str(ln["url"])[:500],
+                    "citations": str(ln.get("citations") or "")[:64],
+                })
+
     sys.stderr.write(
         "[jolnar-log] "
         + json.dumps(
@@ -316,6 +344,8 @@ def log_query(
                 "cached": bool(cached),
                 "scope": scope,
                 "used_web_search": bool(used_web_search),
+                "confidence": confidence,
+                "answer_len": len(answer_markdown),
                 "query": question,
             },
             ensure_ascii=False,
@@ -324,19 +354,27 @@ def log_query(
     )
     if not STATE_TABLE:
         return pk
+    item = {
+        "pk": {"S": pk},
+        "ts": {"S": ts},
+        "query": {"S": question},
+        "cost_usd": {"N": cost_str},
+        "cached": {"BOOL": bool(cached)},
+        "scope": {"S": scope},
+        "used_web_search": {"BOOL": bool(used_web_search)},
+    }
+    if answer_markdown:
+        item["answer_markdown"] = {"S": answer_markdown}
+    if confidence:
+        item["confidence"] = {"S": confidence}
+    if uncertainty_reason:
+        item["uncertainty_reason"] = {"S": uncertainty_reason}
+    if web_sources_compact:
+        item["web_sources"] = {"S": json.dumps(web_sources_compact, ensure_ascii=False)}
+    if tirules_links_compact:
+        item["tirules_links"] = {"S": json.dumps(tirules_links_compact, ensure_ascii=False)}
     try:
-        _ddb.put_item(
-            TableName=STATE_TABLE,
-            Item={
-                "pk": {"S": pk},
-                "ts": {"S": ts},
-                "query": {"S": question},
-                "cost_usd": {"N": cost_str},
-                "cached": {"BOOL": bool(cached)},
-                "scope": {"S": scope},
-                "used_web_search": {"BOOL": bool(used_web_search)},
-            },
-        )
+        _ddb.put_item(TableName=STATE_TABLE, Item=item)
     except Exception as e:
         sys.stderr.write(f"[jolnar] Query log write error: {e}\n")
     return pk
@@ -545,6 +583,7 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
                         scope=scope,
                         cached=True,
                         used_web_search=bool(cached.get("used_web_search")),
+                        result=cached,
                     )
                     cached["log_id"] = log_id
                     self._send_sse("progress", {
@@ -592,6 +631,7 @@ class LambdaBotHandler(http.server.BaseHTTPRequestHandler):
                     scope=scope,
                     cached=False,
                     used_web_search=bool(res.get("used_web_search")),
+                    result=res,
                 )
                 # Cache before attaching per-request log_id so cached copies don't share one log row.
                 put_cached_answer(question, scope, thinking, res)

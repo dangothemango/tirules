@@ -15,10 +15,12 @@ Usage:
     python3 tools/jolnar/local_server.py [--port 8085]
 """
 import argparse
+import datetime
 import http.server
 import json
 import mimetypes
 import os
+import re
 import sys
 import urllib.parse
 
@@ -751,10 +753,31 @@ class JolNarHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         sys.stderr.write("[jolnar] " + (fmt % args) + "\n")
 
+    def _cors_origin(self) -> str:
+        origin = (self.headers.get("Origin") or "").strip()
+        if re.match(r"^http://(?:localhost|homebrew\.localhost|127\.0\.0\.1)(?::\d+)?$", origin):
+            return origin
+        return ""
+
+    def _send_cors_headers(self):
+        origin = self._cors_origin()
+        if origin:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self._send_cors_headers()
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+
     def _send_bytes(self, status: int, content_type: str, data: bytes):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
+        self._send_cors_headers()
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(data)
@@ -810,6 +833,25 @@ class JolNarHandler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urllib.parse.urlparse(self.path).path
+        if path == "/api/feedback":
+            length = int(self.headers.get("Content-Length") or "0")
+            if length <= 0 or length > 1024:
+                self._send_bytes(400, "application/json; charset=utf-8", b'{"error":"Invalid request body length"}')
+                return
+            try:
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+            except Exception:
+                self._send_bytes(400, "application/json; charset=utf-8", b'{"error":"Invalid JSON"}')
+                return
+            log_id = str(body.get("log_id") or "").strip()
+            rating = str(body.get("rating") or "").strip().lower()
+            if not re.match(r"^log#\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z#[0-9a-f]{6,16}$", log_id) or rating not in ("up", "down"):
+                self._send_bytes(400, "application/json; charset=utf-8", b'{"error":"Invalid feedback request"}')
+                return
+            sys.stderr.write(f"[jolnar-feedback] {json.dumps({'log_id': log_id, 'rating': rating})}\n")
+            data = json.dumps({"ok": True, "rating": rating}).encode("utf-8")
+            self._send_bytes(200, "application/json; charset=utf-8", data)
+            return
         if path != "/api/ask":
             self._send_bytes(404, "text/plain; charset=utf-8", b"Not Found")
             return
@@ -835,6 +877,7 @@ class JolNarHandler(http.server.BaseHTTPRequestHandler):
 
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self._send_cors_headers()
         self.send_header("Cache-Control", "no-cache")
         self.send_header("Connection", "close")
         self.end_headers()
@@ -848,6 +891,9 @@ class JolNarHandler(http.server.BaseHTTPRequestHandler):
                 thinking_level=thinking,
                 on_progress=lambda ev: self._send_sse("progress", ev),
             )
+            if not dry_run:
+                ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                res["log_id"] = f"log#{ts}#{os.urandom(8).hex()}"
             self._send_sse("result", res)
         except Exception as e:
             self._send_sse("error", {"error": str(e)})
