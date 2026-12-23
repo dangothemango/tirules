@@ -490,6 +490,11 @@ mark
         padding: 0.4em 2.75rem;
         font-size: 320%;
     }
+    header p.header-sub
+    {
+        font-size: 1.05rem;
+        margin-top: 0.35rem;
+    }
     article
     {
         padding: 0.8em 2.4em;
@@ -542,14 +547,30 @@ p.homebrew-notice
     margin: 1ex 0 2ex;
 }
 /* Jol-Nar Rules Bot (/askjolnar) and Discord bot readme (/discord) */
-p.ask-discord-link
+header p.header-sub
 {
-    margin: -0.6em 0 1em;
-    font-size: 92%;
-}
-p.ask-discord-link a
-{
+    margin: 0.45rem 0 0;
+    font-family: helv, Arial, sans-serif;
+    font-variant: normal;
+    font-size: 1.25rem;
     font-weight: bold;
+    line-height: 1.3;
+}
+header p.header-sub a
+{
+    display: inline-block;
+    padding: 0.25em 0.85em;
+    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    text-decoration: none;
+}
+header p.header-sub a:hover
+{
+    background: rgba(255, 255, 255, 0.26);
+    border-color: white;
+    text-decoration: underline;
 }
 .discord-page code
 {
@@ -557,6 +578,48 @@ p.ask-discord-link a
     border-radius: 3px;
     background: rgba(127, 127, 127, 0.14);
     font-size: 92%;
+}
+.discord-page ul
+{
+    line-height: 1.45;
+    padding-left: 1.5em;
+}
+.discord-page ul > li
+{
+    margin-bottom: 0.65em;
+}
+.discord-page ul ul
+{
+    margin: 0.3em 0 0.2em;
+}
+.discord-page ul ul > li
+{
+    margin-bottom: 0.25em;
+}
+.discord-cta
+{
+    margin: 1.2em 0 1.4em;
+}
+a.discord-install-btn
+{
+    display: inline-block;
+    padding: 0.65em 1.5em;
+    font-size: 115%;
+    font-weight: bold;
+    color: white;
+    background-color: #5865f2;
+    border: 1px solid #4752c4;
+    border-radius: 6px;
+    text-decoration: none;
+}
+a.discord-install-btn:hover
+{
+    background-color: #4752c4;
+    text-decoration: none;
+}
+.discord-cta p.ask-meta
+{
+    margin: 0.45em 0 0;
 }
 p.ask-warn
 {

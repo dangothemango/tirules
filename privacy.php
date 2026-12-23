@@ -26,7 +26,7 @@ include "prefix.php";
 <ul>
 <li><b>Regular rules browsing:</b> The site stores your light/dark theme preference in browser <code>localStorage</code> and your Full/Lite site choice in a functional cookie. No personal data is required or collected to read the rules.</li>
 <li><b>Web AI queries (<code>/askjolnar</code>):</b> Questions, answers, and feedback votes are logged privately without IP addresses. Per-IP rate-limit counters use SHA-256 hashes and expire after 2 days. Repeated questions are cached for 7 days (shared between the web interface and Discord). Cloudflare Turnstile is used on <code>/askjolnar</code> for spam protection.</li>
-<li><b>Problem reports (<code>/report</code>):</b> Submitting the report form creates a public GitHub issue in <code>dangothemango/tirules</code>. If you optionally provide an email address to hear when the report is answered or closed, it is encrypted with libsodium before being embedded as a hidden comment &mdash; it is never stored in plain text &mdash; and is used only to send those notification emails via AWS SES.</li>
+<li><b>Problem reports (<code>/report</code>):</b> Submitting the report form creates a public GitHub issue in <code>dangothemango/tirules</code>. If you optionally provide an email address to hear when the report is answered or closed, it is encrypted with libsodium before being embedded as a hidden comment (never stored in plain text) and is used only to send those notification emails via AWS SES.</li>
 </ul>
 
 <h2>4. Third-Party Services</h2>

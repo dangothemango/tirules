@@ -494,10 +494,15 @@ class TestFeedbackLogging(unittest.TestCase):
 
 class TestDiscordSummaryAndCompression(unittest.TestCase):
     def test_phase1_summary_preserved_and_under_500(self):
-        raw = "**Confidence: High** — Yes, PDS can fire Space Cannon Offense into an adjacent system if upgraded to PDS II [1]. The scar does not block Space Cannon [7]."
+        raw = (
+            "**Yes.** PDS II can fire Space Cannon Offense into an adjacent system [1].\n\n"
+            "- Entropic scars do not block Space Cannon [7]."
+        )
         out = bot.compress_for_discord("Longer answer text...", confidence="high", raw_summary=raw)
         self.assertLess(len(out), 500)
-        self.assertEqual(out, raw)
+        self.assertTrue(out.startswith("\U0001f7e2 **High Confidence**\n\n"))
+        self.assertIn("**Yes.** PDS II can fire Space Cannon Offense into an adjacent system [1].", out)
+        self.assertIn("\n\u2022 Entropic scars do not block Space Cannon [7].", out)
 
     def test_phase2_tag_extracted_and_stripped(self):
         p2_text = (
@@ -513,7 +518,8 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
         self.assertTrue(body.startswith("## 1. Answer & Verdict"))
         compressed = bot.compress_for_discord(body, confidence="medium", raw_summary=summary)
         self.assertLess(len(compressed), 500)
-        self.assertIn("Medium", compressed)
+        self.assertTrue(compressed.startswith("\U0001f7e1 **Medium Confidence**\n\n"))
+        self.assertIn("\n\u2022 Players generally treat the ability as cancelled.", compressed)
 
         no_tag_s, no_tag_b = bot._extract_discord_summary_tag("Plain markdown answer")
         self.assertEqual(no_tag_s, "")
@@ -531,7 +537,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
         )
         out = bot.compress_for_discord(md, confidence="high")
         self.assertLess(len(out), 500)
-        self.assertIn("Confidence: High", out)
+        self.assertIn("High Confidence", out)
         self.assertNotIn("##", out)
         self.assertNotIn("| --- |", out)
         self.assertIn("Establish Control; Yes", out)
@@ -540,7 +546,9 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
         raw = "Yes, this works under rule 63.4. " + ("Here is a detailed explanation of why it works. " * 20)
         out = bot.compress_for_discord("", confidence="low", raw_summary=raw)
         self.assertLess(len(out), 500)
-        self.assertIn("Confidence: Low", out)
+        self.assertTrue(out.startswith("\U0001f534 **Low Confidence**\n\n"))
+        self.assertIn("\n\u2022 ", out)
+        self.assertFalse(out.endswith("\u2022"))
         self.assertTrue(out.endswith((".", "\u2026")))
 
 
@@ -586,7 +594,7 @@ class TestSharedAnswers(unittest.TestCase):
             self.assertEqual(loaded["share_id"], sid)
             self.assertEqual(loaded["question"], result["question"])
             self.assertEqual(loaded["source"], "discord")
-            self.assertIn("Confidence: High", loaded["discord_summary"])
+            self.assertIn("High Confidence", loaded["discord_summary"])
             self.assertLess(len(loaded["discord_summary"]), 500)
 
             self.assertIsNone(lambda_server.get_shared_answer("bad"))
@@ -721,7 +729,7 @@ class TestDiscordFormat(unittest.TestCase):
         })
         desc = msgs[0]["embeds"][0]["description"]
         self.assertLess(len(desc), 500)
-        self.assertIn("Confidence: High", desc)
+        self.assertIn("High Confidence", desc)
 
         msgs_missing = discord_format.format_answer_messages({
             "question": "Missing summary test?",
@@ -730,8 +738,24 @@ class TestDiscordFormat(unittest.TestCase):
         })
         desc_missing = msgs_missing[0]["embeds"][0]["description"]
         self.assertLess(len(desc_missing), 500)
-        self.assertIn("Confidence: Low", desc_missing)
+        self.assertIn("Low Confidence", desc_missing)
         self.assertNotIn("##", desc_missing)
+
+        # Single-line >140 char cached legacy summary is auto-upgraded to multi-line bullets
+        flat_cached = (
+            "**Confidence: High** — Yes, you may resolve Space Cannon Defense against the invading units [1]. "
+            "The lone PDS is only destroyed after Space Cannon Defense resolves during Establish Control [1]. "
+            "This matches LRR 63.4 timing."
+        )
+        msgs_flat = discord_format.format_answer_messages({
+            "question": "Lone PDS?",
+            "confidence": "high",
+            "discord_summary": flat_cached,
+        })
+        flat_desc = msgs_flat[0]["embeds"][0]["description"]
+        self.assertLess(len(flat_desc), 500)
+        self.assertIn("\n\n", flat_desc)
+        self.assertIn("\n\u2022 ", flat_desc)
 
     def test_link_fields_escaping_and_footer_disclaimer(self):
         msgs = discord_format.format_answer_messages(
