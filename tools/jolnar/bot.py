@@ -93,7 +93,7 @@ When you are ready to give your final answer (after any tool calls), respond ONL
   "uncertainty_reason": "string (empty if high confidence)",
   "web_search_queries": ["up to 3 focused search queries if needs_web_search is true (exclude tirules2.com, tirules.com, tirules forks, and LRR mirror sites)"],
   "answer_markdown": "Clear, structured Markdown answer with inline source citations like [1] or [7] and exact quotes where decisive. Clearly separate Official Proof from any Unofficial Homebrew content. Do NOT claim tirules2.com notes are proof.",
-  "discord_summary": "Concise summary STRICTLY under 450 characters for Discord: include the confidence level (High/Medium/Low), clear verdict, and 1-2 sentences of core reasoning with key inline citation like [1] or [7]. Use plain text or simple **bold**/*italic* only (no tables or headings).",
+  "discord_summary": "Scannable Discord summary STRICTLY under 450 characters. Line 1: direct verdict sentence (e.g. '**Yes.** PDS II can fire into an adjacent system [1].'). Blank line, then 1-2 short '- ' bullets explaining the key rule/card reasoning with inline citations like [1] or [7]. Simple **bold**/*italic* only; no headings or tables.",
   "cited_sources": [
     {{"source_id": "1", "label": "LRR v2.0 — 63.4 PDS", "quote": "short exact quote"}}
   ],
@@ -109,7 +109,7 @@ SYSTEM_PHASE2 = f"""You are **Jol-Nar Rules Bot**, finishing a Twilight Imperium
 CRITICAL RULES:
 - Use Google Search to check ONLY genuine external rulings/discussions: official FFG/Asmodee errata/updates, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and verified Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
 - NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`), `tirules.com`, any direct fork or mirror of `tirules` (e.g. GitHub/Pages/Vercel/Netlify forks like `bradleysigma/tirules`, `yjmrobert/tirules`, `ti4rules`), or any third-party site that merely reposts, mirrors, or quotes the Living Rules Reference (LRR) or rulebooks (Scribd, AnyFlip, etc. — we already have the official rulebooks locally as Sources `[1]`–`[15]`). Completely ignore any result from those sites (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
-- Begin your response with a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters: state the confidence level, clear verdict, and 1-2 sentences of core reasoning using plain text or simple **bold**/*italic* only, no tables or headings). Follow it with the full 4-section Markdown answer below.
+- Begin your response with a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters). Format it for quick scanning: line 1 is the direct verdict sentence (state confidence level as High/Medium/Low if unclear), followed by a blank line and 1-2 short `- ` bullet points with the core reasoning. Use simple **bold**/*italic* only; no headings or tables. Follow it with the full 4-section Markdown answer below.
 - Clearly separate your final answer into:
   1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**)
   2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
@@ -393,14 +393,60 @@ def _extract_discord_summary_tag(text: str) -> tuple[str, str]:
     return summary, stripped
 
 
+_CONFIDENCE_HEADERS = {
+    "high": "\U0001f7e2 **High Confidence**",
+    "medium": "\U0001f7e1 **Medium Confidence**",
+    "low": "\U0001f534 **Low Confidence**",
+}
+_INLINE_CONF_PREFIX_RE = re.compile(
+    r"^(?:[\U0001f7e2\U0001f7e1\U0001f534]\s*)?\*\*\s*(?:confidence\s*:\s*(high|medium|low)|(high|medium|low)\s+confidence)\s*\*\*\s*(?:[\u2014\u2013\-:]+\s*)?",
+    flags=re.I,
+)
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z*\"(\[])")
+_ABBREV_END_RE = re.compile(r"(?:\b(?:e\.g|i\.e|vs|etc|cf|no|sec|rule|p|pp|v\d+)\.)$", flags=re.I)
+
+
+def _confidence_header(confidence: str) -> str:
+    return _CONFIDENCE_HEADERS.get((confidence or "").strip().lower(), "")
+
+
+def _split_sentences(text: str) -> list[str]:
+    """Split a paragraph into sentences while avoiding common abbreviations like e.g. or v2.0."""
+    raw_parts = _SENTENCE_SPLIT_RE.split(text.strip())
+    out: list[str] = []
+    for part in raw_parts:
+        p = part.strip()
+        if not p:
+            continue
+        if out and _ABBREV_END_RE.search(out[-1]):
+            out[-1] = out[-1] + " " + p
+        else:
+            out.append(p)
+    return out
+
+
+def _break_wall_of_text(text: str) -> str:
+    """Turn a multi-sentence single-line block into a verdict line plus short bullet points."""
+    s = (text or "").strip()
+    if not s or "\n" in s:
+        return s
+    sents = _split_sentences(s)
+    if len(sents) < 2:
+        return s
+    verdict = sents[0]
+    bullets = "\n".join(f"\u2022 {sent}" for sent in sents[1:])
+    return f"{verdict}\n\n{bullets}"
+
+
 def _clean_discord_text(text: str) -> str:
-    """Strip unsupported Discord Markdown (code blocks, tables, rules, headings) cleanly."""
-    # Remove fenced code blocks
+    """Strip unsupported Discord Markdown (code blocks, tables, rules, headings) while keeping line breaks & bullets."""
     s = re.sub(r"```[\s\S]*?```", " ", str(text or ""))
     lines_out: list[str] = []
     for raw_ln in s.replace("\r\n", "\n").replace("\r", "\n").splitlines():
         ln = raw_ln.strip()
         if not ln:
+            if lines_out and lines_out[-1] != "":
+                lines_out.append("")
             continue
         # Skip horizontal rules
         if re.match(r"^(?:---+|\*\*\*+|___+)\s*$", ln):
@@ -421,26 +467,43 @@ def _clean_discord_text(text: str) -> str:
         # Skip bare section header lines when extracting fallback summary
         if _SECTION_HEADER_LINE_RE.match(ln):
             continue
-        # Strip numbered/bulleted list prefix for smooth prose summary
-        ln = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", ln)
-        if ln:
+        # Normalize markdown bullets into clean Unicode bullet lines
+        m_bul = re.match(r"^(?:[-*+\u2022])\s+(.*)$", ln)
+        if m_bul:
+            ln = "\u2022 " + re.sub(r"\s+", " ", m_bul.group(1)).strip()
+        else:
+            # Strip numbered list prefix for cleaner summary lines
+            ln = re.sub(r"^\d+\.\s+", "", ln)
+            ln = re.sub(r"\s+", " ", ln).strip()
+        if ln and ln != "\u2022":
             lines_out.append(ln)
-    collapsed = " ".join(lines_out)
-    return re.sub(r"\s+", " ", collapsed).strip()
+    while lines_out and lines_out[0] == "":
+        lines_out.pop(0)
+    while lines_out and lines_out[-1] == "":
+        lines_out.pop()
+    return "\n".join(lines_out)
 
 
 def _truncate_discord_text(text: str, max_chars: int) -> str:
-    """Truncate text to <= max_chars at a clean sentence or word boundary."""
+    """Truncate multi-line text to <= max_chars at a clean line, sentence, or word boundary."""
     if len(text) <= max_chars:
         return text
     budget = max(1, max_chars - 1)  # reserve 1 char for ellipsis
     window = text[:budget]
-    # Try last sentence boundary keeping at least 60% of max_chars
-    min_sentence_end = int(max_chars * 0.6)
+    min_keep = int(max_chars * 0.55)
+
+    # Prefer ending cleanly at a line break keeping >= 55% of max_chars
+    nl = window.rfind("\n")
+    if nl >= min_keep:
+        clipped = window[:nl].rstrip()
+        if clipped and len(clipped) <= max_chars and not clipped.endswith("\u2022"):
+            return clipped
+
+    # Next try last sentence boundary keeping >= 55% of max_chars
     best_sent = -1
     for m in re.finditer(r"[.!?](?:\s|$)", window):
         end_idx = m.start() + 1
-        if end_idx >= min_sentence_end:
+        if end_idx >= min_keep:
             best_sent = end_idx
     if best_sent != -1:
         clipped = window[:best_sent].rstrip()
@@ -448,12 +511,11 @@ def _truncate_discord_text(text: str, max_chars: int) -> str:
             return clipped
 
     # Fall back to last whitespace boundary
-    ws = window.rfind(" ")
-    if ws > 0:
-        clipped = window[:ws]
-    else:
-        clipped = window
-    clipped = clipped.rstrip(" ,;:-*`_")
+    ws = max(window.rfind(" "), window.rfind("\n"))
+    clipped = window[:ws] if ws > 0 else window
+    clipped = clipped.rstrip(" ,;:-*`_\u2022\n")
+    # Drop trailing orphan bullet marker line
+    clipped = re.sub(r"\n\u2022\s*$", "", clipped)
     # Balance simple unclosed markdown emphasis markers if cut mid-span
     for marker in ("**", "`", "*"):
         if marker == "*":
@@ -466,7 +528,7 @@ def _truncate_discord_text(text: str, max_chars: int) -> str:
             idx = clipped.rfind(marker)
             if idx != -1:
                 clipped = clipped[:idx] + clipped[idx + len(marker) :]
-    clipped = clipped.rstrip(" ,;:-")
+    clipped = clipped.rstrip(" ,;:-*\u2022\n")
     return (clipped + "\u2026")[:max_chars]
 
 
@@ -477,20 +539,30 @@ def compress_for_discord(
     raw_summary: str = "",
     max_chars: int = DISCORD_SUMMARY_MAX_CHARS,
 ) -> str:
-    """Guarantee a readable < 500 char Discord summary with confidence, verdict, and reasoning."""
+    """Guarantee a scannable < 500 char Discord summary with confidence header, verdict, and bullets."""
     source_text = raw_summary.strip() if (raw_summary and raw_summary.strip()) else (answer_markdown or "")
-    # If raw_summary itself contained XML tags, strip them cleanly
     source_text = re.sub(r"</?discord_summary>", " ", source_text, flags=re.I)
     cleaned = _clean_discord_text(source_text)
     if not cleaned and raw_summary:
         cleaned = _clean_discord_text(answer_markdown or "")
 
     conf = (confidence or "").strip().lower()
-    if conf in ("high", "medium", "low") and "confidence" not in cleaned.lower():
-        prefix = f"**Confidence: {conf.title()}** \u2014 "
-        cleaned = prefix + cleaned if cleaned else f"**Confidence: {conf.title()}**"
+    m_pref = _INLINE_CONF_PREFIX_RE.match(cleaned)
+    if m_pref:
+        found_conf = (m_pref.group(1) or m_pref.group(2) or conf).lower()
+        body = cleaned[m_pref.end():].strip()
+        body = _break_wall_of_text(body)
+        hdr = _confidence_header(found_conf) or f"**Confidence: {found_conf.title()}**"
+        out = f"{hdr}\n\n{body}" if body else hdr
+    else:
+        body = _break_wall_of_text(cleaned)
+        if conf in _CONFIDENCE_HEADERS and "confidence" not in body.lower():
+            hdr = _confidence_header(conf)
+            out = f"{hdr}\n\n{body}" if body else hdr
+        else:
+            out = body
 
-    return _truncate_discord_text(cleaned, max_chars)
+    return _truncate_discord_text(out, max_chars)
 
 
 def _parse_json_lenient(text: str) -> dict | None:
