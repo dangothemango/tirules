@@ -670,29 +670,85 @@ def lookup_rule_cards(conn: sqlite3.Connection, query: str) -> list[dict]:
     return [_row_to_dict(r) for r in rows if fold_text(r["title"]).lower() in titles]
 
 
-# General rulings that a card's wording calls for but the question's words don't lead to:
-# (pattern in the question or a retrieved card's name or text, phrases that find the rulings).
+# General rulings that a question or a card's wording calls for but the question's words don't lead to.
+# Each applies when every condition matches: ("question", regex), ("card", regex on one retrieved card's
+# name and text) or ("any", regex on either). The phrases find the passages.
+_MOVES_BY_ABILITY = r"(?:\bcommit \(move\)|\b(?:may|can) (?:move|retreat|transport)\b|\bmove (?:all|any|up to|1|your)\b)"
 LINKED_RULINGS = [
     # Something that isn't a unit using a unit ability is treated as one (designer ruling [9], and [6])
-    (r"\bas if it were a unit\b|\bmetali void armaments\b|\bproxima targeting\b",
+    ([("any", r"\bas if it were a unit\b|\bmetali void armaments\b|\bproxima targeting\b")],
      ("Unit Abilities imply Units?", "the game treats it as if a unit were using that ability")),
+    # Anomaly movement rules apply to every unit, not only ships [4]
+    ([("question", r"\brifts?\b|\bnebulae?\b|\bnebulas\b|\basteroids?\b|\bsupernovae?\b|\banomal(?:y|ies)\b"),
+      ("card", _MOVES_BY_ABILITY + r"[^.;]*\b(?:units?|ground forces?|infantry|mechs?)\b|\bbenediction\b")],
+     ("Any units moving into, through or out of anomalies",)),
+    # Ships moved by an ability, not a tactical action, may transport units out of systems with your token [4]
+    ([("question", r"\b(?:tokens?|locked|activated|transport\w*|carry|carries|pick(?:s|ing)? up|bring|grab|infantry|ground forces?|fighters?|mechs?)\b"),
+      ("card", _MOVES_BY_ABILITY + r"[^.;]*\bships?\b")],
+     ("only applicable during tactical actions",)),
+    # Nothing left in reinforcements: remove a unit from the board and place it, undamaged [4]
+    ([("question", r"\breinforcements?\b|\b(?:none|no|any|zero) (?:\w+ ){0,3}left\b|\b(?:no more|(?:run|ran|running|am|are|is|'m|'re) out of)\b|\ball (?:of )?(?:my|your|his|her|their|the)\b.*\b(?:on|out|in play|used)\b"),
+      ("card", r"\b(?:places?|replaces?)\b[^.;]*\breinforcements\b")],
+     ("remove and place",)),
+    # An effect that ends a turn ends it at once, but "end of your turn" abilities still work [4, 6]
+    ([("card", r"\bend (?:your|their|the|that player's) turn\b")],
+     ("End of turn abilities can still be used", "if an effect ends a player's turn, they may still use")),
+    # "A player" includes the player using the ability; only "another player" excludes them [2]
+    ([("question", r"\b(?:on|target|targets|targeting|choose|chooses|pick|picks|affect|affects|for) (?:\w+ )?(?:myself|yourself|himself|herself|themsel(?:f|ves)|itself|my own|your own|his own|her own|their own)\b"),
+      ("card", r"\b(?:a|any|1) player(?:'s)?\b")],
+     ("only 'another player' excludes you",)),
+    # "At the start of a combat" abilities, other than agents', need you to be in that combat [4]
+    ([("question", r"\b(?:someone else's|somebody else's|other (?:players|people)(?:'s?)?|another player's|(?:2|two) (?:other|others)|between (?:other|others|two|2)|not (?:in|part of|involved in|participating in))\b"),
+      ("question", r"\b(?:combats?|fights?|battles?|fighting)\b"),
+      ("card", r"\bat the start of (?:a|the|any) (?:space |ground )?combat\b")],
+     ("must be played during a combat you are participating in",)),
 ]
+
+
+def _is_named(card: dict) -> bool:
+    """True if lookup_cards() matched the card by name or by faction and role, not by loose word matches."""
+    return card.get("score", 0) <= -90
 
 
 def lookup_linked_rulings(conn: sqlite3.Connection, query: str, cards: list[dict]) -> list[dict]:
     """Return the general rulings that the question or the retrieved cards' wording calls for."""
-    text = fold_text("\n".join([query] + [f"{c['title']}\n{c['content']}" for c in cards])).lower()
+    q = fold_text(query).lower()
+    texts = [re.sub(r"\s+", " ", fold_text(f"{c['title']} {c['content']}")).lower() for c in cards if _is_named(c)]
+    where = {"question": [q], "card": texts, "any": [q] + texts}
     found: dict[int, dict] = {}
-    for pattern, phrases in LINKED_RULINGS:
-        if not re.search(pattern, text):
+    for conditions, phrases in LINKED_RULINGS:
+        if not all(any(re.search(pattern, t) for t in where[place]) for place, pattern in conditions):
             continue
         for phrase in phrases:
-            for r in conn.execute(
-                "SELECT * FROM chunks WHERE kind = 'primary_source' AND scope = 'official' AND instr(content, ?) > 0"
-                " ORDER BY id", (phrase,)
-            ):
-                found.setdefault(r["id"], _row_to_dict(r))
+            for r in conn.execute("SELECT * FROM chunks WHERE kind = 'primary_source' AND scope = 'official' ORDER BY id"):
+                if phrase.lower() in re.sub(r"\s+", " ", fold_text(r["content"])).lower():
+                    found.setdefault(r["id"], _row_to_dict(r))
     return list(found.values())
+
+
+def search_proofs_by_card(conn: sqlite3.Connection, query: str, cards: list[dict], per_card: int = 5) -> list[dict]:
+    """Find sourced notes that name the cards the question means, even if it says "Sardakk's commander".
+
+    Only cards matched by name or by faction and role count, not loose word matches.
+    """
+    if not has_note_proofs(conn):
+        return []
+    _, tokens = extract_terms(query)
+    out: dict[int, dict] = {}
+    for card in cards:
+        name = re.sub(r"[^A-Za-z0-9' -]+", " ", fold_text(card["title"])).strip()
+        if not _is_named(card) or len(name) < 4:
+            continue
+        rows = conn.execute(
+            "SELECT p.* FROM note_proofs_fts f JOIN note_proofs p ON p.id = f.rowid WHERE note_proofs_fts MATCH ?"
+            " ORDER BY bm25(note_proofs_fts, 1.5, 1.0, 0.7)", (fts_quote(name),)).fetchall()
+        # Among the notes naming the card, prefer those sharing most of the question's other words
+        words = {t[:6] for t in tokens} - {w[:6] for w in name.lower().split()}
+        scored = sorted(rows, key=lambda r: -sum(w in f"{r['title']} {r['note']} {r['proofs']}".lower() for w in words))
+        # The same note can appear on several pages
+        for r in list({r["note"]: r for r in reversed(scored)}.values())[::-1][:per_card]:
+            out.setdefault(r["id"], {"title": r["title"], "note": r["note"], "proofs": json.loads(r["proofs"])})
+    return list(out.values())
 
 
 def search_site_notes(

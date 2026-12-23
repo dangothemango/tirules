@@ -2315,7 +2315,7 @@ class TestAnswerConsistency(unittest.TestCase):
     def test_calibrate_phase1_confidence(self):
         # Secondary-only sources cap high -> medium and force web search
         self.assertEqual(
-            bot._calibrate_phase1_confidence("high", [{"source_id": "4"}], False),
+            bot._calibrate_phase1_confidence("high", [{"source_id": "6"}], False),
             ("medium", True),
         )
         self.assertEqual(
@@ -2360,6 +2360,9 @@ class TestAnswerConsistency(unittest.TestCase):
         # Community-only citations can't score above 3; 3 and below search the web
         self.assertEqual(bot._calibrate_scores(5, [{"part": "1", "score": 4}], [{"source_id": "6"}], False), (3, [{"part": "1", "score": 3}], True))
         self.assertEqual(bot._calibrate_scores(4, [], [{"source_id": "1"}], False), (4, [], False))
+        # The Unofficially Official FAQ [4] is enough for a 4 without a web search, but never a 5
+        self.assertEqual(bot._calibrate_scores(5, [], [{"source_id": "4"}, {"source_id": "2"}], False), (4, [], False))
+        self.assertEqual(bot._calibrate_scores(5, [], [{"source_id": "4"}, {"source_id": "1"}], False), (5, [], False))
         self.assertEqual(bot._calibrate_scores(4, [{"part": "2", "score": 2}], [{"source_id": "1"}], False)[2], True)
 
     def test_opposing_block_is_hidden(self):
@@ -2792,6 +2795,42 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
                     expected.issubset(titles),
                     f"Query {q!r} missing {expected - titles}; got {titles}",
                 )
+        finally:
+            conn.close()
+
+    def test_linked_rulings_trigger_only_where_they_apply(self):
+        marks = {
+            "anomaly": "moving into, through or out of anomalies",
+            "transport": "only applicable during tactical actions",
+            "replace": "remove and place",
+            "end turn": "End of turn abilities can still be used",
+            "unit ability": "Unit Abilities imply Units?",
+            "a player": "only 'another player' excludes you",
+            "start of combat": "must be played during a combat you are participating in",
+        }
+        # The transport and start-of-combat rulings are in the same passage of [4], so they arrive together
+        cases = [
+            ("Does Sardakk's commander roll for the grav rift when leaving Cormund?", {"anomaly"}),
+            ("When I play Skilled Retreat, can my carrier take the infantry even though my token is there?", {"transport", "start of combat"}),
+            ("All of my mechs are on the board. Can I still place one with Rearmament Agreement?", {"replace"}),
+            ("I have no dreadnoughts left. Can I play Upgrade?", {"replace"}),
+            ("Someone plays Coup d'Etat on me. Can I still use my legendary planet?", {"end turn"}),
+            ("Can Yin use Brother Milor on their own units?", {"a player"}),
+            ("Two other players are fighting. Can I play Morale Boost in their combat?", {"transport", "start of combat"}),
+            ("Can I play Morale Boost in my combat?", set()),
+            ("When can Yin use Brother Milor?", set()),
+            ("How does ground combat work?", set()),
+            ("Can Sustain Damage cancel a hit from Assault Cannon?", set()),
+            ("Does Antimass Deflectors let me move through an asteroid field?", set()),
+            ("How many votes does Mecatol Rex give?", set()),
+        ]
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            for q, expected in cases:
+                cards = retrieval.lookup_cards(conn, q, scope="official", limit=6)
+                text = "\n".join(r["content"] for r in retrieval.lookup_linked_rulings(conn, q, cards))
+                text = " ".join(retrieval.fold_text(text).split())
+                self.assertEqual({k for k, m in marks.items() if m in text}, expected, q)
         finally:
             conn.close()
 

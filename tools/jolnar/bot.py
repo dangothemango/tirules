@@ -60,9 +60,9 @@ SOURCE_AUTHORITY_GUIDE = """Source authority & era hierarchy (highest precedence
 3. Designer rulings (high weight, note dates as newer expansions may supersede):
    - Source [9] Designer Q&A
    - Source [5] Compiled Designer Rulings (2018-2019)
+   - Source [4] Unofficially Official FAQ & Errata (PoK v3.1.1): compiles designer rulings. Follow it unless newer official text ([7], [15], current card text) says otherwise. A ruling that rests on it scores 4, not 5.
 4. Community consensus & wikis (secondary support, not binding over official text):
    - Source [2] RulesPal TI4 FAQ
-   - Source [4] Unofficially Official FAQ & Errata (PoK v3.1.1)
    - Source [6] RAW & Community Consensus Rulings
    - Source [13] Thunder's Edge revised strategy cards (TI Wiki)
 5. tirules2.com site notes (REFERENCE ONLY — NEVER USE AS PROOF):
@@ -79,8 +79,8 @@ CONFIDENCE_LABELS = {
 }
 
 CONFIDENCE_SCALE = """  - `5` Official ruling: official primary text (`[1]`, `[3]`, `[7]`, `[8]`, `[10]`–`[15]`, or official card text) or an explicit designer ruling (`[5]`, `[9]`) directly covers **this exact interaction**.
-  - `4` Follows from official rules: nothing rules on the exact combination, but EVERY step is settled by official text you can quote, and only one reading is defensible. If any step rests on analogy, on the rules being silent, or on wording that could mean two things, it is NOT a 4.
-  - `3` Community consensus: no official answer, but secondary sources (`[2]`, `[4]`, `[6]`) or players broadly agree.
+  - `4` Follows from official rules: nothing rules on the exact combination, but EVERY step is settled by official text you can quote, and only one reading is defensible. A ruling in the Unofficially Official FAQ (`[4]`) that directly covers the step also counts. If any step rests on analogy, on the rules being silent, or on wording that could mean two things, it is NOT a 4.
+  - `3` Community consensus: no official answer, but secondary sources (`[2]`, `[6]`) or players broadly agree.
   - `2` Disputed: two or more readings are genuinely defensible.
   - `1` Unknown: sources are silent, needed card or rules text is missing, or only an unsourced `*` `tirules2.com` note mentions it.
   - BEFORE giving a 4 or 5, write the strongest opposing reading you can build from the exact wording, for each part. Check every word the verdict leans on: does the text really say this thing IS that kind of thing, or only treat it like one? Only quoted text that rules the opposing reading out allows a 4 or 5. If you can only call it unlikely, the score is 2.
@@ -88,7 +88,7 @@ CONFIDENCE_SCALE = """  - `5` Official ruling: official primary text (`[1]`, `[3
 
 READINGS_RULE = """Name each reading by its answer and the text it rests on (for example, **Yes, by the card's wording:** and **No, by LRR 58.4:**). Do NOT call a reading prevailing, consensus or strict RAW unless a source you cite shows it. Say which way you lean and why, or that you don't. If there are more than two real readings, give them all; if only one reading is actually defensible and what is missing is just an explicit ruling, say that instead of inventing a weak second reading."""
 
-OPPOSING_RULE = """Opposing readings are shown to the reader as "Counterargument considered", so write each one as one or two plain sentences a player at the table would follow, at its strongest, naming the exact word or phrase it turns on. `ruled_out_by` is the official text that defeats it: a short exact quote with its card name in **bold** or its LRR number and `[n]` citation. Leave `ruled_out_by` empty if no quoted text defeats it (that part then can't score above 2). Leave a part out if no reasonable player would argue it: never invent a weak one. Don't repeat ruled-out readings in the answer itself, since they are shown below it. Omit `part` if the question has only one."""
+OPPOSING_RULE = """Opposing readings are shown to the reader as "Counterargument considered", so write each one as one or two plain sentences a player at the table would follow, at its strongest, naming the exact word or phrase it turns on. `ruled_out_by` is the official text (or Unofficially Official FAQ `[4]` ruling) that defeats it: a short exact quote with its card name in **bold** or its LRR number and `[n]` citation. Leave `ruled_out_by` empty if no quoted text defeats it (that part then can't score above 2). Leave a part out if no reasonable player would argue it: never invent a weak one. Don't repeat ruled-out readings in the answer itself, since they are shown below it. Omit `part` if the question has only one."""
 
 SYSTEM_PHASE1 = f"""You are **Jol-Nar Rules Bot**, the Twilight Imperium 4th Edition rules expert for tirules2.com.
 Be precise, objective, concise, and faithful to the exact wording of the game.
@@ -683,7 +683,8 @@ def _truncate_discord_text(text: str, max_chars: int) -> str:
 
 
 _OFFICIAL_PROOF_SOURCE_IDS = frozenset({"1", "3", "5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "card"})
-_SECONDARY_ONLY_SOURCE_IDS = frozenset({"2", "4", "6"})
+_SECONDARY_ONLY_SOURCE_IDS = frozenset({"2", "6"})
+_FAQ_SOURCE_ID = "4"  # the Unofficially Official FAQ: enough for a 4, never a 5
 _CONFIDENCE_TAG_RE = re.compile(r"<confidence(?:\s+parts\s*=\s*\"([^\"]*)\")?\s*>\s*(high|medium|low|[1-5](?:\s*/\s*5)?)\s*</confidence>", flags=re.I)
 
 
@@ -853,11 +854,15 @@ def _calibrate_scores(
     cited_sources: list,
     needs_web_search: bool,
 ) -> tuple[int, list[dict], bool]:
-    """Cap scores at 3 when only secondary sources are cited; search the web for anything scored 3 or lower."""
+    """Cap scores by the sources cited: 3 for community sources alone, 4 if the Unofficially Official FAQ is
+    the best of them. Search the web for anything scored 3 or lower."""
     _, only_secondary = _calibrate_phase1_confidence("high", cited_sources, False)
-    if only_secondary:
-        score = min(score, 3)
-        parts = [dict(p, score=min(p["score"], 3)) for p in parts]
+    ids = {n for s in cited_sources or [] if isinstance(s, dict)
+           for n in re.findall(r"\d+|card", str(s.get("source_id") or "").lower())}
+    cap = 3 if only_secondary else 4 if _FAQ_SOURCE_ID in ids and ids <= _SECONDARY_ONLY_SOURCE_IDS | {_FAQ_SOURCE_ID} else 5
+    if cap < 5:
+        score = min(score, cap)
+        parts = [dict(p, score=min(p["score"], cap)) for p in parts]
     lowest = min([score] + [p["score"] for p in parts])
     return score, parts, bool(needs_web_search) or lowest <= 3
 
@@ -1026,6 +1031,8 @@ def ask(
         proof_rows = []
         if note_search:
             proof_rows = retrieval.search_note_proofs(conn, _question_parts(question))
+            by_card = retrieval.search_proofs_by_card(conn, question, card_rows)
+            proof_rows += [f for f in by_card if f not in proof_rows]
             seen_primary = {r["id"] for r in primary_rows}
             passages = dict.fromkeys(
                 p["chunk_id"] for f in proof_rows for p in f["proofs"][:2]
