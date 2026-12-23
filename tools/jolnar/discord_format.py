@@ -49,6 +49,64 @@ COLOR_CARD_OFFICIAL = 0x1565C0
 COLOR_CARD_HOMEBREW = 0x6A1B9A
 COLOR_CARD_SUPERSEDED = 0x757575
 
+EMBED_AUTHOR_MAX = 256
+
+_TECH_COLOR_META = {
+    "BIOTIC": ("\U0001f7e2 Biotic", "\U0001f7e2", 0x2E7D32),
+    "PROPULSION": ("\U0001f535 Propulsion", "\U0001f535", 0x1565C0),
+    "CYBERNETIC": ("\U0001f7e1 Cybernetic", "\U0001f7e1", 0xD4A017),
+    "WARFARE": ("\U0001f534 Warfare", "\U0001f534", 0xC62828),
+    "UNITUPGRADE": ("\u2699\ufe0f Unit Upgrade", "\u2699\ufe0f", 0x455A64),
+    "UNIT UPGRADE": ("\u2699\ufe0f Unit Upgrade", "\u2699\ufe0f", 0x455A64),
+}
+
+_PREREQ_DOT = {
+    "G": "\U0001f7e2",
+    "B": "\U0001f535",
+    "Y": "\U0001f7e1",
+    "R": "\U0001f534",
+}
+
+_CATEGORY_COLORS = {
+    "action_cards": 0xE67E22,
+    "agendas": 0x5C6BC0,
+    "public_objectives": 0xF9A825,
+    "secret_objectives": 0xAD1457,
+    "relics": 0x00897B,
+    "explores": 0xB8860B,
+    "attachments": 0xB8860B,
+    "strategy_cards": 0x1E88E5,
+    "units": 0x455A64,
+    "planets": 0x2E7D32,
+    "ocean_cards": 0x00838F,
+    "promissory_notes": 0x0277BD,
+    "abilities": 0x0277BD,
+    "leaders": 0x0277BD,
+    "factions": 0x0277BD,
+    "breakthroughs": 0x0277BD,
+    "galactic_events": 0x6D4C41,
+    "rules": 0x546E7A,
+    "genericcards": 0x546E7A,
+}
+
+_FLEET_UNIT_NAMES = {
+    "cv": ("Carrier", "Carriers"),
+    "dn": ("Dreadnought", "Dreadnoughts"),
+    "cr": ("Cruiser", "Cruisers"),
+    "dd": ("Destroyer", "Destroyers"),
+    "ff": ("Fighter", "Fighters"),
+    "ws": ("War Sun", "War Suns"),
+    "fs": ("Flagship", "Flagships"),
+    "inf": ("Infantry", "Infantry"),
+    "sd": ("Space Dock", "Space Docks"),
+    "pds": ("PDS", "PDS"),
+    "mf": ("Mech", "Mechs"),
+}
+
+_RAG_HEADER_RE = re.compile(r"^\[([^\]]+)\]\s*([^:]+):\s*(.*)$")
+_FACTION_SLUG_RE = re.compile(r"\s*\([a-z0-9_-]{2,24}\)\s*$")
+_UNIT_STAT_SKIP = {"ship", "structure", "ground force"}
+
 CARD_CATEGORY_PAGES = {
     "action_cards": "https://tirules2.com/C_action_cards",
     "agendas": "https://tirules2.com/C_agendas",
@@ -571,64 +629,556 @@ def build_card_search_url(card_name: str, scope: str = "official") -> str:
     return f"https://{host}/search?q={q}"
 
 
-def format_card_messages(card: dict, *, ephemeral: bool = False) -> list[dict]:
-    """Format a verbatim card/component lookup into Discord webhook/interaction message payloads."""
+def _strip_faction_slug(text: str) -> str:
+    """Strip trailing internal AsyncTI4 slug like ' (nekro)' while keeping real subtitles."""
+    s = str(text or "").strip()
+    return _FACTION_SLUG_RE.sub("", s).strip()
+
+
+def _format_tech_color(raw: str) -> tuple[str, int | None]:
+    key = re.sub(r"\s+", "", str(raw or "").upper())
+    for k, (label, _dot, color) in _TECH_COLOR_META.items():
+        if re.sub(r"\s+", "", k) == key:
+            return label, color
+    cleaned = str(raw or "").strip().title()
+    return cleaned, None
+
+
+def _format_prereqs(prereq_str: str) -> str:
+    s = str(prereq_str or "").strip().upper()
+    if not s:
+        return ""
+    dots = []
+    for ch in s:
+        if ch in _PREREQ_DOT:
+            dots.append(_PREREQ_DOT[ch])
+        elif ch.strip():
+            dots.append(ch)
+    return "".join(dots)
+
+
+def _format_synergy(raw: str) -> str:
+    parts = [p.strip() for p in re.split(r"[/,|]+", str(raw or "")) if p.strip()]
+    rendered = []
+    for p in parts:
+        lbl, _ = _format_tech_color(p)
+        rendered.append(lbl)
+    return " / ".join(rendered) if rendered else str(raw or "").strip()
+
+
+def _expand_starting_fleet(raw: str) -> str:
+    """Expand AsyncTI4 fleet shorthand ('dn,2 cv,ff,2 inf j,sd n') into readable counts."""
+    s = str(raw or "").strip()
+    if not s:
+        return ""
+    counts: dict[str, int] = {}
+    order: list[str] = []
+    for token in s.split(","):
+        tok = token.strip().lower()
+        if not tok:
+            continue
+        m = re.match(r"^(\d+)?\s*([a-z]+)(?:\s+[a-z0-9]+)?$", tok)
+        if not m:
+            return s
+        qty = int(m.group(1) or "1")
+        code = m.group(2)
+        if code not in _FLEET_UNIT_NAMES:
+            return s
+        if code not in counts:
+            counts[code] = 0
+            order.append(code)
+        counts[code] += qty
+    if not order:
+        return s
+    parts = []
+    for code in order:
+        qty = counts[code]
+        sing, plur = _FLEET_UNIT_NAMES[code]
+        parts.append(f"{qty} {sing if qty == 1 else plur}")
+    return ", ".join(parts)
+
+
+def _format_body_keywords(text: str) -> str:
+    """Bold common leading structural keywords without modifying any rules wording."""
+    lines = []
+    for ln in str(text or "").splitlines():
+        s = ln.strip()
+        if not s:
+            lines.append("")
+            continue
+        s = re.sub(r"^(ACTION|DEPLOY|FOR|AGAINST|PRIMARY|SECONDARY):\s*", lambda m: f"**{m.group(1).title() if m.group(1) in ('FOR','AGAINST','PRIMARY','SECONDARY') else m.group(1)}:** ", s)
+        s = re.sub(r"^(For|Against):\s*", r"**\1:** ", s)
+        lines.append(s)
+    return "\n".join(lines).strip()
+
+
+def _split_strategy_bullets(raw: str) -> list[str]:
+    """Split inline '- Item one. - Item two.' strategy card lists into clean bullet lines."""
+    s = str(raw or "").strip()
+    if not s:
+        return []
+    parts = re.split(r"(?:^|\s)-\s+", s)
+    bullets = [p.strip() for p in parts if p.strip()]
+    if len(bullets) <= 1 and s.startswith("-"):
+        return [s.lstrip("- ").strip()]
+    return bullets
+
+
+def _format_unit_stats_line(line: str) -> tuple[str, str]:
+    """Parse 'Cost 8 | Combat 9x2 | Move 1 | SUSTAIN DAMAGE | Ship' into (stat_bar, keywords)."""
+    stats: list[str] = []
+    keywords: list[str] = []
+    for raw_part in line.split("|"):
+        p = raw_part.strip()
+        if not p:
+            continue
+        low = p.lower()
+        if low in _UNIT_STAT_SKIP or low.startswith(("requires tech:", "upgrades from:", "type:")):
+            continue
+        m_stat = re.match(r"^(Cost|Combat|Move|Capacity)\s+(.+)$", p, flags=re.I)
+        if m_stat:
+            label = m_stat.group(1).title()
+            val = m_stat.group(2).strip().replace("x", "\u00d7")
+            stats.append(f"**{label}** `{val}`")
+        else:
+            keywords.append(f"`{p}`")
+    stat_bar = " \u00b7 ".join(stats)
+    kw_bar = f"**Keywords:** {' \u00b7 '.join(keywords)}" if keywords else ""
+    return stat_bar, kw_bar
+
+
+def _parse_card_for_discord(card: dict) -> dict:
+    """Convert a corpus card record into human-friendly Discord embed components."""
     scope = "homebrew" if card.get("scope") == "homebrew" else "official"
     superseded = bool(card.get("superseded"))
+    name = str(card.get("name") or "Unknown Card").strip()
+    category = str(card.get("category") or "").strip()
+    era = str(card.get("era") or "").strip()
+    faction = _strip_faction_slug(card.get("faction") or "")
+    cat_label = retrieval.CARD_CATEGORY_LABELS.get(category, category.replace("_", " ").title())
+
+    raw_text = str(card.get("text") or "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    lines = [ln.strip() for ln in raw_text.splitlines()]
+    first = lines[0] if lines else ""
+    body_lines = lines[1:] if len(lines) > 1 else []
+
+    header_era = ""
+    header_type = ""
+    header_rest = ""
+    has_rag_header = False
+    m_hdr = _RAG_HEADER_RE.match(first)
+    if m_hdr:
+        has_rag_header = True
+        header_era = m_hdr.group(1).strip()
+        header_type = m_hdr.group(2).strip()
+        header_rest = m_hdr.group(3).strip()
+
+    eff_era = era or header_era
+    if scope == "homebrew" and eff_era.lower() == "discordant stars (homebrew)":
+        eff_era = "Discordant Stars"
+
+    # Default eyebrow, title, color, description, fields
+    author_parts: list[str] = []
+    if scope == "homebrew":
+        author_parts.append("Homebrew")
+    eyebrow_cat = cat_label
+    if category == "leaders" and header_type in ("Agent", "Commander", "Hero"):
+        eyebrow_cat = header_type
+    author_parts.append(eyebrow_cat)
+
+    color = _CATEGORY_COLORS.get(category, COLOR_CARD_OFFICIAL)
+    title = name
+    fields: list[dict] = []
+    meta_top_lines: list[str] = []
+    remaining_lines: list[str] = []
+
+    if not has_rag_header:
+        if faction:
+            author_parts.append(faction)
+        elif eff_era:
+            author_parts.append(eff_era)
+        description = raw_text or "(no text available)"
+    elif category == "technologies":
+        m_meta = re.search(r"\(([^)]+)\)\s*$", header_rest)
+        tech_color_label = ""
+        prereqs = ""
+        if m_meta:
+            meta_inner = m_meta.group(1)
+            for part in re.split(r"[;|]", meta_inner):
+                p = part.strip()
+                if not p:
+                    continue
+                if p.lower().startswith("prerequisites:"):
+                    prereqs = _format_prereqs(p.split(":", 1)[1].strip())
+                elif p.lower().startswith("faction:"):
+                    if not faction:
+                        faction = _strip_faction_slug(p.split(":", 1)[1].strip())
+                else:
+                    lbl, t_color = _format_tech_color(p)
+                    tech_color_label = lbl
+                    if t_color is not None:
+                        color = t_color
+        stat_bits = []
+        if tech_color_label:
+            stat_bits.append(f"**{tech_color_label}**")
+        if prereqs:
+            stat_bits.append(f"Prerequisites: {prereqs}")
+        if stat_bits:
+            meta_top_lines.append(" \u00b7 ".join(stat_bits))
+        remaining_lines = body_lines
+        if faction:
+            author_parts.append(faction)
+        elif eff_era:
+            author_parts.append(eff_era)
+        description = ""
+    elif category == "units":
+        m_type = re.search(r"\(type:\s*([^)]+)\)", header_rest, flags=re.I)
+        if m_type:
+            unit_type = m_type.group(1).strip().replace("_", " ").title()
+            author_parts = ([p for p in author_parts[:1] if p == "Homebrew"]) + [f"Unit \u00b7 {unit_type}"]
+        idx = 0
+        while idx < len(body_lines):
+            ln = body_lines[idx]
+            if not ln:
+                idx += 1
+                continue
+            if ln.lower().startswith("faction:"):
+                if not faction:
+                    faction = _strip_faction_slug(ln.split(":", 1)[1].strip())
+                idx += 1
+                continue
+            if re.match(r"^(Cost|Combat|Move|Capacity)\s+", ln, flags=re.I) and "|" in ln:
+                stat_bar, kw_bar = _format_unit_stats_line(ln)
+                if stat_bar:
+                    meta_top_lines.append(stat_bar)
+                if kw_bar:
+                    meta_top_lines.append(kw_bar)
+                idx += 1
+                continue
+            remaining_lines.extend(body_lines[idx:])
+            break
+        if faction:
+            author_parts.append(faction)
+        elif eff_era:
+            author_parts.append(eff_era)
+        description = ""
+    elif category == "action_cards":
+        idx = 0
+        for ln in body_lines:
+            if not ln:
+                idx += 1
+                continue
+            if re.match(r"^Phase:\s*", ln, flags=re.I):
+                bits = []
+                for p in ln.split("|"):
+                    ps = p.strip()
+                    if ps.lower().startswith("phase:"):
+                        bits.append(f"**Phase:** {ps.split(':', 1)[1].strip()}")
+                    elif ps.lower().startswith("window:"):
+                        bits.append(f"**Timing:** {ps.split(':', 1)[1].strip()}")
+                    elif ps:
+                        bits.append(ps)
+                if bits:
+                    meta_top_lines.append(" \u00b7 ".join(bits))
+                idx += 1
+            else:
+                break
+        remaining_lines = body_lines[idx:]
+        if eff_era:
+            author_parts.append(eff_era)
+        description = ""
+    elif category == "agendas":
+        m_sub = re.search(r"\(([^)]+)\)", header_type)
+        if m_sub:
+            author_parts = ([p for p in author_parts[:1] if p == "Homebrew"]) + [f"Agenda \u00b7 {m_sub.group(1).strip()}"]
+        if eff_era:
+            author_parts.append(eff_era)
+        for ln in body_lines:
+            if not ln:
+                continue
+            if ln.lower().startswith("elect:"):
+                elect_val = ln.split(":", 1)[1].strip()
+                elect_val = re.sub(r"^Elect\s+", "", elect_val, flags=re.I)
+                meta_top_lines.append(f"**Elect:** {elect_val}")
+            elif re.match(r"^(For|Against):", ln, flags=re.I):
+                k, v = ln.split(":", 1)
+                if remaining_lines:
+                    remaining_lines.append("")
+                remaining_lines.append(f"**{k.strip().title()}:** {v.strip()}")
+            else:
+                if remaining_lines:
+                    remaining_lines.append("")
+                remaining_lines.append(ln)
+        description = ""
+    elif category == "leaders":
+        # Extract parenthetical epithet / ability subtitle from header_rest
+        subtitle = ""
+        m_after = re.search(r"\(([^)]+)\)(?:\s*[\u2014\-]+\s*(.+))?$", header_rest)
+        if m_after:
+            epithet = m_after.group(1).strip()
+            ability_name = (m_after.group(2) or "").strip()
+            subtitle = f"{epithet} \u2014 {ability_name}" if ability_name else epithet
+        if subtitle:
+            meta_top_lines.append(f"*{subtitle}*")
+        for ln in body_lines:
+            if not ln:
+                continue
+            if ln.lower().startswith("faction:"):
+                if not faction:
+                    faction = _strip_faction_slug(ln.split(":", 1)[1].strip())
+            elif ln.lower().startswith("unlock:"):
+                meta_top_lines.append(f"**Unlock:** {ln.split(':', 1)[1].strip()}")
+            else:
+                remaining_lines.append(ln)
+        if faction:
+            author_parts.append(faction)
+        elif eff_era:
+            author_parts.append(eff_era)
+        description = ""
+    elif category == "strategy_cards":
+        m_init = re.search(r"\((\d+)\)", header_type)
+        if m_init:
+            author_parts = ([p for p in author_parts[:1] if p == "Homebrew"]) + [f"Strategy Card \u00b7 Initiative {m_init.group(1)}"]
+        if eff_era:
+            author_parts.append(eff_era)
+        sections: list[str] = []
+        for ln in body_lines:
+            if not ln:
+                continue
+            m_sec = re.match(r"^(Primary|Secondary):\s*(.+)$", ln, flags=re.I)
+            if m_sec:
+                label = m_sec.group(1).title()
+                bullets = _split_strategy_bullets(m_sec.group(2))
+                sec_block = f"**{label}**\n" + "\n".join(f"\u2022 {b}" for b in bullets)
+                sections.append(sec_block)
+            else:
+                sections.append(ln)
+        description = "\n\n".join(sections)
+    elif category in ("planets", "ocean_cards"):
+        for ln in body_lines:
+            if not ln:
+                continue
+            if re.match(r"^Resources\s+\d+", ln, flags=re.I):
+                bits = []
+                for p in ln.split("|"):
+                    ps = p.strip()
+                    low = ps.lower()
+                    if re.match(r"^resources\s+", low):
+                        bits.append(f"**Resources** {ps.split(None, 1)[1]}")
+                    elif re.match(r"^influence\s+", low):
+                        bits.append(f"**Influence** {ps.split(None, 1)[1]}")
+                    elif low.startswith("trait:"):
+                        bits.append(f"**Trait** {ps.split(':', 1)[1].strip().title()}")
+                    elif low.startswith("tech specialty:"):
+                        lbl, _ = _format_tech_color(ps.split(":", 1)[1].strip())
+                        bits.append(f"**Tech Specialty** {lbl}")
+                    elif low.startswith("homeworld:"):
+                        hw = _strip_faction_slug(ps.split(":", 1)[1].strip())
+                        bits.append(f"**Homeworld** {hw}")
+                    elif low == "legendary":
+                        bits.append("\u2b50 **Legendary**")
+                    elif ps:
+                        bits.append(ps)
+                if bits:
+                    meta_top_lines.append(" \u00b7 ".join(bits))
+            elif ln.lower().startswith("legendary ability"):
+                if ":" in ln:
+                    lbl, body = ln.split(":", 1)
+                    remaining_lines.append(f"**{lbl.strip()}:** {body.strip()}")
+                else:
+                    remaining_lines.append(ln)
+            else:
+                remaining_lines.append(ln)
+        if faction:
+            author_parts.append(faction)
+        elif eff_era:
+            author_parts.append(eff_era)
+        description = ""
+    elif category in ("public_objectives", "secret_objectives"):
+        m_sub = re.search(r"\(([^)]+)\)", header_type)
+        phase = ""
+        vp = ""
+        if m_sub:
+            for part in m_sub.group(1).split(","):
+                ps = part.strip()
+                if re.match(r"^\d+\s*VP$", ps, flags=re.I):
+                    vp = ps.upper()
+                elif "phase" in ps.lower():
+                    phase = ps
+        parts = [p for p in author_parts[:1] if p == "Homebrew"] + [cat_label]
+        if vp:
+            parts.append(vp)
+        if phase:
+            parts.append(phase)
+        author_parts = parts
+        remaining_lines = body_lines
+        description = ""
+    elif category == "explores":
+        m_sub = re.search(r"\(([^)]+)\)", header_type)
+        if m_sub:
+            meta_top_lines.append(f"*{m_sub.group(1).strip()}*")
+        if eff_era:
+            author_parts.append(eff_era)
+        remaining_lines = body_lines
+        description = ""
+    elif category == "breakthroughs":
+        for ln in body_lines:
+            if not ln:
+                continue
+            if ln.lower().startswith("faction:") or "synergy:" in ln.lower():
+                bits = []
+                for p in ln.split("|"):
+                    ps = p.strip()
+                    if ps.lower().startswith("faction:"):
+                        if not faction:
+                            faction = _strip_faction_slug(ps.split(":", 1)[1].strip())
+                    elif ps.lower().startswith("synergy:"):
+                        bits.append(f"**Synergy:** {_format_synergy(ps.split(':', 1)[1].strip())}")
+                    elif ps:
+                        bits.append(ps)
+                if bits:
+                    meta_top_lines.append(" \u00b7 ".join(bits))
+            else:
+                remaining_lines.append(ln)
+        if faction:
+            author_parts.append(faction)
+        elif eff_era:
+            author_parts.append(eff_era)
+        description = ""
+    elif category == "promissory_notes":
+        for ln in body_lines:
+            if not ln:
+                continue
+            if ln.lower().startswith("faction:"):
+                extra = []
+                for p in ln.split("|"):
+                    ps = p.strip()
+                    if ps.lower().startswith("faction:"):
+                        if not faction:
+                            faction = _strip_faction_slug(ps.split(":", 1)[1].strip())
+                    elif ps:
+                        extra.append(f"*{ps}*")
+                if extra:
+                    meta_top_lines.append(" \u00b7 ".join(extra))
+            else:
+                remaining_lines.append(ln)
+        if faction:
+            author_parts.append(faction)
+        elif eff_era:
+            author_parts.append(eff_era)
+        description = ""
+    elif category == "factions":
+        for ln in body_lines:
+            if not ln or ":" not in ln:
+                continue
+            k, v = ln.split(":", 1)
+            key = k.strip()
+            val = v.strip()
+            if not val:
+                continue
+            if key.lower() == "starting fleet":
+                val = _expand_starting_fleet(val)
+            inline = key.lower() in ("commodities", "home planets")
+            fields.append({
+                "name": truncate_text(key, EMBED_FIELD_NAME_MAX),
+                "value": truncate_text(val, EMBED_FIELD_VALUE_MAX),
+                "inline": inline,
+            })
+        if eff_era:
+            author_parts.append(eff_era)
+        description = ""
+    else:
+        # Abilities, relics, attachments, galactic events, generic cards, rule cards
+        for ln in body_lines:
+            if not ln:
+                if remaining_lines and remaining_lines[-1] != "":
+                    remaining_lines.append("")
+                continue
+            if ln.lower().startswith("faction:"):
+                if not faction:
+                    faction = _strip_faction_slug(ln.split(":", 1)[1].strip())
+            elif ln.lower().startswith("complexity:"):
+                meta_top_lines.append(f"**Complexity:** {ln.split(':', 1)[1].strip()}")
+            elif ln.lower().startswith("tech specialty:"):
+                specs = [_format_tech_color(p)[0] for p in ln.split(":", 1)[1].split(",") if p.strip()]
+                meta_top_lines.append(f"**Tech Specialty:** {', '.join(specs)}")
+            else:
+                remaining_lines.append(ln)
+        if faction:
+            author_parts.append(faction)
+        elif eff_era:
+            author_parts.append(eff_era)
+        description = ""
+
+    if not description and not fields:
+        blocks = []
+        if meta_top_lines:
+            blocks.append("\n".join(meta_top_lines))
+        body_text = _format_body_keywords("\n".join(remaining_lines).strip())
+        if body_text:
+            blocks.append(body_text)
+        description = "\n\n".join(blocks).strip()
+        if not description:
+            description = raw_text or "(no text available)"
+    elif meta_top_lines and not description and fields:
+        description = "\n".join(meta_top_lines)
+
+    # Homebrew and superseded colors override category/tech accent colors so status is unmistakable.
     if superseded:
         color = COLOR_CARD_SUPERSEDED
+        title = f"{name} [Superseded]"
     elif scope == "homebrew":
         color = COLOR_CARD_HOMEBREW
-    else:
-        color = COLOR_CARD_OFFICIAL
 
+    footer_text = (
+        "Unofficial Homebrew (Discordant Stars)"
+        if scope == "homebrew"
+        else f"Official TI4 \u00b7 {eff_era}" if eff_era else "Official TI4"
+    )
+    if superseded:
+        footer_text += " \u00b7 Superseded version"
+
+    return {
+        "author": truncate_text(" \u00b7 ".join(p for p in author_parts if p), EMBED_AUTHOR_MAX),
+        "title": truncate_text(title, EMBED_TITLE_MAX),
+        "color": color,
+        "description": description,
+        "fields": fields,
+        "footer": truncate_text(footer_text, EMBED_FOOTER_MAX),
+    }
+
+
+def format_card_messages(card: dict, *, ephemeral: bool = False) -> list[dict]:
+    """Format a verbatim card/component lookup into human-friendly Discord message payloads."""
+    scope = "homebrew" if card.get("scope") == "homebrew" else "official"
     name = str(card.get("name") or "Unknown Card").strip()
-    title = truncate_text(name + (" [Superseded]" if superseded else ""), EMBED_TITLE_MAX)
     category = str(card.get("category") or "")
-    cat_label = retrieval.CARD_CATEGORY_LABELS.get(category, category.replace("_", " ").title())
-    era = str(card.get("era") or "").strip()
-    faction = str(card.get("faction") or "").strip()
+    parsed = _parse_card_for_discord(card)
 
     search_url = build_card_search_url(name, scope=scope)
     embed_url = CARD_CATEGORY_PAGES.get(category, search_url) if scope == "official" else search_url
 
-    meta_fields: list[dict] = []
-    if cat_label:
-        meta_fields.append({"name": "Category", "value": truncate_text(cat_label, EMBED_FIELD_VALUE_MAX), "inline": True})
-    if era:
-        meta_fields.append({"name": "Era", "value": truncate_text(era, EMBED_FIELD_VALUE_MAX), "inline": True})
-    if faction:
-        meta_fields.append({"name": "Faction", "value": truncate_text(faction, EMBED_FIELD_VALUE_MAX), "inline": True})
-
-    footer_base = (
-        "Unofficial Homebrew (Discordant Stars) \u00b7 Verbatim card text"
-        if scope == "homebrew"
-        else "Official TI4 Component Text \u00b7 tirules2.com"
-    )
-    if superseded:
-        footer_base += " \u00b7 Superseded version"
-    footer_text = truncate_text(footer_base, EMBED_FOOTER_MAX)
-
-    raw_text = str(card.get("text") or "(no text available)").strip()
-    desc_chunks = split_text_chunks(raw_text, max_len=EMBED_DESC_MAX) or ["(no text available)"]
-
+    desc_chunks = split_text_chunks(parsed["description"], max_len=EMBED_DESC_MAX) if parsed["description"] else [""]
     embeds: list[dict] = []
     for idx, chunk in enumerate(desc_chunks):
         if idx == 0:
             emb: dict = {
-                "title": title,
+                "title": parsed["title"],
                 "url": embed_url,
-                "description": chunk,
-                "color": color,
-                "footer": {"text": footer_text},
+                "color": parsed["color"],
+                "footer": {"text": parsed["footer"]},
             }
-            if meta_fields:
-                emb["fields"] = meta_fields
+            if parsed["author"]:
+                emb["author"] = {"name": parsed["author"]}
+            if chunk:
+                emb["description"] = chunk
+            if parsed["fields"]:
+                emb["fields"] = parsed["fields"]
         else:
             emb = {
                 "title": truncate_text(f"{name} (continued)", EMBED_TITLE_MAX),
                 "description": chunk,
-                "color": color,
+                "color": parsed["color"],
                 "footer": {"text": truncate_text(f"Continued ({idx + 1}/{len(desc_chunks)})", EMBED_FOOTER_MAX)},
             }
         embeds.append(emb)

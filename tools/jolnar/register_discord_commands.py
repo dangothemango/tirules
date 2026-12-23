@@ -12,12 +12,16 @@ Usage:
 import argparse
 import json
 import os
+import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.request
 
 DISCORD_API_BASE = "https://discord.com/api/v10"
 DISCORD_USER_AGENT = "DiscordBot (https://tirules2.com, 1.0)"
+DEFAULT_APP_ID_PARAM = "/tirules/jolnar/discord-app-id"
+DEFAULT_BOT_TOKEN_PARAM = "/tirules/jolnar/discord-bot-token"
 
 # Discord Application Command option types: 3=STRING, 5=BOOLEAN
 COMMANDS = [
@@ -75,19 +79,58 @@ COMMANDS = [
 ]
 
 
-def _resolve_credential(cli_val: str, env_var: str, ssm_getter_name: str) -> str:
+def _read_ssm_param(param_name: str, region: str) -> str:
+    """Read an SSM parameter via boto3 if installed, otherwise fall back to the `aws` CLI."""
+    if not param_name:
+        return ""
+    try:
+        import boto3
+
+        ssm = boto3.client("ssm", region_name=region)
+        resp = ssm.get_parameter(Name=param_name, WithDecryption=True)
+        val = (resp.get("Parameter") or {}).get("Value", "").strip()
+        if val and val != "UNCONFIGURED":
+            return val
+    except ImportError:
+        pass
+    except Exception as e:
+        sys.stderr.write(f"[register] boto3 SSM read failed for {param_name}: {e}\n")
+
+    aws_bin = shutil.which("aws")
+    if not aws_bin:
+        return ""
+    try:
+        proc = subprocess.run(
+            [
+                aws_bin, "ssm", "get-parameter",
+                "--region", region,
+                "--name", param_name,
+                "--with-decryption",
+                "--query", "Parameter.Value",
+                "--output", "text",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout).strip()
+            if err:
+                sys.stderr.write(f"[register] aws ssm get-parameter failed for {param_name}: {err}\n")
+            return ""
+        val = (proc.stdout or "").strip()
+        return "" if val in ("", "None", "UNCONFIGURED") else val
+    except Exception as e:
+        sys.stderr.write(f"[register] aws CLI error reading {param_name}: {e}\n")
+        return ""
+
+
+def _resolve_credential(cli_val: str, env_var: str, param_name: str, *, region: str = "us-east-1") -> str:
     if cli_val and cli_val.strip():
         return cli_val.strip()
     env_val = os.environ.get(env_var, "").strip()
-    if env_val:
+    if env_val and env_val != "UNCONFIGURED":
         return env_val
-    try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import state
-
-        return getattr(state, ssm_getter_name)()
-    except Exception:
-        return ""
+    return _read_ssm_param(param_name, region)
 
 
 def register_commands(app_id: str, bot_token: str, *, guild_id: str = "") -> list[dict]:
@@ -121,6 +164,7 @@ def main():
     target.add_argument("--global", dest="is_global", action="store_true", help="Register globally for all servers")
     ap.add_argument("--app-id", default="", help="Discord Application ID (or DISCORD_APP_ID / SSM)")
     ap.add_argument("--bot-token", default="", help="Discord Bot Token (or DISCORD_BOT_TOKEN / SSM)")
+    ap.add_argument("--region", default=os.environ.get("AWS_REGION", "us-east-1"), help="AWS region for SSM lookup (default: us-east-1)")
     ap.add_argument("--dry-run", action="store_true", help="Print command JSON without calling Discord")
     args = ap.parse_args()
 
@@ -131,8 +175,8 @@ def main():
     if not args.guild_id and not args.is_global:
         ap.error("Specify --guild-id <ID>, --global, or --dry-run")
 
-    app_id = _resolve_credential(args.app_id, "DISCORD_APP_ID", "get_discord_app_id")
-    bot_token = _resolve_credential(args.bot_token, "DISCORD_BOT_TOKEN", "get_discord_bot_token")
+    app_id = _resolve_credential(args.app_id, "DISCORD_APP_ID", DEFAULT_APP_ID_PARAM, region=args.region)
+    bot_token = _resolve_credential(args.bot_token, "DISCORD_BOT_TOKEN", DEFAULT_BOT_TOKEN_PARAM, region=args.region)
     if not app_id or not bot_token:
         sys.exit("Error: DISCORD_APP_ID and DISCORD_BOT_TOKEN must be provided via flags, env vars, or SSM.")
 

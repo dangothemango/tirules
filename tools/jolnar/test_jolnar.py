@@ -973,9 +973,10 @@ class TestCardAutocompleteAndFormat(unittest.TestCase):
         off_msgs = discord_format.format_card_messages(off_card)
         self.assertEqual(len(off_msgs), 1)
         emb = off_msgs[0]["embeds"][0]
-        self.assertEqual(emb["color"], discord_format.COLOR_CARD_OFFICIAL)
+        self.assertEqual(emb["color"], discord_format._CATEGORY_COLORS["strategy_cards"])
+        self.assertEqual(emb["author"]["name"], "Strategy Card \u00b7 base")
         self.assertEqual(emb["url"], "https://tirules2.com/R_strategy_card")
-        self.assertIn("Official TI4 Component Text", emb["footer"]["text"])
+        self.assertIn("Official TI4", emb["footer"]["text"])
         self.assertEqual(off_msgs[0]["components"][0]["components"][0]["style"], 5)
         self.assertIn("tirules2.com/search?q=Trade", off_msgs[0]["components"][0]["components"][0]["url"])
 
@@ -983,6 +984,8 @@ class TestCardAutocompleteAndFormat(unittest.TestCase):
         hb_msgs = discord_format.format_card_messages(hb_card, ephemeral=True)
         hb_emb = hb_msgs[0]["embeds"][0]
         self.assertEqual(hb_emb["color"], discord_format.COLOR_CARD_HOMEBREW)
+        self.assertIn("Homebrew", hb_emb["author"]["name"])
+        self.assertNotIn("(axis)", hb_emb["author"]["name"])
         self.assertIn("homebrew.tirules2.com/search?q=Industry+Secrets", hb_emb["url"])
         self.assertIn("Unofficial Homebrew (Discordant Stars)", hb_emb["footer"]["text"])
         self.assertEqual(hb_msgs[0]["flags"], discord_format.FLAG_EPHEMERAL)
@@ -1011,6 +1014,159 @@ class TestCardAutocompleteAndFormat(unittest.TestCase):
             self.assertLessEqual(total, discord_format.EMBED_TOTAL_MAX)
             for e in msg["embeds"]:
                 self.assertLessEqual(len(e.get("description", "")), discord_format.EMBED_DESC_MAX)
+
+    def test_format_card_category_aware_layouts(self):
+        # Technology: colored Biotic bar + prereq dots + stripped RAG header
+        tech = {
+            "name": "X-89 Bacterial Weapon \u03a9\u03a9",
+            "category": "technologies",
+            "era": "Codex IV: Liberation",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Codex IV: Liberation] Technology: X-89 Bacterial Weapon \u03a9\u03a9 (BIOTIC; Prerequisites: GGG)\n"
+                "Double the hits produced by your units' BOMBARDMENT and ground combat rolls.\n"
+                "Exhaust each planet you use BOMBARDMENT against."
+            ),
+        }
+        te = discord_format.format_card_messages(tech)[0]["embeds"][0]
+        self.assertEqual(te["color"], 0x2E7D32)
+        self.assertEqual(te["author"]["name"], "Technology \u00b7 Codex IV: Liberation")
+        self.assertIn("\U0001f7e2 Biotic", te["description"])
+        self.assertIn("\U0001f7e2\U0001f7e2\U0001f7e2", te["description"])
+        self.assertNotIn("[Codex IV: Liberation]", te["description"])
+        self.assertIn("Double the hits produced", te["description"])
+
+        # Unit: stat bar + keywords, slug stripped
+        unit = {
+            "name": "The Alastor",
+            "category": "units",
+            "era": "Base Game",
+            "faction": "The Nekro Virus (nekro)",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Base Game] Unit: The Alastor (type: flagship)\n"
+                "Faction: The Nekro Virus (nekro)\n"
+                "Cost 8 | Combat 9x2 | Move 1 | Capacity 3 | SUSTAIN DAMAGE | Ship\n"
+                "At the start of a space combat, choose any number of your ground forces."
+            ),
+        }
+        ue = discord_format.format_card_messages(unit)[0]["embeds"][0]
+        self.assertEqual(ue["author"]["name"], "Unit \u00b7 Flagship \u00b7 The Nekro Virus")
+        self.assertIn("**Cost** `8`", ue["description"])
+        self.assertIn("**Combat** `9\u00d72`", ue["description"])
+        self.assertIn("`SUSTAIN DAMAGE`", ue["description"])
+        self.assertNotIn("(nekro)", ue["description"])
+        self.assertNotIn("Ship", ue["description"])
+
+        # Strategy card: initiative in author + bulleted Primary/Secondary
+        strat = {
+            "name": "Leadership",
+            "category": "strategy_cards",
+            "era": "Base Game",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Base Game] Strategy Card (1): Leadership\n"
+                "Primary: - Gain 3 command tokens. - Spend influence for tokens.\n"
+                "Secondary: - Spend influence for tokens."
+            ),
+        }
+        se = discord_format.format_card_messages(strat)[0]["embeds"][0]
+        self.assertEqual(se["author"]["name"], "Strategy Card \u00b7 Initiative 1 \u00b7 Base Game")
+        self.assertIn("**Primary**\n\u2022 Gain 3 command tokens.\n\u2022 Spend influence for tokens.", se["description"])
+        self.assertIn("**Secondary**\n\u2022 Spend influence for tokens.", se["description"])
+
+        # Leader: role eyebrow + epithet + bolded Unlock/ACTION
+        leader = {
+            "name": "Ta Zern",
+            "category": "leaders",
+            "era": "Thunder's Edge",
+            "faction": "The Deepwrought Scholarate (deepwrought)",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Thunder's Edge] Hero: Ta Zern (Scholarate Founder) \u2014 Wave Function Collapse\n"
+                "Faction: The Deepwrought Scholarate (deepwrought)\n"
+                "Unlock: Have 3 scored objectives.\n"
+                "ACTION: Purge this card."
+            ),
+        }
+        le = discord_format.format_card_messages(leader)[0]["embeds"][0]
+        self.assertEqual(le["author"]["name"], "Hero \u00b7 The Deepwrought Scholarate")
+        self.assertIn("*Scholarate Founder \u2014 Wave Function Collapse*", le["description"])
+        self.assertIn("**Unlock:** Have 3 scored objectives.", le["description"])
+        self.assertIn("**ACTION:** Purge this card.", le["description"])
+        self.assertNotIn("(deepwrought)", le["author"]["name"])
+
+        # Agenda: Law/Directive subtype, deduplicated Elect, separated For/Against
+        ag_law = {
+            "name": "Anti-Intellectual Revolution",
+            "category": "agendas",
+            "era": "Base Game",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Base Game] Agenda (Law): Anti-Intellectual Revolution\n"
+                "Elect: For/Against\n"
+                "For: Destroy 1 non-fighter ship.\n"
+                "Against: Exhaust 1 planet per tech."
+            ),
+        }
+        ae = discord_format.format_card_messages(ag_law)[0]["embeds"][0]
+        self.assertEqual(ae["author"]["name"], "Agenda \u00b7 Law \u00b7 Base Game")
+        self.assertIn("**For:** Destroy 1 non-fighter ship.\n\n**Against:** Exhaust 1 planet per tech.", ae["description"])
+
+        ag_dir = {
+            "name": "Archived Secret",
+            "category": "agendas",
+            "era": "Base Game",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": "[Base Game] Agenda (Directive): Archived Secret\nElect: Elect Player\nThe elected player draws 1 secret objective.",
+        }
+        ad = discord_format.format_card_messages(ag_dir)[0]["embeds"][0]
+        self.assertIn("**Elect:** Player", ad["description"])
+        self.assertNotIn("Elect: Elect Player", ad["description"])
+
+        # Planet: stats + trait + tech specialty
+        planet = {
+            "name": "Andeara",
+            "category": "planets",
+            "era": "Thunder's Edge",
+            "faction": "",
+            "scope": "official",
+            "superseded": False,
+            "text": "[Thunder's Edge] Planet: Andeara\nResources 1 | Influence 1 | Trait: INDUSTRIAL | Tech specialty: PROPULSION",
+        }
+        pe = discord_format.format_card_messages(planet)[0]["embeds"][0]
+        self.assertIn("**Resources** 1 \u00b7 **Influence** 1 \u00b7 **Trait** Industrial \u00b7 **Tech Specialty** \U0001f535 Propulsion", pe["description"])
+
+        # Faction sheet: structured fields + expanded Starting Fleet
+        fac = {
+            "name": "The Universities of Jol-Nar",
+            "category": "factions",
+            "era": "Base Game",
+            "faction": "The Universities of Jol-Nar (jolnar)",
+            "scope": "official",
+            "superseded": False,
+            "text": (
+                "[Base Game] Faction Sheet: The Universities of Jol-Nar\n"
+                "Commodities: 4\n"
+                "Starting fleet: dn,2 cv,ff,2 inf j,sd n,pds j,pds n\n"
+                "Home planets: Jol, Nar"
+            ),
+        }
+        fe = discord_format.format_card_messages(fac)[0]["embeds"][0]
+        fmap = {f["name"]: f["value"] for f in fe["fields"]}
+        self.assertEqual(fmap["Starting fleet"], "1 Dreadnought, 2 Carriers, 1 Fighter, 2 Infantry, 1 Space Dock, 2 PDS")
+        self.assertEqual(fmap["Commodities"], "4")
+        self.assertEqual(fmap["Home planets"], "Jol, Nar")
 
 
 class TestDiscordRateLimits(unittest.TestCase):
@@ -1446,6 +1602,31 @@ class TestRegisterDiscordCommands(unittest.TestCase):
         self.assertFalse(card_opts["homebrew"]["required"])
         self.assertEqual(card_opts["private"]["type"], 5)
         self.assertFalse(card_opts["private"]["required"])
+
+    def test_resolve_credential_falls_back_to_aws_cli(self):
+        fake_proc = mock.MagicMock(returncode=0, stdout="123456789012345678\n", stderr="")
+        with mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch.dict(sys.modules, {"boto3": None}), \
+             mock.patch.object(register_discord_commands.shutil, "which", return_value="/opt/homebrew/bin/aws"), \
+             mock.patch.object(register_discord_commands.subprocess, "run", return_value=fake_proc) as mock_run:
+            val = register_discord_commands._resolve_credential(
+                "", "DISCORD_APP_ID", "/tirules/jolnar/discord-app-id", region="us-east-1"
+            )
+        self.assertEqual(val, "123456789012345678")
+        cmd = mock_run.call_args.args[0]
+        self.assertEqual(cmd[:3], ["/opt/homebrew/bin/aws", "ssm", "get-parameter"])
+        self.assertIn("--with-decryption", cmd)
+        self.assertIn("/tirules/jolnar/discord-app-id", cmd)
+
+        unconf_proc = mock.MagicMock(returncode=0, stdout="UNCONFIGURED\n", stderr="")
+        with mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch.dict(sys.modules, {"boto3": None}), \
+             mock.patch.object(register_discord_commands.shutil, "which", return_value="/opt/homebrew/bin/aws"), \
+             mock.patch.object(register_discord_commands.subprocess, "run", return_value=unconf_proc):
+            val = register_discord_commands._resolve_credential(
+                "", "DISCORD_BOT_TOKEN", "/tirules/jolnar/discord-bot-token", region="us-east-1"
+            )
+        self.assertEqual(val, "")
 
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
