@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Async AWS Lambda worker for Discord /jolnar queries and /card overflow follow-ups.
+"""Async AWS Lambda worker for Discord /tirules queries and /card overflow follow-ups.
 
 Invoked asynchronously (InvocationType="Event") by discord_ack.py. Runs bot.ask(),
 saves permanent share#<id> and log#... records in DynamoDB, updates the shared cache
@@ -84,7 +84,7 @@ def _handle_card_overflow(event: dict, app_id: str, token: str) -> None:
     send_discord_messages(app_id, token, messages)
 
 
-def _handle_jolnar(event: dict, app_id: str, token: str) -> None:
+def _handle_tirules(event: dict, app_id: str, token: str) -> None:
     question = str(event.get("question") or "").strip()[:1200]
     scope = "homebrew" if event.get("scope") == "homebrew" else "official"
     private = bool(event.get("private", False))
@@ -198,7 +198,7 @@ def lambda_handler(event: dict, context=None) -> dict:
     """Async Lambda entrypoint invoked by discord_ack.py."""
     app_id = str((event or {}).get("application_id") or "").strip()
     token = str((event or {}).get("token") or "").strip()
-    action = str((event or {}).get("action") or "jolnar").strip()
+    action = str((event or {}).get("action") or "tirules").strip()
     if not app_id or not token:
         sys.stderr.write("[jolnar-discord] Worker event missing application_id or token\n")
         return {"ok": False, "error": "missing_webhook_credentials"}
@@ -207,7 +207,7 @@ def lambda_handler(event: dict, context=None) -> dict:
         if action == "card_overflow":
             _handle_card_overflow(event, app_id, token)
         else:
-            _handle_jolnar(event, app_id, token)
+            _handle_tirules(event, app_id, token)
         return {"ok": True, "action": action}
     except Exception as e:
         sys.stderr.write(f"[jolnar-discord] Worker error ({action}): {e}\n")

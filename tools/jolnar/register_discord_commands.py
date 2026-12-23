@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Register /jolnar and /card slash commands with the Discord API v10.
+"""Register /tirules and /card slash commands with the Discord API v10.
 
 Pure Python stdlib (no third-party packages). Supports guild-scoped instant updates
 for beta testing and global registration for public rollout.
@@ -26,7 +26,7 @@ DEFAULT_BOT_TOKEN_PARAM = "/tirules/jolnar/discord-bot-token"
 # Discord Application Command option types: 3=STRING, 5=BOOLEAN
 COMMANDS = [
     {
-        "name": "jolnar",
+        "name": "tirules",
         "description": "Ask Jol-Nar Rules Bot a Twilight Imperium 4th Edition rules question",
         "options": [
             {
@@ -158,7 +158,7 @@ def register_commands(app_id: str, bot_token: str, *, guild_id: str = "") -> lis
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Register /jolnar and /card Discord slash commands.")
+    ap = argparse.ArgumentParser(description="Register /tirules and /card Discord slash commands.")
     target = ap.add_mutually_exclusive_group()
     target.add_argument("--guild-id", default="", help="Register instantly to one test server ID")
     target.add_argument("--global", dest="is_global", action="store_true", help="Register globally for all servers")
