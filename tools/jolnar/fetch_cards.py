@@ -263,6 +263,38 @@ def format_explore(item: dict, _faction_names: dict[str, str]) -> str:
     return join_lines(parts)
 
 
+_FLEET_UNIT_NAMES = {
+    "cv": ("Carrier", "Carriers"),
+    "dn": ("Dreadnought", "Dreadnoughts"),
+    "cr": ("Cruiser", "Cruisers"),
+    "dd": ("Destroyer", "Destroyers"),
+    "ff": ("Fighter", "Fighters"),
+    "ws": ("War Sun", "War Suns"),
+    "fs": ("Flagship", "Flagships"),
+    "inf": ("Infantry", "Infantry"),
+    "sd": ("Space Dock", "Space Docks"),
+    "pds": ("PDS", "PDS"),
+    "mf": ("Mech", "Mechs"),
+}
+
+
+def _humanize_fleet_list(raw_fleet: str) -> str:
+    parts: list[str] = []
+    for token in str(raw_fleet or "").split(","):
+        tok = token.strip()
+        if not tok:
+            continue
+        m = re.match(r"^(\d*)\s*([a-z]{2,3})(?:\s+[a-z0-9]+)?$", tok, re.I)
+        if not m:
+            return str(raw_fleet)
+        cnt = int(m.group(1)) if m.group(1) else 1
+        names = _FLEET_UNIT_NAMES.get(m.group(2).lower())
+        if not names:
+            return str(raw_fleet)
+        parts.append(f"{cnt} {names[0] if cnt == 1 else names[1]}")
+    return ", ".join(parts) if parts else str(raw_fleet)
+
+
 def format_faction(item: dict, _faction_names: dict[str, str], id_maps: dict[str, dict[str, str]] | None = None) -> str:
     def resolve_list(cat_key: str, ids) -> str:
         if not ids:
@@ -274,7 +306,7 @@ def format_faction(item: dict, _faction_names: dict[str, str], id_maps: dict[str
     if item.get("commodities") is not None:
         parts.append(f"Commodities: {item['commodities']}")
     if item.get("startingFleet"):
-        parts.append(f"Starting fleet: {item['startingFleet']}")
+        parts.append(f"Starting fleet: {_humanize_fleet_list(item['startingFleet'])}")
     if item.get("startingTech"):
         parts.append("Starting tech: " + resolve_list("technologies", item["startingTech"]))
     if item.get("factionTech"):
