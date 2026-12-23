@@ -48,6 +48,7 @@ _AMBIGUOUS_MARKERS = (
     "alternative",
     "counter",
     "interpretation",
+    "reading",
     "on the other hand",
     "however",
     "both",

@@ -231,6 +231,25 @@ class TestBotHelpers(unittest.TestCase):
         self.assertFalse(bot._is_http_url("javascript:alert(1)"))
         self.assertFalse(bot._is_http_url("data:text/html,x"))
 
+    def test_strip_invalid_citations(self):
+        for text, want in (
+            ("Yes [1][7], see [2, 6].", "Yes [1][7], see [2, 6]."),
+            ("**Parley** `[1422]`: returns.", "**Parley**: returns."),
+            ("**RulesPal** `[776]`, `[778]`, `[1084]`: after.", "**RulesPal**: after."),
+            ("Both [1, 2293] agree [0].", "Both [1] agree."),
+            ("[2026](https://example.com) link", "[2026](https://example.com) link"),
+            ("- [55] Rift\n- Next [1]", "- Rift\n- Next [1]"),
+            ("", ""),
+        ):
+            self.assertEqual(bot._strip_invalid_citations(text), want)
+
+    def test_chunk_handles_do_not_look_like_citations(self):
+        row = {"id": 776, "source_id": "2", "source_name": "RulesPal", "authority_rank": 4, "section": "Q", "url": "",
+               "title": "Parley", "content": "Text.", "scope": "official", "removed": 0}
+        self.assertTrue(bot._format_primary_block([row]).startswith("{chunk 776} [Source 2:"))
+        for block in (bot._format_primary_block([row], handles=False), bot._format_cards_block([row], handles=False)):
+            self.assertNotIn("776", block)
+
     def test_excluded_web_sources(self):
         excluded = [
             ("tirules2.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc"),
@@ -568,7 +587,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
             "- Entropic scars do not block Space Cannon [7]."
         )
         out = bot.compress_for_discord("Longer answer text...", confidence="high", raw_summary=raw)
-        self.assertLess(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertTrue(out.startswith("\U0001f7e2 **High Confidence**\n\n"))
         self.assertIn("**Yes.** PDS II can fire Space Cannon Offense into an adjacent system [1].", out)
         self.assertIn("\n\u2022 Entropic scars do not block Space Cannon [7].", out)
@@ -586,7 +605,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
         self.assertNotIn("<discord_summary>", body)
         self.assertTrue(body.startswith("## 1. Answer & Verdict"))
         compressed = bot.compress_for_discord(body, confidence="medium", raw_summary=summary)
-        self.assertLess(len(compressed), 500)
+        self.assertLessEqual(len(compressed), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertTrue(compressed.startswith("\U0001f7e1 **Medium Confidence**\n\n"))
         self.assertIn("\n\u2022 Players generally treat the ability as cancelled.", compressed)
 
@@ -605,7 +624,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
             + ("additional reasoning sentence. " * 25)
         )
         out = bot.compress_for_discord(md, confidence="high")
-        self.assertLess(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertIn("High Confidence", out)
         self.assertNotIn("##", out)
         self.assertNotIn("| --- |", out)
@@ -614,7 +633,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
     def test_oversized_raw_summary_truncated_cleanly(self):
         raw = "Yes, this works under rule 63.4. " + ("Here is a detailed explanation of why it works. " * 20)
         out = bot.compress_for_discord("", confidence="low", raw_summary=raw)
-        self.assertLess(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertTrue(out.startswith("\U0001f534 **Low Confidence**\n\n"))
         self.assertIn("\n\u2022 ", out)
         self.assertFalse(out.endswith("\u2022"))
@@ -664,7 +683,7 @@ class TestSharedAnswers(unittest.TestCase):
             self.assertEqual(loaded["question"], result["question"])
             self.assertEqual(loaded["source"], "discord")
             self.assertIn("High Confidence", loaded["discord_summary"])
-            self.assertLess(len(loaded["discord_summary"]), 500)
+            self.assertLessEqual(len(loaded["discord_summary"]), bot.DISCORD_SUMMARY_MAX_CHARS)
 
             self.assertIsNone(lambda_server.get_shared_answer("bad"))
             self.assertIsNone(lambda_server.get_shared_answer("A" * 22))
@@ -797,7 +816,7 @@ class TestDiscordFormat(unittest.TestCase):
             "answer_markdown": "Full answer [1].",
         })
         desc = msgs[0]["embeds"][0]["description"]
-        self.assertLess(len(desc), 500)
+        self.assertLessEqual(len(desc), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertIn("High Confidence", desc)
 
         msgs_missing = discord_format.format_answer_messages({
@@ -806,7 +825,7 @@ class TestDiscordFormat(unittest.TestCase):
             "answer_markdown": "## 1. Answer & Verdict\n\nNo official ruling exists yet [7].",
         })
         desc_missing = msgs_missing[0]["embeds"][0]["description"]
-        self.assertLess(len(desc_missing), 500)
+        self.assertLessEqual(len(desc_missing), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertIn("Low Confidence", desc_missing)
         self.assertNotIn("##", desc_missing)
 
@@ -822,7 +841,7 @@ class TestDiscordFormat(unittest.TestCase):
             "discord_summary": flat_cached,
         })
         flat_desc = msgs_flat[0]["embeds"][0]["description"]
-        self.assertLess(len(flat_desc), 500)
+        self.assertLessEqual(len(flat_desc), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertIn("\n\n", flat_desc)
         self.assertIn("\n\u2022 ", flat_desc)
 
@@ -2342,6 +2361,19 @@ class TestAnswerConsistency(unittest.TestCase):
         self.assertEqual(bot._calibrate_scores(4, [], [{"source_id": "1"}], False), (4, [], False))
         self.assertEqual(bot._calibrate_scores(4, [{"part": "2", "score": 2}], [{"source_id": "1"}], False)[2], True)
 
+    def test_opposing_block_is_hidden(self):
+        for raw in ("<opposing>(1) A wormhole is not a unit.</opposing>\n<confidence>2</confidence>\nBody.",
+                    "<opposing>Never closed\n<confidence>2</confidence>\nBody."):
+            conf, rest = bot._extract_phase2_confidence(raw)
+            self.assertEqual((conf["confidence_score"], rest), (2, "Body."))
+
+    def test_discord_summary_keeps_every_reading(self):
+        raw = ("**(1) No, (2) Yes, (3) 2 units at -2 cost.** Placement on Avernus is unresolved.\n\n"
+               "- **No, by LRR 68.4:** " + "space only. " * 20 + "\n- **Yes, by the Coexist wording:** " + "it may coexist. " * 15)
+        out = bot.compress_for_discord("", confidence="medium", confidence_text="2/5 \u00b7 Disputed", raw_summary=raw)
+        self.assertGreater(len(out), 500)
+        self.assertIn("Yes, by the Coexist wording", out)
+
     def test_confidence_scale_discord_header(self):
         kw = {"confidence": "medium", "confidence_text": "2/5 \u00b7 Disputed"}
         out = bot.compress_for_discord("", raw_summary="**Unclear.**\n\n- A\n- B", **kw)
@@ -2515,8 +2547,11 @@ class TestAnswerConsistency(unittest.TestCase):
         self.assertIn("both competing interpretations", bot.SYSTEM_PHASE1.lower())
         self.assertIn("both competing interpretations", bot.SYSTEM_PHASE2.lower())
         self.assertIn("this exact interaction", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("prevailing / consensus interpretation", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("strict raw / competing interpretation", bot.SYSTEM_PHASE2.lower())
+        for prompt in (bot.SYSTEM_PHASE1, bot.SYSTEM_PHASE2):
+            self.assertIn("do not call a reading prevailing", prompt.lower())
+            self.assertIn("strongest opposing reading", prompt.lower())
+            self.assertNotIn("{READINGS_RULE}", prompt)
+            self.assertNotIn("Prevailing / Consensus Interpretation", prompt)
 
         # compress_for_discord preserves a 2-bullet both-interpretations summary cleanly
         raw_both = (
@@ -2525,7 +2560,7 @@ class TestAnswerConsistency(unittest.TestCase):
             "- **Strict RAW:** LRR 95.3 bars picking up ground forces from non-active CT systems."
         )
         out = bot.compress_for_discord("", confidence="medium", raw_summary=raw_both)
-        self.assertLess(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertTrue(out.startswith("\U0001f7e1 **Medium Confidence**\n\n"))
         self.assertIn("\n\u2022 **Consensus:**", out)
         self.assertIn("\n\u2022 **Strict RAW:**", out)
@@ -2680,9 +2715,12 @@ class TestAuditDrivenFixes(unittest.TestCase):
 
     def test_prompts_cover_off_topic_conciseness_and_era_hygiene(self):
         self.assertIn("off-topic", bot.SYSTEM_PHASE1.lower())
+        for prompt in (bot.SYSTEM_PHASE1, bot.SYSTEM_PHASE2):
+            self.assertIn("completeness beats brevity", prompt.lower())
+            self.assertIn("instead of inventing a weak second reading", prompt.lower())
         self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE1.lower())
         self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("omit section 4", bot.SYSTEM_PHASE2.lower())
+        self.assertIn("do not add a section for tirules2.com notes", bot.SYSTEM_PHASE2.lower())
         self.assertIn("updates official codex/errata card text in place", bot.SOURCE_AUTHORITY_GUIDE.lower())
 
 
