@@ -763,3 +763,39 @@ form.ask-form button:disabled
 {
     opacity: 0.65;
 }
+.ask-feedback
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55em;
+    align-items: center;
+    margin-top: 0.9em;
+    padding-top: 0.65em;
+    border-top: 1px solid rgba(127, 127, 127, 0.28);
+}
+.ask-fb-btn
+{
+    padding: 0.25em 0.65em;
+    font: inherit;
+    font-size: 88%;
+    color: inherit;
+    background: rgba(127, 127, 127, 0.08);
+    border: 1px solid rgba(127, 127, 127, 0.45);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.ask-fb-btn:hover
+{
+    background: rgba(127, 127, 127, 0.18);
+}
+.ask-fb-btn:disabled
+{
+    opacity: 0.55;
+    cursor: wait;
+}
+.ask-fb-btn.ask-fb-active
+{
+    border-color: #6b8afd;
+    background: rgba(107, 138, 253, 0.22);
+    font-weight: bold;
+}

@@ -48,6 +48,12 @@ if ($ask_turnstile_site_key === false) {
 <section id="ask-result" class="ask-panel" hidden>
 <div id="ask-badges"></div>
 <div id="ask-answer" class="ask-answer"></div>
+<div id="ask-feedback" class="ask-feedback" hidden>
+<span class="ask-meta">Was this answer helpful?</span>
+<button type="button" class="ask-fb-btn" data-rating="up" aria-label="Thumbs up" aria-pressed="false">&#128077; Helpful</button>
+<button type="button" class="ask-fb-btn" data-rating="down" aria-label="Thumbs down" aria-pressed="false">&#128078; Incorrect / unhelpful</button>
+<span id="ask-feedback-status" class="ask-meta"></span>
+</div>
 <div id="ask-links"></div>
 <div id="ask-web"></div>
 
@@ -79,6 +85,11 @@ if ($ask_turnstile_site_key === false) {
   var resPanel = document.getElementById('ask-result');
   var badgesEl = document.getElementById('ask-badges');
   var answerEl = document.getElementById('ask-answer');
+  var fbWrap = document.getElementById('ask-feedback');
+  var fbStatus = document.getElementById('ask-feedback-status');
+  var fbBtns = fbWrap ? fbWrap.querySelectorAll('.ask-fb-btn') : [];
+  var currentLogId = '';
+  var currentVote = '';
   var linksEl = document.getElementById('ask-links');
   var webEl = document.getElementById('ask-web');
   var cardsSummary = document.getElementById('ask-cards-summary');
@@ -366,9 +377,54 @@ if ($ask_turnstile_site_key === false) {
     initTurnstile();
   }
 
+  function resetFeedback() {
+    currentLogId = '';
+    currentVote = '';
+    if (!fbWrap) return;
+    fbWrap.hidden = true;
+    if (fbStatus) fbStatus.textContent = '';
+    for (var k = 0; k < fbBtns.length; k++) {
+      fbBtns[k].classList.remove('ask-fb-active');
+      fbBtns[k].setAttribute('aria-pressed', 'false');
+      fbBtns[k].disabled = false;
+    }
+  }
+
+  for (var fk = 0; fk < fbBtns.length; fk++) {
+    fbBtns[fk].addEventListener('click', function () {
+      var rating = this.getAttribute('data-rating');
+      if (!currentLogId || !rating || rating === currentVote) return;
+      for (var m = 0; m < fbBtns.length; m++) fbBtns[m].disabled = true;
+      if (fbStatus) fbStatus.textContent = 'Saving\u2026';
+      fetch(API_BASE + '/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ log_id: currentLogId, rating: rating })
+      }).then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        currentVote = rating;
+        for (var m = 0; m < fbBtns.length; m++) {
+          var active = fbBtns[m].getAttribute('data-rating') === rating;
+          fbBtns[m].classList.toggle('ask-fb-active', active);
+          fbBtns[m].setAttribute('aria-pressed', active ? 'true' : 'false');
+          fbBtns[m].disabled = false;
+        }
+        if (fbStatus) {
+          fbStatus.textContent = rating === 'up'
+            ? 'Thanks for the feedback!'
+            : 'Thanks \u2014 logged! You can also report details with the bug button in the top left.';
+        }
+      }).catch(function () {
+        for (var m = 0; m < fbBtns.length; m++) fbBtns[m].disabled = false;
+        if (fbStatus) fbStatus.textContent = 'Could not save feedback.';
+      });
+    });
+  }
+
   function submitQuestion(q, token) {
     btn.disabled = true;
     setTsStatus('');
+    resetFeedback();
     stepsEl.innerHTML = '';
     badgesEl.innerHTML = '';
     answerEl.innerHTML = '';
@@ -488,6 +544,11 @@ if ($ask_turnstile_site_key === false) {
     refreshBudget();
 
     answerEl.innerHTML = renderMd(r.answer_markdown || '(empty answer)');
+    resetFeedback();
+    if (fbWrap && r.log_id) {
+      currentLogId = r.log_id;
+      fbWrap.hidden = false;
+    }
 
     var ret = r.retrieved || { primary: [], cards: [], notes: [] };
     cardsSummary.textContent = 'Retrieved Cards, Abilities & Units — full text (' + ret.cards.length + ')';

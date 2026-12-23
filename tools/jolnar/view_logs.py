@@ -25,6 +25,7 @@ def _parse_item(raw: dict) -> dict:
         "cached": bool((raw.get("cached") or {}).get("BOOL", False)),
         "scope": (raw.get("scope") or {}).get("S", "official"),
         "used_web_search": bool((raw.get("used_web_search") or {}).get("BOOL", False)),
+        "feedback": (raw.get("feedback") or {}).get("S", ""),
         "query": (raw.get("query") or {}).get("S", ""),
     }
 
@@ -100,18 +101,27 @@ def main():
     ap.add_argument("--table", default="tirules-jolnar-state")
     ap.add_argument("--region", default="us-east-1")
     ap.add_argument("--limit", type=int, default=100, help="Max rows to print (0 = all)")
+    ap.add_argument("--feedback", choices=["up", "down"], default=None, help="Filter to thumbs up or down rows")
     ap.add_argument("--csv", dest="csv_path", default=None, help="Optional path to export all rows as CSV")
     args = ap.parse_args()
 
     rows = fetch_logs(args.table, args.region)
     total_cost = sum(r["cost_usd"] for r in rows)
     cached_cnt = sum(1 for r in rows if r["cached"])
-    print(f"Total logged queries: {len(rows)} (cached: {cached_cnt}) | Total cost: ${total_cost:.4f}\n")
+    up_cnt = sum(1 for r in rows if r["feedback"] == "up")
+    down_cnt = sum(1 for r in rows if r["feedback"] == "down")
+    print(
+        f"Total logged queries: {len(rows)} (cached: {cached_cnt}, up: {up_cnt}, down: {down_cnt}) "
+        f"| Total cost: ${total_cost:.4f}\n"
+    )
+
+    if args.feedback:
+        rows = [r for r in rows if r["feedback"] == args.feedback]
 
     if args.csv_path:
         with open(args.csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(
-                f, fieldnames=["ts", "cost_usd", "cached", "scope", "used_web_search", "query"]
+                f, fieldnames=["ts", "cost_usd", "cached", "scope", "used_web_search", "feedback", "query"]
             )
             writer.writeheader()
             writer.writerows(rows)
@@ -119,16 +129,17 @@ def main():
 
     shown = rows if args.limit == 0 else rows[:args.limit]
     if not shown:
-        print("(No logged queries yet.)")
+        print("(No matching logged queries.)")
         return
 
-    print(f"{'TIMESTAMP':20s} | {'COST':>8s} | {'CACHE':5s} | {'SCOPE':8s} | {'WEB':3s} | QUERY")
-    print("-" * 100)
+    print(f"{'TIMESTAMP':20s} | {'COST':>8s} | {'CACHE':5s} | {'SCOPE':8s} | {'WEB':3s} | {'VOTE':4s} | QUERY")
+    print("-" * 107)
     for r in shown:
         q = r["query"].replace("\n", " ")
+        vote = r["feedback"] or "-"
         print(
             f"{r['ts']:20s} | ${r['cost_usd']:7.4f} | {'yes' if r['cached'] else 'no':5s} | "
-            f"{r['scope']:8s} | {'yes' if r['used_web_search'] else 'no':3s} | {q}"
+            f"{r['scope']:8s} | {'yes' if r['used_web_search'] else 'no':3s} | {vote:4s} | {q}"
         )
 
 
