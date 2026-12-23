@@ -112,6 +112,10 @@ if ($ask_turnstile_site_key === false) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  // Model-supplied URLs: only http(s) web links, and only https tirules2.com links for site notes.
+  function isWebUrl(u) { return /^https?:\/\/[^\s]+$/i.test(String(u || '')); }
+  function isSiteUrl(u) { return /^https:\/\/(www\.|homebrew\.)?tirules2\.com(\/[^\s]*)?$/i.test(String(u || '')); }
+
   function renderInline(text) {
     var codes = [];
     var s = String(text).replace(/`([^`]+)`/g, function (_, code) {
@@ -572,7 +576,7 @@ if ($ask_turnstile_site_key === false) {
     sourcesSummary.textContent = 'Retrieved Primary Sources — full text (' + ret.primary.length + ')';
     if (ret.primary.length) {
       sourcesBody.innerHTML = ret.primary.map(function (x) {
-        var link = x.url ? ' &middot; <a href="' + esc(x.url) + '" target="_blank" rel="noopener">source</a>' : '';
+        var link = isWebUrl(x.url) ? ' &middot; <a href="' + esc(x.url) + '" target="_blank" rel="noopener">source</a>' : '';
         return '<div class="ask-card">' +
           '<div class="ask-card-head"><span class="ask-badge">Source ' + esc(x.source_id) + '</span> ' +
           '<b>' + esc(x.title) + '</b> <span class="ask-meta">' + esc(x.source_name) + ' &mdash; ' + esc(x.section) + link + '</span></div>' +
@@ -582,17 +586,19 @@ if ($ask_turnstile_site_key === false) {
       sourcesBody.innerHTML = '<p class="ask-meta">No direct primary source matches.</p>';
     }
 
-    if (r.tirules_links && r.tirules_links.length) {
+    var siteLinks = (r.tirules_links || []).filter(function (l) { return l && isSiteUrl(l.url); });
+    var webLinks = (r.web_sources || []).filter(function (s) { return s && isWebUrl(s.url); });
+    if (siteLinks.length) {
       linksEl.innerHTML = '<h3>Relevant tirules2.com Notes <small>(reference only, not proof)</small></h3><ul class="ask-links">' +
-        r.tirules_links.map(function (l) {
+        siteLinks.map(function (l) {
           var cit = l.citations ? ' <sup>' + esc(l.citations) + '</sup>' : '';
           return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.title || l.url) + '</a>' + cit +
             (l.note ? ' &mdash; ' + esc(l.note) : '') + '</li>';
         }).join('') + '</ul>';
     }
-    if (r.web_sources && r.web_sources.length) {
+    if (webLinks.length) {
       webEl.innerHTML = '<h3>Web Sources Checked</h3><ul class="ask-links">' +
-        r.web_sources.map(function (s) {
+        webLinks.map(function (s) {
           return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a></li>';
         }).join('') + '</ul>';
     }

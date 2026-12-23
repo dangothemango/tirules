@@ -214,7 +214,7 @@ def record_monthly_spend(cost_usd: float, *, table: str | None = None, ddb=None)
         return
     micro = max(0, int(round(cost_usd * 1_000_000)))
     try:
-        (ddb or _get_ddb()).update_item(
+        resp = (ddb or _get_ddb()).update_item(
             TableName=eff_table,
             Key={"pk": {"S": _month_key()}},
             UpdateExpression="ADD spent_microdollars :m, query_count :one",
@@ -222,9 +222,36 @@ def record_monthly_spend(cost_usd: float, *, table: str | None = None, ddb=None)
                 ":m": {"N": str(micro)},
                 ":one": {"N": "1"},
             },
+            ReturnValues="UPDATED_NEW",
         )
     except Exception as e:
         sys.stderr.write(f"[jolnar] Budget write error: {e}\n")
+        emit_spend_metrics(micro / 1_000_000.0, None)
+        return
+    try:
+        month_micro = int(resp["Attributes"]["spent_microdollars"]["N"])
+    except (KeyError, TypeError, ValueError):
+        month_micro = None
+    emit_spend_metrics(micro / 1_000_000.0, None if month_micro is None else month_micro / 1_000_000.0)
+
+
+METRICS_NAMESPACE = "tirules/JolNar"
+
+
+def emit_spend_metrics(cost_usd: float, month_to_date_usd: float | None) -> None:
+    """Write one CloudWatch Embedded Metric Format line; Lambda turns it into metrics for the alarms
+    in tools/aws/monitoring.yaml (GeminiSpendUsd per answer, MonthToDateSpendUsd after it)."""
+    metrics = [{"Name": "GeminiSpendUsd", "Unit": "None"}]
+    line = {"GeminiSpendUsd": round(max(0.0, cost_usd), 6)}
+    if month_to_date_usd is not None:
+        metrics.append({"Name": "MonthToDateSpendUsd", "Unit": "None"})
+        line["MonthToDateSpendUsd"] = round(month_to_date_usd, 6)
+    line["_aws"] = {
+        "Timestamp": int(time.time() * 1000),
+        "CloudWatchMetrics": [{"Namespace": METRICS_NAMESPACE, "Dimensions": [[]], "Metrics": metrics}],
+    }
+    sys.stdout.write(json.dumps(line) + "\n")
+    sys.stdout.flush()
 
 
 def _incr_counter(ddb_client, table: str, pk: str, ttl: int) -> int:

@@ -144,6 +144,9 @@ def extract_pdf_pages(pdf_path: str, cache_name: str, reextract: bool) -> list[t
     return pages
 
 
+LRR_TOPIC_COUNT = 101
+
+
 def chunk_lrr(pages: list[tuple[int, str]], base_url: str) -> list[dict]:
     """Chunk LRR v2.0 by numbered top-level topics (e.g., '63 PDS', '1 ABILITIES')."""
     # Combine pages 4..44 with page markers; keep pages 1-3 (cover/contents/errata) as their own chunks
@@ -157,8 +160,9 @@ def chunk_lrr(pages: list[tuple[int, str]], base_url: str) -> list[dict]:
                 "content": text.strip(),
             })
 
-    # Topic header regex: e.g. "63 PDS" or "1 ABILITIES" on its own line (number 1..101 followed by uppercase title)
-    topic_re = re.compile(r"(?m)^(\d{1,3})[ \t]+([A-Z][A-Z0-9\s\-’'&/()]{2,48})$")
+    # Topic header regex: e.g. "63 PDS" or "1 ABILITIES" on its own line (number 1..101 followed by uppercase title).
+    # The PDF text sometimes puts the number and title on separate lines ("1\nABILITIES").
+    topic_re = re.compile(r"(?m)^(\d{1,3})(?:[ \t]+|[ \t]*\n[ \t]*)([A-Z][A-Z0-9\s\-’'&/()]{2,48})$")
     stream = []
     for pno, text in pages[3:]:
         stream.append(f"\n[[PAGE:{pno}]]\n{text}")
@@ -178,12 +182,26 @@ def chunk_lrr(pages: list[tuple[int, str]], base_url: str) -> list[dict]:
             matches.append((m.start(), num, name))
             last_num = num
 
-    if not matches:
-        return chunks + chunk_pages(pages[3:], "LRR v2.0", base_url)
+    found = [num for _, num, _ in matches]
+    if found != list(range(1, LRR_TOPIC_COUNT + 1)):
+        missing = sorted(set(range(1, LRR_TOPIC_COUNT + 1)) - set(found))
+        raise SystemExit(f"LRR topic detection failed: missing {missing}, found {len(found)} topics")
 
     def find_page(pos: int) -> int:
         pm = list(re.finditer(r"\[\[PAGE:(\d+)\]\]", full[:pos]))
         return int(pm[-1].group(1)) if pm else 4
+
+    # Text before topic 1 (setup and glossary introduction) keeps per-page chunks instead of being dropped.
+    preamble = full[:matches[0][0]]
+    for pm in re.finditer(r"\[\[PAGE:(\d+)\]\]\n(.*?)(?=\[\[PAGE:|\Z)", preamble, re.S):
+        pno, text = int(pm.group(1)), pm.group(2).strip()
+        for part_idx, part in enumerate(split_long_text(text, max_chars=2600, overlap=250)):
+            chunks.append({
+                "title": f"LRR v2.0 (p. {pno})" + (f" [{part_idx + 1}]" if part_idx > 0 else ""),
+                "section": f"Page {pno}",
+                "url": f"{base_url}#page={pno}",
+                "content": part,
+            })
 
     for idx, (start, num, name) in enumerate(matches):
         end = matches[idx + 1][0] if idx + 1 < len(matches) else len(full)

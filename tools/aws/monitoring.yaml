@@ -27,6 +27,18 @@ Parameters:
     Type: String
     Default: arn:aws:sns:us-east-1:114397092115:Billing_Alarm
     Description: Existing SNS topic (with a confirmed email subscription) that alarms notify.
+  JolNarStatusUrl:
+    Type: String
+    Default: https://cercklsrns7tmuib6af37mcmvq0dlfau.lambda-url.us-east-1.on.aws/api/status
+    Description: The Jol-Nar web Lambda's status endpoint (stack tirules-jolnar-bot, output FunctionUrl, plus api/status).
+  JolNarMonthSpendAlarmUsd:
+    Type: Number
+    Default: 150
+    Description: Email when Jol-Nar's month-to-date Gemini spend passes this (the bot's own hard cap is MonthlyBudgetUsd, 200).
+  JolNarHourlySpendAlarmUsd:
+    Type: Number
+    Default: 3
+    Description: Email when Jol-Nar spends more than this on Gemini in one hour (normal use is cents an hour).
 
 Resources:
   CloudFrontAdditionalMetrics:
@@ -139,7 +151,8 @@ Resources:
     Metadata:
       com.aws.cloudformation.Context:
         why: >-
-          Hourly check (720 runs, about $0.74 a month) that the home page, a rule page and a search load.
+          Hourly check (720 runs, about $0.74 a month) that the home page, a rule page and a search load,
+          and that Jol-Nar's status endpoint reports its corpus and secrets loaded (no Gemini call, no cost).
           The search adds a new query string each run, which misses the CloudFront cache and so tests the origin.
         must: Stay hourly unless the owner agrees to the cost; a Route 53 health check was rejected because its request volume would exceed the Free plan's 1M request allowance.
     Properties:
@@ -153,6 +166,7 @@ Resources:
         TimeoutInSeconds: 60
         EnvironmentVariables:
           SITE_URL: !Ref SiteUrl
+          JOLNAR_STATUS_URL: !Ref JolNarStatusUrl
       SuccessRetentionPeriod: 7
       FailureRetentionPeriod: 30
       StartCanaryAfterCreation: true
@@ -178,12 +192,30 @@ Resources:
               log.info(url + ' OK');
           }
 
+          // Jol-Nar's status endpoint: no Gemini call, but it proves the Lambda starts, loaded the corpus
+          // and can read its secrets
+          async function checkJolNar(page, url) {
+              const response = await page.goto(url, {waitUntil: 'domcontentloaded', timeout: 30000});
+              const status = response ? response.status() : 0;
+              if (status !== 200) {
+                  throw new Error('Jol-Nar status returned ' + status);
+              }
+              const s = await response.json();
+              for (const key of ['db_exists', 'has_api_key', 'has_turnstile_secret']) {
+                  if (s[key] !== true) {
+                      throw new Error('Jol-Nar status ' + key + ' is ' + s[key]);
+                  }
+              }
+              log.info('Jol-Nar OK, ' + s.spent_usd + ' of ' + s.budget_usd + ' USD spent this month');
+          }
+
           exports.handler = async () => {
               const page = await synthetics.getPage();
               await synthetics.executeStep('home', () => check(page, site + '/', 'Twilight Imperium Rules'));
               await synthetics.executeStep('rule', () => check(page, site + '/R_combat', 'Rules Reference'));
               // A query string CloudFront has never seen: this request reaches the PHP origin
               await synthetics.executeStep('search', () => check(page, site + '/search?q=combat&canary=' + Date.now(), ' on '));
+              await synthetics.executeStep('jolnar', () => checkJolNar(page, process.env.JOLNAR_STATUS_URL));
               return 'tirules2.com OK';
           };
 
@@ -193,7 +225,7 @@ Resources:
       com.aws.cloudformation.Context:
         why: Emails when two hourly canary runs in a row fail (site down, page broken, or origin unreachable).
     Properties:
-      AlarmDescription: tirules2.com canary failed two hourly runs in a row. Check the canary run screenshots and logs.
+      AlarmDescription: tirules2.com canary failed two hourly runs in a row (site pages or the Jol-Nar status step). Check the canary run's steps, screenshots and logs.
       Namespace: CloudWatchSynthetics
       MetricName: SuccessPercent
       Dimensions:
@@ -278,6 +310,140 @@ Resources:
       Threshold: 20
       ComparisonOperator: GreaterThanOrEqualToThreshold
       TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlarmTopicArn]
+      OKActions: [!Ref AlarmTopicArn]
+
+  # Jol-Nar Rules Bot (stack tirules-jolnar-bot). Its Lambdas print "[jolnar] ERROR ..." when an answer
+  # fails, and an Embedded Metric Format line (namespace tirules/JolNar) each time Gemini spend is recorded
+  # (tools/jolnar/state.py emit_spend_metrics).
+  JolNarBotErrorFilter:
+    Type: AWS::Logs::MetricFilter
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          Counts failed web answers and corpus downloads. The web Lambda catches these and streams an error
+          event with HTTP 200, so the Lambda Errors metric never sees them.
+    Properties:
+      LogGroupName: /aws/lambda/tirules-jolnar-bot
+      FilterPattern: '"[jolnar] ERROR"'
+      MetricTransformations:
+        - MetricNamespace: tirules/JolNar
+          MetricName: AnswerErrors
+          MetricValue: "1"
+          Unit: Count
+
+  JolNarWorkerErrorFilter:
+    Type: AWS::Logs::MetricFilter
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Counts failed Discord answers, which the worker catches and reports to the user as an error embed.
+    Properties:
+      LogGroupName: /aws/lambda/tirules-jolnar-discord-worker
+      FilterPattern: '"[jolnar-discord] Worker error"'
+      MetricTransformations:
+        - MetricNamespace: tirules/JolNar
+          MetricName: AnswerErrors
+          MetricValue: "1"
+          Unit: Count
+
+  JolNarAnswerErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    DependsOn: [JolNarBotErrorFilter, JolNarWorkerErrorFilter]
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Emails when three or more Jol-Nar answers (web or Discord) fail within an hour, for example Gemini errors or a bad deploy.
+    Properties:
+      AlarmDescription: >-
+        Jol-Nar: 3+ failed answers in an hour. Search the tirules-jolnar-bot and tirules-jolnar-discord-worker
+        log groups for "ERROR" or "Worker error".
+      Namespace: tirules/JolNar
+      MetricName: AnswerErrors
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlarmTopicArn]
+      OKActions: [!Ref AlarmTopicArn]
+
+  JolNarLambdaFailuresAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          Emails on any Lambda error or throttle in the three Jol-Nar functions within an hour. Errors here are
+          crashes and timeouts (the 120 s limit); throttles mean reserved concurrency (10 each) is exhausted,
+          which at this traffic suggests abuse.
+    Properties:
+      AlarmDescription: >-
+        Jol-Nar: Lambda errors (crash or timeout) or throttles in tirules-jolnar-bot, -discord-ack or
+        -discord-worker within the last hour.
+      Metrics:
+        - Id: total
+          Expression: SUM([FILL(e1,0),FILL(e2,0),FILL(e3,0),FILL(t1,0),FILL(t2,0),FILL(t3,0)])
+          Label: Errors and throttles
+          ReturnData: true
+        - Id: e1
+          ReturnData: false
+          MetricStat: {Stat: Sum, Period: 3600, Metric: {Namespace: AWS/Lambda, MetricName: Errors, Dimensions: [{Name: FunctionName, Value: tirules-jolnar-bot}]}}
+        - Id: e2
+          ReturnData: false
+          MetricStat: {Stat: Sum, Period: 3600, Metric: {Namespace: AWS/Lambda, MetricName: Errors, Dimensions: [{Name: FunctionName, Value: tirules-jolnar-discord-ack}]}}
+        - Id: e3
+          ReturnData: false
+          MetricStat: {Stat: Sum, Period: 3600, Metric: {Namespace: AWS/Lambda, MetricName: Errors, Dimensions: [{Name: FunctionName, Value: tirules-jolnar-discord-worker}]}}
+        - Id: t1
+          ReturnData: false
+          MetricStat: {Stat: Sum, Period: 3600, Metric: {Namespace: AWS/Lambda, MetricName: Throttles, Dimensions: [{Name: FunctionName, Value: tirules-jolnar-bot}]}}
+        - Id: t2
+          ReturnData: false
+          MetricStat: {Stat: Sum, Period: 3600, Metric: {Namespace: AWS/Lambda, MetricName: Throttles, Dimensions: [{Name: FunctionName, Value: tirules-jolnar-discord-ack}]}}
+        - Id: t3
+          ReturnData: false
+          MetricStat: {Stat: Sum, Period: 3600, Metric: {Namespace: AWS/Lambda, MetricName: Throttles, Dimensions: [{Name: FunctionName, Value: tirules-jolnar-discord-worker}]}}
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlarmTopicArn]
+      OKActions: [!Ref AlarmTopicArn]
+
+  JolNarHourlySpendAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Emails when Gemini spend in one hour is far above normal (abuse or a retry loop), before it eats the monthly cap.
+        must: GeminiSpendUsd comes from the EMF line in tools/jolnar/state.py; rename both together.
+    Properties:
+      AlarmDescription: !Sub "Jol-Nar: Gemini spend above ${JolNarHourlySpendAlarmUsd} USD in one hour. Check view_logs.py for who is asking what."
+      Namespace: tirules/JolNar
+      MetricName: GeminiSpendUsd
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: !Ref JolNarHourlySpendAlarmUsd
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlarmTopicArn]
+      OKActions: [!Ref AlarmTopicArn]
+
+  JolNarMonthSpendAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Emails when month-to-date Gemini spend nears the bot's hard cap, after which it refuses live answers until the next month.
+        must: MonthToDateSpendUsd comes from the EMF line in tools/jolnar/state.py; rename both together.
+    Properties:
+      AlarmDescription: !Sub "Jol-Nar: month-to-date Gemini spend above ${JolNarMonthSpendAlarmUsd} USD (the bot stops answering at its MonthlyBudgetUsd cap)."
+      Namespace: tirules/JolNar
+      MetricName: MonthToDateSpendUsd
+      Statistic: Maximum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: !Ref JolNarMonthSpendAlarmUsd
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: ignore
       AlarmActions: [!Ref AlarmTopicArn]
       OKActions: [!Ref AlarmTopicArn]
 
@@ -465,7 +631,28 @@ Resources:
                 [{"expression": "SEARCH('{AWS/EC2,InstanceId} MetricName=\"CPUCreditBalance\"', 'Average', 300)", "id": "credits", "yAxis": "right"}]]}},
             {"type": "log", "x": 0, "y": 24, "width": 24, "height": 10, "properties": {
               "title": "Top pages (people; bots and the canary filtered out)", "region": "us-east-1", "view": "table",
-              "query": "SOURCE '${AccessLogGroup}' | fields `cs-uri-stem` as page | filter `sc-status` = 200 and `cs-method` = \"GET\" | filter page not like /[.](css|woff2|png|ico|txt|xml)$/ | filter `cs(User-Agent)` not like /(?i)bot|crawl|spider|slurp|CloudWatchSynthetics|curl|python|go-http/ | stats count(*) as views by page | sort views desc | limit 50"}}
+              "query": "SOURCE '${AccessLogGroup}' | fields `cs-uri-stem` as page | filter `sc-status` = 200 and `cs-method` = \"GET\" | filter page not like /[.](css|woff2|png|ico|txt|xml)$/ | filter `cs(User-Agent)` not like /(?i)bot|crawl|spider|slurp|CloudWatchSynthetics|curl|python|go-http/ | stats count(*) as views by page | sort views desc | limit 50"}},
+            {"type": "metric", "x": 0, "y": 34, "width": 8, "height": 6, "properties": {
+              "title": "Jol-Nar invocations, errors and throttles", "region": "us-east-1", "stat": "Sum", "period": 3600,
+              "metrics": [
+                ["AWS/Lambda", "Invocations", "FunctionName", "tirules-jolnar-bot", {"label": "web"}],
+                ["AWS/Lambda", "Invocations", "FunctionName", "tirules-jolnar-discord-worker", {"label": "Discord answers"}],
+                ["AWS/Lambda", "Errors", "FunctionName", "tirules-jolnar-bot", {"label": "web Lambda errors"}],
+                ["AWS/Lambda", "Errors", "FunctionName", "tirules-jolnar-discord-worker", {"label": "worker Lambda errors"}],
+                ["AWS/Lambda", "Throttles", "FunctionName", "tirules-jolnar-bot", {"label": "web throttles"}],
+                ["tirules/JolNar", "AnswerErrors", {"label": "failed answers"}]]}},
+            {"type": "metric", "x": 8, "y": 34, "width": 8, "height": 6, "properties": {
+              "title": "Jol-Nar Gemini spend (USD: per hour, month to date)", "region": "us-east-1", "period": 3600,
+              "metrics": [
+                ["tirules/JolNar", "GeminiSpendUsd", {"stat": "Sum", "label": "per hour"}],
+                ["tirules/JolNar", "MonthToDateSpendUsd", {"stat": "Maximum", "label": "month to date", "yAxis": "right"}]]}},
+            {"type": "metric", "x": 16, "y": 34, "width": 8, "height": 6, "properties": {
+              "title": "Jol-Nar duration (ms, timeout 120000)", "region": "us-east-1", "period": 3600,
+              "metrics": [
+                ["AWS/Lambda", "Duration", "FunctionName", "tirules-jolnar-bot", {"stat": "p90", "label": "web p90"}],
+                ["AWS/Lambda", "Duration", "FunctionName", "tirules-jolnar-bot", {"stat": "Maximum", "label": "web max"}],
+                ["AWS/Lambda", "Duration", "FunctionName", "tirules-jolnar-discord-worker", {"stat": "Maximum", "label": "worker max"}],
+                ["AWS/Lambda", "Duration", "FunctionName", "tirules-jolnar-discord-ack", {"stat": "Maximum", "label": "Discord ack max (3 s limit)"}]]}}
           ]
         }
 
