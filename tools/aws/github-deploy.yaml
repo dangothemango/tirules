@@ -258,6 +258,7 @@ Resources:
                   - dynamodb:DescribeTimeToLive
                   - dynamodb:UpdateTable
                   - dynamodb:UpdateTimeToLive
+                  - dynamodb:Scan
                 Resource: !Sub "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${JolNarStateTableName}"
               - Sid: JolNarDataBucket
                 Effect: Allow
@@ -267,6 +268,19 @@ Resources:
                   - s3:PutEncryptionConfiguration
                   - s3:PutBucketPublicAccessBlock
                 Resource: !Sub "arn:${AWS::Partition}:s3:::tirules-jolnar-data-${AWS::AccountId}"
+              - Sid: JolNarDataObjects
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource: !Sub "arn:${AWS::Partition}:s3:::tirules-jolnar-data-${AWS::AccountId}/*"
+              - Sid: JolNarAuditParams
+                Effect: Allow
+                Action:
+                  - ssm:GetParameter
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/gemini-api-key"
+                  - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/bgg-api-token"
+                  - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/tirules/jolnar/brave-api-key"
 
 Outputs:
   RoleArn:

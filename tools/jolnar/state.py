@@ -17,8 +17,12 @@ import secrets
 import sys
 import time
 
-import boto3
-from botocore.exceptions import ClientError
+try:
+    import boto3
+    from botocore.exceptions import ClientError
+except ImportError:  # pragma: no cover - optional for pure-stdlib CLI tools
+    boto3 = None
+    ClientError = Exception
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bot

@@ -299,6 +299,263 @@ def search_primary(
     return results
 
 
+_FACTION_ALIASES: dict[str, str] = {
+    # Multi-word / full official names first
+    "the arborec": "arborec",
+    "the argent flight": "argent",
+    "argent flight": "argent",
+    "last bastion": "bastion",
+    "vuil'raith cabal": "cabal",
+    "vuilraith cabal": "cabal",
+    "the crimson rebellion": "crimson",
+    "crimson rebellion": "crimson",
+    "deepwrought scholarate": "deepwrought",
+    "the empyrean": "empyrean",
+    "the firmament": "firmament",
+    "the ghosts of creuss": "ghost",
+    "ghosts of creuss": "ghost",
+    "the emirates of hacan": "hacan",
+    "emirates of hacan": "hacan",
+    "universities of jol-nar": "jolnar",
+    "jol-nar": "jolnar",
+    "council keleres": "keleres",
+    "l1z1x mindnet": "l1z1x",
+    "barony of letnev": "letnev",
+    "mahact gene-sorcerers": "mahact",
+    "mentak coalition": "mentak",
+    "embers of muaat": "muaat",
+    "naalu collective": "naalu",
+    "naaz-rokha alliance": "naaz",
+    "naaz-rokha": "naaz",
+    "naaz rokha": "naaz",
+    "nekro virus": "nekro",
+    "the nomad": "nomad",
+    "the obsidian": "obsidian",
+    "ral nel consortium": "ralnel",
+    "ral nel": "ralnel",
+    "clan of saar": "saar",
+    "sardakk n'orr": "sardakk",
+    "sardakk norr": "sardakk",
+    "federation of sol": "sol",
+    "titans of ul": "titans",
+    "the winnu": "winnu",
+    "xxcha kingdom": "xxcha",
+    "yin brotherhood": "yin",
+    "yssaril tribes": "yssaril",
+    # Single-word names & common community aliases
+    "arborec": "arborec",
+    "argent": "argent",
+    "bastion": "bastion",
+    "cabal": "cabal",
+    "vuilraith": "cabal",
+    "vuil'raith": "cabal",
+    "crimson": "crimson",
+    "deepwrought": "deepwrought",
+    "empyrean": "empyrean",
+    "firmament": "firmament",
+    "creuss": "ghost",
+    "ghosts": "ghost",
+    "ghost": "ghost",
+    "hacan": "hacan",
+    "jolnar": "jolnar",
+    "keleres": "keleres",
+    "l1z1x": "l1z1x",
+    "letnev": "letnev",
+    "barony": "letnev",
+    "mahact": "mahact",
+    "mentak": "mentak",
+    "muaat": "muaat",
+    "naalu": "naalu",
+    "naaz": "naaz",
+    "rokha": "naaz",
+    "nekro": "nekro",
+    "nomad": "nomad",
+    "obsidian": "obsidian",
+    "ralnel": "ralnel",
+    "saar": "saar",
+    "sardakk": "sardakk",
+    "norr": "sardakk",
+    "sol": "sol",
+    "titans": "titans",
+    "winnu": "winnu",
+    "xxcha": "xxcha",
+    "yin": "yin",
+    "yssaril": "yssaril",
+}
+
+_MULTI_WORD_FACTION_ALIASES = sorted(
+    ((k, v) for k, v in _FACTION_ALIASES.items() if " " in k or "-" in k or "'" in k),
+    key=lambda kv: -len(kv[0]),
+)
+_SINGLE_WORD_FACTION_ALIASES = {
+    k: v for k, v in _FACTION_ALIASES.items() if " " not in k and "-" not in k and "'" not in k
+}
+_FUZZY_FACTION_ALIASES = {
+    k: v for k, v in _SINGLE_WORD_FACTION_ALIASES.items() if len(k) >= 5
+}
+
+
+def _edit_distance_le_1(a: str, b: str) -> bool:
+    """Return True if Damerau-Levenshtein distance between `a` and `b` is <= 1."""
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    if la == lb:
+        diffs = [i for i in range(la) if a[i] != b[i]]
+        if len(diffs) == 1:
+            return True
+        if len(diffs) == 2:
+            i, j = diffs
+            return j == i + 1 and a[i] == b[j] and a[j] == b[i]
+        return False
+    # One insertion/deletion
+    short, long_ = (a, b) if la < lb else (b, a)
+    i = j = 0
+    skipped = False
+    while i < len(short) and j < len(long_):
+        if short[i] == long_[j]:
+            i += 1
+            j += 1
+        elif skipped:
+            return False
+        else:
+            skipped = True
+            j += 1
+    return True
+
+
+def detect_factions(query: str) -> list[str]:
+    """Return up to 2 matched official faction slugs in order of appearance."""
+    q_low = fold_text(str(query or "")).lower()
+    if not q_low:
+        return []
+    found: list[tuple[int, str]] = []
+    seen_slugs: set[str] = set()
+
+    # 1. Multi-word / hyphenated / apostrophe exact matches
+    for alias, slug in _MULTI_WORD_FACTION_ALIASES:
+        if slug in seen_slugs:
+            continue
+        m = re.search(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])", q_low)
+        if m:
+            found.append((m.start(), slug))
+            seen_slugs.add(slug)
+
+    # 2. Single-word exact token matches
+    tokens = list(re.finditer(r"[a-z0-9]+", q_low))
+    for m in tokens:
+        tok = m.group(0)
+        slug = _SINGLE_WORD_FACTION_ALIASES.get(tok)
+        if slug and slug not in seen_slugs:
+            found.append((m.start(), slug))
+            seen_slugs.add(slug)
+
+    # 3. Fuzzy edit-distance <= 1 match for tokens >= 5 chars (catches iargent, muatt, sardak, xxhca)
+    if len(found) < 2:
+        for m in tokens:
+            tok = m.group(0)
+            if len(tok) < 5:
+                continue
+            for alias, slug in _FUZZY_FACTION_ALIASES.items():
+                if slug in seen_slugs:
+                    continue
+                if _edit_distance_le_1(tok, alias):
+                    found.append((m.start(), slug))
+                    seen_slugs.add(slug)
+                    break
+
+    found.sort(key=lambda pair: pair[0])
+    return [slug for _, slug in found[:2]]
+
+
+def _token_matches_role(tokens: list[str], target: str, *, allow_fuzzy: bool = False) -> bool:
+    for t in tokens:
+        if t == target or (target.endswith("y") and t == target[:-1] + "ies") or t == target + "s":
+            return True
+        if allow_fuzzy and len(t) >= 6 and _edit_distance_le_1(t, target):
+            return True
+    return False
+
+
+def lookup_faction_role_cards(
+    conn: sqlite3.Connection,
+    query: str,
+    *,
+    scope: str = "official",
+    limit: int = 6,
+) -> list[dict]:
+    """Fetch official faction component cards matching indirect role terms (e.g. 'muatt commander')."""
+    slugs = detect_factions(query)
+    if not slugs:
+        return []
+    q_low = fold_text(str(query or "")).lower()
+    tokens = re.findall(r"[a-z0-9]+", q_low)
+    filters: list[tuple[str, tuple]] = []
+
+    if _token_matches_role(tokens, "breakthrough", allow_fuzzy=True):
+        filters.append(("c.section LIKE 'breakthroughs | %'", ()))
+    if _token_matches_role(tokens, "agent"):
+        filters.append(("c.section LIKE 'leaders | %' AND c.content LIKE '%Agent:%'", ()))
+    if _token_matches_role(tokens, "commander", allow_fuzzy=True):
+        filters.append(("c.section LIKE 'leaders | %' AND c.content LIKE '%Commander:%'", ()))
+    if _token_matches_role(tokens, "hero"):
+        filters.append(("c.section LIKE 'leaders | %' AND c.content LIKE '%Hero:%'", ()))
+    if _token_matches_role(tokens, "leader"):
+        filters.append(("c.section LIKE 'leaders | %'", ()))
+    if _token_matches_role(tokens, "flagship", allow_fuzzy=True):
+        filters.append(("c.section LIKE 'units | %' AND c.content LIKE '%(type: flagship)%'", ()))
+    if _token_matches_role(tokens, "mech"):
+        filters.append(("c.section LIKE 'units | %' AND c.content LIKE '%(type: mech)%'", ()))
+    if _token_matches_role(tokens, "promissory"):
+        filters.append(("c.section LIKE 'promissory_notes | %'", ()))
+    if _token_matches_role(tokens, "ability"):
+        filters.append(("c.section LIKE 'abilities | %'", ()))
+
+    is_start_or_strategy = any(
+        phrase in q_low
+        for phrase in ("home planet", "home system", "round 1", "turn 1", "first round", "starting", "strategy")
+    ) or _token_matches_role(tokens, "planet")
+    if is_start_or_strategy:
+        filters.append(("c.section LIKE 'factions | %'", ()))
+        filters.append(("c.section LIKE 'planets | %'", ()))
+        filters.append(("c.section LIKE 'abilities | %'", ()))
+
+    if not filters:
+        return []
+
+    results: list[dict] = []
+    seen: set[int] = set()
+    for slug in slugs:
+        # keleres faction sheets use (keleresa), (keleresm), (keleresx)
+        fac_pat = f"%({slug}%" if slug == "keleres" else f"%({slug})%"
+        for role_sql, role_params in filters:
+            rows = conn.execute(
+                f"""
+                SELECT c.id, c.kind, c.scope, c.is_proof, c.source_id, c.source_name,
+                       c.authority_rank, c.title, c.section, c.url, c.citations,
+                       c.removed, c.chunk_index, c.content
+                FROM chunks c
+                WHERE c.kind = 'card_text'
+                  AND c.scope = 'official'
+                  AND c.removed = 0
+                  AND lower(c.section) LIKE ?
+                  AND ({role_sql})
+                ORDER BY c.title ASC
+                LIMIT ?
+                """,
+                (fac_pat,) + role_params + (limit,),
+            ).fetchall()
+            for r in rows:
+                if r["id"] not in seen:
+                    seen.add(r["id"])
+                    results.append(_row_to_dict(r, score=-95.0))
+                    if len(results) >= limit:
+                        return results
+    return results
+
+
 def lookup_cards(
     conn: sqlite3.Connection,
     query: str,
@@ -357,6 +614,17 @@ def lookup_cards(
         if r["id"] not in seen:
             seen.add(r["id"])
             results.append(_row_to_dict(r, score=-99.0))
+            if len(results) >= limit:
+                return results
+
+    # 1.5. Indirect faction + role matches (e.g. "muatt commander", "iargent breakthrough")
+    role_hits = lookup_faction_role_cards(conn, query, scope=scope, limit=limit)
+    for rh in role_hits:
+        if category and not rh["section"].startswith(category):
+            continue
+        if rh["id"] not in seen:
+            seen.add(rh["id"])
+            results.append(rh)
             if len(results) >= limit:
                 return results
 

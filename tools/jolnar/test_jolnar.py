@@ -36,6 +36,7 @@ if "botocore.exceptions" not in sys.modules:
     sys.modules["botocore.exceptions"] = bce
 
 import bot  # noqa: E402
+import audit_answers  # noqa: E402
 import build_corpus  # noqa: E402
 import discord_ack  # noqa: E402
 import discord_format  # noqa: E402
@@ -1907,6 +1908,209 @@ class TestForumSearchAndBggBackup(unittest.TestCase):
             self.assertNotIn("bgg_threads", res2["retrieved"])
 
 
+class TestAuditAnswers(unittest.TestCase):
+    def test_filter_rows_by_days(self):
+        import datetime as _dt
+
+        now = _dt.datetime(2026, 12, 23, 12, 0, 0, tzinfo=_dt.timezone.utc)
+        rows = [
+            {"ts": "2026-12-22T12:00:00Z", "query": "Recent"},
+            {"ts": "2026-12-16T12:00:00Z", "query": "Boundary"},
+            {"ts": "2026-12-10T12:00:00Z", "query": "Old"},
+        ]
+        kept = audit_answers.filter_rows_by_days(rows, 7, now=now)
+        self.assertEqual([r["query"] for r in kept], ["Recent", "Boundary"])
+        self.assertEqual(len(audit_answers.filter_rows_by_days(rows, 0, now=now)), 3)
+
+    def test_find_near_duplicate_clusters(self):
+        rows = [
+            {
+                "ts": "2026-12-23T10:00:00Z",
+                "cached": False,
+                "query": "If I use the Argent breakthrough, can I move infantry with ships?",
+                "confidence": "high",
+                "answer_markdown": "**Yes.** Ships can transport infantry.",
+            },
+            {
+                "ts": "2026-12-23T10:05:00Z",
+                "cached": False,
+                "query": "Argent breakthrough move infantry with ships?",
+                "confidence": "medium",
+                "answer_markdown": "**No.** LRR 95.3 prevents transport.",
+            },
+            {
+                "ts": "2026-12-23T10:06:00Z",
+                "cached": True,
+                "query": "Argent breakthrough move infantry with ships?",
+                "confidence": "low",
+                "answer_markdown": "Cached copy should be ignored.",
+            },
+            {
+                "ts": "2026-12-23T11:00:00Z",
+                "cached": False,
+                "query": "How does Gravity Drive modify carrier movement?",
+                "confidence": "high",
+                "answer_markdown": "**Yes.** It adds +1 move.",
+            },
+        ]
+        clusters = audit_answers.find_near_duplicate_clusters(rows)
+        self.assertEqual(len(clusters), 1)
+        c = clusters[0]
+        self.assertTrue(c["inconsistent"])
+        self.assertEqual(len(c["questions"]), 2)
+        self.assertTrue(any("confidence mismatch" in r for r in c["reasons"]))
+        self.assertTrue(any("conflicting yes/no" in r for r in c["reasons"]))
+
+    def test_inspect_answer_flags_all_core_issues(self):
+        row = {
+            "ts": "2026-12-23T10:00:00Z",
+            "cached": False,
+            "query": "Complex edge case?",
+            "scope": "official",
+            "confidence": "medium",
+            "cost_usd": 0.14,
+            "feedback": "down",
+            "feedback_down": 1,
+            "uncertainty_reason": "Phase 1 response was not structured JSON; verifying with web search.",
+            "web_sources": [{"title": "tirules2.com", "url": "https://tirules2.com/R_combat"}],
+            "answer_markdown": "<confidence>medium</confidence> According to tirules2.com this works. " + ("word " * 260),
+        }
+        codes = {f["code"] for f in audit_answers.inspect_answer(row)}
+        expected = {
+            "downvoted",
+            "phase1_json_fallback",
+            "excluded_web_source",
+            "stray_internal_tags",
+            "high_cost_outlier",
+            "ambiguous_missing_both_sides",
+            "tirules_cited_as_proof",
+            "wall_of_text",
+        }
+        self.assertTrue(expected.issubset(codes), f"Missing codes: {expected - codes}")
+
+        # Uncached empty answer triggers missing_answer
+        empty_codes = {f["code"] for f in audit_answers.inspect_answer({"cached": False, "answer_markdown": ""})}
+        self.assertIn("missing_answer", empty_codes)
+
+        # Clean high-confidence answer has zero findings
+        clean_row = {
+            "ts": "2026-12-23T10:00:00Z",
+            "cached": False,
+            "query": "Simple question?",
+            "confidence": "high",
+            "cost_usd": 0.02,
+            "answer_markdown": "## Verdict\n\n- **Yes.** Clear rule [1].",
+            "web_sources": [],
+        }
+        self.assertEqual(audit_answers.inspect_answer(clean_row), [])
+
+    def test_select_sample_for_ai_prioritizes_risk(self):
+        rows = [
+            {"ts": "2026-12-23T10:00:00Z", "cached": False, "query": "Clean 1", "confidence": "high", "cost_usd": 0.02, "answer_markdown": "Yes."},
+            {"ts": "2026-12-23T10:01:00Z", "cached": False, "query": "Clean 2", "confidence": "high", "cost_usd": 0.02, "answer_markdown": "Yes."},
+            {"ts": "2026-12-23T10:02:00Z", "cached": False, "query": "Downvoted", "confidence": "high", "cost_usd": 0.02, "feedback": "down", "answer_markdown": "No."},
+            {"ts": "2026-12-23T10:03:00Z", "cached": False, "query": "Fallback", "confidence": "medium", "cost_usd": 0.12, "uncertainty_reason": "Phase 1 response was not structured JSON", "answer_markdown": "Maybe."},
+            {"ts": "2026-12-23T10:04:00Z", "cached": True, "query": "Cached", "confidence": "low", "cost_usd": 0.0, "answer_markdown": "Cached."},
+        ]
+        det = audit_answers.run_deterministic_audit(rows)
+        sample = audit_answers.select_sample_for_ai(rows, det, max_sample=2)
+        self.assertEqual([r["query"] for r in sample], ["Downvoted", "Fallback"])
+
+    def test_run_ai_judge_and_render_markdown_report(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "audit.sqlite")
+            _make_sample_db(db_path)
+            conn = retrieval.open_db(db_path)
+            try:
+                rows = [
+                    {
+                        "ts": "2026-12-23T10:00:00Z",
+                        "cached": False,
+                        "source": "web",
+                        "scope": "official",
+                        "query": "Can PDS fire before being destroyed?",
+                        "confidence": "high",
+                        "used_web_search": False,
+                        "cost_usd": 0.03,
+                        "feedback": "up",
+                        "answer_markdown": "**Yes.** Space Cannon Defense fires before Establish Control [1].",
+                    },
+                    {
+                        "ts": "2026-12-23T10:05:00Z",
+                        "cached": False,
+                        "source": "discord",
+                        "scope": "official",
+                        "query": "Can lone PDS shoot before being destroyed?",
+                        "confidence": "medium",
+                        "used_web_search": True,
+                        "cost_usd": 0.12,
+                        "feedback": "down",
+                        "feedback_down": 1,
+                        "answer_markdown": "**Yes.** Lone PDS still shoots.",
+                    },
+                ]
+                det = audit_answers.run_deterministic_audit(rows, conn=conn)
+                sample = audit_answers.select_sample_for_ai(rows, det, max_sample=10)
+
+                fake_resp = {
+                    "candidates": [{
+                        "content": {
+                            "parts": [{
+                                "text": json.dumps({
+                                    "executive_summary": "Good accuracy overall; one confidence mismatch.",
+                                    "scores": {"accuracy": 4, "consistency": 3, "legibility": 5},
+                                    "flagged_answers": [{
+                                        "id": "Q1",
+                                        "issue": "Should be high confidence directly from LRR 63.4.",
+                                        "suggested_fix": "Tighten rubric for Space Cannon Defense timing.",
+                                    }],
+                                    "system_improvements": [{
+                                        "priority": "P1",
+                                        "area": "prompt",
+                                        "target_file": "tools/jolnar/bot.py",
+                                        "title": "Enforce JSON response mode",
+                                        "recommendation": "Set responseMimeType on final Phase 1 round.",
+                                        "evidence": "Q1",
+                                    }],
+                                    "proposed_regression_tests": [{
+                                        "question": "Can a lone PDS shoot Space Cannon Defense?",
+                                        "expected_confidence": "high",
+                                        "expected_behavior": "Direct yes citing LRR 49.3 / 63.4.",
+                                    }],
+                                })
+                            }]
+                        }
+                    }],
+                    "usageMetadata": {"promptTokenCount": 500, "candidatesTokenCount": 200},
+                }
+
+                with mock.patch.object(bot, "call_gemini", return_value=fake_resp) as mock_gem:
+                    ai_rep = audit_answers.run_ai_judge(sample, det, conn, "gem-key")
+
+                sent_cfg = mock_gem.call_args.args[2]["generationConfig"]
+                self.assertEqual(sent_cfg["temperature"], 0.0)
+                self.assertEqual(sent_cfg["responseMimeType"], "application/json")
+                self.assertEqual(sent_cfg["thinkingConfig"]["thinkingLevel"], "high")
+                self.assertEqual(ai_rep["scores"], {"accuracy": 4.0, "consistency": 3.0, "legibility": 5.0})
+                self.assertEqual(len(ai_rep["system_improvements"]), 1)
+
+                md = audit_answers.render_markdown_report(det, ai_report=ai_rep, days=7)
+                self.assertIn("## Jol-Nar QA Audit (last 7 days)", md)
+                self.assertIn("**Accuracy:** 4.0/5", md)
+                self.assertIn("Enforce JSON response mode", md)
+                self.assertIn("Consistency Alerts", md)
+                self.assertIn("Cluster 1:", md)
+                self.assertIn("downvoted", md)
+
+                # Empty report renders cleanly
+                empty_det = audit_answers.run_deterministic_audit([])
+                empty_md = audit_answers.render_markdown_report(empty_det, days=7)
+                self.assertIn("Logged queries | 0", empty_md)
+                self.assertIn("No inconsistent near-duplicate", empty_md)
+            finally:
+                conn.close()
+
+
 class TestRegisterDiscordCommands(unittest.TestCase):
     def test_command_schemas(self):
         cmds = {c["name"]: c for c in register_discord_commands.COMMANDS}
@@ -2216,6 +2420,161 @@ class TestAnswerConsistency(unittest.TestCase):
         self.assertIn("\n\u2022 **Strict RAW:**", out)
 
 
+class TestAuditDrivenFixes(unittest.TestCase):
+    def test_detect_factions_aliases_and_typos(self):
+        self.assertEqual(retrieval.detect_factions("can iargent breakthrough move infantry"), ["argent"])
+        self.assertEqual(retrieval.detect_factions("When Muatt score lead from the front"), ["muaat"])
+        self.assertEqual(retrieval.detect_factions("sardak with their commander"), ["sardakk"])
+        self.assertEqual(retrieval.detect_factions("first round strategy as xxhca"), ["xxcha"])
+        self.assertEqual(retrieval.detect_factions("ghosts of creuss breakthrough"), ["ghost"])
+        self.assertEqual(retrieval.detect_factions("ral nel structures"), ["ralnel"])
+        self.assertEqual(retrieval.detect_factions("what does it all mean basil"), [])
+
+    def test_lookup_faction_role_cards_synthetic(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "role.sqlite")
+            _make_sample_db(db_path)
+            conn = sqlite3.connect(db_path)
+            conn.executemany(
+                """
+                INSERT INTO chunks
+                    (kind, scope, is_proof, source_id, source_name, authority_rank,
+                     title, section, url, citations, removed, chunk_index, content)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                [
+                    (
+                        "card_text", "official", 1, "card", "Official Card & Component Text", 2,
+                        "Wing Transfer", "breakthroughs | Thunder's Edge | The Argent Flight (argent)", "", "te", 0, 0,
+                        "Breakthrough: Wing Transfer",
+                    ),
+                    (
+                        "card_text", "official", 1, "card", "Official Card & Component Text", 2,
+                        "Magmus", "leaders | Prophecy of Kings | The Embers of Muaat (muaat)", "", "pok", 0, 0,
+                        "Commander: Magmus (Reactor Meltdown)",
+                    ),
+                ],
+            )
+            conn.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
+            conn.commit()
+            conn.close()
+
+            conn = retrieval.open_db(db_path)
+            try:
+                bt = retrieval.lookup_cards(conn, "can iargent breakthrhough move infantry", scope="official", limit=4)
+                self.assertEqual(bt[0]["title"], "Wing Transfer")
+                cmd = retrieval.lookup_cards(conn, "Muatt commander lead from the front", scope="official", limit=4)
+                self.assertEqual(cmd[0]["title"], "Magmus")
+            finally:
+                conn.close()
+
+    def test_humanize_starting_fleet(self):
+        raw = (
+            "[Base Game] Faction Sheet: The Arborec\n"
+            "Commodities: 3\n"
+            "Starting fleet: cv, cr,2 ff, 4 inf n,pds n, sd n\n"
+            "Starting tech: Magen Defense Grid"
+        )
+        out = bot.humanize_starting_fleet(raw)
+        self.assertIn(
+            "Starting fleet: 1 Carrier, 1 Cruiser, 2 Fighters, 4 Infantry, 1 PDS, 1 Space Dock",
+            out,
+        )
+        self.assertIn("Commodities: 3", out)
+        self.assertIn("Starting tech: Magen Defense Grid", out)
+        # Non-fleet text untouched
+        self.assertEqual(bot.humanize_starting_fleet("Regular rule text."), "Regular rule text.")
+
+    def test_parse_json_lenient_hardened(self):
+        # Unescaped newline inside string literal
+        with_nl = '{\n  "confidence": "high",\n  "answer_markdown": "Line 1\nLine 2"\n}'
+        parsed_nl = bot._parse_json_lenient(with_nl)
+        self.assertIsNotNone(parsed_nl)
+        self.assertEqual(parsed_nl["confidence"], "high")
+        self.assertIn("Line 1\nLine 2", parsed_nl["answer_markdown"])
+
+        # Fenced JSON surrounded by prose
+        fenced = 'Sure, here is the ruling:\n```json\n{"confidence": "medium", "needs_web_search": true}\n```\nHope that helps!'
+        self.assertEqual(bot._parse_json_lenient(fenced), {"confidence": "medium", "needs_web_search": True})
+
+        # Unfenced JSON with extra braces in surrounding prose
+        mixed = 'Note {see rule 1.1} before JSON {"confidence": "low", "answer_markdown": "Test"} trailing {note}.'
+        self.assertEqual(bot._parse_json_lenient(mixed), {"confidence": "low", "answer_markdown": "Test"})
+
+    def test_phase1_json_mode_and_cheap_repair_retry(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "repair.sqlite")
+            _make_sample_db(db_path)
+
+            # 1. Round 0 returns non-JSON prose -> triggers minimal-thinking JSON repair -> avoids Phase 2
+            prose_resp = {
+                "candidates": [{"content": {"role": "model", "parts": [{"text": "Yes, your PDS fires first [1]."}]}}],
+                "usageMetadata": {"promptTokenCount": 50, "candidatesTokenCount": 15},
+            }
+            repaired_resp = {
+                "candidates": [{
+                    "content": {
+                        "role": "model",
+                        "parts": [{
+                            "text": json.dumps({
+                                "confidence": "high",
+                                "needs_web_search": False,
+                                "uncertainty_reason": "",
+                                "web_search_queries": [],
+                                "answer_markdown": "**Yes.** Your PDS fires first [1].",
+                                "discord_summary": "**Yes.** Your PDS fires first [1].",
+                                "cited_sources": [{"source_id": "1", "label": "LRR 63.4", "quote": "PDS"}],
+                                "tirules_links": [],
+                            })
+                        }],
+                    }
+                }],
+                "usageMetadata": {"promptTokenCount": 40, "candidatesTokenCount": 30},
+            }
+            with mock.patch.object(bot, "call_gemini", side_effect=[prose_resp, repaired_resp]) as mock_gem:
+                res = bot.ask(
+                    "Can PDS fire first?",
+                    db_path=db_path,
+                    api_key="gem-key",
+                    brave_api_key="",
+                    max_tool_rounds=1,
+                )
+            self.assertEqual(mock_gem.call_count, 2)
+            repair_cfg = mock_gem.call_args_list[1].args[2]["generationConfig"]
+            self.assertEqual(repair_cfg["responseMimeType"], "application/json")
+            self.assertEqual(repair_cfg["thinkingConfig"]["thinkingLevel"], "minimal")
+            self.assertFalse(res["used_web_search"])
+            self.assertEqual(res["confidence"], "high")
+
+            # 2. Final Phase 1 round sets responseMimeType: application/json
+            tool_call_resp = {
+                "candidates": [{
+                    "content": {
+                        "role": "model",
+                        "parts": [{"functionCall": {"name": "search_primary_sources", "args": {"query": "PDS"}}}],
+                    }
+                }],
+                "usageMetadata": {"promptTokenCount": 50, "candidatesTokenCount": 10},
+            }
+            with mock.patch.object(bot, "call_gemini", side_effect=[tool_call_resp, repaired_resp]) as mock_gem2:
+                bot.ask(
+                    "Can PDS fire first?",
+                    db_path=db_path,
+                    api_key="gem-key",
+                    brave_api_key="",
+                    max_tool_rounds=1,
+                )
+            last_cfg = mock_gem2.call_args_list[1].args[2]["generationConfig"]
+            self.assertEqual(last_cfg["responseMimeType"], "application/json")
+
+    def test_prompts_cover_off_topic_conciseness_and_era_hygiene(self):
+        self.assertIn("off-topic", bot.SYSTEM_PHASE1.lower())
+        self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE1.lower())
+        self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE2.lower())
+        self.assertIn("omit section 4", bot.SYSTEM_PHASE2.lower())
+        self.assertIn("updates official codex/errata card text in place", bot.SOURCE_AUTHORITY_GUIDE.lower())
+
+
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
 class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
     def test_official_vs_homebrew_isolation_on_local_corpus(self):
@@ -2240,6 +2599,25 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
         res = bot.ask(q, scope="official", dry_run=True)
         primary_titles = [r["title"] for r in res["retrieved"]["primary"]]
         self.assertIn("95 Transport", primary_titles)
+
+    def test_audit_queries_retrieve_target_cards_on_local_corpus(self):
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            cases = [
+                ("can iargent breakthrough move infantry with ships", {"Wing Transfer"}),
+                ("When Muatt score lead from the front and use multiple tokens, do they get trade goods if their commander is unlocked?", {"Magmus"}),
+                ("Can ghosts of creuss produce additional units with integrated economy, provided they have their breakthrough unlocked?", {"Particle Synthesis"}),
+                ("If sardakk with their commander is in cormund trying to take an adjacent system", {"G'hom Sek'kus"}),
+                ("What's a good first round strategy for a four player game as Xxcha", {"Archon Ren", "Archon Tau", "Peace Accords", "The Xxcha Kingdom"}),
+            ]
+            for q, expected in cases:
+                titles = {r["title"] for r in retrieval.lookup_cards(conn, q, scope="official", limit=6)}
+                self.assertTrue(
+                    expected.issubset(titles),
+                    f"Query {q!r} missing {expected - titles}; got {titles}",
+                )
+        finally:
+            conn.close()
 
 
 if __name__ == "__main__":

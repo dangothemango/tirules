@@ -50,7 +50,7 @@ SOURCE_AUTHORITY_GUIDE = """Source authority & era hierarchy (highest precedence
 1. Official newest expansions & errata:
    - Source [7] Thunder's Edge Rulebook (newest official rulebook; overrides older rules where changed)
    - Source [15] Codex 4.5 Technology Card Updates
-   - Official Card & Component Text (AsyncTI4 dataset — prefer Thunder's Edge / Codex IV ΩΩ / Codex III / II / I over superseded versions)
+   - Official Card & Component Text (AsyncTI4 dataset — prefer Thunder's Edge / Codex IV ΩΩ / Codex III / II / I over superseded versions; note AsyncTI4 updates official Codex/errata card text in place even when the expansion label still shows the original expansion like `[Prophecy of Kings]`. Never invent `Ω` or `ΩΩ` suffixes that do not appear on the card title.)
    - Sources [10]–[12], [14] Twilight Codex Vol. I–IV
 2. Core official rules:
    - Source [1] Living Rules Reference v2.0 (PoK)
@@ -85,6 +85,8 @@ CRITICAL RULES:
   - `"medium"` (`needs_web_search: true`): Supported only by secondary community consensus (`[2]`, `[4]`, `[6]`), OR requires inferring across interacting rules / newer Thunder's Edge components (Coexistence, Space Stations, Entropic Scars, The Fracture, Neutral Units, Breakthroughs) without an explicit official ruling.
   - `"low"` (`needs_web_search: true`): Primary sources are silent, ambiguous, contradictory, missing a needed card/component text, or only an unsourced `*` `tirules2.com` note mentions it.
 - Ambiguous verdicts: Whenever `confidence` is `"medium"` or `"low"` (any ambiguity, tension between strict RAW and precedent/community consensus, or lack of an explicit official ruling on this exact interaction), BOTH `answer_markdown` (right in the Verdict) and `discord_summary` MUST present **both competing interpretations** clearly (line 1 states the lean and notes no explicit official ruling settles it; bullet 1 gives the prevailing/consensus/precedent reading; bullet 2 gives the competing strict-RAW or alternative reading). When `confidence` is `"high"`, give the direct single verdict without inventing artificial ambiguity.
+- Off-topic / non-TI4 prompts: If the question is clearly off-topic, chitchat, or a joke unrelated to Twilight Imperium 4th Edition (in any language), set `"confidence": "high"`, `"needs_web_search": false`, do NOT call any tools, and reply in 1–2 friendly sentences noting you are the TI4 rules bot (skipping rigid rules templates).
+- Conciseness & clean prose: Keep answers concise and scannable (short paragraphs ≤ 3 sentences, bullets instead of walls of text, target under ~350–450 words). Use standard numbered citations (`[1]`–`[15]`) — never ad-hoc `[Official Card Text]` tags or raw fleet shorthand (like `cv, cr, 2 ff`). Align prose certainty with `confidence` — never write `"Settled"` or `"Medium–High"` on `medium`/`low` rulings.
 - Homebrew rule: If HOMEBREW NOTES or DISCORDANT STARS cards are provided, clearly label them as **Unofficial Homebrew (Discordant Stars)**. If none are provided and the user asks about a Discordant Stars faction/component, state that homebrew content is only available on homebrew.tirules2.com and do not fabricate its rules.
 
 When you are ready to give your final answer (after any tool calls), respond ONLY with valid JSON matching this schema (no markdown fences):
@@ -115,11 +117,11 @@ CRITICAL RULES:
 - Immediately follow `<confidence>` with a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters; do NOT repeat the confidence label since `<confidence>` already sets it; simple **bold**/*italic* only, no headings or tables):
   - If `<confidence>` is `high`: line 1 is the direct verdict sentence, blank line, then 1-2 short `- ` bullets with the core reasoning (do not force a fake second interpretation).
   - If `<confidence>` is `medium` or `low`: line 1 states the lean and flags that no official ruling settles it (e.g., `"**Probably yes** by community consensus, though **no official ruling** settles X."` or `"**Ambiguous / unresolved** — no official ruling exists."`), blank line, then **2 short `- ` bullets showing BOTH competing interpretations** (e.g., `- **Consensus / Precedent:** ...` and `- **Strict RAW / Alternative:** ...`).
-- Follow `<discord_summary>` with the full 4-section Markdown answer:
-  1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**. Whenever `<confidence>` is `medium` or `low`, state the overall lean/status AND explicitly include **both** competing interpretations right inside Section 1 — e.g., **Prevailing / Consensus Interpretation** and **Strict RAW / Competing Interpretation** — rather than burying or omitting the counter-reading. If `<confidence>` is `high`, give the direct single verdict.)
+- Follow `<discord_summary>` with a concise, scannable Markdown answer (short paragraphs ≤ 3 sentences, bullets instead of walls of text, target under ~450 words; do not repeat the same rule across sections):
+  1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**. Never write `"Settled"` or `"Medium–High"` when `<confidence>` is `medium` or `low`. Whenever `<confidence>` is `medium` or `low`, state the overall lean/status AND explicitly include **both** competing interpretations right inside Section 1 — e.g., **Prevailing / Consensus Interpretation** and **Strict RAW / Competing Interpretation** — rather than burying or omitting the counter-reading. If `<confidence>` is `high`, give the direct single verdict.)
   2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
   3. **Web Findings** (summarize what web sources say, naming whether each source is official, designer ruling, community consensus, or speculative debate — do not invent quotes or links)
-  4. **Relevant tirules2.com Notes** (reference only — NEVER treat them as proof)
+  4. **Relevant tirules2.com Notes** (reference only — NEVER treat them as proof. Omit Section 4 completely if no `tirules_links` were provided instead of printing `None`.)
 - If the web also has no official ruling, honestly say **"RAW is ambiguous / no official ruling was found"** and lay out the strongest competing interpretations.
 - Keep it well-structured, concise, and helpful for players at the table.
 - If homebrew content is present, keep it clearly labeled as **Unofficial Homebrew (Discordant Stars)**."""
@@ -199,6 +201,47 @@ def _format_primary_block(rows: list[dict]) -> str:
     return "\n\n---\n\n".join(parts)
 
 
+_FLEET_UNIT_NAMES = {
+    "cv": ("Carrier", "Carriers"),
+    "dn": ("Dreadnought", "Dreadnoughts"),
+    "cr": ("Cruiser", "Cruisers"),
+    "dd": ("Destroyer", "Destroyers"),
+    "ff": ("Fighter", "Fighters"),
+    "ws": ("War Sun", "War Suns"),
+    "fs": ("Flagship", "Flagships"),
+    "inf": ("Infantry", "Infantry"),
+    "sd": ("Space Dock", "Space Docks"),
+    "pds": ("PDS", "PDS"),
+    "mf": ("Mech", "Mechs"),
+}
+_FLEET_LINE_RE = re.compile(r"^(Starting fleet:\s*)(.+)$", re.I | re.M)
+_FLEET_ITEM_RE = re.compile(r"^\s*(\d*)\s*([a-z]{2,3})(?:\s+[a-z0-9]+)?\s*$", re.I)
+
+
+def humanize_starting_fleet(text: str) -> str:
+    """Expand AsyncTI4 shorthand on `Starting fleet:` lines into readable unit names."""
+    def _expand_line(m: re.Match[str]) -> str:
+        prefix, raw_list = m.group(1), m.group(2)
+        parts: list[str] = []
+        for token in raw_list.split(","):
+            tok = token.strip()
+            if not tok:
+                continue
+            mt = _FLEET_ITEM_RE.match(tok)
+            if not mt:
+                return m.group(0)
+            cnt = int(mt.group(1)) if mt.group(1) else 1
+            code = mt.group(2).lower()
+            names = _FLEET_UNIT_NAMES.get(code)
+            if not names:
+                return m.group(0)
+            label = names[0] if cnt == 1 else names[1]
+            parts.append(f"{cnt} {label}")
+        return prefix + ", ".join(parts) if parts else m.group(0)
+
+    return _FLEET_LINE_RE.sub(_expand_line, str(text or ""))
+
+
 def _format_cards_block(rows: list[dict]) -> str:
     if not rows:
         return "(none matched)"
@@ -206,7 +249,8 @@ def _format_cards_block(rows: list[dict]) -> str:
     for r in rows:
         tag = "HOMEBREW CARD (Discordant Stars — Unofficial)" if r["scope"] == "homebrew" else "OFFICIAL CARD TEXT"
         sup = " [SUPERSEDED]" if r.get("removed") else ""
-        parts.append(f"[id={r['id']}] [{tag}{sup} | {r['section']}]\n{r['content']}")
+        content = humanize_starting_fleet(r["content"])
+        parts.append(f"[id={r['id']}] [{tag}{sup} | {r['section']}]\n{content}")
     return "\n\n---\n\n".join(parts)
 
 
@@ -622,21 +666,39 @@ def compress_for_discord(
     return _truncate_discord_text(out, max_chars)
 
 
+_FENCE_BLOCK_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```", re.I)
+
+
 def _parse_json_lenient(text: str) -> dict | None:
-    s = text.strip()
-    s = re.sub(r"^```(?:json)?\s*", "", s)
-    s = re.sub(r"\s*```$", "", s)
+    s = (text or "").strip()
+    if not s:
+        return None
     try:
-        obj = json.loads(s)
-        return obj if isinstance(obj, dict) else None
+        obj = json.loads(s, strict=False)
+        if isinstance(obj, dict):
+            return obj
     except json.JSONDecodeError:
-        m = re.search(r"\{.*\}", s, flags=re.S)
-        if m:
-            try:
-                obj = json.loads(m.group(0))
-                return obj if isinstance(obj, dict) else None
-            except json.JSONDecodeError:
-                return None
+        pass
+
+    for m in _FENCE_BLOCK_RE.finditer(s):
+        block = m.group(1).strip()
+        try:
+            obj = json.loads(block, strict=False)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            continue
+
+    decoder = json.JSONDecoder(strict=False)
+    for idx, ch in enumerate(s):
+        if ch != "{":
+            continue
+        try:
+            obj, _ = decoder.raw_decode(s, idx)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            continue
     return None
 
 
@@ -814,6 +876,8 @@ QUESTION:
             }
             if not is_last_round:
                 payload["tools"] = [{"function_declarations": TOOL_DECLARATIONS}]
+            else:
+                payload["generationConfig"]["responseMimeType"] = "application/json"
 
             resp = call_gemini(key, model, payload)
             _add_usage(usage, resp)
@@ -856,11 +920,43 @@ QUESTION:
 
             raw_text = _extract_text_parts(cand)
             phase1_data = _parse_json_lenient(raw_text)
+            if phase1_data is None and raw_text.strip():
+                repair_prompt = (
+                    "Convert the following Jol-Nar Rules Bot response into valid JSON matching the exact "
+                    "Phase 1 schema without changing the ruling, confidence logic, or citations:\n"
+                    '{"confidence":"high"|"medium"|"low","needs_web_search":true|false,'
+                    '"uncertainty_reason":"string","web_search_queries":["..."],'
+                    '"answer_markdown":"string","discord_summary":"string (under 450 chars)",'
+                    '"cited_sources":[{"source_id":"...","label":"...","quote":"..."}],'
+                    '"tirules_links":[{"title":"...","url":"...","note":"...","citations":"..."}]}\n\n'
+                    "RESPONSE TO CONVERT:\n"
+                    f"{raw_text}"
+                )
+                repair_payload = {
+                    "system_instruction": {
+                        "parts": [{"text": "You convert rules answers into valid JSON matching the requested schema. Return ONLY JSON."}]
+                    },
+                    "contents": [{"role": "user", "parts": [{"text": repair_prompt}]}],
+                    "generationConfig": {
+                        "temperature": 0.0,
+                        "responseMimeType": "application/json",
+                        "thinkingConfig": {"thinkingLevel": "minimal"},
+                    },
+                }
+                try:
+                    repair_resp = call_gemini(key, model, repair_payload)
+                    _add_usage(usage, repair_resp)
+                    rep_cands = repair_resp.get("candidates") or []
+                    if rep_cands:
+                        phase1_data = _parse_json_lenient(_extract_text_parts(rep_cands[0]))
+                except Exception as e:
+                    sys.stderr.write(f"[jolnar] Phase 1 JSON repair call failed: {e}\n")
             if phase1_data is None:
+                sys.stderr.write("[jolnar] Phase 1 response could not be parsed as JSON; falling back to Phase 2\n")
                 phase1_data = {
                     "confidence": "medium",
                     "needs_web_search": True,
-                    "uncertainty_reason": "Phase 1 response was not structured JSON; verifying with web search.",
+                    "uncertainty_reason": "Verifying local findings with external rulings.",
                     "web_search_queries": [f"Twilight Imperium 4 {question[:100]}"],
                     "answer_markdown": raw_text,
                     "cited_sources": [],
