@@ -306,9 +306,64 @@ def check_and_increment_discord_rate_limit(
         return True, ""
 
 
+_CACHE_FILLER_WORDS = frozenset({
+    "a", "an", "the", "please", "hey", "hi", "hello", "basically",
+    "actually", "really", "just", "simply", "literally", "still", "already", "ti4",
+})
+
+_CACHE_CONTRACTIONS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bcan't\b"), "cannot"),
+    (re.compile(r"\bwon't\b"), "will not"),
+    (re.compile(r"\bdon't\b"), "do not"),
+    (re.compile(r"\bdoesn't\b"), "does not"),
+    (re.compile(r"\bdidn't\b"), "did not"),
+    (re.compile(r"\bisn't\b"), "is not"),
+    (re.compile(r"\baren't\b"), "are not"),
+    (re.compile(r"\bwasn't\b"), "was not"),
+    (re.compile(r"\bweren't\b"), "were not"),
+    (re.compile(r"\bhasn't\b"), "has not"),
+    (re.compile(r"\bhaven't\b"), "have not"),
+    (re.compile(r"\bwouldn't\b"), "would not"),
+    (re.compile(r"\bcouldn't\b"), "could not"),
+    (re.compile(r"\bshouldn't\b"), "should not"),
+    (re.compile(r"\bit's\b"), "it is"),
+    (re.compile(r"\bthat's\b"), "that is"),
+    (re.compile(r"\bwhat's\b"), "what is"),
+    (re.compile(r"\bi'm\b"), "i am"),
+    (re.compile(r"\byou're\b"), "you are"),
+    (re.compile(r"\bthey're\b"), "they are"),
+]
+
+
+def normalize_question_for_cache(question: str) -> str:
+    """Canonicalize trivial phrasing while preserving token order and all rules-critical words."""
+    raw = str(question or "").strip().lower()
+    s = (
+        raw.replace("\u2018", "'")
+        .replace("\u2019", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u2013", "-")
+        .replace("\u2014", "-")
+    )
+    for pat, repl in _CACHE_CONTRACTIONS:
+        s = pat.sub(repl, s)
+    s = re.sub(r"'s\b", "", s)
+    s = re.sub(r"[^a-z0-9\-]+", " ", s)
+    tokens = []
+    for tok in s.split():
+        cleaned = tok.strip("-")
+        if not cleaned or cleaned in _CACHE_FILLER_WORDS:
+            continue
+        tokens.append(cleaned)
+    if not tokens:
+        return re.sub(r"\s+", " ", raw)
+    return " ".join(tokens)
+
+
 def _cache_key(question: str, scope: str, thinking: str, *, corpus_version: str | None = None) -> str:
     cv = CORPUS_VERSION if corpus_version is None else corpus_version
-    norm = re.sub(r"\s+", " ", question.strip().lower())
+    norm = normalize_question_for_cache(question)
     qh = hashlib.sha256(norm.encode("utf-8")).hexdigest()[:32]
     return f"cache#{cv}#{scope}#{thinking}#{qh}"
 

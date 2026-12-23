@@ -80,11 +80,10 @@ CRITICAL RULES:
 - Pay close attention to card timing words ("when" vs "after", "must" vs "may", "non-fighter ship", "opponent", "controls", "gains control", "exhausts").
 - Prefer non-superseded card versions (Thunder's Edge, ΩΩ) over superseded ones (Base, Ω).
 - If the question involves multiple interacting rules/cards/abilities you don't yet have in context, call your tools (`search_primary_sources`, `lookup_card_text`, `search_site_notes`, `read_more_context`) BEFORE answering.
-- Never guess or invent rulings! Set `needs_web_search: true` and explain `uncertainty_reason` if:
-  1. Primary sources are silent, ambiguous, or contradictory on the exact interaction.
-  2. A needed card/component text is missing from local sources.
-  3. The question asks about a newer edge case (especially Thunder's Edge: Coexistence, Space Stations, Entropic Scars, The Fracture, Neutral Units, Breakthroughs) where no official ruling appears in local sources.
-  4. The only matching tirules2.com note is marked `*` (unsourced) and primary sources do not confirm it.
+- Never guess or invent rulings! Follow this strict confidence rubric:
+  - `"high"` (`needs_web_search: false`): Official primary text (`[1]`, `[3]`, `[7]`, `[8]`, `[10]`–`[15]`, or official card text) or an explicit designer ruling (`[5]`, `[9]`) directly and unambiguously resolves the question — including straightforward application of general LRR rules (such as Transport, Movement, Combat, Space Cannon) to a card when no wording conflicts.
+  - `"medium"` (`needs_web_search: true`): Supported only by secondary community consensus (`[2]`, `[4]`, `[6]`), OR requires inferring across interacting rules / newer Thunder's Edge components (Coexistence, Space Stations, Entropic Scars, The Fracture, Neutral Units, Breakthroughs) without an explicit official ruling.
+  - `"low"` (`needs_web_search: true`): Primary sources are silent, ambiguous, contradictory, missing a needed card/component text, or only an unsourced `*` `tirules2.com` note mentions it.
 - Homebrew rule: If HOMEBREW NOTES or DISCORDANT STARS cards are provided, clearly label them as **Unofficial Homebrew (Discordant Stars)**. If none are provided and the user asks about a Discordant Stars faction/component, state that homebrew content is only available on homebrew.tirules2.com and do not fabricate its rules.
 
 When you are ready to give your final answer (after any tool calls), respond ONLY with valid JSON matching this schema (no markdown fences):
@@ -111,7 +110,7 @@ CRITICAL RULES:
 - Use Google Search to check ONLY genuine external rulings/discussions: official FFG/Asmodee errata/updates, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and verified Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
 - If a `BOARDGAMEGEEK FORUM THREADS RETRIEVED` section is provided below, weigh those post excerpts carefully as BGG community discussion (or verified designer ruling ONLY when tagged `[DESIGNER]`), cross-check their dates, and never let an older forum post override newer official proof such as Source `[7]` (Thunder's Edge) or `[15]` (Codex 4.5).
 - NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`), `tirules.com`, any direct fork or mirror of `tirules` (e.g. GitHub/Pages/Vercel/Netlify forks like `bradleysigma/tirules`, `yjmrobert/tirules`, `ti4rules`), or any third-party site that merely reposts, mirrors, or quotes the Living Rules Reference (LRR) or rulebooks (Scribd, AnyFlip, etc. — we already have the official rulebooks locally as Sources `[1]`–`[15]`). Completely ignore any result from those sites (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
-- Begin your response with a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters). Format it for quick scanning: line 1 is the direct verdict sentence (state confidence level as High/Medium/Low if unclear), followed by a blank line and 1-2 short `- ` bullet points with the core reasoning. Use simple **bold**/*italic* only; no headings or tables. Follow it with the full 4-section Markdown answer below.
+- Begin your response with `<confidence>high|medium|low</confidence>` on the first line (using the same rubric: `high` ONLY if Phase 2 confirmed an official FFG/Asmodee ruling/errata, a `[DESIGNER]` BGG post, or unambiguous official local text; `medium` if settled by BGG/community consensus; `low` if genuinely unresolved/ambiguous), immediately followed by a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters). Format the summary for quick scanning: line 1 is the direct verdict sentence (do not repeat the confidence label; `<confidence>` already sets it), followed by a blank line and 1-2 short `- ` bullet points with the core reasoning. Use simple **bold**/*italic* only; no headings or tables. Follow it with the full 4-section Markdown answer below.
 - Clearly separate your final answer into:
   1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**)
   2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
@@ -534,6 +533,58 @@ def _truncate_discord_text(text: str, max_chars: int) -> str:
     return (clipped + "\u2026")[:max_chars]
 
 
+_OFFICIAL_PROOF_SOURCE_IDS = frozenset({"1", "3", "5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "card"})
+_SECONDARY_ONLY_SOURCE_IDS = frozenset({"2", "4", "6"})
+_CONFIDENCE_TAG_RE = re.compile(r"<confidence>\s*(high|medium|low)\s*</confidence>", flags=re.I)
+
+
+def _extract_phase2_confidence(text: str) -> tuple[str, str]:
+    """Extract <confidence>high|medium|low</confidence> from Phase 2 text and strip the tag."""
+    raw = text or ""
+    m = _CONFIDENCE_TAG_RE.search(raw)
+    if not m:
+        return "", raw.strip()
+    conf = m.group(1).strip().lower()
+    stripped = (raw[: m.start()] + raw[m.end() :]).strip()
+    stripped = re.sub(r"\n{3,}", "\n\n", stripped)
+    return conf, stripped
+
+
+def _calibrate_phase1_confidence(
+    confidence: str,
+    cited_sources: list,
+    needs_web_search: bool,
+) -> tuple[str, bool]:
+    """Apply deterministic confidence guardrails to Phase 1 output."""
+    conf = str(confidence or "low").strip().lower()
+    if conf not in ("high", "medium", "low"):
+        conf = "low"
+    needs_web = bool(needs_web_search) or conf != "high"
+    if needs_web and conf == "high":
+        conf = "medium"
+
+    extracted_ids: list[str] = []
+    for item in (cited_sources or []):
+        if not isinstance(item, dict):
+            continue
+        raw_sid = str(item.get("source_id") or "").strip().lower()
+        if not raw_sid:
+            continue
+        nums = re.findall(r"\d+", raw_sid)
+        extracted_ids.extend(nums)
+        if "card" in raw_sid:
+            extracted_ids.append("card")
+
+    if (
+        conf == "high"
+        and extracted_ids
+        and all(sid in _SECONDARY_ONLY_SOURCE_IDS for sid in extracted_ids)
+    ):
+        conf = "medium"
+        needs_web = True
+    return conf, needs_web
+
+
 def compress_for_discord(
     answer_markdown: str,
     *,
@@ -543,7 +594,7 @@ def compress_for_discord(
 ) -> str:
     """Guarantee a scannable < 500 char Discord summary with confidence header, verdict, and bullets."""
     source_text = raw_summary.strip() if (raw_summary and raw_summary.strip()) else (answer_markdown or "")
-    source_text = re.sub(r"</?discord_summary>", " ", source_text, flags=re.I)
+    source_text = re.sub(r"</?(?:discord_summary|confidence)>", " ", source_text, flags=re.I)
     cleaned = _clean_discord_text(source_text)
     if not cleaned and raw_summary:
         cleaned = _clean_discord_text(answer_markdown or "")
@@ -558,7 +609,7 @@ def compress_for_discord(
         out = f"{hdr}\n\n{body}" if body else hdr
     else:
         body = _break_wall_of_text(cleaned)
-        if conf in _CONFIDENCE_HEADERS and "confidence" not in body.lower():
+        if conf in _CONFIDENCE_HEADERS and not body.startswith(_CONFIDENCE_HEADERS[conf]):
             hdr = _confidence_header(conf)
             out = f"{hdr}\n\n{body}" if body else hdr
         else:
@@ -648,7 +699,7 @@ def ask(
     bgg_cache_put=None,
     dry_run: bool = False,
     thinking_level: str = "medium",
-    max_tool_rounds: int = 3,
+    max_tool_rounds: int = 2,
     on_progress=None,
 ) -> dict:
     """Run Jol-Nar Rules Bot on a question and return a structured result dict."""
@@ -663,7 +714,7 @@ def ask(
 
     conn = retrieval.open_db(db_path)
     try:
-        primary_rows = retrieval.search_primary(conn, question, scope=scope, limit=8)
+        primary_rows = retrieval.search_primary(conn, question, scope=scope, limit=8, expand_synonyms=True)
         card_rows = retrieval.lookup_cards(conn, question, scope=scope, limit=6)
         note_rows = retrieval.search_site_notes(conn, question, scope=scope, limit=8)
 
@@ -751,7 +802,7 @@ QUESTION:
                 "system_instruction": {"parts": [{"text": SYSTEM_PHASE1}]},
                 "contents": contents,
                 "generationConfig": {
-                    "temperature": 0.1,
+                    "temperature": 0.0,
                     "thinkingConfig": {
                         "thinkingLevel": "low" if round_idx < max_tool_rounds else thinking_level,
                     },
@@ -813,15 +864,18 @@ QUESTION:
                 }
             break
 
-        confidence = str(phase1_data.get("confidence") or "low").lower()
-        needs_web = bool(phase1_data.get("needs_web_search")) or confidence != "high"
+        cited_sources = phase1_data.get("cited_sources") or []
+        tirules_links = phase1_data.get("tirules_links") or []
+        confidence, needs_web = _calibrate_phase1_confidence(
+            phase1_data.get("confidence"),
+            cited_sources,
+            bool(phase1_data.get("needs_web_search")),
+        )
         uncertainty_reason = str(phase1_data.get("uncertainty_reason") or "").strip()
         web_queries = []
         web_sources = []
         final_markdown = str(phase1_data.get("answer_markdown") or "").strip()
         raw_discord_summary = str(phase1_data.get("discord_summary") or "").strip()
-        cited_sources = phase1_data.get("cited_sources") or []
-        tirules_links = phase1_data.get("tirules_links") or []
 
         # Phase 2: Conditional BGG forum backup + Google Search Grounding
         if needs_web:
@@ -910,7 +964,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                 "contents": [{"role": "user", "parts": [{"text": p2_prompt}]}],
                 "tools": [{"google_search": {}}],
                 "generationConfig": {
-                    "temperature": 0.15,
+                    "temperature": 0.0,
                     "thinkingConfig": {"thinkingLevel": thinking_level},
                 },
             }
@@ -933,7 +987,10 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                 cand2 = cands2[0]
                 p2_raw = _extract_text_parts(cand2)
                 if p2_raw:
-                    p2_summary, p2_body = _extract_discord_summary_tag(p2_raw)
+                    p2_conf, p2_no_conf = _extract_phase2_confidence(p2_raw)
+                    p2_summary, p2_body = _extract_discord_summary_tag(p2_no_conf)
+                    if p2_conf:
+                        confidence = p2_conf
                     final_markdown = p2_body or final_markdown
                     raw_discord_summary = p2_summary
                 gm = cand2.get("groundingMetadata") or {}
