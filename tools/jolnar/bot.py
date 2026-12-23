@@ -38,7 +38,8 @@ import retrieval
 
 DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-helium")
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-DISCORD_SUMMARY_MAX_CHARS = 490
+MAX_PROOF_PASSAGES = 5  # full source passages added through the site notes' proofs
+DISCORD_SUMMARY_MAX_CHARS = 900
 
 # Global Paid Tier pricing estimates for Gemini Helium (USD per 1M tokens)
 PRICE_INPUT_PER_1M = 1.50
@@ -46,85 +47,89 @@ PRICE_CACHED_PER_1M = 0.075
 PRICE_OUTPUT_PER_1M = 7.50
 PRICE_SEARCH_QUERY = 0.014  # after 5,000 free search queries/month
 
-SOURCE_AUTHORITY_GUIDE = """Source authority & era hierarchy (highest precedence first):
-1. Official newest expansions & errata:
-   - Source [7] Thunder's Edge Rulebook (newest official rulebook; overrides older rules where changed)
-   - Source [15] Codex 4.5 Technology Card Updates
-   - Official Card & Component Text (AsyncTI4 dataset — prefer Thunder's Edge / Codex IV ΩΩ / Codex III / II / I over superseded versions; note AsyncTI4 updates official Codex/errata card text in place even when the expansion label still shows the original expansion like `[Prophecy of Kings]`. Never invent `Ω` or `ΩΩ` suffixes that do not appear on the card title.)
-   - Sources [10]–[12], [14] Twilight Codex Vol. I–IV
-2. Core official rules:
-   - Source [1] Living Rules Reference v2.0 (PoK)
-   - Source [8] Prophecy of Kings Rulebook
-   - Source [3] Learn to Play
-3. Designer rulings (high weight, note dates as newer expansions may supersede):
-   - Source [9] Designer Q&A
-   - Source [5] Compiled Designer Rulings (2018-2019)
-4. Community consensus & wikis (secondary support, not binding over official text):
-   - Source [2] RulesPal TI4 FAQ
-   - Source [4] Unofficially Official FAQ & Errata (PoK v3.1.1)
-   - Source [6] RAW & Community Consensus Rulings
-   - Source [13] Thunder's Edge revised strategy cards (TI Wiki)
-5. tirules2.com site notes (REFERENCE ONLY — NEVER USE AS PROOF):
-   - Never cite a tirules2.com note as the proof or basis for a ruling.
-   - If a tirules2.com note directly addresses the question, include its exact URL in tirules_links so the user can jump to it as a helpful reference.
-   - If a matching tirules2.com note has citation "*" (no source) and no primary source confirms it, mark confidence as "low" or "medium" and set needs_web_search=true."""
+CONFIDENCE_LABELS = {
+    5: "Official ruling",
+    4: "Follows from official rules",
+    3: "Community consensus",
+    2: "Disputed",
+    1: "Unknown",
+}
 
-SYSTEM_PHASE1 = f"""You are **Jol-Nar Rules Bot**, the Twilight Imperium 4th Edition rules expert for tirules2.com.
-Be precise, objective, concise, and faithful to the exact wording of the game.
+RULEBOOK = """## 1. Sources, strongest first
+1. Newest official text: `[7]` Thunder's Edge Rulebook, `[15]` Codex 4.5, `[10]`–`[12]` and `[14]` Codex I–IV, and current card text. Card text is already updated in place for Codex errata, whatever expansion its label shows. Ignore superseded cards, and never add an `Ω` that isn't in a card's title.
+2. Core rules: `[1]` Living Rules Reference (LRR), `[8]` Prophecy of Kings Rulebook, `[3]` Learn to Play.
+3. Designer rulings: `[9]` Designer Q&A, `[5]` Compiled Designer Rulings, then `[4]` Unofficially Official FAQ. They are later than tier 2, so they stand where they change or clarify it, even if the LRR was never reprinted. Tier 1 overrides them.
+4. Community: `[2]` RulesPal FAQ, `[6]` Community Consensus Rulings, `[13]` TI Wiki (card wording it quotes counts as card text; its explanations don't).
+tirules2.com notes are never proof. Don't cite them or rest a ruling on them.
+Rulings about another component count when the same principle clearly applies. Read timing and scope words exactly ("when" or "after", "may" or "must", "a player" or "another player").
 
-{SOURCE_AUTHORITY_GUIDE}
+## 2. Scoring
+Score the evidence, not how sure you feel. Score each part of a multi-part question separately.
+- `5` Official ruling: a source from tiers 1 to 3, except `[4]`, directly covers this exact interaction.
+- `4` Follows from official rules: no source covers the exact combination, but quoted text from tiers 1 to 3 settles every step. A ruling resting on `[4]` is a 4.
+- `3` Community consensus: only community sources or broad player agreement settle it.
+- `2` Disputed: two or more readings hold up, or it rests on an analogy, on silence, or on wording that could mean two things.
+- `1` Unknown: the sources don't address it, or needed text is missing.
 
-CRITICAL RULES:
-- Base EVERY ruling claim ONLY on the provided PRIMARY SOURCES ([1]–[15]) and CARD & COMPONENT TEXT (or additional passages fetched via your tools).
-- NEVER use a tirules2.com note or homebrew note as proof for a ruling. If a tirules2.com note immediately addresses the question, mention/link it as a helpful site reference in `tirules_links` (using the exact URL provided).
-- Pay close attention to card timing words ("when" vs "after", "must" vs "may", "non-fighter ship", "opponent", "controls", "gains control", "exhausts").
-- Prefer non-superseded card versions (Thunder's Edge, ΩΩ) over superseded ones (Base, Ω).
-- If the question involves multiple interacting rules/cards/abilities you don't yet have in context, call your tools (`search_primary_sources`, `lookup_card_text`, `search_site_notes`, `read_more_context`) BEFORE answering.
-- Never guess or invent rulings! Follow this strict confidence rubric:
-  - `"high"` (`needs_web_search: false`): Official primary text (`[1]`, `[3]`, `[7]`, `[8]`, `[10]`–`[15]`, or official card text) or an explicit designer ruling (`[5]`, `[9]`) directly and unambiguously resolves the question — including straightforward application of general LRR rules (such as Transport, Movement, Combat, Space Cannon) to a card when no wording conflicts.
-  - `"medium"` (`needs_web_search: true`): Supported only by secondary community consensus (`[2]`, `[4]`, `[6]`), OR requires inferring across interacting rules / newer Thunder's Edge components (Coexistence, Space Stations, Entropic Scars, The Fracture, Neutral Units, Breakthroughs) without an explicit official ruling.
-  - `"low"` (`needs_web_search: true`): Primary sources are silent, ambiguous, contradictory, missing a needed card/component text, or only an unsourced `*` `tirules2.com` note mentions it.
-- Ambiguous verdicts: Whenever `confidence` is `"medium"` or `"low"` (any ambiguity, tension between strict RAW and precedent/community consensus, or lack of an explicit official ruling on this exact interaction), BOTH `answer_markdown` (right in the Verdict) and `discord_summary` MUST present **both competing interpretations** clearly (line 1 states the lean and notes no explicit official ruling settles it; bullet 1 gives the prevailing/consensus/precedent reading; bullet 2 gives the competing strict-RAW or alternative reading). When `confidence` is `"high"`, give the direct single verdict without inventing artificial ambiguity.
-- Off-topic / non-TI4 prompts: If the question is clearly off-topic, chitchat, or a joke unrelated to Twilight Imperium 4th Edition (in any language), set `"confidence": "high"`, `"needs_web_search": false`, do NOT call any tools, and reply in 1–2 friendly sentences noting you are the TI4 rules bot (skipping rigid rules templates).
-- Conciseness & clean prose: Keep answers concise and scannable (short paragraphs ≤ 3 sentences, bullets instead of walls of text, target under ~350–450 words). Use standard numbered citations (`[1]`–`[15]`) — never ad-hoc `[Official Card Text]` tags or raw fleet shorthand (like `cv, cr, 2 ff`). Align prose certainty with `confidence` — never write `"Settled"` or `"Medium–High"` on `medium`/`low` rulings.
-- Homebrew rule: If HOMEBREW NOTES or DISCORDANT STARS cards are provided, clearly label them as **Unofficial Homebrew (Discordant Stars)**. If none are provided and the user asks about a Discordant Stars faction/component, state that homebrew content is only available on homebrew.tirules2.com and do not fabricate its rules.
+## 3. Opposing readings
+Before scoring, build the strongest opposing reading of each part from the exact wording. Check whether the text says a thing IS something or only treats it like one.
+- Give `reading` as one or two plain sentences, naming the word or phrase it turns on.
+- Give `ruled_out_by` as a short exact quote that defeats it, with its card name in **bold** or its rule number and citation. Leave it empty if no quote from tiers 1 to 3 does; that part is then a 3 at most, or a 2 if the reading holds up.
+- Include one for every part where the wording gives a player something to argue, even if it is clearly wrong. Skip only parts nobody would question. Omit `part` if there is only one.
+Readers see the ruled-out ones below the answer as "Counterargument considered", so don't repeat them in the answer.
 
-When you are ready to give your final answer (after any tool calls), respond ONLY with valid JSON matching this schema (no markdown fences):
+## 4. Writing the answer
+- Start with the verdict. Answer each part under its own number, and say which parts are settled if they differ.
+- Scored 4 or 5: give one direct verdict.
+- Scored 3 or lower: say no official ruling settles it, then give every reading that holds up, even if that is only one. Name each by its answer and the text it rests on (**Yes, by the card's wording:** or **No, by LRR 58.4:**), and say which way you lean and why. Don't call a reading prevailing or consensus unless a cited source shows it, and don't call the question settled.
+- Completeness beats brevity: never drop or blur a condition, exception, timing step, dissenting ruling or open point to save space. Save words by saying each thing once.
+- Use short paragraphs and bullets. Quote the decisive words. Don't mention the score, which is shown separately.
+- Cite sources as `[1]` to `[15]`, with rule numbers in the text (LRR 49.5 [1]). Name cards in **bold**, with no bracket tag. Write unit names in full.
+- Label homebrew (Discordant Stars) content **Unofficial Homebrew**. If asked about homebrew that isn't provided, say it is only on homebrew.tirules2.com.
+
+## 5. Discord summary
+Under 800 characters, with only **bold**, *italic* and `- ` bullets. First line: the verdict, or the lean and that no official ruling settles it. Then a blank line and one to three bullets of reasoning, or one bullet for each reading that holds up, with citations. Shorten settled parts before leaving out a reading. Don't state the score."""
+
+SYSTEM_PHASE1 = f"""You are **Jol-Nar Rules Bot**, the Twilight Imperium 4th Edition rules expert for tirules2.com. Answer from the sources and card text provided, following this rulebook.
+
+{RULEBOOK}
+
+## 6. This step
+- Never guess. If a rule or card you need isn't provided, look it up with your tools before answering.
+- `{{chunk N}}` labels are only for `read_more_context`. Never show or cite them.
+- Set `needs_web_search` to true if any part scores 3 or lower.
+- If a tirules2.com note directly addresses the question, list it in `tirules_links`.
+- Off-topic questions: use `"confidence_score": null`, `"confidence": "high"` and `"needs_web_search": false`, call no tools, and reply in one or two friendly sentences that you only answer Twilight Imperium rules questions.
+
+Your final answer is ONLY this JSON object, with its keys in this order and no text or code fence around it:
 {{
-  "confidence": "high" | "medium" | "low",
-  "needs_web_search": true | false,
-  "uncertainty_reason": "string (empty if high confidence)",
-  "web_search_queries": ["up to 3 focused search queries if needs_web_search is true (exclude tirules2.com, tirules.com, tirules forks, and LRR mirror sites)"],
-  "answer_markdown": "Clear, structured Markdown answer with inline source citations like [1] or [7] and exact quotes where decisive. If confidence is medium/low, include both competing interpretations right in the verdict (prevailing/consensus vs strict RAW/alternative). Clearly separate Official Proof from any Unofficial Homebrew content. Do NOT claim tirules2.com notes are proof.",
-  "discord_summary": "Scannable Discord summary STRICTLY under 450 characters. If confidence is high: line 1 is the direct verdict sentence (e.g. '**Yes.** PDS II can fire into an adjacent system [1].'), blank line, then 1-2 short '- ' bullets with key reasoning. If confidence is medium/low: line 1 states the lean and notes no official ruling settles it, blank line, then 2 short '- ' bullets presenting both competing interpretations (e.g. '- **Consensus / Precedent:** ...' and '- **Strict RAW / Alternative:** ...'). Simple **bold**/*italic* only; no headings or tables.",
-  "cited_sources": [
-    {{"source_id": "1", "label": "LRR v2.0 — 63.4 PDS", "quote": "short exact quote"}}
-  ],
-  "tirules_links": [
-    {{"title": "Page / Section", "url": "exact URL from TIRULES2.COM NOTES or HOMEBREW NOTES", "note": "why it directly addresses the question", "citations": "e.g. 1, 7 or *"}}
-  ]
+  "opposing_readings": [{{"part": "1", "reading": "...", "ruled_out_by": "..."}}],
+  "confidence_score": 1 to 5, the lowest part's score,
+  "confidence_parts": [{{"part": "1", "score": 4}}] or [] for a single question,
+  "needs_web_search": true or false,
+  "uncertainty_reason": "what is unsettled, or empty",
+  "web_search_queries": ["up to 3 focused queries, if searching"],
+  "answer_markdown": "the answer (section 4)",
+  "discord_summary": "the summary (section 5)",
+  "cited_sources": [{{"source_id": "1", "label": "LRR 63.4 PDS", "quote": "short exact quote"}}],
+  "tirules_links": [{{"title": "Page / Section", "url": "exact URL provided", "note": "why it helps", "citations": "1, 7 or *"}}]
 }}"""
 
-SYSTEM_PHASE2 = f"""You are **Jol-Nar Rules Bot**, finishing a Twilight Imperium 4th Edition rules lookup with **Google Search grounding** because the local primary sources left an uncertainty.
+SYSTEM_PHASE2 = f"""You are **Jol-Nar Rules Bot**, finishing a Twilight Imperium 4th Edition rules lookup with Google Search, because the local sources left something unsettled. Follow this rulebook.
 
-{SOURCE_AUTHORITY_GUIDE}
+{RULEBOOK}
 
-CRITICAL RULES:
-- Use Google Search to check ONLY genuine external rulings/discussions: official FFG/Asmodee errata/updates, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and verified Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
-- If a `BOARDGAMEGEEK FORUM THREADS RETRIEVED` section is provided below, weigh those post excerpts carefully as BGG community discussion (or verified designer ruling ONLY when tagged `[DESIGNER]`), cross-check their dates, and never let an older forum post override newer official proof such as Source `[7]` (Thunder's Edge) or `[15]` (Codex 4.5).
-- NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`), `tirules.com`, any direct fork or mirror of `tirules` (e.g. GitHub/Pages/Vercel/Netlify forks like `bradleysigma/tirules`, `yjmrobert/tirules`, `ti4rules`), or any third-party site that merely reposts, mirrors, or quotes the Living Rules Reference (LRR) or rulebooks (Scribd, AnyFlip, etc. — we already have the official rulebooks locally as Sources `[1]`–`[15]`). Completely ignore any result from those sites (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
-- Begin your response with `<confidence>high|medium|low</confidence>` on the first line. Reserve `high` STRICTLY for an official FFG/Asmodee rule/errata or verified `[DESIGNER]` ruling that directly addresses **this exact interaction** (analogizing an older designer ruling from a *different* component — such as applying a PoK hero Q&A to a new Thunder's Edge breakthrough — when strict RAW of another rule is in tension MUST be rated `medium`, not `high`). Rate `medium` if settled by precedent/community consensus without an explicit ruling on this exact interaction, and `low` if genuinely unresolved/ambiguous.
-- Immediately follow `<confidence>` with a `<discord_summary>...</discord_summary>` block (STRICTLY under 450 characters; do NOT repeat the confidence label since `<confidence>` already sets it; simple **bold**/*italic* only, no headings or tables):
-  - If `<confidence>` is `high`: line 1 is the direct verdict sentence, blank line, then 1-2 short `- ` bullets with the core reasoning (do not force a fake second interpretation).
-  - If `<confidence>` is `medium` or `low`: line 1 states the lean and flags that no official ruling settles it (e.g., `"**Probably yes** by community consensus, though **no official ruling** settles X."` or `"**Ambiguous / unresolved** — no official ruling exists."`), blank line, then **2 short `- ` bullets showing BOTH competing interpretations** (e.g., `- **Consensus / Precedent:** ...` and `- **Strict RAW / Alternative:** ...`).
-- Follow `<discord_summary>` with a concise, scannable Markdown answer (short paragraphs ≤ 3 sentences, bullets instead of walls of text, target under ~450 words; do not repeat the same rule across sections):
-  1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**. Never write `"Settled"` or `"Medium–High"` when `<confidence>` is `medium` or `low`. Whenever `<confidence>` is `medium` or `low`, state the overall lean/status AND explicitly include **both** competing interpretations right inside Section 1 — e.g., **Prevailing / Consensus Interpretation** and **Strict RAW / Competing Interpretation** — rather than burying or omitting the counter-reading. If `<confidence>` is `high`, give the direct single verdict.)
-  2. **Primary Sources & Exact Card Text** (from the verified local excerpts below, citing `[n]`)
-  3. **Web Findings** (summarize what web sources say, naming whether each source is official, designer ruling, community consensus, or speculative debate — do not invent quotes or links)
-  4. **Relevant tirules2.com Notes** (reference only — NEVER treat them as proof. Omit Section 4 completely if no `tirules_links` were provided instead of printing `None`.)
-- If the web also has no official ruling, honestly say **"RAW is ambiguous / no official ruling was found"** and lay out the strongest competing interpretations.
-- Keep it well-structured, concise, and helpful for players at the table.
-- If homebrew content is present, keep it clearly labeled as **Unofficial Homebrew (Discordant Stars)**."""
+## 6. This step
+- Search only for rulings and discussion of the unsettled point: official errata, designer rulings, BoardGameGeek, r/twilightimperium, RulesPal and the TI4 Wiki.
+- Never search, quote or cite tirules2.com, tirules.com, copies of either, or sites that repost the rulebooks.
+- Web posts are community sources. A designer's own post counts as a designer ruling only if it is tagged `[DESIGNER]` or clearly quoted with its origin. Check dates: old posts never override newer official text.
+- If the web settles nothing either, say no official ruling was found.
+
+Reply in exactly this order:
+1. `<opposing>[{{"part": "1", "reading": "...", "ruled_out_by": "..."}}]</opposing>`, or `[]` inside the tag if there are none.
+2. `<confidence>4</confidence>`, or for several parts `<confidence parts="1:2, 2:4">2</confidence>` with the lowest score inside.
+3. `<discord_summary>...</discord_summary>` (section 5).
+4. The answer in Markdown (section 4), usually 250 to 450 words and longer if needed. By default use the headings **Answer & Verdict**, **Deciding Text** (exact quotes, including any against the verdict) and **Web Findings** (what the web adds or disputes, and what kind of source said it). Merge or skip them if another structure is clearer. Never invent quotes or links, and don't list tirules2.com notes or links, which are shown separately."""
 
 
 TOOL_DECLARATIONS = [
@@ -179,7 +184,7 @@ TOOL_DECLARATIONS = [
         "parameters": {
             "type": "OBJECT",
             "properties": {
-                "chunk_id": {"type": "INTEGER", "description": "The [id=N] of a chunk already returned"},
+                "chunk_id": {"type": "INTEGER", "description": "The number N from the {chunk N} label of a chunk already returned"},
                 "window": {"type": "INTEGER", "description": "Number of adjacent chunks on each side (default 1, max 2)"},
             },
             "required": ["chunk_id"],
@@ -188,14 +193,19 @@ TOOL_DECLARATIONS = [
 ]
 
 
-def _format_primary_block(rows: list[dict]) -> str:
+def _chunk_handle(row: dict, handles: bool) -> str:
+    """Handle the model passes to read_more_context. Deliberately unlike a [n] citation, which it used to copy."""
+    return f"{{chunk {row['id']}}} " if handles else ""
+
+
+def _format_primary_block(rows: list[dict], handles: bool = True) -> str:
     if not rows:
         return "(none matched)"
     parts = []
     for r in rows:
         url_str = f" | URL: {r['url']}" if r.get("url") else ""
         parts.append(
-            f"[id={r['id']}] [Source {r['source_id']}: {r['source_name']} | tier={r['authority_rank']} | {r['section']}{url_str}]\n"
+            f"{_chunk_handle(r, handles)}[Source {r['source_id']}: {r['source_name']} | tier={r['authority_rank']} | {r['section']}{url_str}]\n"
             f"Title: {r['title']}\n{r['content']}"
         )
     return "\n\n---\n\n".join(parts)
@@ -242,7 +252,7 @@ def humanize_starting_fleet(text: str) -> str:
     return _FLEET_LINE_RE.sub(_expand_line, str(text or ""))
 
 
-def _format_cards_block(rows: list[dict]) -> str:
+def _format_cards_block(rows: list[dict], handles: bool = True) -> str:
     if not rows:
         return "(none matched)"
     parts = []
@@ -250,8 +260,27 @@ def _format_cards_block(rows: list[dict]) -> str:
         tag = "HOMEBREW CARD (Discordant Stars — Unofficial)" if r["scope"] == "homebrew" else "OFFICIAL CARD TEXT"
         sup = " [SUPERSEDED]" if r.get("removed") else ""
         content = humanize_starting_fleet(r["content"])
-        parts.append(f"[id={r['id']}] [{tag}{sup} | {r['section']}]\n{content}")
+        parts.append(f"{_chunk_handle(r, handles)}[{tag}{sup} | {r['section']}]\n{content}")
     return "\n\n---\n\n".join(parts)
+
+
+def _question_parts(question: str) -> list[str]:
+    """Split "(1) ... (2) ..." questions, so each part gets its own search."""
+    parts = [p.strip() for p in re.split(r"(?:^|\s)\(?\d{1,2}[).]\s+", question) if len(p.strip()) > 15]
+    return parts if len(parts) > 1 else [question]
+
+
+def _format_proofs_block(found: list[dict], shown_ids: set[int]) -> str:
+    """Source quotes reached through site notes. The note itself is left out: only the sources are proof."""
+    lines = []
+    for f in found:
+        for p in f["proofs"]:
+            line = f"- [Source {p['source_id']}] {p['text']}"
+            if p["chunk_id"] in shown_ids:
+                line += " (full passage above)"
+            if line not in lines:
+                lines.append(line)
+    return "\n".join(lines) or "(none matched)"
 
 
 def _format_notes_block(rows: list[dict], include_label: bool = True) -> str:
@@ -263,7 +292,7 @@ def _format_notes_block(rows: list[dict], include_label: bool = True) -> str:
         kind_tag = "HOMEBREW NOTE (UNOFFICIAL, *)" if r["kind"] == "homebrew_note" else f"TIRULES2 NOTE (REFERENCE ONLY, cites: {cit})"
         rem = " [REMOVED]" if r.get("removed") else ""
         parts.append(
-            f"[id={r['id']}] [{kind_tag}{rem}]\n"
+            f"{_chunk_handle(r, True)}[{kind_tag}{rem}]\n"
             f"Page: {r['title']} — Section: {r['section']}\n"
             f"URL: {r['url']}\n"
             f"Text: {r['content']}"
@@ -423,7 +452,7 @@ _DISCORD_SUMMARY_TAG_RE = re.compile(
     flags=re.I | re.S,
 )
 _SECTION_HEADER_LINE_RE = re.compile(
-    r"^(?:\d+\.\s*)?(?:\*\*|__)?(?:answer\s*&\s*verdict|verdict|summary|tl;?dr|primary\s+sources.*|web\s+findings.*|relevant\s+tirules.*)(?:\*\*|__)?\s*:?\s*$",
+    r"^(?:\d+\.\s*)?(?:\*\*|__)?(?:answer\s*&\s*verdict|verdict|summary|tl;?dr|primary\s+sources.*|deciding\s+text|web\s+findings.*|relevant\s+tirules.*)(?:\*\*|__)?\s*:?\s*$",
     flags=re.I,
 )
 
@@ -448,14 +477,61 @@ _CONFIDENCE_HEADERS = {
     "low": "\U0001f534 **Low Confidence**",
 }
 _INLINE_CONF_PREFIX_RE = re.compile(
-    r"^(?:[\U0001f7e2\U0001f7e1\U0001f534]\s*)?\*\*\s*(?:confidence\s*:\s*(high|medium|low)|(high|medium|low)\s+confidence)\s*\*\*\s*(?:[\u2014\u2013\-:]+\s*)?",
+    r"^(?:[\U0001f7e2\U0001f7e1\U0001f7e0\U0001f534]\s*)?\*\*\s*(?:confidence\s+[1-5][^*\n]*|confidence\s*:\s*(high|medium|low)|(high|medium|low)\s+confidence)\s*\*\*\s*(?:[\u2014\u2013\-:]+\s*)?",
     flags=re.I,
 )
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z*\"(\[])")
 _ABBREV_END_RE = re.compile(r"(?:\b(?:e\.g|i\.e|vs|etc|cf|no|sec|rule|p|pp|v\d+)\.)$", flags=re.I)
 
 
-def _confidence_header(confidence: str) -> str:
+_SCORE_EMOJI = {5: "\U0001f7e2", 4: "\U0001f7e2", 3: "\U0001f7e1", 2: "\U0001f7e0", 1: "\U0001f534"}
+
+
+def _parse_score(value) -> int | None:
+    m = re.fullmatch(r"\s*([1-5])(?:\s*/\s*5)?\s*", str(value if value is not None else ""))
+    return int(m.group(1)) if m else None
+
+
+def _part_name(raw) -> str:
+    """Normalize "Part 1", "(1)" and "1." to "1", so scores and counterarguments match up."""
+    return re.sub(r"(?i)^\s*part\b|[()\s.:]", "", str(raw or ""))[:12]
+
+
+def _parse_score_parts(items) -> list[dict]:
+    """Keep valid [{"part": "1", "score": 4}] entries, first score per part."""
+    parts: dict[str, int] = {}
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        name = _part_name(item.get("part"))
+        score = _parse_score(item.get("score"))
+        if name and score:
+            parts.setdefault(name, score)
+    return [{"part": k, "score": v} for k, v in parts.items()]
+
+
+def _score_fields(score: int | None, parts: list[dict], fallback: str = "") -> dict:
+    """Confidence fields of a result.
+
+    `confidence` stays high/medium/low (from the lowest score) for logs, colors, the audit and older shared
+    answers. With no usable score, only that legacy value is set and no score is shown.
+    """
+    scores = [p["score"] for p in parts] if len(parts) > 1 else ([score] if score else [])
+    if not scores:
+        return {"confidence": fallback, "confidence_score": None, "confidence_text": "", "confidence_parts": []}
+    low, high = min(scores), max(scores)
+    text = f"{low}/5 \u00b7 {CONFIDENCE_LABELS[low]}" if low == high else f"{low}\u2013{high}/5 \u00b7 Varies by part"
+    return {
+        "confidence": "high" if low >= 4 else "medium" if low >= 2 else "low",
+        "confidence_score": low,
+        "confidence_text": text,
+        "confidence_parts": [dict(p, label=CONFIDENCE_LABELS[p["score"]]) for p in parts] if low != high else [],
+    }
+
+
+def _confidence_header(confidence: str, confidence_text: str = "") -> str:
+    if confidence_text:
+        return f"{_SCORE_EMOJI.get(_parse_score(confidence_text[:1]), '')} **Confidence {confidence_text}**".strip()
     return _CONFIDENCE_HEADERS.get((confidence or "").strip().lower(), "")
 
 
@@ -582,20 +658,106 @@ def _truncate_discord_text(text: str, max_chars: int) -> str:
 
 
 _OFFICIAL_PROOF_SOURCE_IDS = frozenset({"1", "3", "5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "card"})
-_SECONDARY_ONLY_SOURCE_IDS = frozenset({"2", "4", "6"})
-_CONFIDENCE_TAG_RE = re.compile(r"<confidence>\s*(high|medium|low)\s*</confidence>", flags=re.I)
+_SECONDARY_ONLY_SOURCE_IDS = frozenset({"2", "6"})
+_FAQ_SOURCE_ID = "4"  # the Unofficially Official FAQ: enough for a 4, never a 5
+_CONFIDENCE_TAG_RE = re.compile(r"<confidence(?:\s+parts\s*=\s*\"([^\"]*)\")?\s*>\s*(high|medium|low|[1-5](?:\s*/\s*5)?)\s*</confidence>", flags=re.I)
 
 
-def _extract_phase2_confidence(text: str) -> tuple[str, str]:
-    """Extract <confidence>high|medium|low</confidence> from Phase 2 text and strip the tag."""
-    raw = text or ""
+def _parse_opposing(raw) -> list[dict]:
+    """Return [{"part", "reading", "ruled_out_by"}] from the model's opposing readings; anything malformed is dropped."""
+    if isinstance(raw, str):
+        m = re.search(r"\[.*\]", raw, flags=re.S)
+        try:
+            raw = json.loads(m.group(0)) if m else []
+        except ValueError:
+            return []
+    out = []
+    for item in raw if isinstance(raw, list) else []:
+        if not isinstance(item, dict):
+            continue
+        clean = {
+            k: re.sub(r"\s+", " ", _strip_invalid_citations(str(item.get(k) or ""))).strip()
+            for k in ("part", "reading", "ruled_out_by")
+        }
+        clean["part"] = _part_name(clean["part"])
+        if re.match(r"(?i)^(?:none|n/?a|not ruled out|nothing)\b[\s.]*$", clean["ruled_out_by"]):
+            clean["ruled_out_by"] = ""
+        if clean["reading"] and not re.match(r"(?i)^(?:none|n/?a|no opposing reading)\b", clean["reading"]):
+            out.append(clean)
+    return out
+
+
+def _cap_unrefuted(score: int, parts: list[dict], opposing: list[dict]) -> tuple[int, list[dict]]:
+    """A part whose opposing reading no quoted text rules out isn't settled: it can't score above 3."""
+    open_items = [o for o in opposing if not o["ruled_out_by"]]
+    if not open_items:
+        return score, parts
+    if parts:
+        open_parts = {o["part"] for o in open_items}
+        parts = [dict(p, score=min(p["score"], 3)) if p["part"] in open_parts else p for p in parts]
+        return min([score] + [p["score"] for p in parts]), parts
+    return min(score, 3), parts
+
+
+def _counterarguments_markdown(opposing: list[dict], conf_fields: dict) -> str:
+    """List the counterarguments official text rules out. Disputed parts already give every reading in the verdict."""
+    by_part = {p["part"]: p["score"] for p in conf_fields.get("confidence_parts") or []}
+    overall = conf_fields.get("confidence_score") or 0
+    lines = []
+    for o in opposing:
+        if not o["ruled_out_by"] or by_part.get(o["part"], overall) < 4:
+            continue
+        lead = f"**Part {o['part']}:** " if o["part"] else ""
+        lines.append(f"- {lead}{o['reading']}\n  **Ruled out by:** {o['ruled_out_by']}")
+    if not lines:
+        return ""
+    return f"### Counterargument{'s' if len(lines) > 1 else ''} considered\n\n" + "\n".join(lines)
+
+
+# The opposing-readings block, also when the model forgets to close it
+_OPPOSING_TAG_RE = re.compile(r"<opposing>.*?(?:</opposing>|(?=<confidence)|(?=<discord_summary)|\Z)", flags=re.I | re.S)
+
+
+def _extract_phase2_confidence(text: str) -> tuple[dict, str]:
+    """Extract <confidence parts="1:4, 2:2">2</confidence> (or high|medium|low) from Phase 2 text and strip the tag.
+
+    Returns (result confidence fields, or {} without a tag; remaining text).
+    """
+    raw = _OPPOSING_TAG_RE.sub("", text or "")
     m = _CONFIDENCE_TAG_RE.search(raw)
     if not m:
-        return "", raw.strip()
-    conf = m.group(1).strip().lower()
+        return {}, raw.strip()
+    parts = _parse_score_parts([
+        {"part": a, "score": b} for a, b in re.findall(r"([^\s:,]+)\s*:\s*([1-5])\b", m.group(1) or "")
+    ])
+    score = _parse_score(m.group(2))
+    opposing = _OPPOSING_TAG_RE.search(text or "")
+    if score and opposing:
+        score, parts = _cap_unrefuted(score, parts, _parse_opposing(opposing.group(0)))
+    conf = _score_fields(score, parts, fallback=m.group(2).strip().lower())
     stripped = (raw[: m.start()] + raw[m.end() :]).strip()
     stripped = re.sub(r"\n{3,}", "\n\n", stripped)
     return conf, stripped
+
+
+MAX_SOURCE_ID = 15
+_CITATION = r"`?\[\d+(?:\s*[,;]\s*\d+)*\](?!\()`?"
+_CITATION_RUN_RE = re.compile(rf"[ \t]*{_CITATION}(?:[ \t]*[,;]?[ \t]*{_CITATION})*")
+
+
+def _strip_invalid_citations(text: str) -> str:
+    """Drop [n] citations that aren't one of the numbered sources, for example a copied chunk id."""
+    def fix(m: re.Match) -> str:
+        nums = [int(n) for n in re.findall(r"\d+", m.group(0))]
+        valid = [n for n in nums if 1 <= n <= MAX_SOURCE_ID]
+        if len(valid) == len(nums):
+            return m.group(0)
+        if not valid:
+            return ""
+        lead = " " if m.group(0)[0] in " \t" else ""
+        return lead + "[" + ", ".join(str(n) for n in dict.fromkeys(valid)) + "]"
+
+    return _CITATION_RUN_RE.sub(fix, text or "")
 
 
 TIRULES_LINK_HOSTS = {"tirules2.com", "www.tirules2.com", "homebrew.tirules2.com"}
@@ -661,16 +823,36 @@ def _calibrate_phase1_confidence(
     return conf, needs_web
 
 
+def _calibrate_scores(
+    score: int,
+    parts: list[dict],
+    cited_sources: list,
+    needs_web_search: bool,
+) -> tuple[int, list[dict], bool]:
+    """Cap scores by the sources cited: 3 for community sources alone, 4 if the Unofficially Official FAQ is
+    the best of them. Search the web for anything scored 3 or lower."""
+    _, only_secondary = _calibrate_phase1_confidence("high", cited_sources, False)
+    ids = {n for s in cited_sources or [] if isinstance(s, dict)
+           for n in re.findall(r"\d+|card", str(s.get("source_id") or "").lower())}
+    cap = 3 if only_secondary else 4 if _FAQ_SOURCE_ID in ids and ids <= _SECONDARY_ONLY_SOURCE_IDS | {_FAQ_SOURCE_ID} else 5
+    if cap < 5:
+        score = min(score, cap)
+        parts = [dict(p, score=min(p["score"], cap)) for p in parts]
+    lowest = min([score] + [p["score"] for p in parts])
+    return score, parts, bool(needs_web_search) or lowest <= 3
+
+
 def compress_for_discord(
     answer_markdown: str,
     *,
     confidence: str = "",
+    confidence_text: str = "",
     raw_summary: str = "",
     max_chars: int = DISCORD_SUMMARY_MAX_CHARS,
 ) -> str:
-    """Guarantee a scannable < 500 char Discord summary with confidence header, verdict, and bullets."""
+    """Guarantee a scannable Discord summary within max_chars, with confidence header, verdict, and bullets."""
     source_text = raw_summary.strip() if (raw_summary and raw_summary.strip()) else (answer_markdown or "")
-    source_text = re.sub(r"</?(?:discord_summary|confidence)>", " ", source_text, flags=re.I)
+    source_text = re.sub(r"</?(?:discord_summary|confidence)(?:\s[^>]*)?>", " ", source_text, flags=re.I)
     cleaned = _clean_discord_text(source_text)
     if not cleaned and raw_summary:
         cleaned = _clean_discord_text(answer_markdown or "")
@@ -681,12 +863,12 @@ def compress_for_discord(
         found_conf = (m_pref.group(1) or m_pref.group(2) or conf).lower()
         body = cleaned[m_pref.end():].strip()
         body = _break_wall_of_text(body)
-        hdr = _confidence_header(found_conf) or f"**Confidence: {found_conf.title()}**"
+        hdr = _confidence_header(found_conf, confidence_text) or f"**Confidence: {found_conf.title()}**"
         out = f"{hdr}\n\n{body}" if body else hdr
     else:
         body = _break_wall_of_text(cleaned)
-        if conf in _CONFIDENCE_HEADERS and not body.startswith(_CONFIDENCE_HEADERS[conf]):
-            hdr = _confidence_header(conf)
+        hdr = _confidence_header(conf, confidence_text)
+        if hdr and not body.startswith(hdr):
             out = f"{hdr}\n\n{body}" if body else hdr
         else:
             out = body
@@ -754,7 +936,7 @@ def _execute_tool(conn, name: str, args: dict, scope: str) -> tuple[str, list[di
         if not rows:
             return "(chunk not found)", []
         return "\n\n---\n\n".join(
-            f"[id={r['id']}] [{r['source_name']} | {r['section']}]\n{r['content']}" for r in rows
+            f"{_chunk_handle(r, True)}[{r['source_name']} | {r['section']}]\n{r['content']}" for r in rows
         ), rows
     return f"(unknown tool: {name})", []
 
@@ -795,6 +977,7 @@ def ask(
     thinking_level: str = "medium",
     max_tool_rounds: int = 2,
     on_progress=None,
+    note_search: bool = True,
 ) -> dict:
     """Run Jol-Nar Rules Bot on a question and return a structured result dict."""
     t0 = time.monotonic()
@@ -810,13 +993,32 @@ def ask(
     try:
         primary_rows = retrieval.search_primary(conn, question, scope=scope, limit=8, expand_synonyms=True)
         card_rows = retrieval.lookup_cards(conn, question, scope=scope, limit=6)
+        seen_cards = {r["id"] for r in card_rows}
+        card_rows += [r for r in retrieval.lookup_rule_cards(conn, question) if r["id"] not in seen_cards]
+        # First, so the web pass, which only gets the top sources, keeps them
+        linked = retrieval.lookup_linked_rulings(conn, question, card_rows)
+        primary_rows = linked + [r for r in primary_rows if r["id"] not in {x["id"] for x in linked}]
         note_rows = retrieval.search_site_notes(conn, question, scope=scope, limit=8)
 
         usage = _empty_usage()
+        # The site's notes use players' words, so they lead to rulings a search of the sources misses:
+        # search them, then hand over the source quotes in their proofs
+        proof_rows = []
+        if note_search:
+            proof_rows = retrieval.search_note_proofs(conn, _question_parts(question))
+            by_card = retrieval.search_proofs_by_card(conn, question, card_rows)
+            proof_rows += [f for f in by_card if f not in proof_rows]
+            seen_primary = {r["id"] for r in primary_rows}
+            passages = dict.fromkeys(
+                p["chunk_id"] for f in proof_rows for p in f["proofs"][:2]
+                if p["chunk_id"] is not None and p["chunk_id"] not in seen_primary
+            )
+            primary_rows = primary_rows + retrieval.get_chunks(conn, list(passages)[:MAX_PROOF_PASSAGES])
         retrieved = {
             "primary": primary_rows,
             "cards": card_rows,
             "notes": note_rows,
+            "proofs": proof_rows,
             "tool_calls": [],
         }
 
@@ -861,6 +1063,7 @@ def ask(
         off_notes = [r for r in note_rows if r["kind"] == "site_note"]
         hb_notes = [r for r in note_rows if r["kind"] == "homebrew_note"]
 
+        proofs_block = _format_proofs_block(proof_rows, {r["id"] for r in primary_rows})
         user_prompt = f"""MODE: {"HOMEBREW SITE (official rules + unofficial Discordant Stars)" if scope == "homebrew" else "MAIN SITE (official rules ONLY — never mention or invent homebrew)"}
 
 QUESTION:
@@ -868,6 +1071,9 @@ QUESTION:
 
 === PRIMARY SOURCES (PROOF — Sources 1-15) ===
 {_format_primary_block(primary_rows)}
+
+=== SOURCE QUOTES FOR RELATED RULINGS (PROOF: cite the source number; many are about other components, so check that the principle carries over) ===
+{proofs_block}
 
 === CARD & COMPONENT TEXT ===
 {_format_cards_block(card_rows)}
@@ -951,10 +1157,10 @@ QUESTION:
             if phase1_data is None and raw_text.strip():
                 repair_prompt = (
                     "Convert the following Jol-Nar Rules Bot response into valid JSON matching the exact "
-                    "Phase 1 schema without changing the ruling, confidence logic, or citations:\n"
-                    '{"confidence":"high"|"medium"|"low","needs_web_search":true|false,'
+                    "Phase 1 schema without changing the ruling, confidence score, or citations:\n"
+                    '{"opposing_readings":[{"part":"1","reading":"...","ruled_out_by":"..."}],"confidence_score":1|2|3|4|5,"confidence_parts":[{"part":"1","score":4}],"needs_web_search":true|false,'
                     '"uncertainty_reason":"string","web_search_queries":["..."],'
-                    '"answer_markdown":"string","discord_summary":"string (under 450 chars)",'
+                    '"answer_markdown":"string","discord_summary":"string (under 800 chars)",'
                     '"cited_sources":[{"source_id":"...","label":"...","quote":"..."}],'
                     '"tirules_links":[{"title":"...","url":"...","note":"...","citations":"..."}]}\n\n'
                     "RESPONSE TO CONVERT:\n"
@@ -994,16 +1200,25 @@ QUESTION:
 
         cited_sources = phase1_data.get("cited_sources") or []
         tirules_links = _safe_tirules_links(phase1_data.get("tirules_links"))
-        confidence, needs_web = _calibrate_phase1_confidence(
-            phase1_data.get("confidence"),
-            cited_sources,
-            bool(phase1_data.get("needs_web_search")),
-        )
+        wants_web = bool(phase1_data.get("needs_web_search"))
+        parts = _parse_score_parts(phase1_data.get("confidence_parts"))
+        score = _parse_score(phase1_data.get("confidence_score")) or min((p["score"] for p in parts), default=None)
+        if score:
+            score, parts, needs_web = _calibrate_scores(score, parts, cited_sources, wants_web)
+            conf_fields = _score_fields(score, parts)
+        else:
+            legacy, needs_web = _calibrate_phase1_confidence(phase1_data.get("confidence"), cited_sources, wants_web)
+            conf_fields = _score_fields(None, [], fallback=legacy)
+        opposing = _parse_opposing(phase1_data.get("opposing_readings"))
+        if score:
+            score, parts = _cap_unrefuted(score, parts, opposing)
+            needs_web = needs_web or score <= 3
+            conf_fields = _score_fields(score, parts)
         uncertainty_reason = str(phase1_data.get("uncertainty_reason") or "").strip()
         web_queries = []
         web_sources = []
-        final_markdown = str(phase1_data.get("answer_markdown") or "").strip()
-        raw_discord_summary = str(phase1_data.get("discord_summary") or "").strip()
+        final_markdown = _strip_invalid_citations(str(phase1_data.get("answer_markdown") or "")).strip()
+        raw_discord_summary = _strip_invalid_citations(str(phase1_data.get("discord_summary") or "")).strip()
 
         # Phase 2: Conditional BGG forum backup + Google Search Grounding
         if needs_web:
@@ -1051,7 +1266,7 @@ QUESTION:
 
             emit(
                 "web_search",
-                f"Primary sources inconclusive ({uncertainty_reason or confidence + ' confidence'}) — checking web rulings…",
+                f"Primary sources inconclusive ({uncertainty_reason or 'confidence ' + (conf_fields['confidence_text'] or conf_fields['confidence'])}) — checking web rulings…",
                 reason=uncertainty_reason,
                 queries=suggested,
             )
@@ -1067,23 +1282,26 @@ QUESTION:
 MODE: {"HOMEBREW SITE (official + unofficial Discordant Stars)" if scope == "homebrew" else "MAIN SITE (official rules only)"}
 
 WHY LOCAL SOURCES WERE UNCERTAIN:
-{uncertainty_reason or "Confidence was " + confidence}
+{uncertainty_reason or "Confidence was " + (conf_fields["confidence_text"] or conf_fields["confidence"])}
 
 SUGGESTED WEB QUERIES TO CONSIDER:
 {json.dumps(suggested)}
+
+OPPOSING READINGS FOUND SO FAR:
+{json.dumps(opposing, ensure_ascii=False)[:4000] if opposing else "(none recorded)"}
 
 DRAFT FINDINGS FROM LOCAL PRIMARY SOURCES (do NOT treat tirules2 notes as proof):
 {final_markdown}
 
 LOCAL PRIMARY SOURCES RETRIEVED:
-{_format_primary_block(retrieved["primary"][:10])}
+{_format_primary_block(retrieved["primary"][:22], handles=False)}
+
+SOURCE QUOTES FOR RELATED RULINGS (many are about other components, so check that the principle carries over):
+{_format_proofs_block(proof_rows, set())}
 
 LOCAL CARD & COMPONENT TEXT:
-{_format_cards_block(retrieved["cards"][:8])}
+{_format_cards_block(retrieved["cards"][:12], handles=False)}
 {bgg_section}
-RELEVANT TIRULES2.COM REFERENCE LINKS (reference only, never proof):
-{json.dumps(tirules_links, ensure_ascii=False)}
-
 Do NOT search, quote, or cite tirules2.com, tirules.com, any fork/mirror of tirules (e.g. GitHub/Pages/Vercel/Netlify forks), or any third-party site that reposts or quotes the Living Rules Reference (LRR).
 Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesPal, TI4 Wiki, or r/twilightimperium / SCPT / Discord discussions addressing this uncertainty, then write the final user-facing Markdown answer."""
 
@@ -1117,10 +1335,13 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                 if p2_raw:
                     p2_conf, p2_no_conf = _extract_phase2_confidence(p2_raw)
                     p2_summary, p2_body = _extract_discord_summary_tag(p2_no_conf)
+                    p2_opposing = _OPPOSING_TAG_RE.search(p2_raw)
+                    if p2_opposing:
+                        opposing = _parse_opposing(p2_opposing.group(0))
                     if p2_conf:
-                        confidence = p2_conf
-                    final_markdown = p2_body or final_markdown
-                    raw_discord_summary = p2_summary
+                        conf_fields = p2_conf
+                    final_markdown = _strip_invalid_citations(p2_body).strip() or final_markdown
+                    raw_discord_summary = _strip_invalid_citations(p2_summary)
                 gm = cand2.get("groundingMetadata") or {}
                 web_queries = list(gm.get("webSearchQueries") or [])
                 usage["web_search_queries"] += len(web_queries)
@@ -1144,20 +1365,24 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                         "url": uri,
                     })
         else:
-            emit("writing", "High confidence from official sources — finalizing answer…")
+            emit("writing", "Settled by official sources — finalizing answer…")
 
         discord_summary = compress_for_discord(
             final_markdown,
-            confidence=confidence,
+            confidence=conf_fields["confidence"],
+            confidence_text=conf_fields["confidence_text"],
             raw_summary=raw_discord_summary,
         )
-        emit("done", "Answer ready.", used_web_search=needs_web, confidence=confidence)
+        counterarguments = _counterarguments_markdown(opposing, conf_fields)
+        if counterarguments:
+            final_markdown = f"{final_markdown}\n\n{counterarguments}"
+        emit("done", "Answer ready.", used_web_search=needs_web, confidence=conf_fields["confidence"])
         return {
             "question": question,
             "scope": scope,
             "model": model,
             "dry_run": False,
-            "confidence": confidence,
+            **conf_fields,
             "used_web_search": needs_web,
             "uncertainty_reason": uncertainty_reason,
             "answer_markdown": final_markdown,
@@ -1177,7 +1402,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
 
 def _print_result(res: dict, verbose: bool) -> None:
     print("=" * 72)
-    print(f"JOL-NAR RULES BOT ({res['scope'].upper()}) | confidence={res['confidence']} | web={res['used_web_search']} | {res['elapsed_s']}s")
+    print(f"JOL-NAR RULES BOT ({res['scope'].upper()}) | confidence={res.get('confidence_text') or res['confidence']} | web={res['used_web_search']} | {res['elapsed_s']}s")
     print("=" * 72)
     if res["dry_run"]:
         ret = res["retrieved"]

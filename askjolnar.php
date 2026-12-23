@@ -163,6 +163,7 @@ if ($ask_turnstile_site_key === false) {
       var cls = ordered ? 'ask-ol' : 'ask-ul';
       var re = ordered ? /^(\s*)\d+\.\s+(.*)$/ : /^(\s*)[-*+]\s+(.*)$/;
       var baseIndent = (lines[i].match(re)[1] || '').length;
+      var first = ordered ? parseInt(lines[i].trim(), 10) : 1;
       var items = [];
 
       while (i < lines.length) {
@@ -179,7 +180,7 @@ if ($ask_turnstile_site_key === false) {
             while (j < lines.length && /^\s*$/.test(lines[j])) j++;
             if (j < lines.length) {
               var nextLn = lines[j];
-              if (/^\s*>\s?/.test(nextLn) || (/^\s+[-*+]\s+/.test(nextLn) && (nextLn.match(/^(\s*)/)[1].length > baseIndent))) {
+              if (/^\s*>\s?/.test(nextLn) || nextLn.match(/^(\s*)/)[1].length > baseIndent) {
                 i = j;
                 continue;
               }
@@ -192,13 +193,15 @@ if ($ask_turnstile_site_key === false) {
           }
           var nextSame = ln.match(re);
           if (nextSame && nextSame[1].length === baseIndent) break;
+          var marker = ln.match(/^(\s*)(?:[-*+]|\d+\.)\s+/);
+          if (marker && marker[1].length <= baseIndent) break;
           if (/^\s*>\s?/.test(ln)) {
             subHtml.push(parseQuote());
             continue;
           }
-          var subBul = ln.match(/^(\s+)[-*+]\s+(.*)$/);
-          if (subBul && subBul[1].length > baseIndent) {
-            subHtml.push(parseList(false));
+          var sub = ln.match(/^(\s+)([-*+]|\d+\.)\s+/);
+          if (sub && sub[1].length > baseIndent) {
+            subHtml.push(parseList(/\d/.test(sub[2])));
             continue;
           }
           if (/^#{1,4}\s+/.test(ln) || /^```/.test(ln) || /^(?:---+|\*\*\*+)\s*$/.test(ln)) break;
@@ -211,9 +214,9 @@ if ($ask_turnstile_site_key === false) {
           i++;
         }
 
-        items.push('<li>' + itemParts.join(' ') + subHtml.join('') + '</li>');
+        items.push('<li>' + itemParts.join('<br/>') + subHtml.join('') + '</li>');
       }
-      return '<' + tag + ' class="' + cls + '">' + items.join('') + '</' + tag + '>';
+      return '<' + tag + ' class="' + cls + '"' + (first > 1 ? ' start="' + first + '"' : '') + '>' + items.join('') + '</' + tag + '>';
     }
 
     while (i < lines.length) {
@@ -544,7 +547,10 @@ if ($ask_turnstile_site_key === false) {
     resPanel.hidden = false;
     badgesEl.innerHTML =
       '<span class="ask-badge">Scope: ' + esc(r.scope || SCOPE) + '</span>' +
-      '<span class="ask-badge">Confidence: ' + esc(r.confidence) + '</span>' +
+      '<span class="ask-badge">Confidence: ' + esc(r.confidence_text || r.confidence) + '</span>' +
+      (r.confidence_parts || []).map(function (p) {
+        return '<span class="ask-badge">Part ' + esc(p.part) + ': ' + esc(p.score) + '/5 \u00b7 ' + esc(p.label) + '</span>';
+      }).join('') +
       '<span class="ask-badge">Web search: ' + (r.used_web_search ? 'yes' : 'no') + '</span>' +
       '<span class="ask-badge">' + esc(r.elapsed_s) + 's</span>' +
       (r.cached ? '<span class="ask-badge">cached</span>' : '');

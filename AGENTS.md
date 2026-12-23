@@ -84,8 +84,8 @@ the repo owner explicitly asks in the current task.
   live in SSM SecureString parameters `/tirules/jolnar/gemini-api-key` and
   `/tirules/jolnar/turnstile-secret-key`. Local dev runs `tools/jolnar/local_server.py` with
   `JOLNAR_API_BASE=http://127.0.0.1:8085 TURNSTILE_SITE_KEY=""`. Query + cost logs (no PII/IP) can be
-  inspected via `python3 tools/jolnar/view_logs.py`. When primary sources, cards, or site notes
-  change, rebuild `scratch/jolnar/corpus.sqlite` (`fetch_cards.py`, `build_corpus.py`) and upload it
+  inspected via `python3 tools/jolnar/view_logs.py`. When primary sources, cards, site notes, or
+  their proofs (`tools/pudding/*.txt`, which lead the bot from a note to its source) change, rebuild `scratch/jolnar/corpus.sqlite` (`fetch_cards.py`, `build_corpus.py`) and upload it
   to `s3://tirules-jolnar-data-114397092115/corpus.sqlite`, then bump `CorpusVersion`.
 - Local dev: `php -S localhost:8000 router.php`.
 - `homebrew/` holds the unofficial notes on fan-made homebrew factions (currently Discordant Stars), served

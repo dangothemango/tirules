@@ -482,13 +482,14 @@ def format_answer_messages(
     raw_summary = str(result.get("discord_summary") or "").strip()
     if (
         not raw_summary
-        or len(raw_summary) >= 500
+        or len(raw_summary) > bot.DISCORD_SUMMARY_MAX_CHARS
         or ("\n" not in raw_summary and len(raw_summary) > 140)
         or (confidence in ("high", "medium", "low") and "confidence" not in raw_summary.lower())
     ):
         description = bot.compress_for_discord(
             str(result.get("answer_markdown") or ""),
             confidence=confidence,
+            confidence_text=str(result.get("confidence_text") or ""),
             raw_summary=raw_summary,
         )
     else:

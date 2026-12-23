@@ -546,12 +546,17 @@ def save_shared_answer(
     confidence = str(result.get("confidence") or "")
     discord_summary = str(result.get("discord_summary") or "").strip()
     if not discord_summary and answer_markdown:
-        discord_summary = bot.compress_for_discord(answer_markdown, confidence=confidence)
+        discord_summary = bot.compress_for_discord(
+            answer_markdown, confidence=confidence, confidence_text=str(result.get("confidence_text") or "")
+        )
     share_doc = {
         "question": str(result.get("question") or ""),
         "scope": "homebrew" if result.get("scope") == "homebrew" else "official",
         "model": str(result.get("model") or eff_model),
         "confidence": confidence,
+        "confidence_score": result.get("confidence_score"),
+        "confidence_text": str(result.get("confidence_text") or ""),
+        "confidence_parts": result.get("confidence_parts") or [],
         "used_web_search": bool(result.get("used_web_search")),
         "uncertainty_reason": str(result.get("uncertainty_reason") or ""),
         "answer_markdown": answer_markdown,
@@ -631,12 +636,17 @@ def log_query(
 
     answer_markdown = ""
     confidence = ""
+    confidence_text = ""
     uncertainty_reason = ""
     web_sources_compact: list[dict] = []
     tirules_links_compact: list[dict] = []
     if isinstance(result, dict):
         answer_markdown = str(result.get("answer_markdown") or "").strip()[:MAX_LOG_ANSWER_CHARS]
         confidence = str(result.get("confidence") or "").strip()[:32]
+        confidence_text = str(result.get("confidence_text") or "").strip()[:64]
+        conf_parts = result.get("confidence_parts") or []
+        if conf_parts:
+            confidence_text += " (" + ", ".join(f"{p['part']}: {p['score']}" for p in conf_parts)[:120] + ")"
         uncertainty_reason = str(result.get("uncertainty_reason") or "").strip()[:500]
         for s in (result.get("web_sources") or [])[:10]:
             if isinstance(s, dict) and s.get("url"):
@@ -687,6 +697,8 @@ def log_query(
         item["answer_markdown"] = {"S": answer_markdown}
     if confidence:
         item["confidence"] = {"S": confidence}
+    if confidence_text:
+        item["confidence_text"] = {"S": confidence_text}
     if uncertainty_reason:
         item["uncertainty_reason"] = {"S": uncertainty_reason}
     if web_sources_compact:

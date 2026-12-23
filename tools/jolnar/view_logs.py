@@ -41,6 +41,7 @@ def _parse_item(raw: dict) -> dict:
         "feedback_up": int((raw.get("feedback_up") or {}).get("N", "0")),
         "feedback_down": int((raw.get("feedback_down") or {}).get("N", "0")),
         "confidence": (raw.get("confidence") or {}).get("S", ""),
+        "confidence_text": (raw.get("confidence_text") or {}).get("S", ""),
         "uncertainty_reason": (raw.get("uncertainty_reason") or {}).get("S", ""),
         "answer_markdown": (raw.get("answer_markdown") or {}).get("S", ""),
         "web_sources": _parse_json_list(raw.get("web_sources")),
@@ -168,7 +169,7 @@ def main():
         rows = [r for r in rows if r["feedback"] == "down" or r["feedback_down"] > 0]
 
     if args.csv_path:
-        csv_fields = ["ts", "cost_usd", "cached", "scope", "source", "used_web_search", "confidence", "feedback", "feedback_up", "feedback_down", "query", "answer_markdown"]
+        csv_fields = ["ts", "cost_usd", "cached", "scope", "source", "used_web_search", "confidence", "confidence_text", "feedback", "feedback_up", "feedback_down", "query", "answer_markdown"]
         with open(args.csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=csv_fields, extrasaction="ignore")
             writer.writeheader()
@@ -183,7 +184,7 @@ def main():
     if args.show_answers:
         for r in shown:
             vote = _format_vote(r)
-            conf = r["confidence"] or "-"
+            conf = r["confidence_text"] or r["confidence"] or "-"
             print("=" * 80)
             print(
                 f"{r['ts']} | ${r['cost_usd']:.4f} | src={r['source']} | scope={r['scope']} | conf={conf} "

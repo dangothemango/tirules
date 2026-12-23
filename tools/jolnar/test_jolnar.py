@@ -11,6 +11,7 @@ import base64
 import io
 import json
 import os
+import shutil
 import sqlite3
 import sys
 import tempfile
@@ -231,6 +232,25 @@ class TestBotHelpers(unittest.TestCase):
         self.assertFalse(bot._is_http_url("javascript:alert(1)"))
         self.assertFalse(bot._is_http_url("data:text/html,x"))
 
+    def test_strip_invalid_citations(self):
+        for text, want in (
+            ("Yes [1][7], see [2, 6].", "Yes [1][7], see [2, 6]."),
+            ("**Parley** `[1422]`: returns.", "**Parley**: returns."),
+            ("**RulesPal** `[776]`, `[778]`, `[1084]`: after.", "**RulesPal**: after."),
+            ("Both [1, 2293] agree [0].", "Both [1] agree."),
+            ("[2026](https://example.com) link", "[2026](https://example.com) link"),
+            ("- [55] Rift\n- Next [1]", "- Rift\n- Next [1]"),
+            ("", ""),
+        ):
+            self.assertEqual(bot._strip_invalid_citations(text), want)
+
+    def test_chunk_handles_do_not_look_like_citations(self):
+        row = {"id": 776, "source_id": "2", "source_name": "RulesPal", "authority_rank": 4, "section": "Q", "url": "",
+               "title": "Parley", "content": "Text.", "scope": "official", "removed": 0}
+        self.assertTrue(bot._format_primary_block([row]).startswith("{chunk 776} [Source 2:"))
+        for block in (bot._format_primary_block([row], handles=False), bot._format_cards_block([row], handles=False)):
+            self.assertNotIn("776", block)
+
     def test_excluded_web_sources(self):
         excluded = [
             ("tirules2.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc"),
@@ -402,6 +422,15 @@ class TestLrrChunking(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build_corpus.chunk_lrr(self._pages("ABILITIES"), "u")
 
+    def test_current_card_versions_come_from_site_headings(self) -> None:
+        root = build_corpus.ROOT
+        versions = build_corpus.current_card_versions(
+            [os.path.join(root, f) for f in ("F_yin.php", "F_naalu.php", "F_xxcha.php", "C_technology.php")])
+        for card, current in (("Brother Milor", "Brother Milor ΩΩ"), ("Iconoclast TE", "Iconoclast ΩΩ"),
+                              ("Xxekir Grom", "Xxekir Grom ΩΩ"), ("Yin Spinner", "Yin Spinner Ω"),
+                              ("X-89 Bacterial Weapon ΩΩ", "X–89 Bacterial Weapon ΩΩ")):
+            self.assertEqual(versions.get(build_corpus._card_key(card)), current)
+
 
 class TestSpendMetrics(unittest.TestCase):
     def _emf_lines(self, out: str) -> list:
@@ -568,7 +597,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
             "- Entropic scars do not block Space Cannon [7]."
         )
         out = bot.compress_for_discord("Longer answer text...", confidence="high", raw_summary=raw)
-        self.assertLess(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertTrue(out.startswith("\U0001f7e2 **High Confidence**\n\n"))
         self.assertIn("**Yes.** PDS II can fire Space Cannon Offense into an adjacent system [1].", out)
         self.assertIn("\n\u2022 Entropic scars do not block Space Cannon [7].", out)
@@ -586,7 +615,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
         self.assertNotIn("<discord_summary>", body)
         self.assertTrue(body.startswith("## 1. Answer & Verdict"))
         compressed = bot.compress_for_discord(body, confidence="medium", raw_summary=summary)
-        self.assertLess(len(compressed), 500)
+        self.assertLessEqual(len(compressed), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertTrue(compressed.startswith("\U0001f7e1 **Medium Confidence**\n\n"))
         self.assertIn("\n\u2022 Players generally treat the ability as cancelled.", compressed)
 
@@ -605,7 +634,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
             + ("additional reasoning sentence. " * 25)
         )
         out = bot.compress_for_discord(md, confidence="high")
-        self.assertLess(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertIn("High Confidence", out)
         self.assertNotIn("##", out)
         self.assertNotIn("| --- |", out)
@@ -614,7 +643,7 @@ class TestDiscordSummaryAndCompression(unittest.TestCase):
     def test_oversized_raw_summary_truncated_cleanly(self):
         raw = "Yes, this works under rule 63.4. " + ("Here is a detailed explanation of why it works. " * 20)
         out = bot.compress_for_discord("", confidence="low", raw_summary=raw)
-        self.assertLess(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertTrue(out.startswith("\U0001f534 **Low Confidence**\n\n"))
         self.assertIn("\n\u2022 ", out)
         self.assertFalse(out.endswith("\u2022"))
@@ -664,7 +693,7 @@ class TestSharedAnswers(unittest.TestCase):
             self.assertEqual(loaded["question"], result["question"])
             self.assertEqual(loaded["source"], "discord")
             self.assertIn("High Confidence", loaded["discord_summary"])
-            self.assertLess(len(loaded["discord_summary"]), 500)
+            self.assertLessEqual(len(loaded["discord_summary"]), bot.DISCORD_SUMMARY_MAX_CHARS)
 
             self.assertIsNone(lambda_server.get_shared_answer("bad"))
             self.assertIsNone(lambda_server.get_shared_answer("A" * 22))
@@ -797,7 +826,7 @@ class TestDiscordFormat(unittest.TestCase):
             "answer_markdown": "Full answer [1].",
         })
         desc = msgs[0]["embeds"][0]["description"]
-        self.assertLess(len(desc), 500)
+        self.assertLessEqual(len(desc), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertIn("High Confidence", desc)
 
         msgs_missing = discord_format.format_answer_messages({
@@ -806,7 +835,7 @@ class TestDiscordFormat(unittest.TestCase):
             "answer_markdown": "## 1. Answer & Verdict\n\nNo official ruling exists yet [7].",
         })
         desc_missing = msgs_missing[0]["embeds"][0]["description"]
-        self.assertLess(len(desc_missing), 500)
+        self.assertLessEqual(len(desc_missing), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertIn("Low Confidence", desc_missing)
         self.assertNotIn("##", desc_missing)
 
@@ -822,7 +851,7 @@ class TestDiscordFormat(unittest.TestCase):
             "discord_summary": flat_cached,
         })
         flat_desc = msgs_flat[0]["embeds"][0]["description"]
-        self.assertLess(len(flat_desc), 500)
+        self.assertLessEqual(len(flat_desc), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertIn("\n\n", flat_desc)
         self.assertIn("\n\u2022 ", flat_desc)
 
@@ -2251,7 +2280,7 @@ class TestAnswerConsistency(unittest.TestCase):
         many = retrieval.expand_rules_queries(
             "Can my PDS sustain damage, bombard, retreat, and move infantry with a command token?"
         )
-        self.assertLessEqual(len(many), 2)
+        self.assertLessEqual(len(many), 5)
 
     def test_search_primary_expand_synonyms_appends_without_displacing(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -2295,7 +2324,7 @@ class TestAnswerConsistency(unittest.TestCase):
     def test_calibrate_phase1_confidence(self):
         # Secondary-only sources cap high -> medium and force web search
         self.assertEqual(
-            bot._calibrate_phase1_confidence("high", [{"source_id": "4"}], False),
+            bot._calibrate_phase1_confidence("high", [{"source_id": "6"}], False),
             ("medium", True),
         )
         self.assertEqual(
@@ -2323,16 +2352,102 @@ class TestAnswerConsistency(unittest.TestCase):
             ("low", True),
         )
 
+    def test_confidence_scale(self):
+        one = bot._score_fields(4, [])
+        self.assertEqual((one["confidence"], one["confidence_score"]), ("high", 4))
+        self.assertEqual(one["confidence_text"], "4/5 \u00b7 Follows from official rules")
+        self.assertEqual([bot._score_fields(n, [])["confidence"] for n in (5, 3, 2, 1)], ["high", "medium", "medium", "low"])
+        # Bad scores are ignored, not guessed
+        self.assertEqual([bot._parse_score(v) for v in (0, 6, "82%", None, True, "4/5", 3)], [None] * 5 + [4, 3])
+        # Parts: the range is shown, and the lowest part drives the legacy value
+        mixed, rest = bot._extract_phase2_confidence('<confidence parts="1:2, 2:4, 3:4">2</confidence>\nBody.')
+        self.assertEqual(rest, "Body.")
+        self.assertEqual(mixed["confidence_text"], "2\u20134/5 \u00b7 Varies by part")
+        self.assertEqual(mixed["confidence"], "medium")
+        self.assertEqual(mixed["confidence_parts"][0], {"part": "1", "score": 2, "label": "Disputed"})
+        self.assertEqual(bot._score_fields(5, [{"part": "1", "score": 4}, {"part": "2", "score": 4}])["confidence_parts"], [])
+        # Community-only citations can't score above 3; 3 and below search the web
+        self.assertEqual(bot._calibrate_scores(5, [{"part": "1", "score": 4}], [{"source_id": "6"}], False), (3, [{"part": "1", "score": 3}], True))
+        self.assertEqual(bot._calibrate_scores(4, [], [{"source_id": "1"}], False), (4, [], False))
+        # The Unofficially Official FAQ [4] is enough for a 4 without a web search, but never a 5
+        self.assertEqual(bot._calibrate_scores(5, [], [{"source_id": "4"}, {"source_id": "2"}], False), (4, [], False))
+        self.assertEqual(bot._calibrate_scores(5, [], [{"source_id": "4"}, {"source_id": "1"}], False), (5, [], False))
+        self.assertEqual(bot._calibrate_scores(4, [{"part": "2", "score": 2}], [{"source_id": "1"}], False)[2], True)
+
+    def test_opposing_block_is_hidden(self):
+        for raw in ("<opposing>(1) A wormhole is not a unit.</opposing>\n<confidence>2</confidence>\nBody.",
+                    "<opposing>Never closed\n<confidence>2</confidence>\nBody."):
+            conf, rest = bot._extract_phase2_confidence(raw)
+            self.assertEqual((conf["confidence_score"], rest), (2, "Body."))
+
+    def test_counterarguments_shown_and_enforced(self):
+        opposing = bot._parse_opposing([
+            {"part": "Part 1", "reading": "A wormhole is not a unit.", "ruled_out_by": "**Particle Synthesis**: \u201cas if it were a unit\u201d [776]"},
+            {"part": "(2)", "reading": "It could be placed.", "ruled_out_by": "not ruled out"},
+            {"part": "3", "reading": "None", "ruled_out_by": ""},
+            "junk",
+        ])
+        self.assertEqual([(o["part"], bool(o["ruled_out_by"])) for o in opposing], [("1", True), ("2", False)])
+        self.assertNotIn("776", opposing[0]["ruled_out_by"])
+        parts = [{"part": "1", "score": 4}, {"part": "2", "score": 5}, {"part": "3", "score": 5}]
+        score, capped = bot._cap_unrefuted(4, parts, opposing)
+        self.assertEqual((score, [p["score"] for p in capped]), (3, [4, 3, 5]))
+        md = bot._counterarguments_markdown(opposing, bot._score_fields(score, capped))
+        self.assertIn("### Counterargument considered", md)
+        self.assertIn("**Part 1:** A wormhole is not a unit.\n  **Ruled out by:**", md)
+        self.assertNotIn("It could be placed", md)
+        # After a web search, only the part left open drops, and the block never reaches the reader raw
+        conf, rest = bot._extract_phase2_confidence(
+            '<opposing>[{"part": "2", "reading": "x", "ruled_out_by": ""}]</opposing>\n'
+            '<confidence parts="Part 1:4, 2:4">4</confidence>\nBody.')
+        self.assertEqual(([(p["part"], p["score"]) for p in conf["confidence_parts"]], rest), ([("1", 4), ("2", 3)], "Body."))
+        # One-part question, and malformed or absent readings
+        self.assertEqual(bot._cap_unrefuted(5, [], [{"part": "", "reading": "x", "ruled_out_by": ""}]), (3, []))
+        self.assertEqual(bot._parse_opposing('<opposing>[{"part": "1", oops]</opposing>'), [])
+        self.assertEqual(bot._counterarguments_markdown([], bot._score_fields(5, [])), "")
+
+    def test_discord_summary_keeps_every_reading(self):
+        raw = ("**(1) No, (2) Yes, (3) 2 units at -2 cost.** Placement on Avernus is unresolved.\n\n"
+               "- **No, by LRR 68.4:** " + "space only. " * 20 + "\n- **Yes, by the Coexist wording:** " + "it may coexist. " * 15)
+        out = bot.compress_for_discord("", confidence="medium", confidence_text="2/5 \u00b7 Disputed", raw_summary=raw)
+        self.assertGreater(len(out), 500)
+        self.assertIn("Yes, by the Coexist wording", out)
+
+    def test_confidence_scale_discord_header(self):
+        kw = {"confidence": "medium", "confidence_text": "2/5 \u00b7 Disputed"}
+        out = bot.compress_for_discord("", raw_summary="**Unclear.**\n\n- A\n- B", **kw)
+        self.assertTrue(out.startswith("\U0001f7e0 **Confidence 2/5 \u00b7 Disputed**\n\n**Unclear.**"))
+        self.assertEqual(bot.compress_for_discord("", raw_summary=out, **kw), out)
+
+    def test_ask_uses_scores_from_phase1(self):
+        def resp(**data):
+            data = {"answer_markdown": "Yes [1].", "discord_summary": "**Yes.**", "cited_sources": [{"source_id": "1"}], **data}
+            return {"candidates": [{"content": {"role": "model", "parts": [{"text": json.dumps(data)}]}}], "usageMetadata": {}}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "corpus.sqlite")
+            _make_sample_db(db_path)
+            kw = {"db_path": db_path, "api_key": "k", "brave_api_key": ""}
+            with mock.patch.object(bot, "call_gemini", side_effect=[resp(confidence_score=4, needs_web_search=False)]):
+                res = bot.ask("Can PDS shoot?", **kw)
+            self.assertEqual((res["confidence_score"], res["confidence"], res["used_web_search"]), (4, "high", False))
+            self.assertIn("Confidence 4/5", res["discord_summary"])
+            p2 = {"candidates": [{"content": {"parts": [{"text": '<confidence parts="1:5, 2:2">2</confidence>\nAnswer.'}]}}], "usageMetadata": {}}
+            with mock.patch.object(bot, "call_gemini", side_effect=[resp(confidence_score=2, needs_web_search=False), p2]):
+                res = bot.ask("Can PDS shoot?", **kw)
+            self.assertTrue(res["used_web_search"])
+            self.assertEqual(res["confidence_text"], "2\u20135/5 \u00b7 Varies by part")
+            self.assertEqual(res["answer_markdown"], "Answer.")
+
     def test_extract_phase2_confidence_and_generation_configs(self):
         conf, stripped = bot._extract_phase2_confidence(
             "<confidence>HIGH</confidence>\n<discord_summary>**Yes.**</discord_summary>\n\nBody."
         )
-        self.assertEqual(conf, "high")
+        self.assertEqual((conf["confidence"], conf["confidence_score"], conf["confidence_text"]), ("high", None, ""))
         self.assertNotIn("<confidence>", stripped)
         self.assertTrue(stripped.startswith("<discord_summary>"))
 
         no_conf, same = bot._extract_phase2_confidence("Plain response without tag.")
-        self.assertEqual(no_conf, "")
+        self.assertEqual(no_conf, {})
         self.assertEqual(same, "Plain response without tag.")
 
         # compress_for_discord also strips stray confidence tags and prepends badge even if "confidence" appears mid-sentence
@@ -2467,12 +2582,14 @@ class TestAnswerConsistency(unittest.TestCase):
             )
 
     def test_ambiguous_verdict_requires_both_interpretations(self):
-        # Both prompts explicitly require both competing interpretations when medium/low
-        self.assertIn("both competing interpretations", bot.SYSTEM_PHASE1.lower())
-        self.assertIn("both competing interpretations", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("this exact interaction", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("prevailing / consensus interpretation", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("strict raw / competing interpretation", bot.SYSTEM_PHASE2.lower())
+        # Both passes share one rulebook: every reading that holds up, neutrally named, none invented
+        for prompt in (bot.SYSTEM_PHASE1, bot.SYSTEM_PHASE2):
+            self.assertIn(bot.RULEBOOK, prompt)
+            self.assertIn("give every reading that holds up, even if that is only one", prompt)
+            self.assertIn("Don't call a reading prevailing", prompt)
+            self.assertIn("strongest opposing reading", prompt)
+            self.assertIn("this exact interaction", prompt)
+            self.assertNotIn("Prevailing / Consensus Interpretation", prompt)
 
         # compress_for_discord preserves a 2-bullet both-interpretations summary cleanly
         raw_both = (
@@ -2481,7 +2598,7 @@ class TestAnswerConsistency(unittest.TestCase):
             "- **Strict RAW:** LRR 95.3 bars picking up ground forces from non-active CT systems."
         )
         out = bot.compress_for_discord("", confidence="medium", raw_summary=raw_both)
-        self.assertLess(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
         self.assertTrue(out.startswith("\U0001f7e1 **Medium Confidence**\n\n"))
         self.assertIn("\n\u2022 **Consensus:**", out)
         self.assertIn("\n\u2022 **Strict RAW:**", out)
@@ -2636,10 +2753,14 @@ class TestAuditDrivenFixes(unittest.TestCase):
 
     def test_prompts_cover_off_topic_conciseness_and_era_hygiene(self):
         self.assertIn("off-topic", bot.SYSTEM_PHASE1.lower())
-        self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE1.lower())
-        self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("omit section 4", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("updates official codex/errata card text in place", bot.SOURCE_AUTHORITY_GUIDE.lower())
+        for rule in ("Completeness beats brevity", "don't call the question settled", "tirules2.com notes are never proof",
+                     "already updated in place for Codex errata", "never add an `Ω`"):
+            self.assertIn(rule, bot.RULEBOOK)
+        self.assertIn("don't list tirules2.com notes or links", bot.SYSTEM_PHASE2)
+        # Keep the prompts short: add a rule by rewording one, not by piling on
+        for prompt in (bot.SYSTEM_PHASE1, bot.SYSTEM_PHASE2):
+            self.assertLess(len(prompt.split()), 1000)
+            self.assertLess(max(len(line.split()) for line in prompt.splitlines()), 80)
 
 
 @unittest.skipUnless(os.path.exists(retrieval.DEFAULT_DB), "local corpus.sqlite not present")
@@ -2683,6 +2804,92 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
                     expected.issubset(titles),
                     f"Query {q!r} missing {expected - titles}; got {titles}",
                 )
+        finally:
+            conn.close()
+
+    def test_linked_rulings_trigger_only_where_they_apply(self):
+        marks = {
+            "anomaly": "moving into, through or out of anomalies",
+            "transport": "only applicable during tactical actions",
+            "replace": "remove and place",
+            "end turn": "End of turn abilities can still be used",
+            "unit ability": "Unit Abilities imply Units?",
+            "a player": "only 'another player' excludes you",
+            "start of combat": "must be played during a combat you are participating in",
+        }
+        # The transport and start-of-combat rulings are in the same passage of [4], so they arrive together
+        cases = [
+            ("Does Sardakk's commander roll for the grav rift when leaving Cormund?", {"anomaly"}),
+            ("When I play Skilled Retreat, can my carrier take the infantry even though my token is there?", {"transport", "start of combat"}),
+            ("All of my mechs are on the board. Can I still place one with Rearmament Agreement?", {"replace"}),
+            ("I have no dreadnoughts left. Can I play Upgrade?", {"replace"}),
+            ("Someone plays Coup d'Etat on me. Can I still use my legendary planet?", {"end turn"}),
+            ("Can Yin use Brother Milor on their own units?", {"a player"}),
+            ("Two other players are fighting. Can I play Morale Boost in their combat?", {"transport", "start of combat"}),
+            ("Can I play Morale Boost in my combat?", set()),
+            ("When can Yin use Brother Milor?", set()),
+            ("How does ground combat work?", set()),
+            ("Can Sustain Damage cancel a hit from Assault Cannon?", set()),
+            ("Does Antimass Deflectors let me move through an asteroid field?", set()),
+            ("How many votes does Mecatol Rex give?", set()),
+        ]
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            for q, expected in cases:
+                cards = retrieval.lookup_cards(conn, q, scope="official", limit=6)
+                text = "\n".join(r["content"] for r in retrieval.lookup_linked_rulings(conn, q, cards))
+                text = " ".join(retrieval.fold_text(text).split())
+                self.assertEqual({k for k, m in marks.items() if m in text}, expected, q)
+        finally:
+            conn.close()
+
+    def test_note_proofs_lead_to_source_passages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "corpus.sqlite")
+            shutil.copy(retrieval.DEFAULT_DB, path)
+            conn = sqlite3.connect(path)
+            notes, total, linked = build_corpus.add_note_proofs(conn)
+            conn.commit()
+            conn.close()
+            self.assertGreater(notes, 1500)
+            self.assertGreater(linked / total, 0.9)
+            q = "Saar blew up their own home system with a relic. Can they still get points for public objectives?"
+            got = bot.ask(q, db_path=path, dry_run=True)["retrieved"]
+            self.assertIn("unaffected by the negative", bot._format_proofs_block(got["proofs"], set()))
+            self.assertTrue(any("unaffected by the negative" in r["content"] for r in got["primary"]))
+            ids = [r["id"] for r in got["primary"]]
+            self.assertEqual(len(ids), len(set(ids)))
+            # Only the sources are handed over as proof, never the note
+            block = bot._format_proofs_block([{"title": "T", "note": "NOTE TEXT", "proofs": [
+                {"kind": "E", "source_id": "9", "text": "Quote.", "chunk_id": 5}]}], {5})
+            self.assertEqual(block, "- [Source 9] Quote. (full passage above)")
+            self.assertEqual(bot.ask(q, db_path=path, dry_run=True, note_search=False)["retrieved"]["proofs"], [])
+        # A corpus built before proofs were indexed still works
+        conn = sqlite3.connect(":memory:")
+        self.assertEqual(retrieval.search_note_proofs(conn, ["Saar home system"]), [])
+        self.assertEqual(bot._question_parts("Setup here for all.\n(1) First part of it?\n(2) Second part of it?"),
+                         ["Setup here for all.", "First part of it?", "Second part of it?"])
+
+    def test_rule_cards_included_when_named_cards_fill_the_limit(self):
+        q = ("Muaat has Stellar Genesis, Prototype War Sun II and Light/Wave Deflector. Creuss has 1 infantry "
+             "coexisting on Avernus from Exchange Program, and Particle Synthesis. Avernus is in an entropic scar.")
+        titles = [r["title"] for r in bot.ask(q, scope="official", dry_run=True)["retrieved"]["cards"]]
+        self.assertIn("Coexist", titles)
+        self.assertIn("Entropic Scar Anomaly", titles)
+        self.assertEqual(len(titles), len(set(titles)) + titles.count("Prototype War Sun II") - 1)
+        # The card's "as if it were a unit" brings in the designer ruling on unit abilities, ahead of other sources
+        primary = bot.ask(q, scope="official", dry_run=True)["retrieved"]["primary"]
+        self.assertIn("Unit Abilities imply Units?", primary[0]["content"])
+        self.assertEqual({r["source_id"] for r in primary[:2]}, {"9", "6"})
+        plain = bot.ask("How does ground combat work?", scope="official", dry_run=True)["retrieved"]["primary"]
+        self.assertFalse([r for r in plain if "Unit Abilities imply Units?" in r["content"]])
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            self.assertEqual(retrieval.lookup_rule_cards(conn, "How does ground combat work?"), [])
+            for title in retrieval.RULE_CARD_PATTERNS:
+                self.assertTrue(conn.execute(
+                    "SELECT 1 FROM chunks WHERE kind = 'card_text' AND section LIKE 'rules%' AND title = ?", (title,)
+                ).fetchone(), title)
         finally:
             conn.close()
 

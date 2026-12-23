@@ -15,7 +15,7 @@ Parameters:
     Description: S3 object key for the Lambda deployment zip.
   CorpusVersion:
     Type: String
-    Default: "2026-12-23-v3"
+    Default: "2026-12-23-v4"
     Description: Cache-busting version string for DynamoDB answer cache.
   GeminiModel:
     Type: String

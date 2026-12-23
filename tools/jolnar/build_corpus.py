@@ -506,6 +506,80 @@ def parse_tirules_page(filepath: str, is_homebrew: bool) -> list[dict]:
     return items
 
 
+# --- Proofs behind the site's notes (tools/pudding/*.txt) ---
+
+def _match_text(s: str) -> str:
+    """Letters and digits only, so quotes match despite typography, line breaks and hyphenation."""
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+
+def add_note_proofs(conn: sqlite3.Connection) -> tuple[int, int, int]:
+    """Index every sourced site note with its proofs, and link each proof to the source passage it quotes.
+
+    Notes state general principles in players' words, so they lead to rulings a word search misses. The
+    proofs are what the bot may cite; the note is only the way in.
+    Returns (notes, proofs, proofs linked to a passage).
+    """
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build_pudding
+
+    passages: dict[str, list[tuple[int, str]]] = {}
+    for cid, sid, content in conn.execute("SELECT id, source_id, content FROM chunks WHERE kind = 'primary_source'"):
+        passages.setdefault(sid, []).append((cid, _match_text(content)))
+
+    conn.execute("DROP TABLE IF EXISTS note_proofs")
+    conn.execute("DROP TABLE IF EXISTS note_proofs_fts")
+    conn.execute("CREATE TABLE note_proofs (id INTEGER PRIMARY KEY, title TEXT NOT NULL, note TEXT NOT NULL, proofs TEXT NOT NULL)")
+    conn.execute("CREATE VIRTUAL TABLE note_proofs_fts USING fts5(title, note, proof, tokenize='porter unicode61')")
+    notes = total = linked = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, "tools", "pudding", "*.txt"))):
+        title, records = build_pudding.build(os.path.basename(path).removesuffix(".txt"), write=False)
+        title = html_plain(title)
+        for markup, raw in records:
+            proofs = []
+            for kind, sid, text in raw:
+                if kind == "N" or not sid:
+                    continue
+                # The longest quoted stretches (split at omissions) identify the passage
+                quotes = [q for m in re.findall(r'"([^"]+)"|\u201c([^\u201d]+)\u201d', text) for q in re.split(r"\u2026|\.\.\.", m[0] or m[1])]
+                keys = sorted((k for k in map(_match_text, quotes) if len(k) >= 20), key=len, reverse=True)
+                chunk_id = next((cid for k in keys for cid, body in passages.get(sid, []) if k in body), None)
+                proofs.append({"kind": kind, "source_id": sid, "text": text, "chunk_id": chunk_id})
+                total += 1
+                linked += chunk_id is not None
+            if not proofs:
+                continue
+            notes += 1
+            note = html_plain(markup)
+            conn.execute("INSERT INTO note_proofs VALUES (?, ?, ?, ?)", (notes, title, note, json.dumps(proofs, ensure_ascii=False)))
+            conn.execute("INSERT INTO note_proofs_fts(rowid, title, note, proof) VALUES (?, ?, ?, ?)",
+                         (notes, title, note, " ".join(p["text"] for p in proofs)))
+    return notes, total, linked
+
+
+def _card_key(name: str) -> str:
+    """Card name without version marks, punctuation or case, to match site headings with card records."""
+    name = re.sub(r"\s*(?:[Ω()]+|\bomega|\bTE)\s*$", "", name)
+    return re.sub(r"[^a-z0-9]+", "", name.lower())
+
+
+def current_card_versions(paths: list[str]) -> dict[str, str]:
+    """{card key: "Name ΩΩ"} for each card the site marks as revised. The most omegas is the newest version."""
+    current: dict[str, str] = {}
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            headings = re.findall(r"<h2\b[^>]*>(.*?)</h2>", f.read(), re.S)
+        for heading in map(html_plain, headings):
+            mark = re.search(r"Ω+(?:\(Ω\))?", heading)
+            if not mark or "replaced by" in heading:
+                continue
+            name = re.split(r"\s+—\s+|\s*Ω", heading)[0].strip()
+            old = current.get(_card_key(name), "")
+            if mark.group().count("Ω") > old.count("Ω"):
+                current[_card_key(name)] = f"{name} {mark.group()}"
+    return current
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshots", default=None, help="Directory with live source snapshot .txt files (default: git origin/source-snapshots)")
@@ -609,13 +683,25 @@ def main():
                 parts.append(c["faction"])
             return " | ".join(parts)
 
+        versions = current_card_versions(sorted(
+            glob.glob(os.path.join(ROOT, "F_*.php")) + glob.glob(os.path.join(ROOT, "C_*.php"))))
+
+        def card_content(c: dict) -> str:
+            version = versions.get(_card_key(c["name"]))
+            if not version or c.get("superseded_by"):
+                return c["text"]
+            labelled.add(version)
+            return (f"{c['text']}\nCurrent version: {version}. This wording replaces every earlier printing, "
+                    "including any in a Codex.")
+
+        labelled: set[str] = set()
         off_cards = [{
             "title": c["name"],
             "section": card_section(c),
             "url": "",
             "citations": c["source_key"],
             "removed": 1 if c.get("superseded_by") else 0,
-            "content": c["text"],
+            "content": card_content(c),
         } for c in cards if c["scope"] == "official"]
         hb_cards = [{
             "title": c["name"],
@@ -628,6 +714,9 @@ def main():
         add_chunks("card_text", "official", 1, "card", "Official Card & Component Text (AsyncTI4)", 2, off_cards)
         add_chunks("card_text", "homebrew", 0, "homebrew_card", "Discordant Stars Card Text (Homebrew)", 8, hb_cards)
         print(f"  official cards: {len(off_cards)}, homebrew cards: {len(hb_cards)}")
+        print(f"  {len(labelled)} of {len(versions)} revised cards labelled with their current version")
+        for version in sorted(set(versions.values()) - labelled):
+            print(f"  WARN no card record for {version}", file=sys.stderr)
     else:
         print(f"  WARN missing {CARDS_FILE}", file=sys.stderr)
 
@@ -661,6 +750,8 @@ def main():
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, rows)
     conn.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
+    print("\nIndexing the proofs behind the site's notes...")
+    print("  {} notes, {} proofs, {} linked to their source passage".format(*add_note_proofs(conn)))
 
     git_sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
     total_chars = sum(len(r[12]) for r in rows)
