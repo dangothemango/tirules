@@ -2367,6 +2367,32 @@ class TestAnswerConsistency(unittest.TestCase):
             conf, rest = bot._extract_phase2_confidence(raw)
             self.assertEqual((conf["confidence_score"], rest), (2, "Body."))
 
+    def test_counterarguments_shown_and_enforced(self):
+        opposing = bot._parse_opposing([
+            {"part": "Part 1", "reading": "A wormhole is not a unit.", "ruled_out_by": "**Particle Synthesis**: \u201cas if it were a unit\u201d [776]"},
+            {"part": "(2)", "reading": "It could be placed.", "ruled_out_by": "not ruled out"},
+            {"part": "3", "reading": "None", "ruled_out_by": ""},
+            "junk",
+        ])
+        self.assertEqual([(o["part"], bool(o["ruled_out_by"])) for o in opposing], [("1", True), ("2", False)])
+        self.assertNotIn("776", opposing[0]["ruled_out_by"])
+        parts = [{"part": "1", "score": 4}, {"part": "2", "score": 5}, {"part": "3", "score": 5}]
+        score, capped = bot._cap_unrefuted(4, parts, opposing)
+        self.assertEqual((score, [p["score"] for p in capped]), (2, [4, 2, 5]))
+        md = bot._counterarguments_markdown(opposing, bot._score_fields(score, capped))
+        self.assertIn("### Counterargument considered", md)
+        self.assertIn("**Part 1:** A wormhole is not a unit.\n  **Ruled out by:**", md)
+        self.assertNotIn("It could be placed", md)
+        # After a web search, only the part left open drops, and the block never reaches the reader raw
+        conf, rest = bot._extract_phase2_confidence(
+            '<opposing>[{"part": "2", "reading": "x", "ruled_out_by": ""}]</opposing>\n'
+            '<confidence parts="Part 1:4, 2:4">4</confidence>\nBody.')
+        self.assertEqual(([(p["part"], p["score"]) for p in conf["confidence_parts"]], rest), ([("1", 4), ("2", 2)], "Body."))
+        # One-part question, and malformed or absent readings
+        self.assertEqual(bot._cap_unrefuted(5, [], [{"part": "", "reading": "x", "ruled_out_by": ""}]), (2, []))
+        self.assertEqual(bot._parse_opposing('<opposing>[{"part": "1", oops]</opposing>'), [])
+        self.assertEqual(bot._counterarguments_markdown([], bot._score_fields(5, [])), "")
+
     def test_discord_summary_keeps_every_reading(self):
         raw = ("**(1) No, (2) Yes, (3) 2 units at -2 cost.** Placement on Avernus is unresolved.\n\n"
                "- **No, by LRR 68.4:** " + "space only. " * 20 + "\n- **Yes, by the Coexist wording:** " + "it may coexist. " * 15)
@@ -2775,6 +2801,12 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
         self.assertIn("Coexist", titles)
         self.assertIn("Entropic Scar Anomaly", titles)
         self.assertEqual(len(titles), len(set(titles)) + titles.count("Prototype War Sun II") - 1)
+        # The card's "as if it were a unit" brings in the designer ruling on unit abilities, ahead of other sources
+        primary = bot.ask(q, scope="official", dry_run=True)["retrieved"]["primary"]
+        self.assertIn("Unit Abilities imply Units?", primary[0]["content"])
+        self.assertEqual({r["source_id"] for r in primary[:2]}, {"9", "6"})
+        plain = bot.ask("How does ground combat work?", scope="official", dry_run=True)["retrieved"]["primary"]
+        self.assertFalse([r for r in plain if "Unit Abilities imply Units?" in r["content"]])
         conn = retrieval.open_db(retrieval.DEFAULT_DB)
         try:
             self.assertEqual(retrieval.lookup_rule_cards(conn, "How does ground combat work?"), [])

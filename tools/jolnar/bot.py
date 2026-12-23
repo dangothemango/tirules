@@ -87,6 +87,8 @@ CONFIDENCE_SCALE = """  - `5` Official ruling: official primary text (`[1]`, `[3
 
 READINGS_RULE = """Name each reading by its answer and the text it rests on (for example, **Yes, by the card's wording:** and **No, by LRR 58.4:**). Do NOT call a reading prevailing, consensus or strict RAW unless a source you cite shows it. Say which way you lean and why, or that you don't. If there are more than two real readings, give them all; if only one reading is actually defensible and what is missing is just an explicit ruling, say that instead of inventing a weak second reading."""
 
+OPPOSING_RULE = """Opposing readings are shown to the reader as "Counterargument considered", so write each one as one or two plain sentences a player at the table would follow, at its strongest, naming the exact word or phrase it turns on. `ruled_out_by` is the official text that defeats it: a short exact quote with its card name in **bold** or its LRR number and `[n]` citation. Leave `ruled_out_by` empty if no quoted text defeats it (that part then can't score above 2). Leave a part out if no reasonable player would argue it: never invent a weak one. Don't repeat ruled-out readings in the answer itself, since they are shown below it. Omit `part` if the question has only one."""
+
 SYSTEM_PHASE1 = f"""You are **Jol-Nar Rules Bot**, the Twilight Imperium 4th Edition rules expert for tirules2.com.
 Be precise, objective, concise, and faithful to the exact wording of the game.
 
@@ -107,10 +109,11 @@ CRITICAL RULES:
 - Conciseness & clean prose: Keep answers concise and scannable (short paragraphs, bullets instead of walls of text; most answers need under ~350 words, but complex ones may run longer). Completeness beats brevity and format: NEVER drop or blur a condition, exception, timing step, dissenting ruling or unresolved point to fit a length or a template. Save words by not repeating yourself, not by leaving things out. If the question has several parts, answer each under its own number, and when they differ in certainty, say which parts are settled and which are not. Cite rules only as standard numbered citations (`[1]`–`[15]`), with any rule number in the prose (`LRR 49.5` [1]), never inside the brackets. Cite card text by putting the card's name in **bold**, with no bracket tag (never `[Card Text]`, `[Card: Name]` or `[Official Card Text]`). `{{chunk N}}` labels are only for `read_more_context`: never show or cite them. Never use raw fleet shorthand (like `cv, cr, 2 ff`). Align prose certainty with the score — never write `"Settled"` on a ruling scored 3 or lower, and don't state the score in the prose (it is shown separately).
 - Homebrew rule: If HOMEBREW NOTES or DISCORDANT STARS cards are provided, clearly label them as **Unofficial Homebrew (Discordant Stars)**. If none are provided and the user asks about a Discordant Stars faction/component, state that homebrew content is only available on homebrew.tirules2.com and do not fabricate its rules.
 
+Write `opposing_readings` FIRST, before scoring. {OPPOSING_RULE}
 `confidence_parts` is `[]` unless the question has several parts.
 When you are ready to give your final answer (after any tool calls), respond ONLY with valid JSON matching this schema (no markdown fences):
 {{
-  "opposing_readings": "Written FIRST: for each part, the strongest opposing reading from the exact wording, and the quoted text that rules it out, or 'not ruled out'",
+  "opposing_readings": [{{"part": "1", "reading": "the strongest opposing reading of that part", "ruled_out_by": "exact quote and where it is from, or empty"}}],
   "confidence_score": 1 | 2 | 3 | 4 | 5,
   "confidence_parts": [{{"part": "1", "score": 4}}],
   "needs_web_search": true | false,
@@ -134,7 +137,7 @@ CRITICAL RULES:
 - Use Google Search to check ONLY genuine external rulings/discussions: official FFG/Asmodee errata/updates, BoardGameGeek (BGG), r/twilightimperium, RulesPal, TI4 Wiki, and verified Dane Beltrami / Space Cats Peace Turtles (SCPT) / TI4 Discord rulings for the exact unresolved gap.
 - If a `BOARDGAMEGEEK FORUM THREADS RETRIEVED` section is provided below, weigh those post excerpts carefully as BGG community discussion (or verified designer ruling ONLY when tagged `[DESIGNER]`), cross-check their dates, and never let an older forum post override newer official proof such as Source `[7]` (Thunder's Edge) or `[15]` (Codex 4.5).
 - NEVER search, quote, cite, or list `tirules2.com` (including `homebrew.tirules2.com` or `lite.tirules2.com`), `tirules.com`, any direct fork or mirror of `tirules` (e.g. GitHub/Pages/Vercel/Netlify forks like `bradleysigma/tirules`, `yjmrobert/tirules`, `ti4rules`), or any third-party site that merely reposts, mirrors, or quotes the Living Rules Reference (LRR) or rulebooks (Scribd, AnyFlip, etc. — we already have the official rulebooks locally as Sources `[1]`–`[15]`). Completely ignore any result from those sites (relevant `tirules2.com` notes are already provided separately as reference-only links and are never proof).
-- Begin your response with `<opposing>...</opposing>` (hidden from the reader): for each part, the strongest opposing reading from the exact wording, and the quoted text that rules it out, or "not ruled out".
+- Begin your response with `<opposing>[{{"part": "1", "reading": "...", "ruled_out_by": "..."}}]</opposing>`: a JSON list of the strongest opposing reading of each part (`[]` if there are none). {OPPOSING_RULE}
 - Then write `<confidence>N</confidence>` on its own line, where N is 1 to 5, scored by the EVIDENCE for the ruling, not by how sure you feel:
 {CONFIDENCE_SCALE}
   - Analogizing an older designer ruling from a *different* component (such as applying a PoK hero Q&A to a new Thunder's Edge breakthrough) is never a 5, and is a 2 when the strict RAW of another rule is in tension with it.
@@ -143,7 +146,7 @@ CRITICAL RULES:
   - If `<confidence>` is 4 or 5: line 1 is the direct verdict sentence, blank line, then 1-3 short `- ` bullets with the core reasoning (do not force a fake second interpretation).
   - If `<confidence>` is 3 or lower: line 1 states the lean, or that it is unresolved, and that no official ruling settles it, blank line, then one short `- ` bullet for EACH real reading (**both competing interpretations**, or more), named as described below. Never leave a reading out to save space: shorten the settled parts first.
 - Follow `<discord_summary>` with a concise, scannable Markdown answer: usually 250–450 words, longer when the question needs it. Use short paragraphs and bullets instead of walls of text. Completeness beats brevity and format: NEVER drop or blur a condition, exception, timing step, dissenting ruling or unresolved point to fit a length or a template. Save words by not repeating yourself, not by leaving things out. State each rule, quote and conclusion once rather than restating it in a later section. Use these sections by default, and adapt, merge or skip them when another structure (such as a timing sequence) explains the ruling better:
-  1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**. Never write `"Settled"` about anything scored 3 or lower, and don't state the score in the prose. For anything scored 3 or lower, state the lean AND give **both** competing interpretations right inside Section 1, never burying or omitting the counter-reading. {READINGS_RULE} For anything scored 4 or 5, give the direct single verdict; if a serious opposing reading was ruled out, say in one sentence what it was and which text rules it out. If the question has several parts, answer each under its own number, and when they differ in certainty, say which parts are settled and which are not.)
+  1. **Answer & Verdict** (state clearly whether the question is settled by official text, designer ruling, community consensus, or **genuinely unresolved**. Never write `"Settled"` about anything scored 3 or lower, and don't state the score in the prose. For anything scored 3 or lower, state the lean AND give **both** competing interpretations right inside Section 1, never burying or omitting the counter-reading. {READINGS_RULE} For anything scored 4 or 5, give the direct single verdict. If the question has several parts, answer each under its own number, and when they differ in certainty, say which parts are settled and which are not.)
   2. **Deciding Text** (the exact quotes the verdict turns on, from the verified local excerpts below, including any that cut against it. Quote the decisive words; explain them only if Section 1 did not.)
   3. **Web Findings** (what the web adds beyond the local sources, including any ruling or argument that disagrees with the verdict, naming whether each source is official, designer ruling, community consensus, or speculative debate. If it adds nothing, say so in one sentence. Do not invent quotes or links.)
 - Do NOT add a section for tirules2.com notes or a list of links: the page shows both separately.
@@ -494,13 +497,18 @@ def _parse_score(value) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def _part_name(raw) -> str:
+    """Normalize "Part 1", "(1)" and "1." to "1", so scores and counterarguments match up."""
+    return re.sub(r"(?i)^\s*part\b|[()\s.:]", "", str(raw or ""))[:12]
+
+
 def _parse_score_parts(items) -> list[dict]:
     """Keep valid [{"part": "1", "score": 4}] entries, first score per part."""
     parts: dict[str, int] = {}
     for item in items if isinstance(items, list) else []:
         if not isinstance(item, dict):
             continue
-        name = str(item.get("part") or "").strip().strip("()")[:12]
+        name = _part_name(item.get("part"))
         score = _parse_score(item.get("score"))
         if name and score:
             parts.setdefault(name, score)
@@ -659,7 +667,58 @@ _SECONDARY_ONLY_SOURCE_IDS = frozenset({"2", "4", "6"})
 _CONFIDENCE_TAG_RE = re.compile(r"<confidence(?:\s+parts\s*=\s*\"([^\"]*)\")?\s*>\s*(high|medium|low|[1-5](?:\s*/\s*5)?)\s*</confidence>", flags=re.I)
 
 
-# The hidden reasoning block, also when the model forgets to close it
+def _parse_opposing(raw) -> list[dict]:
+    """Return [{"part", "reading", "ruled_out_by"}] from the model's opposing readings; anything malformed is dropped."""
+    if isinstance(raw, str):
+        m = re.search(r"\[.*\]", raw, flags=re.S)
+        try:
+            raw = json.loads(m.group(0)) if m else []
+        except ValueError:
+            return []
+    out = []
+    for item in raw if isinstance(raw, list) else []:
+        if not isinstance(item, dict):
+            continue
+        clean = {
+            k: re.sub(r"\s+", " ", _strip_invalid_citations(str(item.get(k) or ""))).strip()
+            for k in ("part", "reading", "ruled_out_by")
+        }
+        clean["part"] = _part_name(clean["part"])
+        if re.match(r"(?i)^(?:none|n/?a|not ruled out|nothing)\b[\s.]*$", clean["ruled_out_by"]):
+            clean["ruled_out_by"] = ""
+        if clean["reading"] and not re.match(r"(?i)^(?:none|n/?a|no opposing reading)\b", clean["reading"]):
+            out.append(clean)
+    return out
+
+
+def _cap_unrefuted(score: int, parts: list[dict], opposing: list[dict]) -> tuple[int, list[dict]]:
+    """A part whose opposing reading no quoted text rules out is disputed: it can't score above 2."""
+    open_items = [o for o in opposing if not o["ruled_out_by"]]
+    if not open_items:
+        return score, parts
+    if parts:
+        open_parts = {o["part"] for o in open_items}
+        parts = [dict(p, score=min(p["score"], 2)) if p["part"] in open_parts else p for p in parts]
+        return min([score] + [p["score"] for p in parts]), parts
+    return min(score, 2), parts
+
+
+def _counterarguments_markdown(opposing: list[dict], conf_fields: dict) -> str:
+    """List the counterarguments official text rules out. Disputed parts already give every reading in the verdict."""
+    by_part = {p["part"]: p["score"] for p in conf_fields.get("confidence_parts") or []}
+    overall = conf_fields.get("confidence_score") or 0
+    lines = []
+    for o in opposing:
+        if not o["ruled_out_by"] or by_part.get(o["part"], overall) < 4:
+            continue
+        lead = f"**Part {o['part']}:** " if o["part"] else ""
+        lines.append(f"- {lead}{o['reading']}\n  **Ruled out by:** {o['ruled_out_by']}")
+    if not lines:
+        return ""
+    return f"### Counterargument{'s' if len(lines) > 1 else ''} considered\n\n" + "\n".join(lines)
+
+
+# The opposing-readings block, also when the model forgets to close it
 _OPPOSING_TAG_RE = re.compile(r"<opposing>.*?(?:</opposing>|(?=<confidence)|(?=<discord_summary)|\Z)", flags=re.I | re.S)
 
 
@@ -675,7 +734,11 @@ def _extract_phase2_confidence(text: str) -> tuple[dict, str]:
     parts = _parse_score_parts([
         {"part": a, "score": b} for a, b in re.findall(r"([^\s:,]+)\s*:\s*([1-5])\b", m.group(1) or "")
     ])
-    conf = _score_fields(_parse_score(m.group(2)), parts, fallback=m.group(2).strip().lower())
+    score = _parse_score(m.group(2))
+    opposing = _OPPOSING_TAG_RE.search(text or "")
+    if score and opposing:
+        score, parts = _cap_unrefuted(score, parts, _parse_opposing(opposing.group(0)))
+    conf = _score_fields(score, parts, fallback=m.group(2).strip().lower())
     stripped = (raw[: m.start()] + raw[m.end() :]).strip()
     stripped = re.sub(r"\n{3,}", "\n\n", stripped)
     return conf, stripped
@@ -931,6 +994,9 @@ def ask(
         card_rows = retrieval.lookup_cards(conn, question, scope=scope, limit=6)
         seen_cards = {r["id"] for r in card_rows}
         card_rows += [r for r in retrieval.lookup_rule_cards(conn, question) if r["id"] not in seen_cards]
+        # First, so the web pass, which only gets the top sources, keeps them
+        linked = retrieval.lookup_linked_rulings(conn, question, card_rows)
+        primary_rows = linked + [r for r in primary_rows if r["id"] not in {x["id"] for x in linked}]
         note_rows = retrieval.search_site_notes(conn, question, scope=scope, limit=8)
 
         usage = _empty_usage()
@@ -1124,6 +1190,11 @@ QUESTION:
         else:
             legacy, needs_web = _calibrate_phase1_confidence(phase1_data.get("confidence"), cited_sources, wants_web)
             conf_fields = _score_fields(None, [], fallback=legacy)
+        opposing = _parse_opposing(phase1_data.get("opposing_readings"))
+        if score:
+            score, parts = _cap_unrefuted(score, parts, opposing)
+            needs_web = needs_web or score <= 3
+            conf_fields = _score_fields(score, parts)
         uncertainty_reason = str(phase1_data.get("uncertainty_reason") or "").strip()
         web_queries = []
         web_sources = []
@@ -1198,16 +1269,16 @@ SUGGESTED WEB QUERIES TO CONSIDER:
 {json.dumps(suggested)}
 
 OPPOSING READINGS FOUND SO FAR:
-{str(phase1_data.get("opposing_readings") or "(none recorded)")[:4000]}
+{json.dumps(opposing, ensure_ascii=False)[:4000] if opposing else "(none recorded)"}
 
 DRAFT FINDINGS FROM LOCAL PRIMARY SOURCES (do NOT treat tirules2 notes as proof):
 {final_markdown}
 
 LOCAL PRIMARY SOURCES RETRIEVED:
-{_format_primary_block(retrieved["primary"][:10], handles=False)}
+{_format_primary_block(retrieved["primary"][:12], handles=False)}
 
 LOCAL CARD & COMPONENT TEXT:
-{_format_cards_block(retrieved["cards"][:8], handles=False)}
+{_format_cards_block(retrieved["cards"][:12], handles=False)}
 {bgg_section}
 Do NOT search, quote, or cite tirules2.com, tirules.com, any fork/mirror of tirules (e.g. GitHub/Pages/Vercel/Netlify forks), or any third-party site that reposts or quotes the Living Rules Reference (LRR).
 Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesPal, TI4 Wiki, or r/twilightimperium / SCPT / Discord discussions addressing this uncertainty, then write the final user-facing Markdown answer."""
@@ -1242,6 +1313,9 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                 if p2_raw:
                     p2_conf, p2_no_conf = _extract_phase2_confidence(p2_raw)
                     p2_summary, p2_body = _extract_discord_summary_tag(p2_no_conf)
+                    p2_opposing = _OPPOSING_TAG_RE.search(p2_raw)
+                    if p2_opposing:
+                        opposing = _parse_opposing(p2_opposing.group(0))
                     if p2_conf:
                         conf_fields = p2_conf
                     final_markdown = _strip_invalid_citations(p2_body).strip() or final_markdown
@@ -1277,6 +1351,9 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
             confidence_text=conf_fields["confidence_text"],
             raw_summary=raw_discord_summary,
         )
+        counterarguments = _counterarguments_markdown(opposing, conf_fields)
+        if counterarguments:
+            final_markdown = f"{final_markdown}\n\n{counterarguments}"
         emit("done", "Answer ready.", used_web_search=needs_web, confidence=conf_fields["confidence"])
         return {
             "question": question,

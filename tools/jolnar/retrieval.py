@@ -669,6 +669,31 @@ def lookup_rule_cards(conn: sqlite3.Connection, query: str) -> list[dict]:
     return [_row_to_dict(r) for r in rows if fold_text(r["title"]).lower() in titles]
 
 
+# General rulings that a card's wording calls for but the question's words don't lead to:
+# (pattern in the question or a retrieved card's name or text, phrases that find the rulings).
+LINKED_RULINGS = [
+    # Something that isn't a unit using a unit ability is treated as one (designer ruling [9], and [6])
+    (r"\bas if it were a unit\b|\bmetali void armaments\b|\bproxima targeting\b",
+     ("Unit Abilities imply Units?", "the game treats it as if a unit were using that ability")),
+]
+
+
+def lookup_linked_rulings(conn: sqlite3.Connection, query: str, cards: list[dict]) -> list[dict]:
+    """Return the general rulings that the question or the retrieved cards' wording calls for."""
+    text = fold_text("\n".join([query] + [f"{c['title']}\n{c['content']}" for c in cards])).lower()
+    found: dict[int, dict] = {}
+    for pattern, phrases in LINKED_RULINGS:
+        if not re.search(pattern, text):
+            continue
+        for phrase in phrases:
+            for r in conn.execute(
+                "SELECT * FROM chunks WHERE kind = 'primary_source' AND scope = 'official' AND instr(content, ?) > 0"
+                " ORDER BY id", (phrase,)
+            ):
+                found.setdefault(r["id"], _row_to_dict(r))
+    return list(found.values())
+
+
 def search_site_notes(
     conn: sqlite3.Connection,
     query: str,
