@@ -40,6 +40,6 @@ include "prefix.php";
 <li><b>Privacy:</b> Valid <code>/tirules</code> questions, answers, and vote counts are logged privately to improve the bot. Discord usernames, server names, and raw Discord user/server IDs are never stored (rate-limit and vote-dedup keys use SHA-256 hashes).</li>
 </ul>
 
-<p><a href="/askjolnar">Use Jol&ndash;Nar on the web</a> &middot; <a href="/">Back to Twilight Imperium Rules</a></p>
+<p><a href="/askjolnar">Use Jol&ndash;Nar on the web</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/">Back to Twilight Imperium Rules</a></p>
 </article>
 <?php include "suffix.php"; ?>
