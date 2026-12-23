@@ -737,6 +737,31 @@ def main():
                 r["text"] = f"[SUPERSEDED by {best['name']} ({best['source_era']})] " + r["text"]
                 superseded_count += 1
 
+    # 5. Cross-link official flip-breakthrough pairs so retrieving either side includes both.
+    flip_pairs = (
+        (("breakthroughs", "The Table's Grace"), ("units", "Corsair")),
+        (("breakthroughs", "Absolute Synergy"), ("units", "Eidolon Maximum")),
+        (("breakthroughs", "The Sowing"), ("breakthroughs", "The Reaping")),
+    )
+    by_cat_name = {
+        (r["category"], r["name"]): r
+        for r in records
+        if r["scope"] == "official" and not r.get("superseded_by")
+    }
+    linked_count = 0
+    for front_key, back_key in flip_pairs:
+        front = by_cat_name.get(front_key)
+        back = by_cat_name.get(back_key)
+        if not front or not back:
+            continue
+        front_orig = front["text"]
+        back_orig = back["text"]
+        front["text"] = f"{front_orig}\nFlips to: {back['name']}\n{back_orig}"
+        back["text"] = f"{back_orig}\nFlipped side of breakthrough: {front['name']}\n{front_orig}"
+        linked_count += 1
+    if linked_count:
+        print(f"Cross-linked {linked_count} flip-breakthrough pair(s)")
+
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=1)
