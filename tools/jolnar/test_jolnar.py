@@ -231,6 +231,25 @@ class TestBotHelpers(unittest.TestCase):
         self.assertFalse(bot._is_http_url("javascript:alert(1)"))
         self.assertFalse(bot._is_http_url("data:text/html,x"))
 
+    def test_strip_invalid_citations(self):
+        for text, want in (
+            ("Yes [1][7], see [2, 6].", "Yes [1][7], see [2, 6]."),
+            ("**Parley** `[1422]`: returns.", "**Parley**: returns."),
+            ("**RulesPal** `[776]`, `[778]`, `[1084]`: after.", "**RulesPal**: after."),
+            ("Both [1, 2293] agree [0].", "Both [1] agree."),
+            ("[2026](https://example.com) link", "[2026](https://example.com) link"),
+            ("- [55] Rift\n- Next [1]", "- Rift\n- Next [1]"),
+            ("", ""),
+        ):
+            self.assertEqual(bot._strip_invalid_citations(text), want)
+
+    def test_chunk_handles_do_not_look_like_citations(self):
+        row = {"id": 776, "source_id": "2", "source_name": "RulesPal", "authority_rank": 4, "section": "Q", "url": "",
+               "title": "Parley", "content": "Text.", "scope": "official", "removed": 0}
+        self.assertTrue(bot._format_primary_block([row]).startswith("{chunk 776} [Source 2:"))
+        for block in (bot._format_primary_block([row], handles=False), bot._format_cards_block([row], handles=False)):
+            self.assertNotIn("776", block)
+
     def test_excluded_web_sources(self):
         excluded = [
             ("tirules2.com", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc"),
@@ -2636,9 +2655,12 @@ class TestAuditDrivenFixes(unittest.TestCase):
 
     def test_prompts_cover_off_topic_conciseness_and_era_hygiene(self):
         self.assertIn("off-topic", bot.SYSTEM_PHASE1.lower())
+        for prompt in (bot.SYSTEM_PHASE1, bot.SYSTEM_PHASE2):
+            self.assertIn("completeness beats brevity", prompt.lower())
+            self.assertIn("instead of inventing a weak second reading", prompt.lower())
         self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE1.lower())
         self.assertIn("never write `\"settled\"`", bot.SYSTEM_PHASE2.lower())
-        self.assertIn("omit section 4", bot.SYSTEM_PHASE2.lower())
+        self.assertIn("do not add a section for tirules2.com notes", bot.SYSTEM_PHASE2.lower())
         self.assertIn("updates official codex/errata card text in place", bot.SOURCE_AUTHORITY_GUIDE.lower())
 
 

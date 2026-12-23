@@ -757,7 +757,7 @@ form.ask-form button:disabled
     padding-bottom: 0.45em;
     break-inside: auto;
 }
-.ask-answer ol.ask-ol ul.ask-ul, .ask-answer ul.ask-ul ul.ask-ul
+.ask-answer li ol.ask-ol, .ask-answer li ul.ask-ul
 {
     margin: 0.35em 0 0.2em;
 }
