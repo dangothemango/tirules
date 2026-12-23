@@ -51,7 +51,7 @@ jobs:
           while IFS= read -r -d '' f; do
             php -l "$f" > /dev/null
           done < <(find . -name '*.php' -not -path './tools/*' -print0)
-          python3 -m py_compile tools/jolnar/lambda_server.py tools/jolnar/bot.py tools/jolnar/retrieval.py
+          python3 -m py_compile tools/jolnar/lambda_server.py tools/jolnar/state.py tools/jolnar/bot.py tools/jolnar/retrieval.py tools/jolnar/discord_format.py tools/jolnar/discord_ack.py tools/jolnar/discord_worker.py
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -139,7 +139,7 @@ jobs:
           code_hash=$(python3 - <<'PY'
           import hashlib
           h = hashlib.sha256()
-          for fn in ("lambda_server.py", "bot.py", "retrieval.py", "run.sh"):
+          for fn in ("lambda_server.py", "state.py", "bot.py", "retrieval.py", "discord_format.py", "discord_ack.py", "discord_worker.py", "run.sh"):
               h.update(fn.encode("utf-8"))
               with open(f"tools/jolnar/{fn}", "rb") as f:
                   h.update(f.read())
@@ -155,7 +155,7 @@ jobs:
           import os, stat, sys, zipfile
           out_zip = sys.argv[1]
           with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-              for fn in ("lambda_server.py", "bot.py", "retrieval.py", "run.sh"):
+              for fn in ("lambda_server.py", "state.py", "bot.py", "retrieval.py", "discord_format.py", "discord_ack.py", "discord_worker.py", "run.sh"):
                   info = zipfile.ZipInfo(fn)
                   mode = stat.S_IFREG | (0o755 if fn == "run.sh" else 0o644)
                   info.external_attr = mode << 16
@@ -168,20 +168,36 @@ jobs:
             echo "Reusing existing $code_key"
           fi
 
-          params=$(cat <<JSON
-          [
-            {"ParameterKey":"CodeBucket","ParameterValue":"$EB_BUCKET"},
-            {"ParameterKey":"CodeKey","ParameterValue":"$code_key"},
-            {"ParameterKey":"CorpusVersion","UsePreviousValue":true},
-            {"ParameterKey":"GeminiModel","UsePreviousValue":true},
-            {"ParameterKey":"MonthlyBudgetUsd","UsePreviousValue":true},
-            {"ParameterKey":"IpHourlyLimit","UsePreviousValue":true},
-            {"ParameterKey":"IpDailyLimit","UsePreviousValue":true},
-            {"ParameterKey":"TurnstileSecretParam","UsePreviousValue":true},
-            {"ParameterKey":"TurnstileRequired","UsePreviousValue":true},
-            {"ParameterKey":"TurnstileAllowedHostnames","ParameterValue":"tirules2.com,www.tirules2.com,homebrew.tirules2.com"}
+          existing_params=$(aws cloudformation describe-stacks --stack-name "$JOLNAR_STACK" \
+            --query 'Stacks[0].Parameters[].ParameterKey' --output json)
+          params=$(python3 - "$EB_BUCKET" "$code_key" "$existing_params" <<'PY'
+          import json, sys
+          bucket, key, existing_raw = sys.argv[1], sys.argv[2], sys.argv[3]
+          existing = set(json.loads(existing_raw))
+          params = [
+              {"ParameterKey": "CodeBucket", "ParameterValue": bucket},
+              {"ParameterKey": "CodeKey", "ParameterValue": key},
+              {"ParameterKey": "TurnstileAllowedHostnames", "ParameterValue": "tirules2.com,www.tirules2.com,homebrew.tirules2.com"},
           ]
-          JSON
+          optional_prev = [
+              "CorpusVersion",
+              "GeminiModel",
+              "MonthlyBudgetUsd",
+              "IpHourlyLimit",
+              "IpDailyLimit",
+              "TurnstileSecretParam",
+              "TurnstileRequired",
+              "DiscordPublicKeyParam",
+              "DiscordAppIdParam",
+              "DiscordUserHourlyLimit",
+              "DiscordUserDailyLimit",
+              "DiscordGuildDailyLimit",
+          ]
+          for name in optional_prev:
+              if name in existing:
+                  params.append({"ParameterKey": name, "UsePreviousValue": True})
+          print(json.dumps(params))
+          PY
           )
 
           set +e
@@ -216,6 +232,9 @@ jobs:
           jolnar_url=$(aws cloudformation describe-stacks --stack-name "$JOLNAR_STACK" \
             --query "Stacks[0].Outputs[?OutputKey=='FunctionUrl'].OutputValue" --output text)
           echo "JOLNAR_URL=${jolnar_url%/}" >> "$GITHUB_ENV"
+          discord_url=$(aws cloudformation describe-stacks --stack-name "$JOLNAR_STACK" \
+            --query "Stacks[0].Outputs[?OutputKey=='DiscordInteractionsUrl'].OutputValue" --output text)
+          echo "DISCORD_URL=${discord_url%/}" >> "$GITHUB_ENV"
 
       - name: Invalidate CloudFront
         run: |
@@ -254,10 +273,30 @@ jobs:
               if not s.get(k):
                   raise SystemExit(f"Jol-Nar /api/status check failed: {k}={s.get(k)!r}")
           PY
+          discord_summary_line="- Discord Interactions URL: (not created)"
+          if [ -n "${DISCORD_URL:-}" ] && [ "${DISCORD_URL:-}" != "None" ]; then
+            discord_health=$(curl -sSf "${DISCORD_URL}/health")
+            echo "$discord_health"
+            discord_pk_status=$(python3 - "$discord_health" <<'PY'
+          import json, sys
+          h = json.loads(sys.argv[1])
+          if not h.get("ok") or not h.get("has_worker"):
+              raise SystemExit(f"Discord /health check failed: {h!r}")
+          print("configured" if h.get("has_public_key") else "not set yet")
+          PY
+            )
+            discord_http=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"type":1}' "${DISCORD_URL}/")
+            if [ "$discord_http" != "401" ]; then
+              echo "::error::Unsigned Discord POST returned HTTP $discord_http (expected 401)"
+              exit 1
+            fi
+            discord_summary_line="- Discord Interactions URL: \`${DISCORD_URL}\` (health ok, unsigned POST 401, public key: ${discord_pk_status})"
+          fi
           {
             echo "### Deployed $SHORT_SHA"
             echo "- Version: \`$VERSION_LABEL\` on \`$EB_ENVIRONMENT\` (Ready, Green)"
             echo "- Jol-Nar stack \`$JOLNAR_STACK\`: $JOLNAR_STATUS (\`$JOLNAR_CODE_KEY\`)"
+            echo "$discord_summary_line"
             echo "- CloudFront invalidation: \`$INVALIDATION_ID\`"
             echo "- tirules2.com/R_combat served with Brotli and Cache-Control; home page, lite site, homebrew site, /askjolnar, and Jol-Nar /api/status checks passed"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -201,11 +201,15 @@ Resources:
               - Sid: JolNarLambda
                 Effect: Allow
                 Action:
+                  - lambda:CreateFunction
+                  - lambda:DeleteFunction
                   - lambda:GetFunction*
                   - lambda:UpdateFunctionCode
                   - lambda:UpdateFunctionConfiguration
                   - lambda:PutFunctionConcurrency
                   - lambda:DeleteFunctionConcurrency
+                  - lambda:CreateFunctionUrlConfig
+                  - lambda:DeleteFunctionUrlConfig
                   - lambda:GetFunctionUrlConfig
                   - lambda:UpdateFunctionUrlConfig
                   - lambda:AddPermission
@@ -217,6 +221,15 @@ Resources:
                 Resource:
                   - !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${JolNarFunctionName}"
                   - !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${JolNarFunctionName}:*"
+                  - !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:tirules-jolnar-discord-ack"
+                  - !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:tirules-jolnar-discord-ack:*"
+                  - !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:tirules-jolnar-discord-worker"
+                  - !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:tirules-jolnar-discord-worker:*"
+              - Sid: JolNarLogGroups
+                Effect: Allow
+                Action:
+                  - logs:DeleteLogGroup
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/tirules-jolnar-*"
               - Sid: JolNarLambdaLayer
                 Effect: Allow
                 Action:
