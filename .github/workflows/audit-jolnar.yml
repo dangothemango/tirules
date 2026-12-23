@@ -1,0 +1,111 @@
+# Weekly QA audit of recent Jol-Nar Rules Bot questions and answers.
+# Runs deterministic consistency, accuracy, retrieval, and legibility checks plus a
+# batched Gemini review, and opens a GitHub Issue with suggested improvements.
+# Uses the existing tirules-github-deploy OIDC role (repo variable AWS_DEPLOY_ROLE_ARN).
+name: Audit Jol-Nar answers
+
+on:
+  schedule:
+    - cron: "37 15 * * 1"   # Mondays 15:37 UTC
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Look back window in days"
+        required: false
+        default: "7"
+        type: string
+      max_sample:
+        description: "Max Q&As sent to the AI judge"
+        required: false
+        default: "20"
+        type: string
+      run_canaries:
+        description: "Also run live 2-phrasing consistency canary pairs (~$0.20 extra)"
+        required: false
+        default: false
+        type: boolean
+      open_issue:
+        description: "Open a GitHub Issue with the report"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+  issues: write
+
+concurrency:
+  group: audit-jolnar
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  CORPUS_BUCKET: tirules-jolnar-data-114397092115
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check setup
+        env:
+          ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          if [ -z "$ROLE_ARN" ]; then
+            echo "::error::Repository variable AWS_DEPLOY_ROLE_ARN is not set. See AGENTS.md (Deploying)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: tirules-audit-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Download corpus
+        run: aws s3 cp --only-show-errors "s3://$CORPUS_BUCKET/corpus.sqlite" "$RUNNER_TEMP/corpus.sqlite"
+
+      - name: Run Jol-Nar QA audit
+        env:
+          INPUT_DAYS: ${{ inputs.days || '7' }}
+          INPUT_MAX_SAMPLE: ${{ inputs.max_sample || '20' }}
+          INPUT_RUN_CANARIES: ${{ inputs.run_canaries }}
+        run: |
+          extra_args=()
+          if [ "$INPUT_RUN_CANARIES" = "true" ]; then
+            extra_args+=(--run-canaries)
+          fi
+          python3 tools/jolnar/audit_answers.py \
+            --days "$INPUT_DAYS" \
+            --max-sample "$INPUT_MAX_SAMPLE" \
+            --db "$RUNNER_TEMP/corpus.sqlite" \
+            --report audit_report.md \
+            --skip-if-empty \
+            "${extra_args[@]}"
+
+      - name: Write job summary
+        env:
+          INPUT_DAYS: ${{ inputs.days || '7' }}
+        run: |
+          if [ -s audit_report.md ]; then
+            cat audit_report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No Jol-Nar queries logged in the last ${INPUT_DAYS} day(s)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Open GitHub issue
+        if: (github.event_name == 'schedule' || inputs.open_issue == true) && hashFiles('audit_report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s audit_report.md ]; then
+            gh issue create --title "Jol-Nar QA Audit: $(date -u +%F)" --body-file audit_report.md
+          fi

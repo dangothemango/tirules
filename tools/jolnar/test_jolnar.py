@@ -36,6 +36,7 @@ if "botocore.exceptions" not in sys.modules:
     sys.modules["botocore.exceptions"] = bce
 
 import bot  # noqa: E402
+import audit_answers  # noqa: E402
 import build_corpus  # noqa: E402
 import discord_ack  # noqa: E402
 import discord_format  # noqa: E402
@@ -1905,6 +1906,209 @@ class TestForumSearchAndBggBackup(unittest.TestCase):
             p2_sent2 = mock_gem2.call_args_list[1].args[2]["contents"][0]["parts"][0]["text"]
             self.assertNotIn("BOARDGAMEGEEK FORUM THREADS RETRIEVED", p2_sent2)
             self.assertNotIn("bgg_threads", res2["retrieved"])
+
+
+class TestAuditAnswers(unittest.TestCase):
+    def test_filter_rows_by_days(self):
+        import datetime as _dt
+
+        now = _dt.datetime(2026, 12, 23, 12, 0, 0, tzinfo=_dt.timezone.utc)
+        rows = [
+            {"ts": "2026-12-22T12:00:00Z", "query": "Recent"},
+            {"ts": "2026-12-16T12:00:00Z", "query": "Boundary"},
+            {"ts": "2026-12-10T12:00:00Z", "query": "Old"},
+        ]
+        kept = audit_answers.filter_rows_by_days(rows, 7, now=now)
+        self.assertEqual([r["query"] for r in kept], ["Recent", "Boundary"])
+        self.assertEqual(len(audit_answers.filter_rows_by_days(rows, 0, now=now)), 3)
+
+    def test_find_near_duplicate_clusters(self):
+        rows = [
+            {
+                "ts": "2026-12-23T10:00:00Z",
+                "cached": False,
+                "query": "If I use the Argent breakthrough, can I move infantry with ships?",
+                "confidence": "high",
+                "answer_markdown": "**Yes.** Ships can transport infantry.",
+            },
+            {
+                "ts": "2026-12-23T10:05:00Z",
+                "cached": False,
+                "query": "Argent breakthrough move infantry with ships?",
+                "confidence": "medium",
+                "answer_markdown": "**No.** LRR 95.3 prevents transport.",
+            },
+            {
+                "ts": "2026-12-23T10:06:00Z",
+                "cached": True,
+                "query": "Argent breakthrough move infantry with ships?",
+                "confidence": "low",
+                "answer_markdown": "Cached copy should be ignored.",
+            },
+            {
+                "ts": "2026-12-23T11:00:00Z",
+                "cached": False,
+                "query": "How does Gravity Drive modify carrier movement?",
+                "confidence": "high",
+                "answer_markdown": "**Yes.** It adds +1 move.",
+            },
+        ]
+        clusters = audit_answers.find_near_duplicate_clusters(rows)
+        self.assertEqual(len(clusters), 1)
+        c = clusters[0]
+        self.assertTrue(c["inconsistent"])
+        self.assertEqual(len(c["questions"]), 2)
+        self.assertTrue(any("confidence mismatch" in r for r in c["reasons"]))
+        self.assertTrue(any("conflicting yes/no" in r for r in c["reasons"]))
+
+    def test_inspect_answer_flags_all_core_issues(self):
+        row = {
+            "ts": "2026-12-23T10:00:00Z",
+            "cached": False,
+            "query": "Complex edge case?",
+            "scope": "official",
+            "confidence": "medium",
+            "cost_usd": 0.14,
+            "feedback": "down",
+            "feedback_down": 1,
+            "uncertainty_reason": "Phase 1 response was not structured JSON; verifying with web search.",
+            "web_sources": [{"title": "tirules2.com", "url": "https://tirules2.com/R_combat"}],
+            "answer_markdown": "<confidence>medium</confidence> According to tirules2.com this works. " + ("word " * 260),
+        }
+        codes = {f["code"] for f in audit_answers.inspect_answer(row)}
+        expected = {
+            "downvoted",
+            "phase1_json_fallback",
+            "excluded_web_source",
+            "stray_internal_tags",
+            "high_cost_outlier",
+            "ambiguous_missing_both_sides",
+            "tirules_cited_as_proof",
+            "wall_of_text",
+        }
+        self.assertTrue(expected.issubset(codes), f"Missing codes: {expected - codes}")
+
+        # Uncached empty answer triggers missing_answer
+        empty_codes = {f["code"] for f in audit_answers.inspect_answer({"cached": False, "answer_markdown": ""})}
+        self.assertIn("missing_answer", empty_codes)
+
+        # Clean high-confidence answer has zero findings
+        clean_row = {
+            "ts": "2026-12-23T10:00:00Z",
+            "cached": False,
+            "query": "Simple question?",
+            "confidence": "high",
+            "cost_usd": 0.02,
+            "answer_markdown": "## Verdict\n\n- **Yes.** Clear rule [1].",
+            "web_sources": [],
+        }
+        self.assertEqual(audit_answers.inspect_answer(clean_row), [])
+
+    def test_select_sample_for_ai_prioritizes_risk(self):
+        rows = [
+            {"ts": "2026-12-23T10:00:00Z", "cached": False, "query": "Clean 1", "confidence": "high", "cost_usd": 0.02, "answer_markdown": "Yes."},
+            {"ts": "2026-12-23T10:01:00Z", "cached": False, "query": "Clean 2", "confidence": "high", "cost_usd": 0.02, "answer_markdown": "Yes."},
+            {"ts": "2026-12-23T10:02:00Z", "cached": False, "query": "Downvoted", "confidence": "high", "cost_usd": 0.02, "feedback": "down", "answer_markdown": "No."},
+            {"ts": "2026-12-23T10:03:00Z", "cached": False, "query": "Fallback", "confidence": "medium", "cost_usd": 0.12, "uncertainty_reason": "Phase 1 response was not structured JSON", "answer_markdown": "Maybe."},
+            {"ts": "2026-12-23T10:04:00Z", "cached": True, "query": "Cached", "confidence": "low", "cost_usd": 0.0, "answer_markdown": "Cached."},
+        ]
+        det = audit_answers.run_deterministic_audit(rows)
+        sample = audit_answers.select_sample_for_ai(rows, det, max_sample=2)
+        self.assertEqual([r["query"] for r in sample], ["Downvoted", "Fallback"])
+
+    def test_run_ai_judge_and_render_markdown_report(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "audit.sqlite")
+            _make_sample_db(db_path)
+            conn = retrieval.open_db(db_path)
+            try:
+                rows = [
+                    {
+                        "ts": "2026-12-23T10:00:00Z",
+                        "cached": False,
+                        "source": "web",
+                        "scope": "official",
+                        "query": "Can PDS fire before being destroyed?",
+                        "confidence": "high",
+                        "used_web_search": False,
+                        "cost_usd": 0.03,
+                        "feedback": "up",
+                        "answer_markdown": "**Yes.** Space Cannon Defense fires before Establish Control [1].",
+                    },
+                    {
+                        "ts": "2026-12-23T10:05:00Z",
+                        "cached": False,
+                        "source": "discord",
+                        "scope": "official",
+                        "query": "Can lone PDS shoot before being destroyed?",
+                        "confidence": "medium",
+                        "used_web_search": True,
+                        "cost_usd": 0.12,
+                        "feedback": "down",
+                        "feedback_down": 1,
+                        "answer_markdown": "**Yes.** Lone PDS still shoots.",
+                    },
+                ]
+                det = audit_answers.run_deterministic_audit(rows, conn=conn)
+                sample = audit_answers.select_sample_for_ai(rows, det, max_sample=10)
+
+                fake_resp = {
+                    "candidates": [{
+                        "content": {
+                            "parts": [{
+                                "text": json.dumps({
+                                    "executive_summary": "Good accuracy overall; one confidence mismatch.",
+                                    "scores": {"accuracy": 4, "consistency": 3, "legibility": 5},
+                                    "flagged_answers": [{
+                                        "id": "Q1",
+                                        "issue": "Should be high confidence directly from LRR 63.4.",
+                                        "suggested_fix": "Tighten rubric for Space Cannon Defense timing.",
+                                    }],
+                                    "system_improvements": [{
+                                        "priority": "P1",
+                                        "area": "prompt",
+                                        "target_file": "tools/jolnar/bot.py",
+                                        "title": "Enforce JSON response mode",
+                                        "recommendation": "Set responseMimeType on final Phase 1 round.",
+                                        "evidence": "Q1",
+                                    }],
+                                    "proposed_regression_tests": [{
+                                        "question": "Can a lone PDS shoot Space Cannon Defense?",
+                                        "expected_confidence": "high",
+                                        "expected_behavior": "Direct yes citing LRR 49.3 / 63.4.",
+                                    }],
+                                })
+                            }]
+                        }
+                    }],
+                    "usageMetadata": {"promptTokenCount": 500, "candidatesTokenCount": 200},
+                }
+
+                with mock.patch.object(bot, "call_gemini", return_value=fake_resp) as mock_gem:
+                    ai_rep = audit_answers.run_ai_judge(sample, det, conn, "gem-key")
+
+                sent_cfg = mock_gem.call_args.args[2]["generationConfig"]
+                self.assertEqual(sent_cfg["temperature"], 0.0)
+                self.assertEqual(sent_cfg["responseMimeType"], "application/json")
+                self.assertEqual(sent_cfg["thinkingConfig"]["thinkingLevel"], "high")
+                self.assertEqual(ai_rep["scores"], {"accuracy": 4.0, "consistency": 3.0, "legibility": 5.0})
+                self.assertEqual(len(ai_rep["system_improvements"]), 1)
+
+                md = audit_answers.render_markdown_report(det, ai_report=ai_rep, days=7)
+                self.assertIn("## Jol-Nar QA Audit (last 7 days)", md)
+                self.assertIn("**Accuracy:** 4.0/5", md)
+                self.assertIn("Enforce JSON response mode", md)
+                self.assertIn("Consistency Alerts", md)
+                self.assertIn("Cluster 1:", md)
+                self.assertIn("downvoted", md)
+
+                # Empty report renders cleanly
+                empty_det = audit_answers.run_deterministic_audit([])
+                empty_md = audit_answers.render_markdown_report(empty_det, days=7)
+                self.assertIn("Logged queries | 0", empty_md)
+                self.assertIn("No inconsistent near-duplicate", empty_md)
+            finally:
+                conn.close()
 
 
 class TestRegisterDiscordCommands(unittest.TestCase):
