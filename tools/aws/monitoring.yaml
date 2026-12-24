@@ -351,17 +351,17 @@ Resources:
     DependsOn: [JolNarBotErrorFilter, JolNarWorkerErrorFilter]
     Metadata:
       com.aws.cloudformation.Context:
-        why: Emails when three or more Jol-Nar answers (web or Discord) fail within an hour, for example Gemini errors or a bad deploy.
+        why: Emails on the first failed Jol-Nar answer (web or Discord), for example when Gemini credit runs out or a deploy is bad. Overnight failures are too spread out for a higher hourly threshold.
     Properties:
       AlarmDescription: >-
-        Jol-Nar: 3+ failed answers in an hour. Search the tirules-jolnar-bot and tirules-jolnar-discord-worker
+        Jol-Nar: an answer failed. "HTTP 402" means the Gemini prepaid credit ran out (aistudio.google.com/billing). Search the tirules-jolnar-bot and tirules-jolnar-discord-worker
         log groups for "ERROR" or "Worker error".
       Namespace: tirules/JolNar
       MetricName: AnswerErrors
       Statistic: Sum
       Period: 3600
       EvaluationPeriods: 1
-      Threshold: 3
+      Threshold: 1
       ComparisonOperator: GreaterThanOrEqualToThreshold
       TreatMissingData: notBreaching
       AlarmActions: [!Ref AlarmTopicArn]
