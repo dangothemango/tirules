@@ -141,7 +141,7 @@ def main():
     ap = argparse.ArgumentParser(description="View or export Jol-Nar Rules Bot query logs.")
     ap.add_argument("--table", default="tirules-jolnar-state")
     ap.add_argument("--region", default="us-east-1")
-    ap.add_argument("--limit", type=int, default=100, help="Max rows to print (0 = all)")
+    ap.add_argument("--limit", type=int, default=100, help="Print only the newest N rows, newest last (0 = all)")
     ap.add_argument("--source", choices=["web", "discord"], default=None, help="Filter to web or discord rows")
     ap.add_argument("--feedback", choices=["up", "down"], default=None, help="Filter to thumbs up or down rows")
     ap.add_argument("-a", "--show-answers", action="store_true", help="Fetch and print full saved answers")
@@ -176,7 +176,8 @@ def main():
             writer.writerows(rows)
         print(f"Exported {len(rows)} rows to {args.csv_path}\n")
 
-    shown = rows if args.limit == 0 else rows[:args.limit]
+    # Rows are newest first: keep the newest --limit rows, then print them oldest first so the newest is at the bottom.
+    shown = (rows if args.limit == 0 else rows[:args.limit])[::-1]
     if not shown:
         print("(No matching logged queries.)")
         return
