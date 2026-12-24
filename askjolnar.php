@@ -547,7 +547,7 @@ if ($ask_turnstile_site_key === false) {
     resPanel.hidden = false;
     badgesEl.innerHTML =
       '<span class="ask-badge">Scope: ' + esc(r.scope || SCOPE) + '</span>' +
-      '<span class="ask-badge">Confidence: ' + esc(r.confidence_text || r.confidence) + '</span>' +
+      '<span class="ask-badge">' + (r.confidence === 'other' ? '' : 'Confidence: ') + esc(r.confidence_text || r.confidence) + '</span>' +
       (r.confidence_parts || []).map(function (p) {
         return '<span class="ask-badge">Part ' + esc(p.part) + ': ' + esc(p.score) + '/5 \u00b7 ' + esc(p.label) + '</span>';
       }).join('') +
