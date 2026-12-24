@@ -24,7 +24,7 @@ if (empty($is_lite) && $footer_path !== '/report') {
 <?php } ?>
 <p><i>Twilight Imperium</i> &copy; Fantasy Flight Games. Not Affiliated.</p>
 <p><a href="https://github.com/dangothemango/tirules">Github</a></p>
-<p>This site costs $50+ a month to host. If you find it useful, consider <a href="https://buymeacoffee.com/dangorman">buying me a coffee</a>.</p>
+<p>This site is a passion project, but it costs money to run. If you find it useful, consider <a href="https://buymeacoffee.com/dangorman">buying me a coffee</a>.</p>
 <?php
 // Sources. A rule, faction or component page lists only the sources it cites (note <sup>
 // numbers and the data-src of its Rules Reference items, which prefix.php strips after this);
