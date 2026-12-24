@@ -2595,6 +2595,10 @@ class TestAnswerConsistency(unittest.TestCase):
             self.assertIn(bot.RULEBOOK, prompt)
             self.assertIn("give every reading that holds up, even if that is only one", prompt)
             self.assertIn("Don't call a reading prevailing", prompt)
+            # Community consensus (3) gets one verdict; only 1s and 2s lay out competing readings
+            self.assertIn("Scored 3: give one direct verdict", prompt)
+            self.assertIn("Scored 1 or 2: say no official ruling settles it, then give every reading", prompt)
+            self.assertNotIn("Scored 3 or lower: say no official ruling", prompt)
             self.assertIn("strongest opposing reading", prompt)
             self.assertIn("this exact interaction", prompt)
             self.assertNotIn("Prevailing / Consensus Interpretation", prompt)
