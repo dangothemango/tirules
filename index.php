@@ -218,7 +218,7 @@ li.te:before
 <footer>
 <p><i>Twilight Imperium</i> &copy; Fantasy Flight Games. Not Affiliated.</p>
 <p><a href="https://github.com/dangothemango/tirules">Github</a></p>
-<p>This site costs $50+ a month to host. If you find it useful, consider <a href="https://buymeacoffee.com/dangorman">buying me a coffee</a>.</p>
+<p>This site is a passion project, but it costs money to run. If you find it useful, consider <a href="https://buymeacoffee.com/dangorman">buying me a coffee</a>.</p>
 <?php if (!$is_lite) { // each source links to its page of the notes it proves (/sources/3)
     require_once __DIR__ . '/sources.php';
     $lines = [];
