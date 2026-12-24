@@ -2763,6 +2763,37 @@ class TestAuditDrivenFixes(unittest.TestCase):
             last_cfg = mock_gem2.call_args_list[1].args[2]["generationConfig"]
             self.assertEqual(last_cfg["responseMimeType"], "application/json")
 
+    def test_non_rules_questions_are_answered_without_a_score_or_web_search(self):
+        self.assertIn("Never refuse a Twilight Imperium question", bot.SYSTEM_PHASE1)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "advice.sqlite")
+            _make_sample_db(db_path)
+
+            def ask(answer_type):
+                # The model scores it low and asks for the web anyway; a non-ruling must ignore both
+                data = {
+                    "answer_type": answer_type, "opposing_readings": [], "confidence_score": 4,
+                    "confidence_parts": [], "needs_web_search": answer_type == "other",
+                    "answer_markdown": "In my opinion, Nekro.", "discord_summary": "In my opinion, Nekro.",
+                    "cited_sources": [{"source_id": "1", "label": "LRR 63.4", "quote": "PDS"}], "tirules_links": [],
+                }
+                resp = {"candidates": [{"content": {"role": "model", "parts": [{"text": json.dumps(data)}]}}], "usageMetadata": {}}
+                with mock.patch.object(bot, "call_gemini", side_effect=[resp]) as gem:
+                    res = bot.ask("Which factions gained most from PoK?", db_path=db_path, api_key="k", brave_api_key="")
+                self.assertEqual(gem.call_count, 1)
+                return res
+
+            res = ask("other")
+            self.assertEqual((res["confidence"], res["confidence_score"], res["confidence_text"]), ("other", None, "Opinion, not a ruling"))
+            self.assertFalse(res["used_web_search"])
+            self.assertTrue(res["discord_summary"].startswith("**Opinion, not a ruling**"))
+            payload = json.dumps(discord_format.format_answer_messages(res))
+            self.assertIn("not a ruling", payload)
+            self.assertNotIn("AI ruling", payload)
+            self.assertNotIn("Confidence", payload)
+
+            self.assertEqual(ask("ruling")["confidence_score"], 4)
+
     def test_prompts_cover_off_topic_conciseness_and_era_hygiene(self):
         self.assertIn("off-topic", bot.SYSTEM_PHASE1.lower())
         for rule in ("Completeness beats brevity", "don't call the question settled", "tirules2.com notes are never proof",
@@ -2771,7 +2802,8 @@ class TestAuditDrivenFixes(unittest.TestCase):
         self.assertIn("don't list tirules2.com notes or links", bot.SYSTEM_PHASE2)
         # Keep the prompts short: add a rule by rewording one, not by piling on
         for prompt in (bot.SYSTEM_PHASE1, bot.SYSTEM_PHASE2):
-            self.assertLess(len(prompt.split()), 1000)
+            # Phase 1 also carries the no-ruling and off-topic rules
+            self.assertLess(len(prompt.split()), 1060 if prompt is bot.SYSTEM_PHASE1 else 1000)
             self.assertLess(max(len(line.split()) for line in prompt.splitlines()), 80)
 
 

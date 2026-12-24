@@ -518,6 +518,8 @@ def format_answer_messages(
         if scope == "homebrew"
         else "AI ruling (official sources) \u2014 verify at the table"
     )
+    if confidence == "other":
+        disclaimer = "AI answer \u2014 not a ruling"
     footer_parts = [disclaimer]
     if result.get("cached"):
         footer_parts.append("Cached")

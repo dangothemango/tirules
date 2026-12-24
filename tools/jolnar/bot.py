@@ -55,6 +55,9 @@ CONFIDENCE_LABELS = {
     1: "Unknown",
 }
 
+# Twilight Imperium questions that need no ruling get this label instead of a score
+NOT_RULING_LABEL = "Opinion, not a ruling"
+
 RULEBOOK = """## 1. Sources, strongest first
 1. Newest official text: `[7]` Thunder's Edge Rulebook, `[15]` Codex 4.5, `[10]`–`[12]` and `[14]` Codex I–IV, and current card text. Card text is already updated in place for Codex errata, whatever expansion its label shows. Ignore superseded cards, and never add an `Ω` that isn't in a card's title.
 2. Core rules: `[1]` Living Rules Reference (LRR), `[8]` Prophecy of Kings Rulebook, `[3]` Learn to Play.
@@ -101,10 +104,12 @@ SYSTEM_PHASE1 = f"""You are **Jol-Nar Rules Bot**, the Twilight Imperium 4th Edi
 - `{{chunk N}}` labels are only for `read_more_context`. Never show or cite them.
 - Set `needs_web_search` to true if any part scores 3 or lower.
 - If a tirules2.com note directly addresses the question, list it in `tirules_links`.
-- Off-topic questions: use `"confidence_score": null`, `"confidence": "high"` and `"needs_web_search": false`, call no tools, and reply in one or two friendly sentences that you only answer Twilight Imperium rules questions.
+- Never refuse a Twilight Imperium question because it isn't about rules. If it needs no ruling (opinion, advice), set `answer_type` to "other", `confidence_score` to null and `needs_web_search` to false, answer briefly, check card and unit facts against the text, and say it is opinion.
+- Off-topic means not about Twilight Imperium at all: null score, `"confidence": "high"`, no tools or web search, and one friendly sentence saying you only answer Twilight Imperium questions.
 
 Your final answer is ONLY this JSON object, with its keys in this order and no text or code fence around it:
 {{
+  "answer_type": "ruling" or "other" (any ruling needed: "ruling"),
   "opposing_readings": [{{"part": "1", "reading": "...", "ruled_out_by": "..."}}],
   "confidence_score": 1 to 5, the lowest part's score,
   "confidence_parts": [{{"part": "1", "score": 4}}] or [] for a single question,
@@ -532,6 +537,8 @@ def _score_fields(score: int | None, parts: list[dict], fallback: str = "") -> d
 
 
 def _confidence_header(confidence: str, confidence_text: str = "") -> str:
+    if confidence_text == NOT_RULING_LABEL:
+        return f"**{NOT_RULING_LABEL}**"
     if confidence_text:
         return f"{_SCORE_EMOJI.get(_parse_score(confidence_text[:1]), '')} **Confidence {confidence_text}**".strip()
     return _CONFIDENCE_HEADERS.get((confidence or "").strip().lower(), "")
@@ -1160,7 +1167,7 @@ QUESTION:
                 repair_prompt = (
                     "Convert the following Jol-Nar Rules Bot response into valid JSON matching the exact "
                     "Phase 1 schema without changing the ruling, confidence score, or citations:\n"
-                    '{"opposing_readings":[{"part":"1","reading":"...","ruled_out_by":"..."}],"confidence_score":1|2|3|4|5,"confidence_parts":[{"part":"1","score":4}],"needs_web_search":true|false,'
+                    '{"answer_type":"ruling"|"other","opposing_readings":[{"part":"1","reading":"...","ruled_out_by":"..."}],"confidence_score":1|2|3|4|5,"confidence_parts":[{"part":"1","score":4}],"needs_web_search":true|false,'
                     '"uncertainty_reason":"string","web_search_queries":["..."],'
                     '"answer_markdown":"string","discord_summary":"string (under 800 chars)",'
                     '"cited_sources":[{"source_id":"...","label":"...","quote":"..."}],'
@@ -1205,7 +1212,11 @@ QUESTION:
         wants_web = bool(phase1_data.get("needs_web_search"))
         parts = _parse_score_parts(phase1_data.get("confidence_parts"))
         score = _parse_score(phase1_data.get("confidence_score")) or min((p["score"] for p in parts), default=None)
-        if score:
+        no_ruling = str(phase1_data.get("answer_type") or "").strip().lower() == "other"
+        if no_ruling:  # opinion has no ruling to score or look up, even if the model scored it anyway
+            score, parts, needs_web = None, [], False
+            conf_fields = dict(_score_fields(None, [], fallback="other"), confidence_text=NOT_RULING_LABEL)
+        elif score:
             score, parts, needs_web = _calibrate_scores(score, parts, cited_sources, wants_web)
             conf_fields = _score_fields(score, parts)
         else:
@@ -1367,7 +1378,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
                         "url": uri,
                     })
         else:
-            emit("writing", "Settled by official sources — finalizing answer…")
+            emit("writing", "Finalizing answer…" if no_ruling else "Settled by official sources — finalizing answer…")
 
         discord_summary = compress_for_discord(
             final_markdown,

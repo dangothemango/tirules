@@ -455,7 +455,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
     resPanel.hidden = false;
     badgesEl.innerHTML =
       '<span class="jn-badge">Scope: ' + esc(r.scope) + '</span>' +
-      '<span class="jn-badge">Confidence: ' + esc(r.confidence_text || r.confidence) + '</span>' +
+      '<span class="jn-badge">' + (r.confidence === 'other' ? '' : 'Confidence: ') + esc(r.confidence_text || r.confidence) + '</span>' +
       (r.confidence_parts || []).map(function (p) {
         return '<span class="jn-badge">Part ' + esc(p.part) + ': ' + esc(p.score) + '/5 \u00b7 ' + esc(p.label) + '</span>';
       }).join('') +
