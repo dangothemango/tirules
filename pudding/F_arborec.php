@@ -8,11 +8,11 @@
     <li>If the Arborec player produces units with both a space dock and Letani Warriors in the same system, any infantry they produce must be placed on a planet that contains a Letani Warrior.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Vidyaraja, Sep 18, 2017): &ldquo;Letani Warriors in the same system can pool their production. You can use them to produce infantry in the way that you described (though the infantry must be placed on a planet that has a Letani Warrior on it).&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Arborec infantry Production work?&rdquo;: &ldquo;Arborec space docks can never produce infantry, so infantry output is capped by the Letani Warriors&rsquo; own Production.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1838752/article/26946751#26946751" target="_blank" rel="noopener">IncrediSteve on BGG, 2017-09-18</a>: &ldquo;the infantry must be placed on a planet that has a Letani Warrior on it&rdquo;</li>
         </ul></li>
     <li>The Arborec player may produce <a href="https://twilight-imperium.fandom.com/wiki/The_Arborec#Mech:~:text=Letani%20Behemoth">Letani Behemoth</a> with their space docks.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Arborec infantry Production work?&rdquo;: &ldquo;Arborec space docks can never produce infantry.&rdquo; Mechs are not infantry.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2722961/article/38429643#38429643" target="_blank" rel="noopener">RoughFudge on BGG, 2021-09-09</a>: &ldquo;&rsquo;Production&rsquo; value from Arborec space docks cannot be used to produce infantry&rdquo; Quoting LRR 68.1; mechs are not infantry.</li>
         </ul></li>
     </ol>
 
@@ -40,7 +40,7 @@
     <ol class="note">
     <li><i>Stymie</i> cannot place a command token in the home system of an eliminated player.<sup>2,6</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Arborec Stymie note stop the Arborec from producing in their home system?&rdquo;: &ldquo;Stymie only covers non-home systems containing the holder&rsquo;s units and the systems adjacent to them.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2234239/article/32408738#32408738" target="_blank" rel="noopener">IndyBart on BGG, 2019-07-08</a>: &ldquo;It says they can&rsquo;t produce in non- home systems.&rdquo; An eliminated player&rsquo;s home system is still a home system.</li>
         <li><b>Implicit</b>: <sup>6</sup> Community consensus, &ldquo;What happens to Avernus if Muaat is eliminated?&rdquo;: &ldquo;Avernus, its token, planet card and legendary ability remain in play. Similar to an eliminated faction&rsquo;s home system.&rdquo; An eliminated player&rsquo;s home system stays a home system.</li>
         </ul></li>
     </ol>
@@ -49,24 +49,24 @@
     <ol class="note">
     <li>No infantry may move beyond an adjacent system. For example, consider a series of systems A&ndash;B&ndash;C. Only systems connected by a &ldquo;&ndash;&rdquo; are adjacent. In this case:<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Bioplasmosis or Transit Diodes move ground forces onto enemy planets, or chain across systems?&rdquo;: &ldquo;Bioplasmosis moves each infantry once, to a planet in its own or an adjacent system, so no hopping across several systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3162863/article/43039209#43039209" target="_blank" rel="noopener">Cacotopos on BGG, 2023-10-01</a>: &ldquo;put that infantry on a planet you control in an adjacent system to where that individual unit was before.&rsquo; So it&rsquo;s not a green wave you can surf across the galaxy.&rdquo;</li>
         </ul></li>
     <ol>
         <li>An infantry cannot move from A to B, then B to C.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Bioplasmosis or Transit Diodes move ground forces onto enemy planets, or chain across systems?&rdquo;: &ldquo;Bioplasmosis moves each infantry once, to a planet in its own or an adjacent system, so no hopping across several systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3162863/article/43039722#43039722" target="_blank" rel="noopener">hooliganj on BGG, 2023-10-01</a>: &ldquo;The ability can only be applied once (per status phase) for each unit you are moving.&rdquo;</li>
         </ul></li>
         <li>An infantry may move from A to B, while another infantry moves from B to C.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;Bioplasmosis moves each infantry once.&rdquo; Each infantry moves separately.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1835065/article/26713988#26713988" target="_blank" rel="noopener">Weltenreiter on BGG, 2017-08-22</a>: &ldquo;Basically, each of your GFs may &lsquo;move one&rsquo;, so to speak.&rdquo;</li>
         </ul></li>
         <li>An infantry may move from A to B, while another infantry moves from C to B.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;Bioplasmosis moves each infantry once.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1835065/article/26713988#26713988" target="_blank" rel="noopener">Weltenreiter on BGG, 2017-08-22</a>: &ldquo;Basically, each of your GFs may &lsquo;move one&rsquo;, so to speak.&rdquo;</li>
         </ul></li>
         <li>An infantry may move from B to A, while another infantry moves from B to C.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;Bioplasmosis moves each infantry once.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1835065/article/26713988#26713988" target="_blank" rel="noopener">Weltenreiter on BGG, 2017-08-22</a>: &ldquo;Basically, each of your GFs may &lsquo;move one&rsquo;, so to speak.&rdquo;</li>
         </ul></li>
         <li>An infantry may move from A to B, while another infantry moves from B to A. This will have no meaningful effect.<sup>*</sup>
         <ul>
@@ -84,13 +84,13 @@
     <li>When multiple units use their <sc>Production</sc> ability, the <sc>Production</sc> value is pooled. As such, if the Arborec player has two Letani Warrior I in a system, they may produce two infantry for one resource, rather than two.<sup>1,2,3,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Can the &lsquo;Production&rsquo; abilities of multiple Arborec &lsquo;Letani Warriors&rsquo; in a system be combined to allow the production of two infantry for one resource? A: Yes. Production value is totaled when the &lsquo;Production&rsquo; ability of units in a system is used.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Their Production pools with your other units in the system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1838752/article/26943671#26943671" target="_blank" rel="noopener">Dane Beltrami, relayed by Jimb0v on BGG, 2017-09-18</a>: &ldquo;The Arborec can indeed pool production in this way.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Letani Warriors in the same system can pool their production.&rdquo;</li>
         <li><b>Implicit</b>: <sup>3</sup> Learn to Play: &ldquo;When producing multiple units at a time, the cost values of those units are added together.&rdquo;</li>
         </ul></li>
     <li>If Letani Warriors are on different planets, any produced ground forces may be split between those planets, regardless of the production value of the Letani Warriors on that planet.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Where are produced ground forces placed?&rdquo;: &ldquo;With several producing planets you may split them among those planets however you like, even all on one.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2437749/article/34966657#34966657" target="_blank" rel="noopener">Clipper on BGG, 2020-05-29</a>: &ldquo;No, you are not forced to put them that way. &hellip; Provided the unit type performing the production is able to produce the unit types being produced, the units can be placed in that producing unit&rsquo;s area&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling: &ldquo;the infantry must be placed on a planet that has a Letani Warrior on it.&rdquo;</li>
         </ul></li>
     </ol>
@@ -100,7 +100,7 @@
     <li>The produced units must be paid for.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;When an ability other than &lsquo;Production&rsquo; allows you to produce one or more units, do you have to pay for the units produced? A: Yes, a unit that is produced must always be paid for.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal on Integrated Economy (a similar non-Production effect): &ldquo;paid normally.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/28441594#28441594" target="_blank" rel="noopener">Clipper on BGG, 2018-03-03</a>: &ldquo;you are simply producing units, so Sarween Tools cannot be applied to reduce the cost.&rdquo; The units still have a cost.</li>
         </ul></li>
     <li>The <i>Duha Menaimon</i> does not have <sc>Production</sc>. As such, the <i>Sarween Tools</i> technology and similar such effects do not apply to the <i>Duha Menaimon</i>.<sup>1</sup>
         <ul>
@@ -109,7 +109,7 @@
     <li>The <i>Duha Menaimon</i> must be in the system when it is activated for its effect to trigger. It will not trigger if it is moved into the active system later in the turn.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Does the Arborec flagship (The &lsquo;Duha Menaimon&rsquo;) need to be in a system when it is activated &hellip;? A: Yes. The &lsquo;Duha Menaimon&rsquo; can only be used to produce units when it is in a system at the moment it is activated.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does the Arborec flagship produce, and can it move in first?&rdquo;: &ldquo;so it only works if it is already in the active system; it can&rsquo;t move in and then produce&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2000649/article/29181680#29181680" target="_blank" rel="noopener">Weltenreiter on BGG, 2018-05-28</a>: &ldquo;It builds as its hex is activated, so can only build if you don&rsquo;t move it&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -139,7 +139,7 @@
     <li>The produced unit must be paid for.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;When an ability other than &lsquo;Production&rsquo; allows you to produce one or more units, do you have to pay for the units produced? A: Yes, a unit that is produced must always be paid for.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Saar&rsquo;s Chaos Mapping production work?&rdquo;: &ldquo;you still pay for it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1845347/article/26930037#26930037" target="_blank" rel="noopener">Dane Beltrami, relayed by Darkmancer on BGG, 2017-09-15</a>: &ldquo;You still have to pay for the unit&rdquo; On Chaos Mapping.</li>
         </ul></li>
     <li>A ship may be produced only if no other player currently has ships in that system.<sup>*</sup>
         <ul>
@@ -148,7 +148,7 @@
     <li>No unit is using its <sc>Production</sc> ability. The <i>Sarween Tools</i> technology and similar effects will not apply.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;When producing a unit with an ability other than &lsquo;Production,&rsquo; does the price reduction from the &lsquo;Sarween Tools&rsquo; technology apply? A: No, &lsquo;Sarween Tools&rsquo; is only used with the &lsquo;Production&rsquo; ability.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Sarween Tools work?&rdquo;: &ldquo;It needs a unit&rsquo;s Production ability, so it doesn&rsquo;t apply to effects that just let you produce.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/28441594#28441594" target="_blank" rel="noopener">Clipper on BGG, 2018-03-03</a>: &ldquo;you are simply producing units, so Sarween Tools cannot be applied to reduce the cost.&rdquo; On Integrated Economy, which also produces without the Production ability.</li>
         </ul></li>
     <li>The Arborec player may produce an infantry, even if the only unit with the <sc>Production</sc> ability in the active system is their space dock.<sup>*</sup>
         <ul>
@@ -162,7 +162,7 @@
         </ul></li>
     <li>A unit with <sc>Production</sc> in an entropic scar still has <sc>Production</sc>, even though it cannot use it. As such, Dirzuga Rophal may still be used in that system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Arborec commander work with a Letani in an Entropic Scar?&rdquo;: &ldquo;Yes &mdash; the scar stops unit abilities being used but doesn&rsquo;t remove them, and the commander is a text ability that only needs a unit with Production.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3616489/article/46930216#46930216" target="_blank" rel="noopener">AgentDrake on BGG, 2025-11-23</a>: &ldquo;Entropic Scar prevents you from using the Unit Ability, but it doesn&rsquo;t *remove* the unit ability: your Letani still has PRODUCTION&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -179,7 +179,7 @@
     <li>No unit is using its <sc>Production</sc> ability. The <i>Sarween Tools</i> technology and similar effects will not apply.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;When producing a unit with an ability other than &lsquo;Production,&rsquo; does the price reduction from the &lsquo;Sarween Tools&rsquo; technology apply? A: No, &lsquo;Sarween Tools&rsquo; is only used with the &lsquo;Production&rsquo; ability.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Sarween Tools work?&rdquo;: &ldquo;It needs a unit&rsquo;s Production ability, so it doesn&rsquo;t apply to effects that just let you produce.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/28441594#28441594" target="_blank" rel="noopener">Clipper on BGG, 2018-03-03</a>: &ldquo;you are simply producing units, so Sarween Tools cannot be applied to reduce the cost.&rdquo; On Integrated Economy, which also produces without the Production ability.</li>
         </ul></li>
     <li>If a ground force is produced in a system, it may be placed on any planet the Arborec player controls in that system, regardless of what units, if any, the Arborec player has on that planet. The produced ground force may also be placed in the space area of that system.<sup>*</sup>
         <ul>
@@ -191,7 +191,7 @@
     <ol class="note">
     <li>The Arborec player may produce Letani Behemoth with their space docks.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Arborec infantry Production work?&rdquo;: &ldquo;Arborec space docks can never produce infantry.&rdquo; Mechs are not infantry.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2722961/article/38429643#38429643" target="_blank" rel="noopener">RoughFudge on BGG, 2021-09-09</a>: &ldquo;&rsquo;Production&rsquo; value from Arborec space docks cannot be used to produce infantry&rdquo; Quoting LRR 68.1; mechs are not infantry.</li>
         </ul></li>
     </ol>
 

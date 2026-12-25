@@ -11,16 +11,16 @@
         </ul></li>
     <li class="removed">If the <sc>Planetary Shield</sc> ability prevents the use of a <sc>Bombardment</sc> ability, then the ability of the <i>X&ndash;89 Bacterial Weapon &Omega;</i> technology cannot be used.<sup>2,10</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does X-89 Bacterial Weapon Omega work?&rdquo;: &ldquo;Planetary Shield, by blocking Bombardment, blocks it too.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2399607/article/34434448#34434448" target="_blank" rel="noopener">Clipper on BGG, 2020-04-02</a>: &ldquo;You can&rsquo;t get a hit if you can&rsquo;t Bombard, so yes Planetary Shield blocks Omega X-89.&rdquo;</li>
         <li><b>Implicit</b>: <sup>10</sup> Codex I, X-89 Ω: works only if &ldquo;1 of your opponent&rsquo;s infantry was destroyed&rdquo; by Bombardment.</li>
         </ul></li>
     <li class="removed">If a war sun causes a unit to be treated as if it does not have a <sc>Planetary Shield</sc> ability, that unit may still use the ability of the <i>Magen Defense Grid &Omega;</i> technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does a war sun shut off Magen Defense Grid?&rdquo;: &ldquo;Only the original version, which needs a unit with Planetary Shield &hellip; The Codex Omega version only&rdquo; needs a structure.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3633553/article/47068298#47068298" target="_blank" rel="noopener">gpoirier on BGG, 2025-12-26</a>: &ldquo;the new Magen doesn&rsquo;t mention planetary shield, so it keeps working fine&rdquo;</li>
         </ul></li>
     <li>If a war sun causes a unit to be treated as if it does not have a <sc>Planetary Shield</sc> ability, all units in that system with a <sc>Bombardment</sc> ability may use it against the planet that unit is on.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can one ship bombard several planets, or split its dice between them?&rdquo;: &ldquo;A war sun removes Planetary Shield from other players&rsquo; units in its system, so all your bombarding units can then hit planets with PDS.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2272797/article/32897620#32897620" target="_blank" rel="noopener">zamoose on BGG, 2019-09-09</a>: &ldquo;for each planet in the system, you may bombard using both the War Sun and the Dreadnaught.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

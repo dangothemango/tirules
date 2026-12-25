@@ -48,7 +48,7 @@
     <ol class="note">
     <li>If a player gains the <i>Antimass Deflectors</i> technology through <i>Share Knowledge</i> and later loses it, their units may remain in and move out of any asteroid fields they are currently in, but cannot move additional units into or through.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If I lose Antimass Deflectors while my ships sit in an asteroid field, or place units in an anomaly, what happens?&rdquo;: &ldquo;Nothing &mdash; anomaly rules restrict moving into or through them, not being in them or moving out. Ships already there stay and may leave normally&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2790403/article/39201889#39201889" target="_blank" rel="noopener">MollyMae on BGG, 2022-01-08</a>: &ldquo;He wouldn&rsquo;t be able to move through or into asteroid fields in future activations, but his ships that are there can be there.&rdquo;</li>
         </ul></li>
     <li>If the Deepwrought player is eliminated, <i>Share Knowledge</i> and its technology remain in play until the status phase, when the promissory note is returned to the game box.<sup>6</sup>
         <ul>
@@ -64,7 +64,7 @@
     <ol class="note">
     <li>If the Deepwrought player replaces the <i>Antimass Deflectors</i> technology, their units may remain in and move out of any asteroid fields they are currently in, but cannot move additional units into or through.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If I lose Antimass Deflectors while my ships sit in an asteroid field, or place units in an anomaly, what happens?&rdquo;: &ldquo;Nothing &mdash; anomaly rules restrict moving into or through them, not being in them or moving out. Ships already there stay and may leave normally&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2790403/article/39201889#39201889" target="_blank" rel="noopener">MollyMae on BGG, 2022-01-08</a>: &ldquo;He wouldn&rsquo;t be able to move through or into asteroid fields in future activations, but his ships that are there can be there.&rdquo;</li>
         </ul></li>
     <li>The Deepwrought player may replace <i>Radical Advancement</i> itself for a biotic technology with two prerequisites.<sup>*</sup>
         <ul>
@@ -108,7 +108,7 @@
     <ol class="note">
     <li>The Deepwrought player does not have the capability to prevent other players from using the ability of Aello.<sup>2,7</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can a researching player use both the Deepwrought commander and alliance for -2?&rdquo;: &ldquo;Yes &mdash; each is a separate optional trigger, and the Deepwrought and their ally can&rsquo;t refuse.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666420/article/47331336#47331336" target="_blank" rel="noopener">AgentDrake on BGG, 2026-02-21</a>: &ldquo;using each commander is optional for the other player (and you and your ally cannot withhold that option).&rdquo;</li>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook, Aello (Deepwrought Commander): &ldquo;The Deepwrought player cannot choose to disallow Aello from being used by other players.&rdquo;</li>
         </ul></li>
     <li>Aello can only reduce a cost paid with resources, including trade goods spent in place of resources. It cannot reduce a cost paid with influence, trade goods spent in place of influence, or any other currency.<sup>*</sup>
@@ -117,24 +117,24 @@
         </ul></li>
     <li>If a player has the Deepwrought player&rsquo;s <i>Alliance</i> promissory note, then other players may use the ability of either or both (or neither):<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can a researching player use both the Deepwrought commander and alliance for -2?&rdquo;: &ldquo;Yes &mdash; each is a separate optional trigger, and the Deepwrought and their ally can&rsquo;t refuse.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666420/article/47331336#47331336" target="_blank" rel="noopener">AgentDrake on BGG, 2026-02-21</a>: &ldquo;Other player can choose to use one, the other, or both.&rdquo;</li>
         </ul></li>
     <ol>
         <li>Another player may use the ability from both for a two resource discount, triggering the commodity ability for both the Deepwrought player and the player with their <i>Alliance</i> promissory note.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can a researching player use both the Deepwrought commander and alliance for -2?&rdquo;: &ldquo;Yes &mdash; each is a separate optional trigger, and the Deepwrought and their ally can&rsquo;t refuse.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666420/article/47331336#47331336" target="_blank" rel="noopener">AgentDrake on BGG, 2026-02-21</a>: &ldquo;If they use both, it&rsquo;s -2 cost because both have triggered.&rdquo;</li>
         </ul></li>
         <li>Another player may use the ability from only the Deepwrought player for a one resource discount, triggering the commodity ability for just the Deepwrought player.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: &ldquo;each is a separate optional trigger.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666420/article/47331336#47331336" target="_blank" rel="noopener">AgentDrake on BGG, 2026-02-21</a>: &ldquo;Other player can choose to use one, the other, or both.&rdquo;</li>
         </ul></li>
         <li>Another player may use the ability from only the player with the <i>Alliance</i> promissory note for a one resource discount, triggering the commodity ability for just the player with the <i>Alliance</i> promissory note.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: &ldquo;each is a separate optional trigger.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666420/article/47331336#47331336" target="_blank" rel="noopener">AgentDrake on BGG, 2026-02-21</a>: &ldquo;Other player can choose to use one, the other, or both.&rdquo;</li>
         </ul></li>
         <li>Another player may use the ability from neither player, and receive no discount; the commodity ability will trigger for neither the Deepwrought player nor the player with their <i>Alliance</i> promissory note.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: &ldquo;each is a separate optional trigger.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666420/article/47331336#47331336" target="_blank" rel="noopener">AgentDrake on BGG, 2026-02-21</a>: &ldquo;Other player can choose to use one, the other, or both.&rdquo;</li>
         </ul></li>
         <li>The Deepwrought player and the player with their <i>Alliance</i> promissory note may each use the ability of the other for a one resource discount, triggering the commodity ability for that other player.<sup>*</sup>
         <ul>
@@ -151,15 +151,15 @@
     <ol class="note">
     <li>If they also owned the purged technology, the Deepwrought player too will research another technology.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;If Wave Function Collapse purges a technology another player gained through Share Knowledge &hellip;?&rdquo;: &ldquo;the holder owns the gained technology, so it is purged and they research another.&rdquo; Covers a different holder.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3616250/article/46929018#46929018" target="_blank" rel="noopener">IncrediSteve on BGG, 2025-11-23</a>: &ldquo;the player does indeed research a new tech permanently.&rdquo; On a player holding Share Knowledge.</li>
         </ul></li>
     <li>If another player has gained the purged technology through <i>Share Knowledge</i>, they own it, so they purge it and research another technology, which they keep after <i>Share Knowledge</i> is returned.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If Wave Function Collapse purges a technology another player gained through Share Knowledge, does that player research a replacement?&rdquo;: &ldquo;Most players say yes: the holder owns the gained technology, so it is purged and they research another, keeping it after the note returns.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3616250/article/46929018#46929018" target="_blank" rel="noopener">IncrediSteve on BGG, 2025-11-23</a>: &ldquo;you would indeed purge the tech off the Promissory note, the note stays out face up (returning at the usual timing later), and the player does indeed research a new tech permanently.&rdquo;</li>
         </ul></li>
     <li>If the <a href="/F_nekro">Nekro</a> player purges a technology, they will gain three command tokens instead of researching another technology.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Nekro Virus play Reveal Prototype?&rdquo;: &ldquo;Yes, gaining 3 command tokens instead of the technology.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2714161/article/38331670#38331670" target="_blank" rel="noopener">TinTeardrop on BGG, 2021-08-23</a>: &ldquo;they would return a valid technology to their deck and then gain 3 command tokens.&rdquo; On Divert Funding, which also has the player research.</li>
         </ul></li>
     </ol>
 

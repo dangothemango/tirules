@@ -1,11 +1,12 @@
 @0
-E2 RulesPal, "How do strategy cards work in three- and four-player games?": "Each player picks two strategy cards, in a second pass of the selection."
+E2 [zamoose on BGG, 2022-07-30](bgg:2908633/40541855): "Everyone picks two, two remain unpicked and get Trade Goods on them just like in a 6P game."
 E3 Learn to Play: "After each player has chosen one strategy card during the strategy phase, players repeat the strategy card selection process until each player has chosen a second strategy card."
 I1 LRR 82.2a: "During three- and four-player games, a player must resolve the strategic action on each of their chosen strategy cards before they can pass."
 @1
 E3 Learn to Play: "Each player's lowest-numbered strategy card is used to determine their placement in initiative order."
-E2 RulesPal, "With two strategy cards, which one sets my initiative, and must I use the lower card first?": "Only your lower-numbered card sets your initiative."
+E2 [hooliganj on BGG, 2025-08-12](bgg:3558097/46462918): "For 3- & 4-player games the number on your second strategy card does not matter."
+E2 [Clipper on BGG, 2020-10-08](bgg:2517925/35994768): "Turn order is dependent only on the lower card"
 E1 LRR 48.3: "When playing with three or four players, a player's initiative is determined only by their lowest-numbered strategy card."
 @2
-E2 RulesPal, "With two strategy cards, which one sets my initiative, and must I use the lower card first?": "You still take one turn at a time like everyone else, never two in a row, and you may use either card first."
-E2 RulesPal, "How many actions do I take per turn, and in what order must I use action types?": "Exactly one action per turn … You may use them in any order over the round."
+E2 [Clipper on BGG, 2020-10-08](bgg:2517925/35994768): "There is no rule that you must play the lower numbered one first, or can't play the higher one in the first round."
+E2 [Clipper on BGG, 2020-10-08](bgg:2517925/35994768): "There is no rule that you must play the lower numbered one first, or can't play the higher one in the first round."

@@ -2,9 +2,9 @@
 N No source found.
 @1
 E1 LRR FAQ: "Can you intentionally reveal hidden information to another player …? A: Yes. This information is kept hidden by default, but it is permissible to reveal it." The matched LRR passage (elimination) is less direct.
-I2 RulesPal, "Can I show my action cards or secret objectives to other players?": "Yes — you may reveal your own hidden cards to anyone at any time, and they still count as hidden afterwards." Promissory notes in a player's hand are that player's hidden cards.
+I2 [hooliganj on BGG, 2019-02-23](bgg:2156500/31328890): "You are allowed to show any card you hold to any other player, or even to the whole table, whenever you want."
 @2
-I2 RulesPal, "Can I trade on a promissory note I received from another player, and must I show it?": "you needn't show it, though the recipient may want to see it first."
+I2 [IndyBart on BGG, 2018-11-12](bgg:2094060/30468214): "You can trade other people’s cease fires, which is why all the backs have the same color so you don’t know what they are."
 I1 LRR 69: "Players should keep their hands of promissory notes hidden."
 @3
 N No source found.
@@ -13,6 +13,6 @@ I3 Learn to Play, Support for the Throne: "When you receive this card … you mu
 @5
 E1 LRR FAQ: "Can a card (such as a promissory note) with a specified timing of a certain window that is acquired from a transaction during that window be played immediately? A: Yes. For example, a promissory note with 'At the start of your turn:' timing may be immediately played."
 E5 Designer ruling: "You can trade a promissory note and have it be immediately used during the start of turn window."
-E2 RulesPal, "Can I receive Creuss IFF in a transaction at the start of my turn and play it in that same window?": "you can trade for the note and then resolve its start-of-turn ability."
+I2 [Darkmancer on BGG, 2017-10-03](bgg:1858530/27075554): "it's still the start of your turn. You can do multiple at the start of your turn abilities"
 @6
-E2 RulesPal, "Is returning a used promissory note to its owner a transaction?": "No — returning it is part of resolving the card, so it needs no agreement and happens even if you are no longer neighbors."
+E2 [Blaze_Of_Glory on BGG, 2022-08-27](bgg:2924734/40700727): "It is a required game move that *must* happen, and will happen even if you are no longer neighbors"

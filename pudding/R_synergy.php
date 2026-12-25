@@ -16,7 +16,7 @@
     <li>When scoring an objective, a player may treat each technology they own that matches one color of their synergy as any color of that synergy.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 8, Synergy: &ldquo;and for scoring technology-related objectives.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are breakthroughs technologies &hellip;?&rdquo;: &ldquo;Synergy lets a technology of one linked colour count as the other for colour objectives.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3639998/article/47114481#47114481" target="_blank" rel="noopener">StrangeBeacon on BGG, 2026-01-06</a>: &ldquo;synergy lets you count one as the other colour for scoring objectives.&rdquo;</li>
         </ul></li>
     <li>These choices are made individually for each technology and/or each technology specialty.<sup>7</sup>
         <ul>

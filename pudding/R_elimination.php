@@ -7,7 +7,7 @@
     <ol class="note">
     <li>A space station is not a planet; controlling one does not prevent a player from being eliminated.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;A space station isn&rsquo;t a planet, so controlling one doesn&rsquo;t stop you being eliminated.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3668927/article/47351631#47351631" target="_blank" rel="noopener">GhostTrail on BGG, 2026-02-26</a>: &ldquo;it seems pretty clear to me that the player is eliminated.&rdquo;</li>
         </ul></li>
     <li>An eliminated player&rsquo;s home system remains a home system for game effects.<sup>6</sup>
         <ul>

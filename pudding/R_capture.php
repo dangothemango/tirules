@@ -8,7 +8,7 @@
     <li>Units are returned as soon as a space dock is blockaded.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 14.2: &ldquo;When a player blockades another player&rsquo;s space dock, if the blockaded player has captured any of the blockading player&rsquo;s units, those units are returned to the blockading player&rsquo;s reinforcements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;If I win the space combat and then invade the planet with an enemy dock in the same action &hellip;?&rdquo;: &ldquo;the dock is blockaded from the end of space combat until it is destroyed, so the units return.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2537469/article/36267258#36267258" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-11-12</a>: &ldquo;there is nothing that says blockades only happen after invasion combat&rdquo;</li>
         </ul></li>
     <li>A captured unit may only be returned to the player that originally owned it.<sup>1</sup>
         <ul>

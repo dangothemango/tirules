@@ -4,7 +4,7 @@ E7 Thunder's Edge Rulebook p. 8, Synergy: "A breakthrough will give each faction
 E7 Thunder's Edge Rulebook p. 8, Synergy: "A technology or technology specialty of a color that a player has synergy with can count as the other color instead, for the purposes of researching technology."
 @2
 E7 Thunder's Edge Rulebook p. 8, Synergy: "and for scoring technology-related objectives."
-E2 RulesPal, "Are breakthroughs technologies …?": "Synergy lets a technology of one linked colour count as the other for colour objectives."
+E2 [StrangeBeacon on BGG, 2026-01-06](bgg:3639998/47114481): "synergy lets you count one as the other colour for scoring objectives."
 @3
 I7 Same passage: "A technology or technology specialty … can count as the other color."
 @4

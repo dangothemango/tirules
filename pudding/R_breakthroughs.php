@@ -16,7 +16,7 @@
     <li>When a player gains their faction&rsquo;s breakthrough, they perform a breakthrough roll, which may cause The Fracture to enter play.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 5: &ldquo;Roll a die on gaining breakthrough; on a roll of 1 or 10, that player puts The Fracture into play.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Crimson Rebellion&rsquo;s starting breakthrough trigger the Fracture roll?&rdquo;: &ldquo;the roll triggers whenever a player gains a breakthrough from any source.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3598532/article/46793781#46793781" target="_blank" rel="noopener">zamoose on BGG, 2025-10-26</a>: &ldquo;Dane said that it does trigger a roll, so the game very well could start with the Fracture in play&rdquo;</li>
         </ul></li>
     <li>A breakthrough has 1 or more abilities, and a synergy (other than for the <a href="/F_nekro">Nekro</a> player).<sup>7</sup>
         <ul>
@@ -24,15 +24,15 @@
         </ul></li>
     <ol><li>If a breakthrough has a passive ability and an exhaust ability, the passive ability always remains in effect, even when the breakthrough is exhausted.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are breakthroughs technologies, and do their passive abilities work while exhausted?&rdquo;: &ldquo;Their passive abilities keep working while exhausted.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3640866/article/47122634#47122634" target="_blank" rel="noopener">GhostTrail on BGG, 2026-01-07</a>: &ldquo;passive abilities remain in effect unless otherwise specified.&rdquo;</li>
         </ul></li></ol>
     <li>A breakthrough itself is not a technology; it alone cannot be used to meet a prerequisite when researching a technology, nor can it alone be used to meet the technology requirement of an objective.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;They aren&rsquo;t technologies, so a breakthrough like Mentak&rsquo;s Corsair doesn&rsquo;t count as a unit upgrade or for anything that cares about technologies.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3718187/article/47763774#47763774" target="_blank" rel="noopener">StrangeBeacon on BGG, 2026-06-03</a>: &ldquo;Breakthroughs aren&rsquo;t technologies&rdquo;</li>
         </ul></li>
     <li>The <a href="/F_rebellion">Rebellion</a> player gains their breakthrough as a starting component, which triggers a breakthrough roll during setup; The Fracture may be in play from the start of the game.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Crimson Rebellion&rsquo;s starting breakthrough trigger the Fracture roll?&rdquo;: &ldquo;Yes &mdash; you gain starting components at setup &hellip; a player reports the developer saying the game can start with the Fracture in play.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3598532/article/46793781#46793781" target="_blank" rel="noopener">zamoose on BGG, 2025-10-26</a>: &ldquo;Dane said that it does trigger a roll, so the game very well could start with the Fracture in play&rdquo;</li>
         </ul></li>
     </ol>
 </article>

@@ -7,12 +7,12 @@
     <ol class="note">
     <li>A player starts the game with zero commodities.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do players start the game with commodities, trade goods or action cards?&rdquo;: &ldquo;No &mdash; nobody starts with commodities, trade goods or action cards.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2456403/article/35215157#35215157" target="_blank" rel="noopener">lebowskiachiever on BGG, 2020-06-28</a>: &ldquo;no one has commodities when the game starts.&rdquo;</li>
         </ul></li>
     <li>If a player has their maximum number of commodities, and is instructed to replenish their commodities, they will take no commodities. However, they will still trigger any &ldquo;when [this] player replenishes commodities&rdquo; effects, most notably the <i>Trade Agreement</i> promissory note.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Even if that player gains zero commodities when their commodities are refreshed, their &lsquo;Trade Agreement&rsquo; may still be played against them.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Minister of Commerce, Industry, Peace and War interact &hellip;?&rdquo;: &ldquo;Minister of Commerce still pays 1 trade good per neighbor when your commodities were already full, since you still replenished.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2707675/article/38260945#38260945" target="_blank" rel="noopener">Clipper on BGG, 2021-08-11</a>: &ldquo;You are still considered to have replenished commodities even if you don&rsquo;t gain any by doing so.&rdquo;</li>
         </ul></li>
     <li>For each space station a player controls, their commodity value is increased by one.<sup>7</sup>
         <ul>

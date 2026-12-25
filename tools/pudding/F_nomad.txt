@@ -1,5 +1,5 @@
 @0
-E2 RulesPal, "When can a player make a prediction for the Nomad's Future Sight?": "Only when an ability lets you predict, usually a rider."
+E2 [IncrediSteve on BGG, 2020-12-11](bgg:2558241/36494615): "'Predict' only happens when an ability allows you to do so, normally via an Action Card."
 @1
 N No source found.
 @2
@@ -33,7 +33,7 @@ N No source found.
 @16
 I1 LRR 78.7b: "To retreat, a player takes all of their ships with a move value in the combat and moves them to a single system that is adjacent to the active system." The retreat destination must be a system adjacent to the active system; the Memoria's ability makes only the ship adjacent to mech systems, not its system.
 @17
-E2 RulesPal, "Do ships in Mecatol Rex's system, or in an anomaly, count as adjacent to it for objectives?": "Intimidate Council needs ships in two different systems next to Mecatol Rex." The objective needs the systems to be adjacent, not the ships; the Memoria's ability makes only the ship adjacent to mech systems.
+I2 [IncrediSteve on BGG, 2019-07-31](bgg:2247489/32587482): "the public objective cares about systems, not planets, and a system is not adjacent to itself." The Memoria's ability makes the ship adjacent, not the systems.
 @18
 N No source found.
 @19
@@ -41,11 +41,11 @@ N No source found.
 @20
 N No source found.
 @21
-E2 RulesPal, "Which trade good gains count for the Nomad agent Artuno?": "Trade goods gained from the supply, from action cards, agendas, the Trade card or exploration. Converting commodities doesn't count, and as written neither do trade goods taken off strategy cards."
+E2 [Hunamz on BGG, 2020-11-07](bgg:2536510/36223786): "while playtesting they did let Artuno double trade goods placed on Strategy cards, but that according to the rules this isn't technically the correct way to play."
 @22
-I2 Same entry: trade goods taken from a card are not counted.
+I2 [Hunamz on BGG, 2020-11-07](bgg:2536510/36223786): "while playtesting they did let Artuno double trade goods placed on Strategy cards, but that according to the rules this isn't technically the correct way to play." Trade goods on Artuno are likewise taken from a card.
 @23
-E2 RulesPal, "Which trade good gains count for the Nomad agent Artuno?": "Trade goods gained from the supply, from action cards, agendas, the Trade card or exploration. Converting commodities doesn't count, and as written neither do trade goods taken off strategy cards."
+E2 [serdudds on BGG, 2020-11-07](bgg:2536510/36223802): "I seem to remember that he said that commodity conversion does not count." Recalling what Dane Beltrami said.
 @24
 N No source found.
 @25
@@ -57,7 +57,7 @@ N No source found.
 @28
 I4 Designer ruling: "If a unit is damaged, and is 'removed and placed' from the board via a game effect, does it come back repaired or does it remain damaged. A: If it is being removed and placed via an ability such as Transit Diodes it stays in the same state." Field Marshal Mercer removes and places ground forces the same way Transit Diodes does.
 @29
-E2 RulesPal, "Can the Nomad agent be used in combats the Nomad aren't in?": "Yes — it has no participation requirement."
+E2 [Nurgle84 on BGG, 2021-02-08](bgg:2597512/36948535): "It targets 'players' and there is no note about 'a combat you participate in' or similar. So it can be used on other players"
 @30
 N No source found.
 @31
@@ -96,7 +96,7 @@ N No source found.
 I1 LRR 40 (Game Round): "Players skip the agenda phase during the early portion of each game."
 @48
 E4 Designer ruling: "Does the Nomad's Hero, Ahk-Syl Siven, allow their flagship to pick up groundforces in systems that contain their tokens? A: Yes."
-E2 RulesPal, "With the Nomad hero active, can the Memoria pick up units from systems with Nomad command tokens?": "Yes — the hero lets the flagship and the units it transports leave command-token systems."
+E2 [IncrediSteve on BGG, 2021-01-07](bgg:2563306/36684864): "the Memoria overrides rule 95.3, hence why the 'units it transports' clause is included."
 @49
 N No source found.
 @50

@@ -16,7 +16,7 @@
     <li>The L1Z1X player may use their <sc>Harrow</sc> ability at the end of the round in which their last ground force was destroyed. This may cause the combat to end in a draw.<sup>2,5</sup></li>
     <li>Every unit in the active system with the <sc>Bombardment</sc> ability may use it against the planet the ground combat is taking place on, regardless of whether that unit bombarded that planet during the <b>Bombardment</b> step of the invasion.<sup>1,2,5</sup></li>
     <ol><li>An Annihilator may bombard when using <sc>Harrow</sc> if that mech is not currently participating in ground combat, even if it has been committed to a different planet, and has been or will be involved in another ground combat during the current invasion.<sup>2</sup></li></ol>
-    <li>The L1Z1X player may use the ability of the <span class="removed"><i>X&ndash;89 Bacterial Weapon &Omega;</i></span> or <i>X&ndash;89 Bacterial Weapon &Omega;&Omega;</i> technologies whenever they bombard.<sup>10,15</sup></li>
+    <li>The L1Z1X player may use the ability of the <span class="removed"><i>X&ndash;89 Bacterial Weapon &Omega;</i></span> or <i>X&ndash;89 Bacterial Weapon &Omega;&Omega;</i> technologies whenever they bombard.<sup>2,10,15</sup></li>
     </ol>
 
 <h2 class="removed"><a href="https://twilight-imperium.fandom.com/wiki/The_L1Z1X_Mindnet#Faction_Promissory_Note:~:text=Cybernetic%20Enhancements">Cybernetic Enhancements</a> (replaced by &Omega;) <sub>(Promissory Note)</sub></h2>

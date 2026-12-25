@@ -1,18 +1,18 @@
 @0
-E2 RulesPal, "How does Mentak's Ambush work?": "It isn't a combat roll, so Morale Boost doesn't apply."
+E2 [Surge72 on BGG, 2020-12-09](bgg:2556692/36471497): "Ambush isn't a combat roll."
 @1
-I2 Same entry: "roll one die for each of up to 2 cruisers or destroyers." A removed ship cannot roll.
+I2 [sigmazero13 on BGG, 2019-06-20](bgg:2224251/32278340): "If you have 1 cruiser (or destroyer), you only roll 1 die."
 @2
 E1 LRR FAQ: "'Shields Holding' may be used to cancel hits that are produced by these abilities," including "Ambush."
-I2 RulesPal, "Do Direct Hit and Shields Holding work on hits from Dimensional Splicer or Yin Devotion?": "Yes to both."
+I2 [Clipper on BGG, 2018-05-23](bgg:1996325/29147251): "Shields Holding works with both abilities, despite the change of who is technically assigning the damage." On Dimensional Splicer and Devotion.
 @3
 E1 LRR 87.4: a unit "can use its 'Sustain Damage' ability any time a hit is produced against it."
 @4
 E1 LRR FAQ: "'Direct Hit' can be used to follow up hits that are assigned by 'Ambush,' 'Dimensional Splicer,' 'Devotion,' and other similar abilities."
 @5
-E2 RulesPal, "How does Mentak's Ambush work?": "the ambushing ships still roll normally from the first round."
+E2 [Crikrunner on BGG, 2017-11-28](bgg:1892306/27558067): "These are just extra attacks before the fight."
 @6
-E2 RulesPal, "How often can the Mentak use Pillage, and does it work in the agenda phase against everyone?": "the agenda phase does not make everyone neighbors: transactions with non-neighbors are allowed then, yet Pillage still only works on the Mentak's actual neighbors, as the developer ruled."
+E2 [Designer Dane Beltrami (CreussEmissary) on BGG, 2019-01-17](bgg:2132987/31003989): "Simply being in the agenda phase does not confer neighbor status to all players. In other words, the Mentak can only pillage their actual neighbors"
 E5 Designer ruling (x3n d0g, 01/17/2019): "Simply being in the agenda phase does not confer neighbor status to all players."
 @7
 E1 LRR FAQ: Mentak may use Pillage when "neighbors with another faction as a result of the … 'Quantum Entanglement' faction ability … because the 'neighbor' status is active as a result of the ability."
@@ -20,12 +20,12 @@ E1 LRR FAQ: Mentak may use Pillage when "neighbors with another faction as a res
 E1 LRR FAQ: Mentak may use Pillage "when they are neighbors with another faction as a result of the 'Lazax Gate Folding' faction technology."
 E5 Designer ruling (Vinci, 12/11/2018): "rules as written, the Mentak would be able to pillage the transaction."
 @9
-E2 RulesPal, "When exactly can Mentak use Pillage?": "After each instance of a neighbor gaining trade goods or resolving a transaction."
+E2 [MollyMae on BGG, 2019-03-01](bgg:2159870/31378462): "You can pillage each player once per transaction or instance of them gaining Trade Goods."
 @10
-E2 RulesPal, "When exactly can Mentak use Pillage?": "Both sides of a transaction between two neighbors can each be pillaged, in the order Mentak chooses."
+E2 [hooliganj on BGG, 2019-09-09](bgg:2272913/32899180): "you can use Mentak's Pillage ability on both parties in a transaction if they are both your neighbors."
 E5 Designer ruling (sigmazero13, Aug 15, 2018): "so yes, you would be able to steal from both."
 @11
-E2 RulesPal, "When exactly can Mentak use Pillage?": "After each instance of a neighbor … resolving a transaction."
+E2 [donmakaron on BGG, 2019-03-01](bgg:2159870/31378020): "the ability triggers even when you make a deal with another player"
 @12
 N No source found.
 @13
@@ -33,18 +33,18 @@ N No source found.
 @14
 N No source found.
 @15
-E2 RulesPal, "How often can the Mentak use Pillage, and does it work in the agenda phase against everyone?": "Pillage triggers separately each time a neighbor gains trade goods or resolves a transaction."
+E2 [MollyMae on BGG, 2019-03-01](bgg:2159870/31378462): "You can pillage each player once per transaction or instance of them gaining Trade Goods."
 I5 Designer ruling (sigmazero13, Aug 15, 2018): "This ability triggers for each instance of a neighbor gaining trade goods or resolving a transaction" Pillage triggers per instance of gaining.
 @16
 E1 LRR FAQ: "Can the Mentak Coalition use the 'Pillage' faction ability for each time the Saar gain a trade good from the 'Scavenge' faction ability in a single turn …? A: Yes."
 @17
 E4 Designer ruling: "whenever commodities are converted to a player's own trade good area, they are not considered gained."
 @18
-E2 RulesPal, "When exactly can Mentak use Pillage?": "Nobody can dump trade goods between the trigger and Pillage."
+E2 [pkitty on BGG, 2022-08-23](bgg:2922305/40676265): "You can't do something 'in between a trigger.'"
 @19
-I2 RulesPal: Pillage needs a neighbor with "no face-up Promise of Protection." The protection belongs only to the holder.
+I2 [MollyMae on BGG, 2019-03-01](bgg:2159870/31378462): "The player must not have Promise of Protection face-up in his player area."
 @20
-E2 RulesPal, "If I hold Mentak's Promise of Protection without playing it …?": "it also doesn't protect you from Pillage until it is face up in your play area."
+I2 [MollyMae on BGG, 2019-03-01](bgg:2159870/31378462): "The player must not have Promise of Protection face-up in his player area."
 @21
 N No source found.
 @22
@@ -52,7 +52,7 @@ N No source found.
 @23
 N No source found.
 @24
-E2 RulesPal, "How does Mentak's Mirror Computing interact with Bribery or spend-trade-goods objectives?": "still 1 when spent as trade goods, so Bribery and objectives that spend trade goods get no bonus."
+E2 [IncrediSteve on BGG, 2018-07-25](bgg:2030947/29611237): "does not let them count double for the trade good spending objectives. 1 Trade Good is 1 Trade Good, regardless of worth."
 @25
 E5 Designer ruling (Skootur, 1/25/2019): "A draw is neither a win nor a loss. In both cases, Salvage Operations is not triggered."
 @26
@@ -63,17 +63,17 @@ E1 LRR FAQ: "Can the Mentak Coalition use the 'Salvage Operations' … to produc
 E1 LRR FAQ: "Without war sun technology, they cannot produce a war sun, even using 'Salvage Operations.'"
 E3 Learn to Play, war sun: "You cannot produce this unit unless you own its unit upgrade technology."
 E5 Designer ruling: "the Mentak player cannot use Salvage Operations to produce a War Sun if he does not have War Sun technology."
-I2 RulesPal, on the Vuil'raith: "by analogy with rulings on Mentak's Salvage Operations."
+I2 [matenason on BGG, 2020-12-16](bgg:2560730/36524798): "the Mentak cannon use 'Salvage Operations' to produce war suns without the war sun tech."
 @29
 E1 LRR FAQ: "a unit that is produced must always be paid for."
-I2 RulesPal, "How does Saar's Chaos Mapping production work?": "you still pay for it."
+I2 [Xelvonar on BGG, 2017-12-01](bgg:1894386/27593789): "Any time an ability says 'produce' a unit you have to pay for it."
 @30
 E1 LRR 23.4a: "that player can remove a unit from any system that does not contain one of their command tokens and place that unit in their reinforcements."
 E3 Learn to Play: "When a player wishes to produce a unit but has no units of that type available in their reinforcements, that player may remove one of their units of that type from a system that does not contain one of their command tokens."
 @31
-E2 RulesPal, "Do Mentak ships that Ambush still roll in the first round, and how does The Fourth Moon block Sustain Damage?": "The Fourth Moon stops other players' Sustain Damage in any round it takes part in, including the round it is destroyed, because Sustain Damage is used before hits remove it."
+E2 [Clipper on BGG, 2021-09-08](bgg:2722278/38421165): "If the Fourth Moon is destroyed due to combat damage, then Sustain Damage can't be used that round. … Both sides roll, then both sides use Sustain Damage, then both sides apply hits."
 @32
-E2 RulesPal, "With Diplomatic Pressure or the Mentak commander, who picks the promissory note handed over?": "The target does."
+E2 [IncrediSteve on BGG, 2021-12-18](bgg:2777667/39065641): "The opponent chooses. There is no mechanism to name a card, nor look at what cards they have."
 @33
 N No source found.
 @34
@@ -90,10 +90,10 @@ N No source found.
 I3 Learn to Play: "During combat, a player’s fighters and ground forces can exceed their ships’ capacity, but at the end of the combat, any excess units are destroyed." Capacity is not enforced mid-combat.
 @40
 E1 LRR 37.3: "If at any time the number of a player's non-fighter ships in a system exceeds the number of tokens in that player's fleet pool, they choose and remove excess ships in that system, returning those units to their reinforcements."
-E2 RulesPal, "When is the fleet pool limit checked, and can I bring extra ships into a fight and trim afterwards?": "At all times, except for ships that are only moving through other systems."
+E2 [Clipper on BGG, 2018-02-24](bgg:1946560/28371100): "Fleet Supply limits always apply … It's only capacity that you can ignore during a battle"
 @41
 E4 Designer ruling: "If Mentak's Hero, Sleeper Cell, is used and their last ship is destroyed during a round of combat in which they also destroy an opponent's ship, does combat continue? A: Yes."
-E2 RulesPal, "How does the Mentak hero work, and can it be escaped?": "the combat can continue even if your other ships died."
+E2 [Clipper on BGG, 2021-03-21](bgg:2625554/37307154): "Even if all the other Mentak ships were destroyed, if you destroyed any of the opposing force in the same round, you get those ships before you determine the winner of the combat, so you continue the combat into the next round"
 @42
 N No source found.
 @43
@@ -112,7 +112,7 @@ N No source found.
 @49
 E4 Designer ruling: "Can the Mentak Coalition's hero, Sleeper Cell, be used to place a warsun if you do not own the warsun technology? A: No."
 @50
-E2 RulesPal, "How does the Mentak hero work, and can it be escaped?": "The opponent can limit it by retreating."
+E2 [IncrediSteve on BGG, 2025-05-11](bgg:3510313/46069450): "nothing stops your opponent from retreating (or using a skilled retreat action card)"
 @51
 N No source found.
 @52
@@ -121,6 +121,6 @@ N No source found.
 N No source found.
 @54
 E6 Community consensus: "Corsair (Breakthrough Unit): Can Nekro copy Corsair from Mentak? … A: They cannot copy corsair."
-I2 RulesPal, "Are breakthroughs technologies, and do their passive abilities work while exhausted?": "They aren't technologies, so a breakthrough like Mentak's Corsair doesn't count as a unit upgrade" Valefar Assimilator copies faction technologies only.
+I2 [StrangeBeacon on BGG, 2026-06-03](bgg:3718187/47763774): "Breakthroughs aren't technologies … It wouldn't count for objectives, AIDA, or anything else that cares about unit upgrades and/or technologies (such as Nekro Virus' abilities)."
 @55
 E6 Same ruling: "mentak is still considered to own cruiser II."

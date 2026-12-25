@@ -11,7 +11,7 @@
         </ul></li>
     <li>Placing the Naalu 0 token is mandatory, unless the Naalu player has given it to another player with their <a href="https://twilight-imperium.fandom.com/wiki/The_Naalu_Collective#Faction_Promissory_Note:~:text=Gift%20of%20Prescience"><i>Gift of Prescience</i></a> promissory note.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Must the Naalu place their 0 initiative token?&rdquo;: &ldquo;Yes &mdash; Telepathic has no &lsquo;may&rsquo;, so the Naalu always go first in initiative unless they&rsquo;ve given the token away with Gift of Prescience.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3240135/article/43729294#43729294" target="_blank" rel="noopener">MobRule on BGG, 2024-02-03</a>: &ldquo;there is no &lsquo;may&rsquo; or similar wording which would indicate an option.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -19,7 +19,7 @@
     <ol class="note">
     <li>Using <sc>Foresight</sc> is not a retreat. As such, it cannot be canceled with the <i>Intercept</i> action card.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does Naalu Foresight happen, and where can the ships go?&rdquo;: &ldquo;Intercept doesn&rsquo;t stop it, as it isn&rsquo;t a combat retreat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2852780/article/39913933#39913933" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-04-20</a>: &ldquo;Naalu Foresight triggers well ahead of combat even happening, so none of the combat or similar cards and abilities apply.&rdquo;</li>
         </ul></li>
     <li>The command token is not spent. The Naalu player cannot use the <i>Scepter of Emelpar</i>, nor will they gain a trade good if they have the <a href="/F_muaat">Muaat</a> player&rsquo;s <i>Alliance</i> promissory note.<sup>*</sup>
         <ul>
@@ -27,15 +27,15 @@
         </ul></li>
     <li>Ground forces may be transported.<sup>1,2,5</sup>
         <ul>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/28525860#28525860" target="_blank" rel="noopener">JamesG on BGG, 2018-03-12</a>: &ldquo;you can pick up ground forces when using either foresight or skilled retreat.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 16.1: &ldquo;A unit&rsquo;s capacity value indicates the maximum combined number of fighters and ground forces that it can transport.&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling on retreats: &ldquo;the number you can attempt to move out of the system is still limited by your ships capacity.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;ships can pick up ground forces from planets.&rdquo;</li>
         </ul></li>
     <li>Ships moving out of a gravity rift with <sc>Foresight</sc> must roll for removal.<sup>1,2,3,4</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do gravity rifts work &hellip;?&rdquo;: &ldquo;Each ship that leaves or passes through a rift rolls, and is removed on a 1-3.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;A ship that moves through or out of a gravity rift applies +1 to its move value and then rolls one die.&rdquo;</li>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Any units moving into, through or out of anomalies must follow the same rules for ships moving into, through or out of anomalies.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2725400/article/38459011#38459011" target="_blank" rel="noopener">Clipper on BGG, 2021-09-14</a>: &ldquo;The rules apply to both leaving or going through.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR quick reference: &ldquo;Each Ship Moving Through or Out of Applies +1 Move and Rolls 1 die.&rdquo;</li>
         </ul></li>
     <ol>
@@ -54,21 +54,20 @@
         </ul></li>
     <li>After resolving <sc>Foresight</sc>, play continues to the <b>Space Cannon Offense</b> step.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does Naalu Foresight happen, and where can the ships go?&rdquo;: &ldquo;Right after the other player&rsquo;s ships move in, before Space Cannon Offense.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If the defender leaves with Skilled Retreat or Foresight &hellip;?&rdquo;: &ldquo;The attacker carries on to bombardment, invasion and production as normal.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2719589/article/38393345#38393345" target="_blank" rel="noopener">Marcial on BGG, 2021-09-03</a>: &ldquo;&rsquo;After move&rsquo; is before &lsquo;Space cannon&rsquo; step.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Dec 8, 2017): &ldquo;that is correct, you would trigger foresight before Space Cannon Offense.&rdquo;</li>
         </ul></li>
     <li>There is no limit on the number of times <sc>Foresight</sc> may be used each round, as long as the Naalu player has command tokens in their strategy pool.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How often can the Naalu use Foresight, and what triggers it?&rdquo;: &ldquo;As often as they have strategy tokens and an eligible system to move to &mdash; there is no per-round limit.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2862122/article/40021579#40021579" target="_blank" rel="noopener">ajmarshall on BGG, 2022-05-06</a>: &ldquo;There is no limit to the number of times per round or turn that the Naalu can use Foresight. You&rsquo;re limited only by your strategy pool.&rdquo;</li>
         </ul></li>
     <li><sc>Foresight</sc> cannot be used if another player&rsquo;s ships only move through the system that contains the Naalu player&rsquo;s ships.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How often can the Naalu use Foresight, and what triggers it?&rdquo;: &ldquo;not a ship merely passing through.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1887073/article/27493543#27493543" target="_blank" rel="noopener">LovingAngel on BGG, 2017-11-21</a>: &ldquo;Moving into is not the same thing as moving through. The former implies stopping in the system.&rdquo;</li>
         </ul></li>
     <li>The Naalu player may use <sc>Foresight</sc> to move their ships into a system that contains another player&rsquo;s structures but no ships, but cannot commit ground forces to planets in that system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does Naalu Foresight happen, and where can the ships go?&rdquo;: &ldquo;They may go to any adjacent system without other players&rsquo; ships, including &hellip; one with only enemy structures, but can&rsquo;t land ground forces there.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2849842/article/39883034#39883034" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-04-15</a>: &ldquo;Just remember the Naalu cannot land anything as they are not activating the system&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -88,7 +87,7 @@
         </ul></li>
     <li>The primary ability of the <i>Diplomacy</i> strategy card does not activate a system, so it does not trigger <i>Neuroglaive</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Diplomacy tokens, retreats or action cards like Ghost Ship or Plague count as activating a system?&rdquo;: &ldquo;Tokens placed by Diplomacy or a retreat and cards aimed at a system don&rsquo;t activate it, so they don&rsquo;t trigger Space Cannon Offense, Support for the Throne returns or other &lsquo;activate&rsquo; effects.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2587525/article/36827901#36827901" target="_blank" rel="noopener">Clipper on BGG, 2021-01-24</a>: &ldquo;the only thing that counts as activation is the first step of the tactical action. &hellip; Thus, it doesn&rsquo;t matter how the token got there, whether it was through system activation, Diplomacy primary&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -101,24 +100,24 @@
     <li>The text of the <i>Matriarch</i> is changed to: &ldquo;During an invasion in this system, you may commit fighters to planets as if they were ground forces. When combat ends, return those units to the space area.&rdquo;<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR errata: &ldquo;The text of the Naalu flagship &lsquo;Matriarch&rsquo; should read as follows: &lsquo;During an invasion in this system, you may commit fighters to planets as if they were ground forces. When combat ends, return those units to the space area.&rsquo;&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Naalu fighters fighting with the Matriarch win a ground combat or take control of a planet?&rdquo;: &ldquo;per the errata they return to space when combat ends.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1858921/article/27155461#27155461" target="_blank" rel="noopener">Dane Beltrami, relayed by Skootur on BGG, 2017-10-12</a>: &ldquo;The wording on Matriarch should read &ldquo;When combat ends, return those units to the space area&rdquo;&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Skootur, Oct 12, 2017): &ldquo;The wording on Matriarch should read &ldquo;When combat ends, return those units to the space area&rdquo;&rdquo;</li>
         </ul></li>
     <li>The committed fighters are returned to the space area when combat ends, and thus will not be on the planet for the <b>Establish Control</b> step. If the Naalu player does not commit at least one ground force to a planet and have it survive the combat, they will be unable to gain control of that planet, and the ground combat will end in a draw.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;The Naalu fighters return to the space area when ground combat ends. If no Naalu ground forces are present, the combat is considered to be a draw, and the Naalu do not gain control of the planet.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Naalu fighters fighting with the Matriarch win a ground combat or take control of a planet?&rdquo;: &ldquo;You need actual ground forces to take control.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1858921/article/27155461#27155461" target="_blank" rel="noopener">Dane Beltrami, relayed by Skootur on BGG, 2017-10-12</a>: &ldquo;The Naalu&rsquo;s fighters return to the space area &hellip; The combat is considered to be a draw &hellip; Neither player has units remaining on the planet, the defender retains control of the planet&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Skootur, Oct 12, 2017): &ldquo;they are not supposed to establish control of a planet without ground force assistance.&rdquo;</li>
         </ul></li>
     <li>Any structures on the planet will not be destroyed if the Naalu player committed no ground forces.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What happens to space docks and PDS when an enemy takes the planet?&rdquo;: &ldquo;Fighters fighting via the Naalu flagship don&rsquo;t destroy them, since they aren&rsquo;t on the planet afterwards.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2059057/article/30013039#30013039" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2018-09-17</a>: &ldquo;The Space dock would not be destroyed, in this instance, for the reason you have stated.&rdquo; The reason: the fighters are never &ldquo;contained&rdquo; by the planet.</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Sep 17, 2018): &ldquo;The Space dock would not be destroyed, in this instance, for the reason you have stated.&rdquo; Fighters-only invaders are never contained by the planet.</li>
         </ul></li>
     <li>The <i>Dacxive Animators</i> technology will not allow the Naalu player to gain control of a planet without committing a ground force.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Using &lsquo;The Matriarch&rsquo; flagship in combination with the &lsquo;Dacxive Animators&rsquo; technology, can the Naalu gain control of a planet using only fighters? A: No. Because the combat ends in a draw, the &lsquo;Dacxive Animators&rsquo; ability is not triggered.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Naalu fighters fighting with the Matriarch win a ground combat or take control of a planet?&rdquo;: &ldquo;If only fighters remain, the combat is a draw, Dacxive Animators doesn&rsquo;t trigger.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1858921/article/27155461#27155461" target="_blank" rel="noopener">Dane Beltrami, relayed by Skootur on BGG, 2017-10-12</a>: &ldquo;Daxcive Animators does not trigger (the combat must be won).&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Skootur, Oct 12, 2017): &ldquo;Daxcive Animators does not trigger (the combat must be won).&rdquo;</li>
         </ul></li>
     <li>The committed fighters may be assigned hits during the <b>Space Cannon Defense</b> step.<sup>*</sup>
@@ -127,7 +126,8 @@
         </ul></li>
     <li>Fighters committed to a planet use their own combat value, including that of any fighter unit upgrade.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What combat value do Naalu fighters use in ground combat &hellip;?&rdquo;: &ldquo;Their own fighter combat value, upgrades included.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2374164/article/34105444#34105444" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-02-21</a>: &ldquo;the fighters participate in the combat, but they would still use their unique combat value.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2374164/article/34105353#34105353" target="_blank" rel="noopener">IndyBart on BGG, 2020-02-21</a>: &ldquo;they use their upgraded combat stats.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -170,7 +170,7 @@
     <li>If the chosen player is not the Naalu player, it is not considered their turn for game effects.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;The Naalu Collective agent, Z&rsquo;eu Omega &hellip; effectively makes them the active player for the duration of the tactical action &hellip; This DOES NOT count as the tactical action player&rsquo;s turn, so they cannot utilize fleet logistics, however they could use Master Plan or the Minister of War &hellip; Minister of Peace and the Mahact Gene-Sorcerers mech, Starlancer ends the turn of the tactical action&rdquo; player.</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the tactical action granted by the Codex Naalu agent use a token &hellip;?&rdquo;: &ldquo;The tactical action happens during the Naalu player&rsquo;s turn.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2888733/article/40327168#40327168" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-06-24</a>: &ldquo;It is Naalu&rsquo;s turn that ends, which means the other player stops performing the tactical action that was being enabled by Naalu&rsquo;s ability.&rdquo;</li>
         </ul></li>
     <ol><li>If the <a href="/F_yssaril">Yssaril</a> player is chosen, and owns their <a href="https://twilight-imperium.fandom.com/wiki/The_Yssaril_Tribes#Faction_Technologies:~:text=Transparasteel%20Plating"><i>Transparasteel Plating</i></a> faction technology, other players may still play action cards during the action.<sup>*</sup>
         <ul>
@@ -234,11 +234,11 @@
         </ul></li>
     <li>When producing units, the Naalu player must produce all the units they intend to produce before they may unlock M&rsquo;aban. M&rsquo;aban cannot be applied to the instance of producing the units that unlocks it.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I unlock the Naalu commander partway through a production and use it for the rest?&rdquo;: &ldquo;No &mdash; production is one step, so the unlock condition is only met after it finishes; use the commander from your next production.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2723733/article/38439922#38439922" target="_blank" rel="noopener">KingOfStumps on BGG, 2021-09-11</a>: &ldquo;you wouldn&rsquo;t have twelve fighters until your production step is all over and done if that makes sense. You&rsquo;d be able to use it on your next production&rdquo;</li>
         </ul></li>
     <ol><li>For example, before production, the Naalu player has ten fighters on the game board. They pay two resources during production. They cannot produce two fighters, unlock M&rsquo;aban, then produce three more fighters. Instead, they would produce all four fighters, and then unlock M&rsquo;aban.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I unlock the Naalu commander partway through a production and use it for the rest?&rdquo;: &ldquo;production is one step, so the unlock condition is only met after it finishes&rdquo; the example follows directly from this rule.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2723733/article/38439922#38439922" target="_blank" rel="noopener">KingOfStumps on BGG, 2021-09-11</a>: &ldquo;all production in game timing happens simultaneously. So you wouldn&rsquo;t have twelve fighters until your production step is all over and done&rdquo;</li>
         </ul></li></ol>
     <li>If the <i>Regulated Conscription</i> law is in play, the Naalu player may produce two fighters for one resource. This will count as one toward their <sc>Production</sc> limit.<sup>*</sup>
         <ul>
@@ -251,7 +251,7 @@
     <li>The Naalu player may choose to produce one fighter for one resource. If they do, they may produce one additional fighter.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Can the Naalu Collective commander, M&rsquo;aban, or the Yin Brotherhood commander, Brother Omar, allow the player to choose to produce only 1 infantry/fighter and then another with their commander? A: Yes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Yin and Naalu commanders&rsquo; extra infantry and fighters work?&rdquo;: &ldquo;When producing those units you may produce one extra for its cost, outside your Production limit.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2616029/article/37186222#37186222" target="_blank" rel="noopener">pedro2112 on BGG, 2021-03-07</a>: &ldquo;if you have a production capacity of 3 and build 2 destroyers and only build one infantry for one resource, you still get the extra infantry.&rdquo; On the Yin commander, which works the same way.</li>
         </ul></li>
     </ol>
 
@@ -260,12 +260,12 @@
     <li>The Naalu player cannot look at the agenda deck while a player is resolving the primary ability of the Politics strategy card.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;It also cannot be used to interrupt the primary ability of the Politics strategy card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;A FAQ answer quoted by a player says it can&rsquo;t &hellip; interrupt the Politics primary.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2958565/article/41044890#41044890" target="_blank" rel="noopener">Old_Man_gi on BGG, 2022-10-25</a>: &ldquo;It also cannot be used to interrupt the primary ability of the Politics strategy card.&rdquo; Quoting an FAQ.</li>
         </ul></li>
     <li>When the <i>Covert Legislation</i> agenda is revealed during the agenda phase, the Naalu player cannot look at the hidden agenda.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;The Naalu Collective Commander, M&rsquo;aban Omega, cannot look at the next card when Covert Legislation is revealed before the speaker draws the top card of the agenda deck.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;it can&rsquo;t peek at the card Covert Legislation draws.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2958565/article/41044890#41044890" target="_blank" rel="noopener">Old_Man_gi on BGG, 2022-10-25</a>: &ldquo;cannot look at the next card when Covert Legislation is revealed before the speaker draws the top card of the agenda deck.&rdquo; Quoting an FAQ.</li>
         </ul></li>
     </ol>
 
@@ -273,7 +273,7 @@
     <ol class="note">
     <li>Each other player chooses which promissory note they give the Naalu player.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are my unplayed promissory notes in my hand &hellip;?&rdquo;: &ldquo;With the Naalu hero, each player chooses which note to give.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2707832/article/38261258#38261258" target="_blank" rel="noopener">AgentDrake on BGG, 2021-08-11</a>: &ldquo;Each other player chooses one note from their own hand to give you.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -301,7 +301,7 @@
         </ul></li>
     <li>Other players do not roll any anti&ndash;fighter barrage dice in the system. Effects that trigger from <sc>Anti&ndash;Fighter Barrage</sc>, such as the <a href="/F_argent">Argent</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Argent_Flight#Faction_Abilities:~:text=Raid%20Formation"><sc>Raid Formation</sc></a> faction ability, do not trigger.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Naalu Omega mech stop opponents rolling Anti-Fighter Barrage at all?&rdquo;: &ldquo;Yes &mdash; other players can&rsquo;t use barrage in that system, so no dice are rolled and effects tied to it, like Argent&rsquo;s, don&rsquo;t trigger.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3476779/article/45789533#45789533" target="_blank" rel="noopener">Cacotopos on BGG, 2025-03-12</a>: &ldquo;It means you cannot use ANTI-FIGHTER BARRAGE (so during the first round of combat, you don&rsquo;t roll any dice or do anything associated with the AFB abilities&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -318,7 +318,7 @@
     <li>The Naalu player may only give promissory notes from their hand; they cannot give promissory notes that are in their play area.<sup>1,2</sup>
         <ul>
         <li><b>Implicit</b>: <sup>1</sup> LRR 69.5: a player can trade &ldquo;one promissory note from their hand.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: unplayed notes &ldquo;are your hand until placed face up in a play area.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2707832/article/38261258#38261258" target="_blank" rel="noopener">AgentDrake on BGG, 2021-08-11</a>: &ldquo;Each other player chooses one note from their own hand to give you.&rdquo;</li>
         </ul></li>
     <li>Giving a promissory note because of <i>Mindsieve</i> is not resolving a transaction.<sup>*</sup>
         <ul>

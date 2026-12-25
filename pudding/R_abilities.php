@@ -8,7 +8,7 @@
     <li>An ability may be triggered during the timing window it was gained, if applicable. For example, if a player receives the <a href="/F_creuss">Creuss</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Faction_Promissory_Note:~:text=Creuss%20Iff"><i>Creuss Iff</i></a> promissory note at the start of their turn, they may use it immediately.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Can a card (such as a promissory note) with a specified timing of a certain window that is acquired from a transaction during that window be played immediately? A: Yes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I receive Creuss IFF in a transaction at the start of my turn and play it in that same window?&rdquo;: &ldquo;Yes &mdash; it is still the start of your turn until you actually take an action.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1858530/article/27075554#27075554" target="_blank" rel="noopener">Darkmancer on BGG, 2017-10-03</a>: &ldquo;it&rsquo;s still the start of your turn&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;You can trade a promissory note and have it be immediately used during the start of turn window. That is allowed.&rdquo;</li>
         </ul></li>
     <ol>
@@ -16,18 +16,18 @@
         <ol>
             <li>The <a href="/F_ul">Ul</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Titans_of_Ul#Faction_Abilities:~:text=Awaken"><sc>Awaken</sc></a> ability is an example of an ability that checks its condition when it triggers; activating a system without a sleeper token will not trigger <sc>Awaken</sc>, even if a sleeper token is later added during the activation step of that tactical action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can the Titans use Awaken &hellip;?&rdquo;: &ldquo;Right after activating a system that already held your sleeper token; a sleeper placed later in that activation, say by Scanlink exploration, can&rsquo;t be awakened then.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641241/article/37498510#37498510" target="_blank" rel="noopener">TreacleMiner on BGG, 2021-04-15</a>: &ldquo;The system must have a sleeper token at the time of activation&rdquo;</li>
         </ul></li>
             <li>The <i>Assault Cannon</i> technology is an example of an ability that checks its condition when it would resolve; a player without three or more non&ndash;fighter ships in the system cannot use <i>Assault Cannon</i>, even if they previously had more ships.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If both players have start-of-combat abilities like Assault Cannon &hellip;?&rdquo;: &ldquo;with each trigger re-checked when its turn comes. So the attacker&rsquo;s Assault Cannon can push the defender below 3 non-fighter ships and deny the defender&rsquo;s own Assault Cannon.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1957836/article/28549840#28549840" target="_blank" rel="noopener">Clipper on BGG, 2018-03-14</a>: &ldquo;the attacker can destroy a ship and deny the defender destruction of a ship&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (livestrongbelwas, Feb 08, 2018): &ldquo;The second player doesn&rsquo;t get to use his Assault Cannons&rdquo; Condition is checked when the ability would resolve.</li>
         </ul></li>
         </ol>
     </ol>
     <!-- <li>Once an ability has been resolved, it cannot be undone or withdrawn, even if another player then resolves an ability in response. The player may instead respond by resolving another ability when they next have the opportunity during that timing window.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Once I resolve an ability in a timing window, can I take it back after my opponent responds?&rdquo;: &ldquo;No &mdash; anything already resolved stays resolved &hellip; you can answer it with another ability on your next turn in that window.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2617603/article/37208850#37208850" target="_blank" rel="noopener">AgentDrake on BGG, 2021-03-09</a>: &ldquo;That&rsquo;s it, it&rsquo;s a done deal.&rdquo;</li>
         </ul></li> -->
     <li>All abilities that occur &ldquo;when&rdquo; an event occurs all trigger before any abilities that occur &ldquo;after&rdquo; the same event occurs.<sup>1</sup>
         <ul>
@@ -39,24 +39,25 @@
         </ul></li>
     <li>Each paragraph on a card is a separate ability, and is resolved independently of the others. For example, a promissory note&rsquo;s final paragraph instructing the player to return the card is still resolved, even if an earlier paragraph had no effect.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is each paragraph on a card a separate ability &hellip;?&rdquo;: &ldquo;Yes &mdash; each paragraph is its own ability and resolves on its own. So a note&rsquo;s final return line still happens even if an earlier paragraph had no effect.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1982415/article/28923257#28923257" target="_blank" rel="noopener">Clipper on BGG, 2018-04-25</a>: &ldquo;each paragraph of the PN is a separate ability.&rdquo;</li>
         </ul></li>
     <!-- <li>&ldquo;At the start of your turn&rdquo; abilities are resolved before the player chooses their action or passes, and so before a system is activated. Such abilities can only be resolved during the action phase, as players do not take turns during other phases.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When do &lsquo;at the start of your turn&rsquo; abilities happen, and do they work in other phases?&rdquo;: &ldquo;Before you choose your action or pass, so they come before activating a system &hellip; They only exist in the action phase.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2676842/article/37911445#37911445" target="_blank" rel="noopener">Clipper on BGG, 2021-06-14</a>: &ldquo;timing is before you choose what type of action you are taking (or passing).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2344964/article/33739596#33739596" target="_blank" rel="noopener">Clipper on BGG, 2020-01-08</a>: &ldquo;You only have turns in the Action Phase.&rdquo;</li>
         </ul></li> -->
     <li>An ability that refers to &ldquo;a player&rdquo; may be used on the player resolving it. Only an ability that refers to &ldquo;another player&rdquo; excludes that player.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do &lsquo;during the action phase&rsquo; agent abilities use my action, and does &lsquo;a player&rsquo; include me?&rdquo;: &ldquo;&rsquo;A player&rsquo; includes you; only &lsquo;another player&rsquo; excludes you.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3093508/article/42377819#42377819" target="_blank" rel="noopener">pkitty on BGG, 2023-06-01</a>: &ldquo;&rsquo;a player&rsquo; or &lsquo;any player&rsquo; = you or anyone else at the table &hellip; &lsquo;another player&rsquo; = anyone else (not you) at the table&rdquo;</li>
         </ul></li>
     <li>An ability from a single physical object cannot be resolved more than once in one timing window. For example, if a player starts their turn with the Creuss player&rsquo;s <i>Creuss Iff</i> promissory note in their hand (having received it on a previous turn) and uses it, they will not be able to use it a second time this turn, if they receive it again as part of a transaction.<sup>1,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>1</sup> LRR 1.18: &ldquo;Each ability can be resolved once for each occurrence of that ability&rsquo;s timing event.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;because of rule 1.16, that PN cannot be traded and resolved multiple times during the same window.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 1.18: &ldquo;Each ability can be resolved once for each occurrence of that ability&rsquo;s timing event.&rdquo;</li>
         </ul></li>
     <ol><li>Each unit on the board is its own separate physical object. For example, two or more of the <a href="/F_norr">N&rsquo;orr</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/Sardakk_N&#x27;orr#:~:text=Exotrireme"><i>Exotrireme II</i></a> in a system may use their ability to destroy themselves and other ships, as the ability is linked to the units on the game board, and not the unit upgrade technology card.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly can Exotrireme II use its ability?&rdquo;: &ldquo;Each Exotrireme II has its own copy, resolved one at a time.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2702914/article/38203253#38203253" target="_blank" rel="noopener">Clipper on BGG, 2021-08-03</a>: &ldquo;this is an ability of each Exo II and each of those ships can individually activate it.&rdquo;</li>
         </ul></li></ol>
     <li>An ability that has not finished resolving cannot be triggered again within a timing window that it creates.<sup>7</sup>
         <ul>
@@ -65,7 +66,7 @@
     <li>During the action phase, abilities are resolved in the current relative turn order, starting with the active player. For example, if it is currently the <i>Trade</i> (5) player&rsquo;s turn, they will have the option to resolve first, then the <i>Warfare</i> (6) player, then the <i>Technology</i> (7) player, and so on.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 1.19: &ldquo;If there are multiple abilities that players wish to resolve at the same time during the action phase, each player takes a turn resolving an ability in initiative order, beginning with the active player.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When several players want to resolve abilities at the same time, who goes first?&rdquo;: &ldquo;In the action phase, the active player goes first, then the other players in initiative order counting on from the active player&rsquo;s number and wrapping around.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2301830/article/33256158#33256158" target="_blank" rel="noopener">Clipper on BGG, 2019-10-29</a>: &ldquo;it&rsquo;s the active player&rsquo;s initiative number followed by the next initiative number that follows that one&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (kaiteinomen, Sep 20, 2017): &ldquo;The order would be 5, 6, 7, 1, 2, 3, as you suggested.&rdquo;</li>
         </ul></li>
     <ol>
@@ -73,7 +74,7 @@
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 1.19: &ldquo;each player takes a turn resolving an ability &hellip; This process continues until each player has resolved each ability that they wish to resolve.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;You keep going around the circle/sequence until everybody passes simultaneously. &hellip; Dane: Regarding your question, option 2 is the intended method of resolution.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;If both players have the same &lsquo;after a round of space combat&rsquo; ability, such as two Exotrireme II dreadnoughts, who resolves first?&rdquo;: &ldquo;alternating one ability at a time until nobody wants to resolve more&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3500369/article/45987350#45987350" target="_blank" rel="noopener">hooliganj on BGG, 2025-04-22</a>: &ldquo;the active player does go first but they can only do it once before the next player in initiative order gets a chance to activate their own effect.&rdquo;</li>
         </ul></li>
         <li>For example, Alice, the active player, wishes to resolve four abilities during the current timing window. Bob, the next player in order, wishes to resolve one. Cheng, later in the order, wishes to resolve two. The order of resolution would be: Alice &num;1; Bob &num;1; Cheng &num;1; Alice &num;2; Cheng &num;2; Alice &num;3; Alice &num;4.<sup>1</sup>
         <ul>
@@ -81,27 +82,27 @@
         </ul></li>
         <li>Once every player has consecutively declined to resolve an ability during a timing window, no more abilities may be resolved during that window.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If I pass on playing an action card or ability in a timing window, can I still play one later in that window?&rdquo;: &ldquo;Yes &mdash; passing is not final. Players keep taking turns in the window, and if anyone plays something after you passed, you get another chance. The window only closes once every player passes in a row.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2491878/article/35675241#35675241" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-08-26</a>: &ldquo;The timing window continues to stay open until everyone declines, in sequence, to act.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;You keep going around the circle/sequence until everybody passes simultaneously. &hellip; Dane: Regarding your question, option 2 is the intended method of resolution.&rdquo;</li>
         </ul></li>
         <li>A player may decline to resolve an ability during a timing window, but later choose to resolve an ability during that same timing window, but only if another player chooses to resolve an ability after the player declined.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If I pass on playing an action card or ability in a timing window, can I still play one later in that window?&rdquo;: &ldquo;Yes &mdash; passing is not final. Players keep taking turns in the window, and if anyone plays something after you passed, you get another chance. The window only closes once every player passes in a row.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1983065/article/29047825#29047825" target="_blank" rel="noopener">Clipper on BGG, 2018-05-10</a>: &ldquo;You can soft pass and then play abilities again later provided somebody decides to use something.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> The same designer ruling rejects the alternative, &ldquo;If a player chooses not to activate an ability, then they won&rsquo;t be activating any more abilities in that timing window,&rdquo; in favor of continuing &ldquo;until everybody passes.&rdquo;</li>
         </ul></li>
         <!-- <li>Following on from the above example, had Alice declined to resolve &ldquo;Alice &num;2&rdquo;, she could still resolve &ldquo;Alice &num;3&rdquo;, as Cheng resolved &ldquo;Cheng &num;2&rdquo;, breaking the series of consecutive declinations. However, if Alice had instead declined to resolve &ldquo;Alice &num;3&rdquo;, she would be unable to resolve &ldquo;Alice &num;4&rdquo;, as then each player would have consecutively declined to resolve an ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If I pass on playing an action card or ability in a timing window, can I still play one later in that window?&rdquo;: &ldquo;Yes &mdash; passing is not final. Players keep taking turns in the window, and if anyone plays something after you passed, you get another chance. The window only closes once every player passes in a row.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1983065/article/29047825#29047825" target="_blank" rel="noopener">Clipper on BGG, 2018-05-10</a>: &ldquo;You can soft pass and then play abilities again later provided somebody decides to use something.&rdquo;</li>
         </ul></li> -->
     </ol>
     <li>If there are multiple abilities that players wish to resolve at the same time during the status phase, such as two players each using the Creuss player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Faction_Technologies:~:text=Wormhole%20Generator"><i>Wormhole Generator</i></a> faction technology, they are resolved in initiative order.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If two players have abilities at the same point of the status phase, such as both using Wormhole Generator, who goes first?&rdquo;: &ldquo;Initiative order: the player with the lower initiative number resolves first.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2200935/article/31953845#31953845" target="_blank" rel="noopener">MollyMae on BGG, 2019-05-10</a>: &ldquo;Initiative order is the order in which players resolve steps of the action and status phases.&rdquo;</li>
         </ul></li>
     <li>The secondary abilities of strategy cards are resolved in clockwise order, after the primary ability.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 82.1: &ldquo;After the active player resolves the primary ability on their strategy card, each other player, beginning with the player to the left of the active player and proceeding clockwise, may resolve that card&rsquo;s secondary ability.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When a strategy card is played, do other players resolve the secondary right away &hellip;?&rdquo;: &ldquo;Right away, clockwise from the active player.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3035323/article/41792230#41792230" target="_blank" rel="noopener">hooliganj on BGG, 2023-02-24</a>: &ldquo;Resolving the secondary ability on the strategy card is still part of the same Strategic Action, and the active player&rsquo;s turn cannot end until they have completely resolved their chosen action.&rdquo;</li>
         </ul></li>
     <li>A player may resolve &ldquo;at the start of your turn&rdquo; and &ldquo;at the end of your turn&rdquo; abilities on the turn that they pass.<sup>1,4</sup>
         <ul>

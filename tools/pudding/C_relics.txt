@@ -24,23 +24,23 @@ E1 LRR 23.5: "When a deck is depleted, players shuffle the deck’s discard pile
 @11
 E4 Designer ruling: "Are the cards removed from the discard pile via the Relic 'The Codex' public knowledge? A: Yes, the discard is public knowledge."
 @12
-E2 RulesPal, "Which rolls can The Crown of Thalnos reroll?": "Only combat rolls, not Anti-Fighter Barrage, Bombardment."
+E2 [Clipper on BGG, 2021-09-03](bgg:2719552/38395091): "during the combat round is meant to be interpreted as applying to combat rolls only."
 E4 Designer ruling: "War Funding Omega, War Funding, Munitions Reserves and Crown of Thalnos, are specific to combat rolls."
 @13
 N No source found.
 @14
 N No source found.
 @15
-I2 RulesPal: "hits aren't assigned until rolling ends; any unit whose reroll fails to hit is destroyed."
+I2 [sigmazero13 on BGG, 2018-05-17](bgg:1994808/29099955): "Hits aren't applied until after the rolling is done."
 @16
 N No source found.
 @17
-E2 RulesPal, "Can units leave a system with my command token … and does Dominus Orb ignore range?": "Dominus Orb doesn't extend range; the units still need to reach the active system."
+E2 [cojami on BGG, 2021-01-03](bgg:2571937/36645265): "It would specifically state whether or not they could be pulled from any distance, otherwise they must have the movement necessary."
 @18
 E4 Designer ruling: "If you have more commodities than your maximum due to purging the Dynamis Core Relic, do you remove commodities to your limit? A: Yes, you discard down."
 @19
 E1 LRR FAQ: "Are the '0' faces of the ten-sided dice … intended to represent the result of a '10'? A: Yes, the '0' face is a '10' result."
-E2 RulesPal, "Does the 0 on the ten-sided die count as 0 or 10?": "10 — the Living Rules Reference FAQ confirms the 0 face is a 10."
+E2 [michaelwood on BGG, 2021-01-01](bgg:2570433/36631512): "Yes, the '0' face is a '10' result" Quoting the LRR FAQ.
 @20
 E14 Codex II: "is an additional agent that can be used to build structures. Like other agents, its effect can be lent to other players."
 @21
@@ -104,7 +104,7 @@ N No source found.
 @50
 N No source found.
 @51
-E2 RulesPal, "Can the Scepter of Emelpar help pay spend-token objectives?": "Yes — a token spent from reinforcements through the Scepter in place of a strategy token counts."
+E2 [IncrediSteve on BGG, 2022-07-11](bgg:2897941/40422550): "Checks out, can't think of any reason it wouldn't work (or for the equivalent Stage I objective)."
 @52
 N No source found.
 @53
@@ -118,11 +118,11 @@ E6 Community consensus, "Silver Flame: Is Saar affected by the 'can’t score pu
 E6 Community consensus: "Does the Fracture enter play after any Silver Flame roll or only after an unsuccessful one? A: The Silver Flame always puts the Fracture into play."
 @57
 E1 LRR FAQ: "Are the '0' faces of the ten-sided dice … intended to represent the result of a '10'? A: Yes, the '0' face is a '10' result."
-E2 RulesPal, "Does the 0 on the ten-sided die count as 0 or 10?": "10 — the Living Rules Reference FAQ confirms the 0 face is a 10."
+E2 [michaelwood on BGG, 2021-01-01](bgg:2570433/36631512): "Yes, the '0' face is a '10' result" Quoting the LRR FAQ.
 @58
 E4 Designer ruling: "The destroyed planet token is no longer a planet for any purpose, and if it is covering the only planet in a system, that system contains no planets."
+E2 [Clipper on BGG, 2021-02-14](bgg:2601851/37006563): "I would say that system no longer contains a planet, yes. I haven't seen an official ruling"
 I6 Community consensus, on Thunder's Edge: "so long as it contains no other planets it meets the requirements."
-I2 RulesPal, "Does a system whose planet was destroyed by Stellar Converter count as having no planets for objectives?": "Most likely yes — the destroyed planet can't be controlled or invaded, so players treat the system as planetless." RulesPal hedges (no official ruling) but supports it.
 @59
 N No source found.
 @60

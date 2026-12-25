@@ -19,15 +19,15 @@
         </ul></li>
     <li>Different players may control different planets in the same system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can different players control different planets in the same system?&rdquo;: &ldquo;Yes &mdash; each planet is controlled separately and nobody controls the space area.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1898948/article/27669858#27669858" target="_blank" rel="noopener">Clipper on BGG, 2017-12-09</a>: &ldquo;it is possible for different planets in a system to be controlled by different players.&rdquo;</li>
         </ul></li>
     <li>If a player is given another player&rsquo;s planet card, such as with the <a href="/F_hacan">Hacan</a> player&rsquo;s mech, <a href="https://twilight-imperium.fandom.com/wiki/The_Emirates_of_Hacan#Mech:~:text=Pride%20of%20Kenara">Pride of Kenara</a>, they gain control of that planet.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When a planet card is given to another player, by an exploration effect or the Hacan mech, does control go with it?&rdquo;: &ldquo;Yes &mdash; control and holding the planet card go together, so the receiver controls the planet.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2539071/article/36254403#36254403" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-11-11</a>: &ldquo;control of a planet is linked to having the planet card&rdquo;</li>
         </ul></li>
     <li>Each player controls every planet in their home system from the start of the game, even if that planet contains none of their units. As this control is not gained, it does not trigger abilities that resolve when a player gains control of a planet, such as the <a href="/F_saar">Saar</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Clan_of_Saar#Faction_Abilities:~:text=Scavenge"><sc>Scavenge</sc></a> faction ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do I control both planets in my home system at the start, and does that trigger &lsquo;gain control&rsquo; effects?&rdquo;: &ldquo;You control every home planet from the start, empty or not; a control token on an empty one is just a reminder. Because you begin with control rather than gaining it, abilities like Saar&rsquo;s Scavenge don&rsquo;t trigger at setup.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1903135/article/27731632#27731632" target="_blank" rel="noopener">halbower on BGG, 2017-12-17</a>: &ldquo;The Clan does not gain control of their home planets at game start and thus do not gain any trade goods.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

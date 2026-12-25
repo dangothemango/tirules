@@ -73,7 +73,7 @@
         <li>The player who claimed the sixth and final slice flips the expedition token to the Thunder&rsquo;s Edge side, and places it in a system on the game board. They must choose a system that does not contain a planet, a supernova, or a printed wormhole, and is not in The Fracture, should it be in play.<sup>2,6,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 8: &ldquo;the player who claimed the final slice flips Thunder&rsquo;s Edge to its planet side and places it in a system of their choice that does not contain a planet, a supernova, or a printed wormhole.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge expedition finish, and who gets the planet?&rdquo;: &ldquo;that player must flip Thunder&rsquo;s Edge and place it in a system with no planet &hellip; supernova or printed wormhole.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3616024/article/46926814#46926814" target="_blank" rel="noopener">StrangeBeacon on BGG, 2025-11-22</a>: &ldquo;places it in a system of their choice that does not contain a planet, a supernova, or a printed wormhole.&rdquo;</li>
         <li><b>Implicit</b>: <sup>6</sup> Community consensus: &ldquo;Place Thunder&rsquo;s Edge into a system with a printed wormhole following the other restrictions.&rdquo; The question lists the restrictions, including The Fracture.</li>
         </ul></li>
         <li>If there is no system that meets all of these requirements, Thunder&rsquo;s Edge is placed in a system with a printed wormhole that meets the other requirements. If this is still impossible, it may be placed in a supernova.<sup>6</sup>
@@ -86,12 +86,12 @@
         </ul></li>
         <li>Thunder&rsquo;s Edge cannot be placed in a system that contains a planet token, such as Mirage, as that system contains a planet.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge expedition finish, and who gets the planet?&rdquo;: &ldquo;place it in a system with no planet (token planets like Mirage count), supernova or printed wormhole.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3615497/article/46922723#46922723" target="_blank" rel="noopener">GhostTrail on BGG, 2025-11-21</a>: &ldquo;The presence of any planet, printed or token, prevents Thunder&rsquo;s Edge from being placed in that system.&rdquo;</li>
         </ul></li>
         <li>Finally, the player who had claimed the most slices of the expedition token places a number of infantry equal to the number of slices they had claimed on to Thunder&rsquo;s Edge. If multiple players are tied for the most number of slices, the player placing Thunder&rsquo;s Edge chooses one of those players to place the infantry; they may choose themself.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 8: &ldquo;the player with the most control tokens on the expedition places that many infantry on Thunder&rsquo;s Edge. In the case of a tie, the player who claimed the final slice chooses which tied player&rdquo; places them.</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;on a tie, the player who claimed the last slice chooses among the tied players.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3676174/article/47412327#47412327" target="_blank" rel="noopener">StrangeBeacon on BGG, 2026-03-12</a>: &ldquo;If there&rsquo;s a tie, whoever claimed the final slice chooses amongst the tied players.&rdquo;</li>
         </ul></li>
         <li>The player placing the infantry then gains control of Thunder&rsquo;s Edge.<sup>*</sup>
         <ul>

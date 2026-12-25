@@ -6,7 +6,7 @@ E4 Designer ruling: "Q: Can a player 'gain' a relic by purging fragments if ther
 @2
 E4 Designer ruling: "What happens to your relics and relic fragments when you're eliminated? A: Relics are purged, relic fragments discarded."
 @3
-E2 RulesPal, "Can a planet with the Demilitarized Zone attachment be invaded?": "Effects that take control without placing units, such as Peace Accords, still can."
+E2 [zamoose on BGG, 2021-01-17](bgg:2581843/36762487): "Xxcha's Peace Accord is the only exception to a DMZ planet changing hands."
 @4
 N No source found.
 @5
@@ -39,7 +39,7 @@ N No source found. Closest: the site's movement rules ("all movement is simultan
 I1 LRR FAQ: "If the 'Hil Colish' moves before other ships and is returned to reinforcements by a gravity rift, can other ships still use its delta wormhole …?" Assumes the Creuss player orders the flagship's move.
 @17
 E4 Designer ruling: "When you move between systems that both contain a viable wormhole path, you can choose to use those wormholes, a different set of wormholes that are adjacent, or regular adjacency. The player moving the ships chooses the path."
-E2 RulesPal, "When does the Ion Storm flip …?": "With several wormhole routes, the moving player chooses which, if any, they use, which decides whether the Ion Storm flips."
+E2 [Neurosion on BGG, 2021-06-16](bgg:2635029/37924465): "The player moving the ships chooses the path their ships move through." Quoting the Unofficially Official FAQ.
 @18
 N No source found.
 @19
@@ -51,7 +51,8 @@ I3 Learn to Play: "A player cannot" have more commodities than the value on thei
 E1 LRR 23.4a: "that player can remove a unit from any system that does not contain one of their command tokens and place that unit in their reinforcements."
 E4 Designer ruling: "If a unit is damaged, and is 'removed and placed' from the board via a game effect, does it come back repaired …? A: … If it is produced, placed, or replaced which would require a remove and place it is no longer damaged."
 @22
-E2 RulesPal, "When I find Mirage by exploring, do I control it and explore it too?": "Yes — take the planet card, place a control token, and explore it as a cultural planet, since you gained control of a planet nobody controlled."
+E2 [Kazadoom on BGG, 2021-04-14](bgg:2640948/37493570): "you grab the card, explore and put a control token onto it."
+E2 [pkitty on BGG, 2021-04-14](bgg:2640948/37493579): "When a player takes control of a planet that is not already controlled by another player, they explore that planet." Quoting LRR 35.1.
 @23
 N No source found.
 @24

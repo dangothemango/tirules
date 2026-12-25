@@ -1,39 +1,39 @@
 @0
+E2 [IncrediSteve on BGG, 2019-07-31](bgg:2247497/32587464): "Once, there is only one 'Start of Invasion Combat' trigger for the ability."
 I1 LRR 1.18: "Each ability can be resolved once for each occurrence of that ability's timing event."
-E2 RulesPal, "How does the Yin's Devotion work?": "Indoctrination works once per ground combat, at its start."
 @1
-I2 Same entry: "once per ground combat." Each planet's ground combat is a separate combat.
+E2 [dsjensen19 on BGG, 2018-01-26](bgg:1927442/28073727): "each planet counts for a separate combat when it comes to the phraseology of abilities like daxive animators, indoctrination"
 @2
 N No source found.
 @3
 N No source found.
 @4
-E2 RulesPal, "If Yin's Indoctrination replaces the only defending infantry, have the Yin won the ground combat?": "if it removes the last defender the Yin win."
+E2 [Clipper on BGG, 2021-08-08](bgg:2706040/38241398): "the combat ends immediately after indoctrination is used and the Yin player wins."
 @5
 E1 LRR errata: "The text of the Yin Brotherhood's 'Devotion' faction ability should read as follows: 'After each space battle round, you may destroy 1 of your cruisers or destroyers in the active system to produce 1 hit and assign it to 1 of your opponent's ships in that system.'"
-E2 RulesPal, "How does the Yin's Devotion work?": "the errata adds 'in the active system'."
+E2 [pkitty on BGG, 2017-12-15](bgg:1902562/27725261): "Yin: Devotion (Racial Ability) Append 'in the active system' to both actions"
 I5 Designer ruling (Yin4Life, 12/10/2018): "No, The Yin's Devotion ability cannot be used to destroy ships in a non-active system." Devotion limited to the active system.
 @6
 E1 LRR errata: "The text of the Yin Brotherhood's 'Devotion' faction ability should read as follows: 'After each space battle round, you may destroy 1 of your cruisers or destroyers in the active system to produce 1 hit and assign it to 1 of your opponent's ships in that system.'"
-E2 RulesPal, "When Dimensional Splicer or Yin's Devotion hits my ship, who picks the target …?": "The Creuss or Yin player chooses which of your ships takes the hit."
+E2 [AgentDrake on BGG, 2017-11-30](bgg:1893452/27577044): "The Yin player assigns the hit."
 @7
 E1 LRR errata: "The text of the Yin Brotherhood's 'Devotion' faction ability should read as follows: 'After each space battle round, you may destroy 1 of your cruisers or destroyers in the active system to produce 1 hit and assign it to 1 of your opponent's ships in that system.'" "1 of your opponent's ships."
 @8
-E2 RulesPal: "Only that ship can use its own Sustain Damage to cancel it; you can't move the hit elsewhere."
+E2 [Jatta Pake on BGG, 2017-12-07](bgg:1894145/27645205): "If the Yin selects the War Sun, only the War Sun can use SUSTAIN DAMAGE to cancel the hit."
 @9
 E1 LRR FAQ: "'Shields Holding' may be used to cancel hits that are produced by these abilities," including "Devotion."
-E2 RulesPal, "Do Direct Hit and Shields Holding work on hits from Dimensional Splicer or Yin Devotion?": "Yes to both."
+E2 [Clipper on BGG, 2018-05-23](bgg:1996325/29147251): "Shields Holding works with both abilities, despite the change of who is technically assigning the damage."
 @10
-E2 RulesPal, "Do Direct Hit and Shields Holding work on hits from Dimensional Splicer or Yin Devotion?": "Yes to both. Direct Hit was errata'd to cover hits produced by your units or abilities"
+E2 [TheSupremeAdmiral on BGG, 2020-10-04](bgg:2515140/35958779): "if your opponent sustains damage from these abilities you CAN play a Direct Hit Action Card to destroy that unit."
 E5 Designer ruling (sigmazero13, May 17, 2018): "does the Devotion ability count as that? … Dane wrote: You can use direct hit off of a Devotion use."
 @11
 N No source found.
 @12
-E2 RulesPal, "When both players have end-of-round abilities, like Yin's Devotion and Sardakk's Exotrireme II, who goes first?": "The active player resolves one first, then the players alternate one ability at a time."
+E2 [hooliganj on BGG, 2020-10-25](bgg:2528328/36121994): "After the first Exotrireme II unit uses it's ability, the Yin play can use Devotion once, then Sardakk can use another Exotrireme."
 @13
 E10 Codex I p. 8, "The Omega Initiative": "Components from this section replace preexisting components of the same name and type." The Omega Initiative contents (p. 3) list "Greyfire Mutagen".
 @14
-E2 RulesPal, "With the Nekro breakthrough, can the flagship copy several other flagships …?": the flagship's abilities are "text abilities," not faction abilities.
+E2 [Clipper on BGG, 2021-08-02](bgg:2702835/38200922): "The Yin Flagship ability is not a Faction Technology nor a Faction Ability."
 E5 Designer ruling (sigmazero13, Mar 14, 2018): "Nope, a flagship's ability is not a faction ability."
 @15
 I1 LRR FAQ: a promissory note "acquired from a transaction during that window" may "be played immediately."
@@ -52,15 +52,15 @@ E5 Designer ruling: "Assault Cannon and Mentak's Ambush happen before Anti-Fight
 @22
 E10 Codex I p. 8, "The Omega Initiative": "Components from this section replace preexisting components of the same name and type." The Omega Initiative contents (p. 3) list "Yin Spinner".
 @23
-E2 RulesPal, "How many infantry does Yin Spinner give, and does it trigger off Integrated Economy?": "on any planet you control in that system"
+E2 [Clipper on BGG, 2021-08-02](bgg:2702835/38200922): "The Yin Spinner infantry can go on any planet in the system; it does not need a unit capable of production."
 @24
-E2 RulesPal, "How many infantry does Yin Spinner give, and does it trigger off Integrated Economy?": "The original gives one infantry per use of Production, however many units produced."
+E2 [hooliganj on BGG, 2021-08-02](bgg:2702835/38200960): "Yin Spinner only grants you 1 additional infantry unit per production. It doesn't matter how many units participated in the production, nor how many units were produced."
 @25
-E2 Same entry: "it doesn't trigger from Integrated Economy, which uses no Production ability."
+E2 [hooliganj on BGG, 2021-08-02](bgg:2702835/38201140): "IE produces but doesn't cause any unit to use its production ability, so Yin Spinner is not triggered."
 @26
 N No source found.
 @27
-E2 Same entry: "The Omega version gives 2 infantry, triggers whenever you produce."
+E2 [hooliganj on BGG, 2021-08-02](bgg:2702835/38201140): "Since that version doesn't require a unit, it would be triggered after IE."
 E7 Thunder's Edge card text: "After you produce units, place up to 2 infantry."
 E10 Codex I card text: "After you produce units, place up to 2 infantry."
 @28
@@ -122,9 +122,9 @@ N No source found.
 N No source found.
 @56
 E4 Designer ruling: "Can the Naalu Collective commander, M'aban, or the Yin Brotherhood commander, Brother Omar, allow the player to choose to produce only 1 infantry/fighter and then another with their commander? A: Yes."
-E2 RulesPal, "How do the Yin and Naalu commanders' extra infantry and fighters work?": "you may produce one extra for its cost, outside your Production limit."
+E2 [pedro2112 on BGG, 2021-03-07](bgg:2616029/37186222): "if you have a production capacity of 3 and build 2 destroyers and only build one infantry for one resource, you still get the extra infantry."
 @57
-E2 RulesPal, "How do the Yin and Naalu commanders' extra infantry and fighters work?": "you may produce one extra for its cost, outside your Production limit, so 1 resource buys 3 infantry (Yin) or 3 fighters (Naalu), and it works even when producing just one."
+E2 [IncrediSteve on BGG, 2021-03-07](bgg:2616029/37186265): "you pay 1 Resource, get 3 Infantry … If you only had 1 production left, you could still build 2 infantry"
 E4 Designer ruling: "both of these commanders allow the player to choose to only build a single fighter/infantry for 1 resource and gain an additional unit of that type each time they do."
 @58
 N No source found.
@@ -137,7 +137,7 @@ E12 Codex III p. 13, "The Omega Initiative": "These cards can be found in the hi
 @62
 N No source found.
 @63
-E2 RulesPal, "Does the Yin hero commit 3 infantry per planet or 3 in total?": "3 in total, spread across one or more non-home planets."
+E2 [Clipper on BGG, 2022-04-27](bgg:2857122/39961570): "So it is three units total, assigned on up to 3 planets if you split them to be 1 each."
 E12 Codex III: "Commit up to 3 infantry from your reinforcements to any non-home planets."
 @64
 N No source found.

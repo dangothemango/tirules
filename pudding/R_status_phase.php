@@ -8,7 +8,7 @@
     <li>A player cannot score public objectives if that player does not control each planet in their home system.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.16: &ldquo;A player cannot score public objectives if that player does not control each planet in their home system.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I score objectives if another player controls a planet in my home system?&rdquo;: &ldquo;Not public objectives &mdash; you must control every planet in your home system to score one.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1953574/article/28481519#28481519" target="_blank" rel="noopener">pfischer on BGG, 2018-03-07</a>: &ldquo;One of the requirements for scoring public objectives is that you control your home system (unless you&rsquo;re Saar).&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;Important: A player cannot score a public objective if they do&rdquo; not control each planet in their home system.</li>
         </ul></li>
     <ol>
@@ -37,7 +37,7 @@
         </ul></li>
     <li>If there are multiple abilities that players wish to resolve at the same time during the status phase, such as two players each using the <a href="/F_creuss">Creuss</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Faction_Technologies:~:text=Wormhole%20Generator"><i>Wormhole Generator</i></a> faction technology, they are resolved in initiative order.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If two players have abilities at the same point of the status phase, such as both using Wormhole Generator, who goes first?&rdquo;: &ldquo;Initiative order: the player with the lower initiative number resolves first.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2200935/article/31953537#31953537" target="_blank" rel="noopener">sigmazero13 on BGG, 2019-05-10</a>: &ldquo;during the Status Phase, if there is a conflict like this, you resolve it in initiative order.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

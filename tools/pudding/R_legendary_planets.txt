@@ -1,9 +1,9 @@
 @0
-E2 RulesPal, "Is a legendary planet's ability card exhausted when I take the planet?": "It works independently of the planet: you can use it after spending the planet."
+E2 [sigmazero13 on BGG, 2022-06-05](bgg:2878578/40208561): "Yes. The ability card is exhausted separately."
 @1
 I1 LRR 51.4 (agents): cards "ready during the 'Ready Cards' step of the status phase." Status phase step 6 readies all exhausted cards.
 @2
-E2 RulesPal, "Is a legendary planet's ability card exhausted when I take the planet?": "effects that ready the planet don't ready it."
+E2 [LovingAngel on BGG, 2020-12-22](bgg:2564072/36567563): "If the exploration card allows you to refresh a planet card, it only allows to refresh the planet card, not the Legendary card."
 @3
 E6 Community consensus: "A previous ruling has stated that if an effect ends a player's turn, they may still use 'at the end of your turn' abilities."
 E4 Designer ruling: "End of turn abilities can still be used."

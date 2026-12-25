@@ -8,7 +8,7 @@
     <li>The Keleres player chooses their starting technology after all other players have gained their starting technologies.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;What is the order of gaining starting technology when Winnu and/or Argent Flight are in a game with Council Keleres? &hellip; A: Keleres selects after all other players have selected their starting technology.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does the Council Keleres choose its starting technologies?&rdquo;: &ldquo;After every other faction has gathered its starting technologies, regardless of speaker order.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2860678/article/40002131#40002131" target="_blank" rel="noopener">ajmarshall on BGG, 2022-05-03</a>: &ldquo;the wording on the Keleres sheet indicates that all other factions would choose first.&rdquo;</li>
         </ul></li>
     <li>If there is only one unique starting technology among those owned by other players, the Keleres player will start the game with only one technology.<sup>4</sup>
         <ul>
@@ -58,16 +58,17 @@
     <ol class="note">
     <li>After playing <i>Keleres Rider</i>, a player may use additional abilities, including playing other rider cards.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can one player play several riders on the same agenda, on different outcomes?&rdquo;: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can one player play several riders on the same agenda, on different outcomes?&rdquo;: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Keleres Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2417840/article/34680572#34680572" target="_blank" rel="noopener">halbower on BGG, 2020-04-29</a>: &ldquo;The effects of the agenda are resolved first.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play a <i>Keleres Rider</i>.<sup>1</sup>
         <ul>
@@ -113,7 +114,7 @@
         <ul>
         <li><b>Explicit</b>: <sup>9</sup> Designer Q&amp;A, &ldquo;Executive Order&rdquo;: &ldquo;Players can play riders etc.&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Can the &lsquo;when/after agenda is revealed&rsquo; effects be played on agenda revealed by the Keleres breakthrough, Executive Order? &hellip; A: Yes, the agenda is drawn and revealed.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does an agenda voted through Keleres&rsquo;s Executive Order count as the agenda phase?&rdquo;: &ldquo;&rsquo;when/after an agenda is revealed&rsquo; effects still work.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3615668/article/46927340#46927340" target="_blank" rel="noopener">toskk on BGG, 2025-11-22</a>: &ldquo;things like action cards/abilities that have &lsquo;when an Agenda is revealed&rsquo; or &lsquo;after an Agenda is revealed&rsquo; should still &lsquo;work&rsquo; for these Agendas.&rdquo;</li>
         </ul></li>
     <li>If the Keleres player draws one of the <i>Classified Document Leaks</i>, <i>Judicial Abolishment</i>, <i>Miscount Disclosed</i> or <i>New Constitution</i> agendas, they will discard it if required and reveal a new agenda from the deck.<sup>*</sup>
         <ul>
@@ -133,11 +134,11 @@
         </ul></li>
     <li>If a third law is put into play, the <i>Dictate Policy</i> secret objective cannot be scored until the agenda phase.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does an agenda voted through Keleres&rsquo;s Executive Order count as the agenda phase?&rdquo;: &ldquo;No &mdash; phase steps like readying don&rsquo;t happen and agenda-phase secrets, Drive the Debate included, can&rsquo;t be scored.&rdquo; Dictate Policy is an agenda-phase secret objective.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3615668/article/46927635#46927635" target="_blank" rel="noopener">IncrediSteve on BGG, 2025-11-22</a>: &ldquo;Agenda Phase Secret Objectives cannot be scored with this special voting sequence&rdquo;</li>
         </ul></li>
     <li>The <i>Drive the Debate</i> secret objective cannot be scored while resolving <i>Executive Order</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;agenda-phase secrets, Drive the Debate included, can&rsquo;t be scored.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3615668/article/46927635#46927635" target="_blank" rel="noopener">IncrediSteve on BGG, 2025-11-22</a>: &ldquo;Agenda Phase Secret Objectives cannot be scored with this special voting sequence, even Drive the Debate.&rdquo;</li>
         </ul></li>
     <li>Effects from agenda outcomes that occur &ldquo;at the end of this agenda phase&rdquo; will instead resolve at the end of the next agenda phase.<sup>6,7</sup>
         <ul>
@@ -151,7 +152,7 @@
     <li>When resolving <i>Executive Order</i>, the <a href="/F_argent">Argent</a> player does not vote first, but still casts additional votes.<sup>2,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Argent does not vote first but does still cast additional votes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Argent&rsquo;s Zeal gives its extra votes but not the vote-first part.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3707237/article/47668025#47668025" target="_blank" rel="noopener">GhostTrail on BGG, 2026-05-12</a>: &ldquo;the first sentence in the Zeal ability does not apply, but the second sentence does.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -159,7 +160,7 @@
     <ol class="note">
     <li>If the Keleres player is neighbors with another player, that player is neighbors with the Keleres player.<sup>*</sup>
         <ul>
-        <li><b>Unverified</b>: <sup>2</sup> RulesPal, &ldquo;Does the Keleres I.I.H.Q. Modernization make systems adjacent for movement?&rdquo;: &ldquo;it only makes players neighbors for transactions.&rdquo; Symmetry is not addressed.</li>
+        <li><b>Unverified</b>: No source found.</li>
         </ul></li>
     </ol>
 
@@ -176,7 +177,7 @@
     <li>Custodia Vigilia is not on the game board, and does not exist in a system.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Does Custodia Vigilia count as a planet for objectives? Agendas? &hellip;&rdquo; &ldquo;This planet is not on the game board, and does not exist in a system.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;though it has no system tile.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2862649/article/40027368#40027368" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-05-07</a>: &ldquo;the System Tile in the planet definition, which Custodia Vigilia doesn&rsquo;t technically have&rdquo;</li>
         </ul></li>
     <li>The Keleres player cannot lose control of Custodia Vigilia.<sup>12</sup>
         <ul>
@@ -293,7 +294,7 @@
         </ul></li></ol>
     <li>Ships placed by <i>Overwing Zeta</i> count against the Keleres player&rsquo;s fleet pool immediately; any excess non&ndash;fighter ships are removed at once.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When is the fleet pool limit checked, and can I bring extra ships into a fight and trim afterwards?&rdquo;: &ldquo;At all times, except for ships that are only moving through other systems. Once ships arrive in the active system, any non-fighter ships over your fleet pool are removed straight away.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1946560/article/28371100#28371100" target="_blank" rel="noopener">Clipper on BGG, 2018-02-24</a>: &ldquo;Fleet Supply limits always apply&rdquo;</li>
         </ul></li>
     <li>If a player wishes to place a ship, but there are none of that type left in their reinforcements, they may remove a ship of that type from any system that does not contain one of their command tokens and place that instead.<sup>1</sup>
         <ul>
@@ -322,7 +323,8 @@
     <li>If a planet contains multiple mechs, the invading player must pay one influence for each, as separate payments.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;How does the influence payment for the Council Keleres mech, Omniopiares, stack in multiples? Each a separate payment? A: Each mech is one instance of spend one influence.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;each mech is its own instance of the ability, so the attacker pays 1 influence per mech.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3238701/article/43717506#43717506" target="_blank" rel="noopener">isterbat on BGG, 2024-02-01</a>: &ldquo;Each a separate payment? A: Each mech is one instance of spend one influence.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3238701/article/43716662#43716662" target="_blank" rel="noopener">pkitty on BGG, 2024-02-01</a>: &ldquo;with 4 mechs on a planet, others have to pay 4 Influence to invade that planet.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

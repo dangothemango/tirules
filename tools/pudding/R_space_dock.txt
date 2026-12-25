@@ -2,10 +2,10 @@
 E9 Designer Q&A, "Coexistence and Structures": "Structures without ground forces may maintain control of a planet with coexisting ground forces."
 @0
 E1 LRR 83 (Structures): "A structure is a type of unit. PDS units and space docks are structures."
-E2 RulesPal, "Are PDS and space docks ground forces?": "No — PDS and space docks are structures, a separate unit type."
+E2 [hooliganj on BGG, 2018-12-26](bgg:2119535/30820852): "Space docks and PDS are 'structures', another type of unit."
 @1
 E1 LRR 95.1a: "These transported units remain with the transporting ship until it is finished moving."
-E2 RulesPal, "After ships stop moving, are fighters and ground forces still tied to the ship that carried them?": "No — only while moving."
+E2 [THLY on BGG, 2019-09-24](bgg:2281209/33000233): "These transported units remain with the transporting shipuntil it is finished moving" Quoting the LRR.
 I5 Designer ruling (sigmazero13, Aug 24, 2018): "The intent is that the units are dropped off after the ship has ended its movement in the active system." Units stay aboard until movement ends.
 @2
 I1 LRR 95.1a: "These transported units remain with the transporting ship until it is finished moving." Ground forces are picked up while the ship is moving, before the fighters can be reassigned.

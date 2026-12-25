@@ -7,16 +7,16 @@
     <ol class="note">
     <li>The Argent player always votes first, even if they are the speaker.<sup>2,14</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With Argent Flight&rsquo;s Zeal, what is the voting order?&rdquo;: &ldquo;Argent votes first, even as speaker.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2552755/article/43284633#43284633" target="_blank" rel="noopener">IncrediSteve on BGG, 2023-11-13</a>: &ldquo;Correct, they still vote first, and are the speaker.&rdquo;</li>
         <li><b>Explicit</b>: <sup>14</sup> Codex II faction summary: &ldquo;You always have to vote first, but you get extra votes.&rdquo;</li>
         </ul></li>
     <ol><li>When the Argent player is the speaker, effects timed &ldquo;after the speaker votes&rdquo;, such as the <i>Bribery</i> action card, resolve right after the Argent player votes.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With Argent Flight&rsquo;s Zeal, what is the voting order?&rdquo;: &ldquo;Effects timed &lsquo;after the speaker votes&rsquo;, like Bribery, come right after the Argent vote when Argent is speaker.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2710123/article/38289656#38289656" target="_blank" rel="noopener">Clipper on BGG, 2021-08-16</a>: &ldquo;Once they have stated whether they have voted or abstained, Bribery would be played immediately afterwards.&rdquo;</li>
         </ul></li></ol>
     <li>Other players vote in their regular order after the Argent player votes; clockwise starting with the player to the left of the speaker (skipping over the Argent player as necessary).<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;then voting resumes as normal from the speaker&rsquo;s left.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2552755/article/36420486#36420486" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-02</a>: &ldquo;the Argent Flight votes, then resume normal order starting with the player leftmost of the Speaker.&rdquo;</li>
         </ul></li>
     <li>If the Argent player abstains or otherwise casts zero votes, they cannot cast additional votes.<sup>*</sup>
         <ul>
@@ -30,7 +30,7 @@
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 10.1d: &ldquo;This ability can still be used if no fighters are present.&rdquo;</li>
         <li><b>Explicit</b>: <sup>8</sup> PoK rulebook p. 16: &ldquo;The &lsquo;Anti-Fighter Barrage&rsquo; step can occur even if a player&rsquo;s opponent has no fighters in the combat.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Argent Flight&rsquo;s Raid Formation work &hellip;?&rdquo;: &ldquo;Argent fire barrage even when the opponent has no fighters.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2573347/article/36659512#36659512" target="_blank" rel="noopener">IndyBart on BGG, 2021-01-04</a>: &ldquo;they fire it even if the opponent doesn&rsquo;t have fighters in combat.&rdquo;</li>
         </ul></li>
     <li><sc>Raid Formation</sc> occurs when hits are produced, not after hits are assigned. As such, canceling any hits will not prevent an opponent&rsquo;s ships from becoming damaged.<sup>4</sup>
         <ul>
@@ -43,12 +43,12 @@
     <li>The chosen ship becomes damaged, it does not use its <sc>Sustain Damage</sc> ability. As such, effects that trigger when a ship uses its <sc>Sustain Damage</sc> ability, such as the <i>Direct Hit</i> action card, cannot be played.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Can ships damaged by Raid Formation trigger a window for the Direct Hit Action card? A: No, Raid Formation does not cause the ship to use its Sustain Damage ability, it only causes it to become damaged.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Argent Flight&rsquo;s Raid Formation work &hellip;?&rdquo;: &ldquo;It produces no hits and those ships don&rsquo;t use Sustain Damage, so it can&rsquo;t destroy anything and Direct Hit or Non-Euclidean Shielding don&rsquo;t come into it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3642539/article/47136202#47136202" target="_blank" rel="noopener">hooliganj on BGG, 2026-01-10</a>: &ldquo;The RAID FORMATION ability does not produce hits, and does not trigger the SUSTAIN DAMAGE ability. &hellip; The damaged ships cannot even be targeted by a Direct Hit action card.&rdquo;</li>
         </ul></li>
     <ol>
         <li>If the <a href="/F_letnev">Letnev</a> player owns their <a href="https://twilight-imperium.fandom.com/wiki/The_Barony_of_Letnev#:~:text=Non-Euclidean%20Shielding"><i>Non&ndash;Euclidean Shielding</i></a> faction technology, this will not reduce the number of ships that the Argent player chooses.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Direct Hit or Non-Euclidean Shielding don&rsquo;t come into it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3642539/article/47136202#47136202" target="_blank" rel="noopener">hooliganj on BGG, 2026-01-10</a>: &ldquo;Since SUSTAIN DAMAGE is never actually activated in this interaction, Letnev&rsquo;s technology does not apply. In the stated example, both of the ships selected by Argent become damaged.&rdquo;</li>
         </ul></li>
         <li>The ships cannot be repaired by the effect of the <a href="/F_empyrean">Empyrean</a> player&rsquo;s flagship, the Dynamo.<sup>*</sup>
         <ul>
@@ -57,11 +57,11 @@
     </ol>
     <li>If the Argent player plays the <i>Waylay</i> action card, hits in excess of their opponent&rsquo;s fighters will first cause chosen ships to become damaged, then those same hits must still be assigned.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Raid Formation and Waylay interact?&rdquo;: &ldquo;Raid Formation works off the barrage roll without using up the hits. With Waylay, those hits still hit ships and the opponent assigns them normally.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2559976/article/36518041#36518041" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-15</a>: &ldquo;Since Raid Formation does not consume hits, those hits are still there to be assigned.&rdquo;</li>
         </ul></li>
     <ol><li>For example, say the opponent has three fighters and three dreadnoughts, undamaged. The Argent player plays <i>Waylay</i>, and rolls five hits. This allows them to cause two of the dreadnoughts to become damaged. The opponent then has to assign all five hits. The final dreadnought may use its <sc>Sustain Damage</sc> ability to cancel one of those hits.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;the opponent assigns them normally, using Sustain Damage on undamaged ships if they like.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2559976/article/36518041#36518041" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-15</a>: &ldquo;Since Raid Formation does not consume hits, those hits are still there to be assigned.&rdquo;</li>
         </ul></li></ol>
     <li>If the Argent player is in combat with the <a href="/F_nekro">Nekro</a> player, and the Nekro player has their mechs participating in the space combat via the effects of <a href="https://twilight-imperium.fandom.com/wiki/The_Nekro_Virus#Flagship:~:text=The%20Alastor"><i>The Alastor</i></a>, those mechs may become damaged by the effect of <sc>Raid Formation</sc>.<sup>*</sup>
         <ul>
@@ -81,7 +81,7 @@
         </ul></li>
     <li>A player with the <i>Light/Wave Deflector</i> technology cannot move their ships through systems containing the Argent player&rsquo;s structures, if the Argent player owns <i>Aerie Hololattice</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Argent&rsquo;s Aerie Hololattice stop ships with Light/Wave Deflector moving through?&rdquo;: &ldquo;Yes &mdash; it says other players can&rsquo;t move through systems with Argent structures, and &lsquo;cannot&rsquo; is absolute.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2561839/article/36542990#36542990" target="_blank" rel="noopener">Normative on BGG, 2020-12-18</a>: &ldquo;Light/Wave lets you move through systems that contain other players ships, but the blocking units in Hololatice are structures.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -137,7 +137,7 @@
         </ul></li>
     <li>Ships in systems with one of the Argent player&rsquo;s command tokens may move.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Argent and L1Z1X heroes move ships &hellip;?&rdquo;: &ldquo;from any number of systems for the Argent hero, ignoring command tokens in the systems they leave.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2857500/article/39966566#39966566" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-04-28</a>: &ldquo;none of the normal Tactical Action movement rules apply to ability movement (which includes the command counter restriction).&rdquo;</li>
         </ul></li>
     <li>Ships may transport units out of systems that contain one of the Argent player&rsquo;s command tokens.<sup>4</sup>
         <ul>
@@ -145,11 +145,11 @@
         </ul></li>
     <li>Ships move directly to their destination system. They may only transport units from their origin system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Argent and L1Z1X heroes move ships &hellip;?&rdquo;: &ldquo;no path or move value &hellip; The ships can carry units starting with them, but can&rsquo;t pick up along a path.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2857500/article/39966566#39966566" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-04-28</a>: &ldquo;you do not trace a path for them to move (no picking up units they didn&rsquo;t start with).&rdquo;</li>
         </ul></li>
     <li><i>Helix Protocol</i> may be used to move ships into the wormhole nexus. If the nexus is inactive, this will cause it to activate.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Argent and L1Z1X heroes move ships &hellip;?&rdquo;: &ldquo;the Argent hero can move ships into the Wormhole Nexus, which flips to its active side at the end of that action.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2577937/article/36714514#36714514" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-01-11</a>: &ldquo;There are no restrictions on Activating the Nexus, so this works. The rules will still flip the tile to its Active side at the end of that action&rdquo;</li>
         </ul></li>
     <li>Ships moved with <i>Helix Protocol</i> must still follow the rules for moving into anomalies, such as supernovas.<sup>4</sup>
         <ul>

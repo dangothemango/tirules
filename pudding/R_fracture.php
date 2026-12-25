@@ -17,7 +17,7 @@
     <ol><li>The &ldquo;0&rdquo; side of the d10 represents a result of 10.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Yes, the &lsquo;0&rsquo; face is a &lsquo;10&rsquo; result.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the 0 on the ten-sided die count as 0 or 10?&rdquo;: &ldquo;10.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2570433/article/36631512#36631512" target="_blank" rel="noopener">michaelwood on BGG, 2021-01-01</a>: &ldquo;the &lsquo;0&rsquo; face is a &lsquo;10&rsquo; result&rdquo; Quoting the LRR FAQ.</li>
         </ul></li></ol>
     <li>When The Fracture enters play, it is placed against the edge of the regular game map.<sup>7</sup>
         <ul>
@@ -27,12 +27,13 @@
         <li>The placement location of The Fracture is arbitrary, and should have no mechanical effect on the game state.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 9, The Fracture: &ldquo;Regardless of where The Fracture is placed, its systems are not adjacent to the systems it is touching.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is The Fracture 3 systems or 7 &hellip;?&rdquo;: &ldquo;It can sit anywhere, and the galaxy tiles it touches stay edge systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3600824/article/46850241#46850241" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2025-11-06</a>: &ldquo;it doesn&rsquo;t stop them from being edge tiles no&rdquo;</li>
         </ul></li>
         <li>All systems in The Fracture are considered to be on the edge of the game board.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 9, The Fracture: &ldquo;each of its systems is considered to be on the edge of the game board.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;every Fracture system also counts as on the edge.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3600824/article/46805334#46805334" target="_blank" rel="noopener">GhostTrail on BGG, 2025-10-28</a>: &ldquo;Each hex is a separate system, whether or not it&rsquo;s physically joined to another hex.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3600824/article/46850241#46850241" target="_blank" rel="noopener">sigmazero13 on BGG, 2025-11-06</a>: &ldquo;I&rsquo;m 99% sure that the Fracture is intended to be 7 systems, not 3&rdquo;</li>
         </ul></li>
         <li>Systems that The Fracture is touching remain on the edge of the game board.<sup>7</sup>
         <ul>
@@ -58,16 +59,16 @@
     <li>Frontier tokens are not placed in systems in The Fracture when it is brought into play, as frontier tokens are only placed during setup. However, if The Fracture is in play when the <a href="/F_empyrean">Empyrean</a> player resolves their <a href="https://twilight-imperium.fandom.com/wiki/The_Empyrean#Leaders:~:text=Multiverse%20Shift"><i>Multiverse Shift</i></a> hero ability, frontier tokens will be placed in the systems in The Fracture that do not contain a planet.<sup>2,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Are frontier tokens placed in The Fracture when it enters play? What about when the Empyrean hero is purged? A: No, Frontier tokens are placed during setup and the fracture is not in play at this time. The Empyrean Hero will place frontier tokens into the empty systems of the Fracture if it is in play.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do empty Fracture systems get frontier tokens, and can wormholes go there?&rdquo;: &ldquo;Not at the start: frontier tokens are placed at setup, before the Fracture is in play, though the Empyrean hero can later put them on its empty systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3600824/article/46850367#46850367" target="_blank" rel="noopener">zamoose on BGG, 2025-11-06</a>: &ldquo;purges their hero, at which point all of the &lsquo;lightning&rsquo; empty Fracture systems receive a Frontier Token apiece.&rdquo;</li>
         </ul></li>
     <li>When The Fracture is brought into play, several ingress tokens will be placed on the game board. Several systems in The Fracture contain a printed egress. Each ingress is adjacent to each egress, and vice versa. An ingress is not adjacent to an ingress and an egress is not adjacent to an egress.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 9, The Fracture: &ldquo;A system that contains an ingress is adjacent to each system in The Fracture that contains an egress. However, ingress systems are not adjacent to other ingress systems, and egress systems are not adjacent to other egress systems.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can ships move from an egress back to an ingress to leave The Fracture?&rdquo;: &ldquo;ingress and egress adjacency works both ways, like wormholes, except ingresses aren&rsquo;t adjacent to other ingresses and egresses aren&rsquo;t adjacent to other egresses&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3645418/article/47160657#47160657" target="_blank" rel="noopener">Dane Beltrami, relayed by AgentDrake on BGG, 2026-01-15</a>: &ldquo;one only connects to the other IE no egress to egress otherwise they function similarly to wormholes&rdquo;</li>
         </ul></li>
     <ol><li>With sufficient movement, a ship could move from a system containing an ingress in the regular game map, into a system containing an egress within The Fracture, and then out to a different system containing an ingress in the regular game map. A ship could also do the reverse to travel from an egress to a different egress via an ingress.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can ships pass through the Fracture in one move &hellip;?&rdquo;: &ldquo;Yes, they can go in through one ingress and out via an egress to another ingress system if their move allows.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3691312/article/47536294#47536294" target="_blank" rel="noopener">ToothyWisdom on BGG, 2026-04-10</a>: &ldquo;with a move of 2 move from one ingress token to an egress to a different ingress token.&rdquo;</li>
         </ul></li></ol>
     <li>If The Fracture was brought into play as a result of a player rolling a die upon gaining their breakthrough, they will place ingress tokens according to the synergy on their breakthrough. For each color of technology in their breakthrough&rsquo;s synergy, they choose three planets with a matching technology specialty, and place an ingress token in that planet&rsquo;s system.<sup>7</sup>
         <ul>
@@ -87,7 +88,7 @@
     <li>If a different game effect places The Fracture into play, or The Fracture enters play because of the <a href="/F_nekro">Nekro</a> player&rsquo;s breakthrough (which does not have a synergy), then the player that caused The Fracture to enter play chooses one planet with a technology specialty for each of the four colors of technology, and places ingress tokens in each of those planets&rsquo; systems.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 9, The Fracture: &ldquo;If The Fracture was brought into play by another ability, or by a breakthrough that does not have synergy (as is the case with the Nekro Virus faction), the player chooses four planets and places an ingress token in those planets&rsquo; systems.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Who places ingress tokens when Rapid Mobilization brings the Fracture in?&rdquo;: &ldquo;the triggering player places ingress tokens in four different systems, each with a planet of a different specialty if able&rdquo; About Rapid Mobilization; Nekro not named.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3756267/article/48079254#48079254" target="_blank" rel="noopener">Rakor on BGG, 2026-08-20</a>: &ldquo;or by a breakthrough that does not have synergy (Nekro Virus), the triggering player selects four different systems&rdquo;</li>
         </ul></li>
     <li>If one system contains two planets with a technology specialty, only one of those planets may be chosen when placing ingress tokens.<sup>7</sup>
         <ul>

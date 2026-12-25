@@ -5,7 +5,7 @@ N No source found.
 @2
 E10 Codex I p. 8, "The Omega Initiative": "Components from this section replace preexisting components of the same name and type." The Omega Initiative contents (p. 3) list "War Funding".
 @3
-E2 RulesPal, "Does the Letnev War Funding promissory note still work if the Letnev player has fewer than 2 trade goods?": "Yes — the reroll still applies."
+E2 [Clipper on BGG, 2018-04-12](bgg:1974740/28802950): "Letnev's uses multiple paragraphs. That means you evaluate each separately. It does work even when Letnev has fewer than 2 trade goods."
 E5 Designer ruling: "You can still use the Letnev promissory note in the event that the Letnev has 1 or 0 trade goods. In that case, as you have guessed, the Letnev loses up to 2 trade goods."
 @4
 E1 LRR FAQ: "Can a card (such as a promissory note) with a specified timing of a certain window that is acquired from a transaction during that window be played immediately? A: Yes."
@@ -33,9 +33,9 @@ N No source found.
 @14
 N No source found. LRR 87.4: Sustain Damage can be used "any time a hit is produced against it. This includes hits produced during combat and from unit abilities such as the 'Space Cannon' ability."
 @15
-I2 RulesPal, "How does Non-Euclidean Shielding work?": "Every time one of your units uses Sustain Damage, it cancels 2 hits instead of 1."
+I2 [sigmazero13 on BGG, 2018-08-19](bgg:2045797/29810560): "When Sustain Damage is used, Non-Euclidean Shielding reduces the number of hits by 2."
 @16
-E2 RulesPal, "How does Non-Euclidean Shielding work?": "Unused cancellation is lost; it doesn't carry over to a later hit such as Devotion's."
+E2 [sigmazero13 on BGG, 2018-08-19](bgg:2045797/29810560): "If there are less than two hits to reduce at the time, then the excess hit reduction is 'lost'."
 @17
 N No source found.
 @18
@@ -56,7 +56,7 @@ N No source found.
 @25
 N No source found.
 @26
-I2 RulesPal, "Does the Letnev commander give a trade good for each unit that uses Sustain Damage?": "Yes — each use triggers it separately." each use triggers separately, so goods are gained one at a time.
+E2 [Kazadoom on BGG, 2022-10-09](bgg:2947542/40942771): "every time you use the sustain damage ability it triggers the commander. (Sustain damage abilities are not used at the same time but one by one"
 @27
 E1 LRR 30.3: "A unit's deploy ability can be resolved only once per timing window."
 E8 PoK rulebook p. 10: "each deploy ability can be resolved only once per timing window."

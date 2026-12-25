@@ -16,11 +16,11 @@ E6 Community consensus, Deepwrought Scholarate: "What do Ocean Cards do? A: They
 @7
 E6 Community consensus: "Can Nano-Forge and/or Terraform be attached to an Ocean Card? A: No, they are oceans"
 @8
-E2 RulesPal, "If I lose Antimass Deflectors while my ships sit in an asteroid field, or place units in an anomaly, what happens?": "Nothing — anomaly rules restrict moving into or through them, not being in them or moving out. Ships already there stay and may leave normally"
+E2 [MollyMae on BGG, 2022-01-08](bgg:2790403/39201889): "He wouldn't be able to move through or into asteroid fields in future activations, but his ships that are there can be there."
 @9
 E6 Community consensus: "What happens to a technology gained via the Deepwrought Scholarate PN, Share Knowledge, if the DWS player is eliminated? … A: The DWS PN remains in play with the technology until status at which point the PN is returned to the box."
 @10
-E2 RulesPal, "If I lose Antimass Deflectors while my ships sit in an asteroid field, or place units in an anomaly, what happens?": "Nothing — anomaly rules restrict moving into or through them, not being in them or moving out. Ships already there stay and may leave normally"
+E2 [MollyMae on BGG, 2022-01-08](bgg:2790403/39201889): "He wouldn't be able to move through or into asteroid fields in future activations, but his ships that are there can be there."
 @11
 N No source found.
 @12
@@ -36,30 +36,30 @@ E6 Community consensus: "Is it possible … for the Deepwrought player to start 
 @17
 N No source found. Twilight Imperium Wiki FAQ (not a numbered source), Deepwrought Scholarate: "If a planet of a player has no ground forces, can it be chosen by the Deepwrought agent so you gain control of it? A: No. You cannot trigger coexistence on a planet that does not have units on it."
 @18
-E2 RulesPal, "Can a researching player use both the Deepwrought commander and alliance for -2?": "Yes — each is a separate optional trigger, and the Deepwrought and their ally can't refuse."
+E2 [AgentDrake on BGG, 2026-02-21](bgg:3666420/47331336): "using each commander is optional for the other player (and you and your ally cannot withhold that option)."
 E7 Thunder's Edge Rulebook, Aello (Deepwrought Commander): "The Deepwrought player cannot choose to disallow Aello from being used by other players."
 @19
 N No source found.
 @20
-E2 RulesPal, "Can a researching player use both the Deepwrought commander and alliance for -2?": "Yes — each is a separate optional trigger, and the Deepwrought and their ally can't refuse."
+E2 [AgentDrake on BGG, 2026-02-21](bgg:3666420/47331336): "Other player can choose to use one, the other, or both."
 @21
-E2 RulesPal, "Can a researching player use both the Deepwrought commander and alliance for -2?": "Yes — each is a separate optional trigger, and the Deepwrought and their ally can't refuse."
+E2 [AgentDrake on BGG, 2026-02-21](bgg:3666420/47331336): "If they use both, it's -2 cost because both have triggered."
 @22
-I2 Same entry: "each is a separate optional trigger."
+I2 [AgentDrake on BGG, 2026-02-21](bgg:3666420/47331336): "Other player can choose to use one, the other, or both."
 @23
-I2 Same entry: "each is a separate optional trigger."
+I2 [AgentDrake on BGG, 2026-02-21](bgg:3666420/47331336): "Other player can choose to use one, the other, or both."
 @24
-I2 Same entry: "each is a separate optional trigger."
+I2 [AgentDrake on BGG, 2026-02-21](bgg:3666420/47331336): "Other player can choose to use one, the other, or both."
 @25
 N No source found.
 @26
 N No source found.
 @27
-I2 RulesPal, "If Wave Function Collapse purges a technology another player gained through Share Knowledge …?": "the holder owns the gained technology, so it is purged and they research another." Covers a different holder.
+I2 [IncrediSteve on BGG, 2025-11-23](bgg:3616250/46929018): "the player does indeed research a new tech permanently." On a player holding Share Knowledge.
 @28
-E2 RulesPal, "If Wave Function Collapse purges a technology another player gained through Share Knowledge, does that player research a replacement?": "Most players say yes: the holder owns the gained technology, so it is purged and they research another, keeping it after the note returns."
+E2 [IncrediSteve on BGG, 2025-11-23](bgg:3616250/46929018): "you would indeed purge the tech off the Promissory note, the note stays out face up (returning at the usual timing later), and the player does indeed research a new tech permanently."
 @29
-I2 RulesPal, "Can the Nekro Virus play Reveal Prototype?": "Yes, gaining 3 command tokens instead of the technology."
+I2 [TinTeardrop on BGG, 2021-08-23](bgg:2714161/38331670): "they would return a valid technology to their deck and then gain 3 command tokens." On Divert Funding, which also has the player research.
 @30
 N No source found.
 @31

@@ -11,7 +11,7 @@
         </ul></li>
     <li>Ships placed with <sc>Star Forge</sc> are not produced, and do not trigger effects that occur when units use <sc>Production</sc>, such as the <a href="https://twilight-imperium.fandom.com/wiki/The_Embers_of_Muaat#Faction_Technologies:~:text=Magmus%20Reactor"><i>Magmus Reactor</i></a> technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do units &lsquo;placed&rsquo; by an effect cost resources, and do they count as producing?&rdquo;: &ldquo;&rsquo;Place&rsquo; or &lsquo;gain&rsquo; is free and isn&rsquo;t producing, so Muaat&rsquo;s Star Forge doesn&rsquo;t count as producing and doesn&rsquo;t trigger Magmus Reactor&rsquo;s trade good.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2636561/article/37439590#37439590" target="_blank" rel="noopener">Marcial on BGG, 2021-04-07</a>: &ldquo;You would pay costs if the ability instructs you to &lsquo;Produce&rsquo;, but in this case it says &lsquo;Place&rsquo;, you do not need to pay.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -68,7 +68,7 @@
     <li>The produced units must be paid for.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;a unit that is produced must always be paid for.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;What can Integrated Economy produce?&rdquo;: &ldquo;up to the new planet&rsquo;s resource value in cost, paid normally.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/43971414#43971414" target="_blank" rel="noopener">hooliganj on BGG, 2024-03-16</a>: &ldquo;each cost must be paid separately&rdquo;</li>
         </ul></li>
     <li>No unit is using its <sc>Production</sc> ability. The <i>Sarween Tools</i> technology and similar effects will not allow a more expensive ship to be produced.<sup>1</sup>
         <ul>
@@ -102,7 +102,7 @@
         <li>Each trade good gained may trigger the <a href="/F_mentak">Mentak</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Mentak_Coalition#Faction_Abilities:~:text=Pillage"><sc>Pillage</sc></a> faction ability.<sup>1,2</sup>
         <ul>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: Mentak &ldquo;can trigger &lsquo;Pillage&rsquo; each time the Saar gain&rdquo; a trade good from Scavenge. Each separate gain triggers Pillage.</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly can Mentak use Pillage?&rdquo;: &ldquo;After each instance of a neighbor gaining trade goods.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159870/article/31378462#31378462" target="_blank" rel="noopener">MollyMae on BGG, 2019-03-01</a>: &ldquo;You can pillage each player once per transaction or instance of them gaining Trade Goods.&rdquo;</li>
         </ul></li>
         <li>If the Muaat player wishes to score <i>Lead From the Front</i> and <i>Form a Spy Network</i> during the one status phase, they must do so simultaneously, and both happen before the Mentak player may use their <sc>Pillage</sc> faction ability. If the Mentak player subsequently uses their agent, <a href="https://twilight-imperium.fandom.com/wiki/The_Mentak_Coalition#Leaders:~:text=Suffi%20An">Suffi An</a>, when they use their <sc>Pillage</sc> faction ability on the trade goods the Muaat player gained from Magmus when spending the tokens for <i>Lead From the Front</i>, then the Muaat player cannot discard the drawn action card for <i>Form a Spy Network</i>.<sup>*</sup>
         <ul>
@@ -147,7 +147,7 @@
         </ul></li></ol>
     <li>The Muaat player&rsquo;s units may exist in and move out of the supernova system, even if the Muaat player does not own <a href="https://twilight-imperium.fandom.com/wiki/The_Embers_of_Muaat#Faction_Technologies:~:text=Magmus%20Reactor"><i>Magmus Reactor</i></a>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Muaat hero&rsquo;s Nova Seed treat Muaat&rsquo;s own units &hellip;?&rdquo;: &ldquo;Muaat&rsquo;s own stay, the war sun included, and can leave later, since nothing stops ships moving out of a supernova.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2679726/article/37944503#37944503" target="_blank" rel="noopener">TwoAMArts on BGG, 2021-06-20</a>: &ldquo;Theres nothing that governs exiting a supernova. You just cant get into them. But if one were to appear around you, no problem.&rdquo;</li>
         </ul></li>
     <li>If the Muaat player owns <i>Magmus Reactor &Omega;</i>, and resolves this ability during a tactical action, they will be able to produce units during the <b>Production</b> step, if the Muaat player still has units in the system.<sup>*</sup>
         <ul>
@@ -172,7 +172,7 @@
         </ul></li>
     <li>If the Muaat player moves a war sun into a system containing the <a href="/F_naalu">Naalu</a> player&rsquo;s ships, the Muaat player, as the active player, may resolve <i>Nova Seed</i> before the Naalu player resolves their <a href="https://twilight-imperium.fandom.com/wiki/The_Naalu_Collective#Faction_Abilities:~:text=Foresight"><sc>Foresight</sc></a> faction ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who goes first when the Muaat hero and Naalu Foresight both trigger as a war sun moves in?&rdquo;: &ldquo;Muaat, as the active player, so the hero can destroy the Naalu ships before Foresight.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2787900/article/39170906#39170906" target="_blank" rel="noopener">ajmarshall on BGG, 2022-01-05</a>: &ldquo;Because the Muaat would be the active player in this situation, the Muaat would get the first opportunity to use abilities. Therefore, they would be able to use their hero before the Naalu could use their Foresight ability.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -180,7 +180,7 @@
     <ol class="note">
     <li>If multiple Ember Colossi are in or adjacent to the system, each places one infantry.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do several Muaat mechs each place infantry when Star Forge is used?&rdquo;: &ldquo;Yes &mdash; each Muaat mech in or adjacent to the Star Forge system places its own infantry.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2476462/article/35483086#35483086" target="_blank" rel="noopener">SwissQueso on BGG, 2020-08-02</a>: &ldquo;it even says they can be in a neighboring system, so I would say it&rsquo;s possible to be in 4 different systems.&rdquo; Asked whether four mechs give four infantry.</li>
         </ul></li>
     </ol>
 

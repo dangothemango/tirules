@@ -7,12 +7,13 @@
     <ol class="note">
     <li>A supernova may be activated, and ships in a supernova may move out of it; only ships moving into or through a supernova are prevented.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Mirage sit in a supernova, and can I activate a supernova, build there and leave?&rdquo;: &ldquo;A supernova can be activated; it only stops ships moving into or through it &hellip; and ships can always move out.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560983/article/36530049#36530049" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-12-16</a>: &ldquo;you can &lsquo;activate&rsquo; a Supernova tile, you just can&rsquo;t move there.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560983/article/36529070#36529070" target="_blank" rel="noopener">Old_Man_gi on BGG, 2020-12-16</a>: &ldquo;theres nothing in the rules to prevent ships from moving out of supernovas&rdquo;</li>
         </ul></li>
     <li>If a ship finds itself in a supernova by some uncommon game effect, it may remain there without harm.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who can move into or through a supernova?&rdquo;: &ldquo;A supernova never destroys ships already there.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;the effects of a supernova do not kill ships, only restrict or disallow movement.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560983/article/36529070#36529070" target="_blank" rel="noopener">Old_Man_gi on BGG, 2020-12-16</a>: &ldquo;theres nothing in the rules to prevent ships from moving out of supernovas, or getting built there.&rdquo;</li>
         </ul></li>
     <li>The movement restrictions of anomalies are intended to apply to all units, not only ships.<sup>4</sup>
         <ul>
@@ -20,7 +21,7 @@
         </ul></li>
     <li>The Mirage planet can be placed in a supernova, as nothing prevents a planet from being in a supernova.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Mirage sit in a supernova, and can I activate a supernova, build there and leave?&rdquo;: &ldquo;Yes to all. Nothing stops a planet being in a supernova, and an exploration card can give you the Mirage there.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560983/article/36528557#36528557" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-16</a>: &ldquo;Nothing in the rules stops a planet from existing in a Supernova.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

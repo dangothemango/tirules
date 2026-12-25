@@ -2,7 +2,7 @@
 E3 Learn to Play: "Ground combats on multiple planets are resolved in the order of the active player's choice."
 @1
 I1 LRR 42.4a: "During the first round of a combat, 'start of combat' and 'start of combat round' effects occur during the same timing window." LRR 42.3: a new round starts "with the 'Roll Dice' step."
-I2 RulesPal, "Are 'start of combat' and 'start of the first combat round' abilities in the same timing window, and how often do they happen?": "they are the same window, before Anti-Fighter Barrage" start-of-combat windows precede combat rolling.
+I2 [Clipper on BGG, 2021-08-03](bgg:2702835/38203274): "the 'start of combat' and the 'start of the first combat round' are considered to be at the same time."
 @2
 I1 LRR 42.4b: "During the last round of a combat, 'end of combat' and 'end of combat round' effects occur during the same timing window."
 @3
@@ -14,9 +14,11 @@ I1 LRR 78.6a (space combat): "Before assigning hits, players may use their units
 I1 LRR quick reference lists "Retreat" only under Space Combat.
 @6
 E1 LRR 61.7: "they can only score one objective during or after each combat."
-E2 RulesPal, "How and when are action-phase secret objectives scored?": "one in a space combat and another in the ground combat that follows is fine."
+E2 [sigmazero13 on BGG, 2018-08-08](bgg:2039645/29727478): "you can only score one objective per combat."
 @7
-E2 RulesPal, "Do Space Cannon, Bombardment or landing on an empty planet count as winning a combat for objectives?": "No — a combat is a space combat or a ground combat … Destroying ships with Space Cannon during movement, bombarding away all defenders, or landing unopposed involves no combat."
+E2 [Pete Walsh on BGG, 2020-05-30](bgg:2438531/34975327): "No ground combat = no possibility to take the Shard."
+E2 [AgentDrake on BGG, 2021-03-17](bgg:2622714/37273434): "The Foresight ability occurs before combat is triggered, so there is no combat to win."
+E2 [sigmazero13 on BGG, 2022-04-16](bgg:2850542/39890280): "Ground combat requires there to be ground forces from two players on a planet - a Space Dock isn't enough."
 @8
 E1 LRR FAQ: "Are the '0' faces of the ten-sided dice … intended to represent the result of a '10'? A: Yes, the '0' face is a '10' result."
-E2 RulesPal, "Does the 0 on the ten-sided die count as 0 or 10?": "10 — the Living Rules Reference FAQ confirms the 0 face is a 10."
+E2 [michaelwood on BGG, 2021-01-01](bgg:2570433/36631512): "the '0' face is a '10' result" Quoting the LRR FAQ.

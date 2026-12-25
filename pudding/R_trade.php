@@ -34,17 +34,18 @@
     </ol>
     <li>Choosing players to resolve the secondary ability of <i>Trade</i> without spending a command token is not a transaction. Those players do not need to be neighbors of the active player, and it does not count toward the active player&rsquo;s transaction limit.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is replenishing other players&rsquo; commodities with Trade a transaction?&rdquo;: &ldquo;No &mdash; it is a strategy card effect: recipients needn&rsquo;t be neighbors, can&rsquo;t refuse, it doesn&rsquo;t use up a transaction&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2947910/article/40933698#40933698" target="_blank" rel="noopener">McBartsomeville on BGG, 2022-10-08</a>: &ldquo;Resolving three primary ability of strategy cards is not a transaction&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2947910/article/40990097#40990097" target="_blank" rel="noopener">Usul_Theg on BGG, 2022-10-17</a>: &ldquo;you can only conduct a transaction with someone who is your neighbor, but you can refresh the commodities of any player.&rdquo;</li>
         </ul></li>
     <li>A deal made during a given step is non&ndash;binding if any part of it is to resolve during a later step. As such, if Alice makes a deal to choose a player with the primary ability in exchange for commodities from that player after they perform the secondary, then such a deal will be non&ndash;binding.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Skootur, Oct 19, 2017), on Trade: &ldquo;&mdash;Binding: Give me two trade goods and I&rsquo;ll let you refresh your commodities without spending a command token. &mdash;Non-Binding: You get to refresh for free now, but must trade me 2 for 1 after the trade card resolves.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When is a deal binding?&rdquo;: &ldquo;Only when its terms resolve immediately &hellip; Promises about future actions, and if-then conditions, are non-binding and can be broken.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1831975/article/26738505#26738505" target="_blank" rel="noopener">Sande24 on BGG, 2017-08-24</a>: &ldquo;the player has to make the decision NOW. Deals that have any prerequisite do not count.&rdquo;</li>
         </ul></li>
     <li>If a player has their maximum number of commodities, and is instructed to replenish their commodities, they will take no commodities. However, they will still trigger any &ldquo;when [this] player replenishes commodities&rdquo; effects, most notably the <i>Trade Agreement</i> promissory note.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;If a player would refresh their commodities but already has the maximum amount, can another player still play that player&rsquo;s &lsquo;Trade Agreement&rsquo; promissory note against them? A: Yes. Even if that player gains zero commodities.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Minister of Commerce, Industry, Peace and War interact &hellip;?&rdquo;: &ldquo;Minister of Commerce still pays 1 trade good per neighbor when your commodities were already full, since you still replenished.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2707675/article/38260945#38260945" target="_blank" rel="noopener">Clipper on BGG, 2021-08-11</a>: &ldquo;You are still considered to have replenished commodities even if you don&rsquo;t gain any by doing so.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

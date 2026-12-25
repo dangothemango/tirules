@@ -7,7 +7,7 @@
     <ol class="note">
     <li>A player with the <i>Antimass Deflectors</i> technology may move their ships through asteroid fields.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which systems count as anomalies?&rdquo;: &ldquo;Antimass Deflectors is the technology that lets ships move in&rdquo; asteroid fields.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2860757/article/40003273#40003273" target="_blank" rel="noopener">Dirzuga on BGG, 2022-05-04</a>: &ldquo;Your ships can move into and through asteroid fields&rdquo; Quoting the card.</li>
         </ul></li>
     <li>The movement restrictions of anomalies are intended to apply to all units, not only ships.<sup>4</sup>
         <ul>

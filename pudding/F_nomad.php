@@ -11,7 +11,7 @@
     <ol class="note">
     <li>The Nomad player may only predict agenda outcomes via game effects that allow them to do so, e.g. rider action cards.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can a player make a prediction for the Nomad&rsquo;s Future Sight?&rdquo;: &ldquo;Only when an ability lets you predict, usually a rider.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2558241/article/36494615#36494615" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-11</a>: &ldquo;&rsquo;Predict&rsquo; only happens when an ability allows you to do so, normally via an Action Card.&rdquo;</li>
         </ul></li>
     <li>If the Nomad player predicts multiple different outcomes, and one of those outcomes is resolved, they will gain the trade good.<sup>*</sup>
         <ul>
@@ -93,7 +93,7 @@
         </ul></li>
     <li>The <i>Intimidate Council</i> objective requires the system to be adjacent to Mecatol Rex. As such, the Nomad player cannot use the <i>Memoria</i>&rsquo;s ability to score this objective. A similar prohibition applies to the <i>Learn the Secrets of the Cosmos</i> and <i>Threaten Enemies</i> objectives.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do ships in Mecatol Rex&rsquo;s system, or in an anomaly, count as adjacent to it for objectives?&rdquo;: &ldquo;Intimidate Council needs ships in two different systems next to Mecatol Rex.&rdquo; The objective needs the systems to be adjacent, not the ships; the Memoria&rsquo;s ability makes only the ship adjacent to mech systems.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2247489/article/32587482#32587482" target="_blank" rel="noopener">IncrediSteve on BGG, 2019-07-31</a>: &ldquo;the public objective cares about systems, not planets, and a system is not adjacent to itself.&rdquo; The Memoria&rsquo;s ability makes the ship adjacent, not the systems.</li>
         </ul></li>
     <li>The <i>Memoria</i> is adjacent to the system that the Quantum Manipulator is in before movement, regardless of if that Quantum Manipulator is transported during that movement.<sup>*</sup>
         <ul>
@@ -113,15 +113,15 @@
         </ul></li></ol>
     <li>When a player gains trade goods that were on a strategy card, they do not gain them from the supply.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which trade good gains count for the Nomad agent Artuno?&rdquo;: &ldquo;Trade goods gained from the supply, from action cards, agendas, the Trade card or exploration. Converting commodities doesn&rsquo;t count, and as written neither do trade goods taken off strategy cards.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2536510/article/36223786#36223786" target="_blank" rel="noopener">Hunamz on BGG, 2020-11-07</a>: &ldquo;while playtesting they did let Artuno double trade goods placed on Strategy cards, but that according to the rules this isn&rsquo;t technically the correct way to play.&rdquo;</li>
         </ul></li>
     <li>When the Nomad player gains trade goods that were on Artuno the Betrayer, they do not gain them from the supply.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: trade goods taken from a card are not counted.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2536510/article/36223786#36223786" target="_blank" rel="noopener">Hunamz on BGG, 2020-11-07</a>: &ldquo;while playtesting they did let Artuno double trade goods placed on Strategy cards, but that according to the rules this isn&rsquo;t technically the correct way to play.&rdquo; Trade goods on Artuno are likewise taken from a card.</li>
         </ul></li>
     <li>Converting commodities to trade goods is not gaining trade goods from the supply, and does not trigger Artuno the Betrayer.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which trade good gains count for the Nomad agent Artuno?&rdquo;: &ldquo;Trade goods gained from the supply, from action cards, agendas, the Trade card or exploration. Converting commodities doesn&rsquo;t count, and as written neither do trade goods taken off strategy cards.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2536510/article/36223802#36223802" target="_blank" rel="noopener">serdudds on BGG, 2020-11-07</a>: &ldquo;I seem to remember that he said that commodity conversion does not count.&rdquo; Recalling what Dane Beltrami said.</li>
         </ul></li>
     </ol>
 
@@ -153,7 +153,7 @@
     <ol class="note">
     <li>The Thundarian may be used during a combat that the Nomad player is not participating in.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Nomad agent be used in combats the Nomad aren&rsquo;t in?&rdquo;: &ldquo;Yes &mdash; it has no participation requirement.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2597512/article/36948535#36948535" target="_blank" rel="noopener">Nurgle84 on BGG, 2021-02-08</a>: &ldquo;It targets &lsquo;players&rsquo; and there is no note about &lsquo;a combat you participate in&rsquo; or similar. So it can be used on other players&rdquo;</li>
         </ul></li>
     <li>The dice are rerolled in the same round. Any effects that apply for a single round of combat remain in effect.<sup>*</sup>
         <ul>
@@ -244,7 +244,7 @@
     <li>The <a href="https://twilight-imperium.fandom.com/wiki/The_Nomad#Flagship:~:text=Memoria"><i>Memoria</i></a> may transport ground forces from systems containing one of the Nomad player&rsquo;s command tokens while the ability of Ahk&ndash;Syl Siven is active.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Does the Nomad&rsquo;s Hero, Ahk-Syl Siven, allow their flagship to pick up groundforces in systems that contain their tokens? A: Yes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With the Nomad hero active, can the Memoria pick up units from systems with Nomad command tokens?&rdquo;: &ldquo;Yes &mdash; the hero lets the flagship and the units it transports leave command-token systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2563306/article/36684864#36684864" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-01-07</a>: &ldquo;the Memoria overrides rule 95.3, hence why the &lsquo;units it transports&rsquo; clause is included.&rdquo;</li>
         </ul></li>
     </ol>
 

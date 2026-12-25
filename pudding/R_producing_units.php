@@ -15,12 +15,12 @@
     <ol class="note">
     <li>Whenever a unit is produced, its cost must be paid, unless the effect that is producing the unit explicitly says otherwise.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do units &lsquo;placed&rsquo; by an effect cost resources, and do they count as producing?&rdquo;: &ldquo;An effect that says &lsquo;produce&rsquo; means you pay the cost unless it says otherwise.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2481206/article/35535603#35535603" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-08-08</a>: &ldquo;If you don&rsquo;t pay, the ability letting you produce would have to explicitly say so.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;a unit that is produced must always be paid for.&rdquo;</li>
         </ul></li>
     <ol><li>Units that are placed or gained by an effect, rather than produced, are free and do not count as being produced; for example, ships placed with the <a href="/F_muaat">Muaat</a> player&rsquo;s <sc>Star Forge</sc> ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do units &lsquo;placed&rsquo; by an effect cost resources, and do they count as producing?&rdquo;: &ldquo;&rsquo;Place&rsquo; or &lsquo;gain&rsquo; is free and isn&rsquo;t producing, so Muaat&rsquo;s Star Forge doesn&rsquo;t count as producing and doesn&rsquo;t trigger Magmus Reactor&rsquo;s trade good.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3595458/article/46760675#46760675" target="_blank" rel="noopener">toskk on BGG, 2025-10-19</a>: &ldquo;they don&rsquo;t count as production, and you don&rsquo;t pay for them&rdquo;</li>
         </ul></li></ol>
     <li>A player cannot produce one fighter and one infantry for one resource.<sup>1</sup>
         <ul>
@@ -28,7 +28,7 @@
         </ul></li>
     <li>If an effect allows a player to produce a unit of a specific type, then factional variations do not prevent that player from producing that type of unit.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Do faction units like the Muaat Prototype War Sun count as their base unit type?&rdquo;: &ldquo;a faction unit counts as its base unit type for every purpose.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2910669/article/40561211#40561211" target="_blank" rel="noopener">Clipper on BGG, 2022-08-03</a>: &ldquo;Faction-specific units count as that type of unit for all purposes.&rdquo;</li>
         </ul></li>
     <li>If a player removes a unit in order to place it, because they have none of that unit type in their reinforcements, that unit is placed undamaged.<sup>4</sup>
         <ul>

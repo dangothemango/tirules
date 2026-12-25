@@ -15,7 +15,7 @@
     <ol class="note">
     <li>A <i>Valefar Assimilator</i> technology will count if it is currently copying another player&rsquo;s faction technology.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do technologies the Nekro copy with Valefar Assimilator count for objectives?&rdquo;: &ldquo;Yes &mdash; a copied technology counts with its colour and type, so the Nekro can score faction-technology objectives that way.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1843366/article/26955000#26955000" target="_blank" rel="noopener">Dane Beltrami, relayed by stephen986 on BGG, 2017-09-19</a>: &ldquo;after placing an assimilator token on another faction&rsquo;s faction specific technology, it would then count toward the secret objective.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> FFG ruling (stephen986, Sep 19 2017): &ldquo;The intent was that after placing an assimilator token on another faction&rsquo;s faction specific technology, it would then count toward the secret objective.&rdquo;</li>
         </ul></li>
     </ol>
@@ -25,12 +25,12 @@
     <li>The influence, resources and trade goods must be spent during the status phase. Any that were spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment. So if you want to hit one of those objectives, save those planets and TGs until the Status phase.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     <li>Trade goods may be spent as influence or resources when scoring <i>Amass Wealth</i>.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Trade goods can stand in for resources or influence there, though a &lsquo;spend trade goods&rsquo; objective needs actual trade goods.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2030947/article/29611237#29611237" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-07-25</a>: &ldquo;You can spend Trade Goods as either type to fulfill either spending objective.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 19.2: trade goods &ldquo;can be spent by that player as resources, influence, or to resolve certain game effects.&rdquo;</li>
         </ul></li>
     </ol>
@@ -40,7 +40,7 @@
     <li>The number of units in the system is irrelevant, if there is at least one.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Do objectives that say &ldquo;units&rdquo; require multiple units, or is one enough?: &ldquo;One unit is enough to satisfy these requirements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Defy Space and Time need more than one unit in the Wormhole Nexus?&rdquo;: &ldquo;No &mdash; one unit is enough; the plural is just the card template.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2598416/article/36960958#36960958" target="_blank" rel="noopener">Kazadoom on BGG, 2021-02-09</a>: &ldquo;I assume it is more of a template issue, there are tons of similar objectives that ask you to have units in several systems so our group never questioned that 1 would be enough to qualify.&rdquo;</li>
         </ul></li>
     <li>A ship, ground force, or structure will all qualify for <i>Become a Legend</i>.<sup>*</sup>
         <ul>
@@ -63,7 +63,7 @@
     <li>A system containing a <a href="/F_vuilraith">Vuil&rsquo;raith</a> <a href="https://twilight-imperium.fandom.com/wiki/The_Vuil&#x27;Raith_Cabal#:~:text=Dimensional%20Tear">Dimensional Tear</a> is an anomaly.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Are systems that contain Vuil&rsquo;raith Cabal&rsquo;s Dimensional Tears anomalies? A: Yes, any game effect that references an anomaly includes systems containing Dimensional Tears.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do the Vuil&rsquo;raith roll for ordinary gravity rifts?&rdquo;: &ldquo;Those dock systems are anomalies, which counts for objectives like Making History.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2600971/article/36996818#36996818" target="_blank" rel="noopener">Nurgle84 on BGG, 2021-02-13</a>: &ldquo;a cabal space dock makes its tile an Anomaly and counts for making history&rdquo;</li>
         </ul></li>
     <ol><li>If a Vuil&rsquo;raith player&rsquo;s Dimensional Tear is in a system containing another anomaly, a legendary planet, or Mecatol Rex, that system will only count as one system toward the requirements of <i>Become a Legend</i>.<sup>*</sup>
         <ul>
@@ -75,7 +75,7 @@
     <ol class="note">
     <li>The lost planet may be in any player&rsquo;s home system. It does not have to be a planet in the home system of the player scoring <i>Become a Martyr</i>.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Become a Martyr be scored by losing a planet in another player&rsquo;s home system that I had taken?&rdquo;: &ldquo;Yes &mdash; it requires losing a planet in a home system, not your own.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2735067/article/38569983#38569983" target="_blank" rel="noopener">THLY on BGG, 2021-10-02</a>: &ldquo;you have to loose a ppanet in A home system, meanung that you can actually TAKE another player&rsquo;s home system &hellip; and then loosing it.&rdquo;</li>
         </ul></li>
     <ol><li>The lost planet may be in the home system of an eliminated player.<sup>6</sup>
         <ul>
@@ -112,7 +112,7 @@
         </ul></li>
     <li>The <a href="/F_creuss">Creuss</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Faction_Abilities:~:text=Quantum%20Entanglement">Quantum Entanglement</a> faction ability only makes alpha and beta wormhole systems adjacent; a player still needs ships in both a system containing an alpha wormhole and a system containing a beta wormhole.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are there common clarifications for specific objectives &hellip;?&rdquo;: &ldquo;Become the Gatekeeper needs ships in both an alpha and a beta system, as Creuss&rsquo;s Quantum Entanglement only makes them adjacent.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2332381/article/33606919#33606919" target="_blank" rel="noopener">ajmarshall on BGG, 2019-12-17</a>: &ldquo;Become the Gatekeeper explicitly requires a ship in systems with an Alpha and a Beta wormhole.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -137,7 +137,7 @@
     <li>A system containing a <a href="/F_vuilraith">Vuil&rsquo;raith</a> <a href="https://twilight-imperium.fandom.com/wiki/The_Vuil&#x27;Raith_Cabal#:~:text=Dimensional%20Tear">Dimensional Tear</a> is an anomaly.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Are systems that contain Vuil&rsquo;raith Cabal&rsquo;s Dimensional Tears anomalies? A: Yes, any game effect that references an anomaly includes systems containing Dimensional Tears.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do the Vuil&rsquo;raith roll for ordinary gravity rifts?&rdquo;: &ldquo;Those dock systems are anomalies, which counts for objectives like Making History.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2600971/article/36996818#36996818" target="_blank" rel="noopener">Nurgle84 on BGG, 2021-02-13</a>: &ldquo;a cabal space dock makes its tile an Anomaly and counts for making history&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -150,7 +150,7 @@
     <li>The trade goods must be spent during the status phase. Any trade goods that were spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment. So if you want to hit one of those objectives, save those planets and TGs until the Status phase.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     </ol>
@@ -176,7 +176,7 @@
     <li>The number of units in the system is irrelevant, if there is at least one.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Do objectives that say &ldquo;units&rdquo; require multiple units, or is one enough?: &ldquo;One unit is enough to satisfy these requirements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Defy Space and Time need more than one unit in the Wormhole Nexus?&rdquo;: &ldquo;No &mdash; one unit is enough; the plural is just the card template.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2598416/article/36960958#36960958" target="_blank" rel="noopener">Kazadoom on BGG, 2021-02-09</a>: &ldquo;I assume it is more of a template issue, there are tons of similar objectives that ask you to have units in several systems so our group never questioned that 1 would be enough to qualify.&rdquo;</li>
         </ul></li>
     <li>A ship, ground force, or structure will all qualify for <i>Control the Borderlands</i>.<sup>*</sup>
         <ul>
@@ -202,12 +202,12 @@
     <li>If the edge of a system tile is touching a hyperlane tile, that edge does not cause that system tile to be on the edge of the game board.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;In maps utilizing hyperlanes &hellip; what counts as the edge of the game board? A: Intention is that one of the edges of a system tile does not touch another system tile OR hyperlane tile in order to be considered on the edge of the board.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With hyperlanes, which systems are on the edge of the board?&rdquo;: &ldquo;A system is on the edge only if one of its sides touches neither another system nor a hyperlane tile.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2714915/article/38340735#38340735" target="_blank" rel="noopener">McBartsomeville on BGG, 2021-08-25</a>: &ldquo;a tile isn&rsquo;t considered at the edge of the map because of being adjacent to a hyperlane tile.&rdquo;</li>
         </ul></li>
     <ol>
         <li>When using the five&ndash; and seven&ndash;player hyperlane setups, the system tile in the center of the ring of hyperlanes is not on the edge of the game board.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;tiles beside hyperlanes, and a system enclosed by them, aren&rsquo;t edge systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2586930/article/36822464#36822464" target="_blank" rel="noopener">AgentDrake on BGG, 2021-01-24</a>: &ldquo;The tile in the center of the hyperlane set is not on the edge&rdquo;</li>
         </ul></li>
         <li>When using the seven&ndash; and eight&ndash;player alternate setups, only the system tiles designated as &ldquo;Ring 3&rdquo; and home systems are on the edge of the game board, along with the Creuss home system and the wormhole nexus.<sup>*</sup>
         <ul>
@@ -249,7 +249,7 @@
     <li>The number of units in the system is irrelevant, if there is at least one.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Do objectives that say &ldquo;units&rdquo; require multiple units, or is one enough?: &ldquo;One unit is enough to satisfy these requirements.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Defy Space and Time need more than one unit in the Wormhole Nexus?&rdquo;: &ldquo;No &mdash; one unit is enough; the plural is just the card template.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2598416/article/36960958#36960958" target="_blank" rel="noopener">Kazadoom on BGG, 2021-02-09</a>: &ldquo;I assume it is more of a template issue, there are tons of similar objectives that ask you to have units in several systems so our group never questioned that 1 would be enough to qualify.&rdquo;</li>
         </ul></li>
     <li>A ship, ground force, or structure will all qualify for <i>Defy Space and Time</i>.<sup>*</sup>
         <ul>
@@ -301,12 +301,12 @@
     <ol class="note">
     <li><i>Destroy Their Greatest Ship</i> is scored as soon as the war sun or flagship is destroyed; it does not require waiting until the end of the combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If two players could each score an action-phase objective in the same combat, who scores first?&rdquo;: &ldquo;Destroying a flagship or war sun happens during a combat round, before the combat ends and has a winner.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2513814/article/35946181#35946181" target="_blank" rel="noopener">Clipper on BGG, 2020-10-02</a>: &ldquo;The destruction of the flagship happens before the combat result is determined.&rdquo;</li>
         </ul></li>
     <ol>
         <li>A player does not have to win a combat to score <i>Destroy Their Greatest Ship</i>.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does an agenda resolved with the Xxcha hero that destroys an enemy flagship score Destroy Their Greatest Ship?&rdquo;: &ldquo;the agenda destroyed it, not your units or abilities, and only those count.&rdquo; Winning is not a requirement.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2559003/article/36566216#36566216" target="_blank" rel="noopener">Denny599 on BGG, 2020-12-21</a>: &ldquo;You can score the objective by: producing hits; playing action cards; using technology; or any number of other abilities that use the &lsquo;destroy&rsquo; terminology.&rdquo; Winning is not a requirement.</li>
         </ul></li>
         <li>A player may still only score one objective during or after each combat.<sup>1</sup>
         <ul>
@@ -324,8 +324,8 @@
     <li>If the <a href="/F_nekro">Nekro</a> player owns multiple unit upgrade technologies of the same type, only one of them counts for <i>Develop Weaponry</i>.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;If the Nekro Virus owns multiple unit upgrade technologies of the same type &hellip; does each one count toward the &lsquo;Develop Weaponry&rsquo; and &lsquo;Revolutionize Warfare&rsquo; objectives? A: No. Only one upgrade of a given type counts toward those objectives.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;when a copied faction upgrade covers a generic one, like Dreadnought II, only one of them counts.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Mar 7, 2018): &ldquo;That&rsquo;s correct, or at least, what is intended.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1953498/article/28483331#28483331" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-03-07</a>: &ldquo;if you have Dreadnought II and then Super Dreadnought II, you still only count ONE of them for objectives.&rdquo; Dane Beltrami replied: &ldquo;That&rsquo;s correct, or at least, what is intended.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -345,7 +345,7 @@
         </ul></li>
     <li class="removed">If the <a href="https://twilight-imperium.fandom.com/wiki/The_Xxcha_Kingdom#Leaders:~:text=Political%20Data%20Nexus"><i>Political Data Nexus</i></a> <a href="/F_xxcha">Xxcha</a> hero ability puts a third law in play during the action phase, <i>Dictate Policy</i> cannot be scored until the agenda phase.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;After the Xxcha hero resolves agendas in the action phase, do exhausted planets stay exhausted, and does Public Execution carry over?&rdquo;: &ldquo;Agenda-phase secret objectives such as Drive the Debate can&rsquo;t be scored from it, since it isn&rsquo;t the agenda phase.&rdquo; Dictate Policy is an agenda-phase secret objective.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641241/article/37498085#37498085" target="_blank" rel="noopener">Kazadoom on BGG, 2021-04-15</a>: &ldquo;You should not be able to score the secret objective for which you need to be elected. (Since it is not during the Agenda phase)&rdquo; Dictate Policy is also an agenda-phase secret objective.</li>
         </ul></li>
     </ol>
 
@@ -369,7 +369,7 @@
         </ul></li>
     <li>The <i>Confounding Legal Text</i> and <i>Confusing Legal Text</i> action cards are played before <i>Drive the Debate</i> can be scored.<sup>2,4</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Confusing and Confounding Legal Text interact with riders and Drive the Debate?&rdquo;: &ldquo;They act before the outcome resolves, so riders and agenda-phase secrets like Drive the Debate use the final elected player.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2625728/article/37310474#37310474" target="_blank" rel="noopener">hooliganj on BGG, 2021-03-22</a>: &ldquo;Because you must wait until after the agenda is resolved to play Drive the Debate, &lsquo;when&rsquo; effects like Confounding Legal Text and Confusing Legal Text can be played first to modify the resolution.&rdquo;</li>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;&rsquo;Legal Text&rsquo; ACs would be played before Drive the Debate can be scored.&rdquo;</li>
         </ul></li>
     <li>Scoring <i>Drive the Debate</i> immediately before the <i>Colonial Redistribution</i> agenda is resolved may change which player(s) can be chosen to place the infantry on the elected planet.<sup>*</sup>
@@ -391,12 +391,12 @@
     <li>The resources must be spent during the status phase. Any resources that were spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment. So if you want to hit one of those objectives, save those planets and TGs until the Status phase.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     <li>Trade goods may be spent as resources when scoring <i>Erect a Monument</i>.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Trade goods can stand in for resources or influence there, though a &lsquo;spend trade goods&rsquo; objective needs actual trade goods.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2030947/article/29611237#29611237" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-07-25</a>: &ldquo;You can spend Trade Goods as either type to fulfill either spending objective.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 19.2: trade goods &ldquo;can be spent by that player as resources, influence, or to resolve certain game effects.&rdquo;</li>
         </ul></li>
     </ol>
@@ -421,7 +421,7 @@
     <ol class="note">
     <li>The planets cannot be in any player&rsquo;s home system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do other players&rsquo; home planets count for &lsquo;non-home system&rsquo; objectives like Subdue the Galaxy?&rdquo;: &ldquo;No &mdash; &lsquo;non-home&rsquo; excludes every home system, including other players&rsquo; that you control.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1914642/article/27889588#27889588" target="_blank" rel="noopener">hooliganj on BGG, 2018-01-06</a>: &ldquo;Planets in home systems - any home systems - don&rsquo;t count.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -430,7 +430,7 @@
     <li>The number of units in the system is irrelevant, if there is at least one.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Do objectives that say &ldquo;units&rdquo; require multiple units, or is one enough?: &ldquo;One unit is enough to satisfy these requirements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Defy Space and Time need more than one unit in the Wormhole Nexus?&rdquo;: &ldquo;No &mdash; one unit is enough; the plural is just the card template.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2598416/article/36960958#36960958" target="_blank" rel="noopener">Kazadoom on BGG, 2021-02-09</a>: &ldquo;I assume it is more of a template issue, there are tons of similar objectives that ask you to have units in several systems so our group never questioned that 1 would be enough to qualify.&rdquo;</li>
         </ul></li>
     <li>A system that contains a planet destroyed by the <i>Stellar Converter</i> relic, and no other planets, is considered to contain no planets.<sup>4,6</sup>
         <ul>
@@ -448,7 +448,7 @@
     <li>Scoring <i>Fight with Precision</i> will count as that player&rsquo;s single secret objective scoring for that combat.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.7: &ldquo;they can only score one objective during or after each combat.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How and when are action-phase secret objectives scored?&rdquo;: &ldquo;You may score several in a turn but only one per combat or step: one in a space combat and another in the ground combat that follows is fine, two from the same combat is not.&rdquo; only one secret objective per combat, so Fight with Precision uses up that combat&rsquo;s scoring.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2039645/article/29727478#29727478" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-08-08</a>: &ldquo;Per 52.7, you can only score one objective per combat.&rdquo;</li>
         </ul></li>
     <li>A player does not have to win a combat to score <i>Fight with Precision</i>.<sup>*</sup>
         <ul>
@@ -461,7 +461,7 @@
     <li>Scoring <i>Fight with Precision &Omega;</i> will count as that player&rsquo;s single secret objective scoring for that combat.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.7: &ldquo;they can only score one objective during or after each combat.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How and when are action-phase secret objectives scored?&rdquo;: &ldquo;You may score several in a turn but only one per combat or step: one in a space combat and another in the ground combat that follows is fine, two from the same combat is not.&rdquo; only one secret objective per combat, so Fight with Precision uses up that combat&rsquo;s scoring.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2039645/article/29727478#29727478" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-08-08</a>: &ldquo;Per 52.7, you can only score one objective per combat.&rdquo;</li>
         </ul></li>
     <li>A player does not have to win a combat to score <i>Fight with Precision &Omega;</i>.<sup>*</sup>
         <ul>
@@ -485,7 +485,7 @@
     <ol class="note">
     <li>The action cards must be discarded during the status phase. Any action cards that were discarded during the action phase will have no effect.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When do I discard the 5 action cards for Form a Spy Network?&rdquo;: &ldquo;When you score it in the status phase, as its cost, without resolving the cards.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2196466/article/31887168#31887168" target="_blank" rel="noopener">csouth154 on BGG, 2019-05-02</a>: &ldquo;you must discard them during the status phase when it&rsquo;s time to score objectives. You cannot just discard AC&rsquo;s whenever you want.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 61.10: &ldquo;a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     </ol>
@@ -502,11 +502,11 @@
     <ol class="note">
     <li>The <a href="/F_hacan">Hacan</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Emirates_of_Hacan#Faction_Abilities:~:text=Guild%20Ships"><sc>Guild Ships</sc></a> faction ability does not make a player neighbors with all other players.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who counts as my neighbor?&rdquo;: &ldquo;The Hacan can transact with non-neighbors, and anyone can with them, but that doesn&rsquo;t make them neighbors for Pillage.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2293363/article/33151939#33151939" target="_blank" rel="noopener">IncrediSteve on BGG, 2019-10-14</a>: &ldquo;Hacan Promissory lets you trade with people that aren&rsquo;t your neighbor, it doesn&rsquo;t make everyone your neighbor.&rdquo; On the promissory note with the same effect.</li>
         </ul></li>
     <li>If a player has units or controls a planet in a system containing an alpha wormhole, and the <a href="/F_creuss">Creuss</a> player has units or controls a planet in a system containing a beta wormhole, or vice versa, those two players are neighbors.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who counts as my neighbor?&rdquo;: &ldquo;Players with a unit or controlled planet in the same system or adjacent systems, wormholes included.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2483759/article/35569313#35569313" target="_blank" rel="noopener">Melkor101 on BGG, 2020-08-13</a>: &ldquo;Players are neighbors with the Ghosts of Creuss if the Ghosts of Creuss&rsquo; &lsquo;Quantum Entanglement&rsquo; faction ability is causing adjacency&rdquo; Quoting LRR 51.3.</li>
         </ul></li>
     </ol>
 
@@ -515,12 +515,12 @@
     <li>The resources must be spent during the status phase. Any resources that were spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment. So if you want to hit one of those objectives, save those planets and TGs until the Status phase.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     <li>Trade goods may be spent as resources when scoring <i>Found a Golden Age</i>.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Trade goods can stand in for resources or influence there, though a &lsquo;spend trade goods&rsquo; objective needs actual trade goods.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2030947/article/29611237#29611237" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-07-25</a>: &ldquo;You can spend Trade Goods as either type to fulfill either spending objective.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 19.2: trade goods &ldquo;can be spent by that player as resources, influence, or to resolve certain game effects.&rdquo;</li>
         </ul></li>
     </ol>
@@ -542,8 +542,8 @@
     <li>The command tokens must be spent during the status phase. Any command tokens that were spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment.&rdquo; On objectives that say &ldquo;Spend X&rdquo;.</li>
         </ul></li>
     <li>Any effect that triggers when a command token is spent will be triggered six times. For example, if the <a href="/F_muaat">Muaat</a> player has unlocked their commander, Magmus, they will gain one trade good for each of those tokens that comes from their strategy pool, one at a time, when scoring <i>Galvanize the People</i>.<sup>*</sup>
         <ul>
@@ -572,12 +572,12 @@
     <li>The influence, resources and trade goods must be spent during the status phase. Any that were spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment. So if you want to hit one of those objectives, save those planets and TGs until the Status phase.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     <li>Trade goods may be spent as influence or resources when scoring <i>Hold Vast Reserves</i>.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Trade goods can stand in for resources or influence there, though a &lsquo;spend trade goods&rsquo; objective needs actual trade goods.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2030947/article/29611237#29611237" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-07-25</a>: &ldquo;You can spend Trade Goods as either type to fulfill either spending objective.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 93.4: a trade good can be spent &ldquo;In place of spending one resource&rdquo; or &ldquo;In place of spending one influence.&rdquo;</li>
         </ul></li>
     </ol>
@@ -602,7 +602,7 @@
     <ol class="note">
     <li>Any ships in the Mecatol Rex system are irrelevant.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Do ships in Mecatol Rex&rsquo;s system, or in an anomaly, count as adjacent to it for objectives?&rdquo;: &ldquo;a system isn&rsquo;t adjacent to itself. Intimidate Council needs ships in two different systems next to Mecatol Rex&rdquo; ships in the Mecatol system itself do not count toward Intimidate Council.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2247489/article/32587482#32587482" target="_blank" rel="noopener">IncrediSteve on BGG, 2019-07-31</a>: &ldquo;a system is not adjacent to itself.&rdquo;</li>
         </ul></li>
     <li>Any ground forces or structures are irrelevant.<sup>*</sup>
         <ul>
@@ -615,8 +615,8 @@
     <li>The command tokens must be spent during the status phase. Any command tokens that were spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;you pay the full amount in one go when you score the objective, as its cost.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment.&rdquo; On objectives that say &ldquo;Spend X&rdquo;.</li>
         </ul></li>
     <li>Any effect that triggers when a command token is spent will be triggered three times. For example, if the <a href="/F_muaat">Muaat</a> player has unlocked their commander, Magmus, they will gain one trade good for each of those tokens that comes from their strategy pool, one at a time, when scoring <i>Lead From the Front</i>.<sup>*</sup>
         <ul>
@@ -632,7 +632,7 @@
         </ul></li>
     <li>Having ships in an anomaly is irrelevant, unless that system is also adjacent to another anomaly.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do ships in Mecatol Rex&rsquo;s system, or in an anomaly, count as adjacent to it for objectives?&rdquo;: &ldquo;ships inside an anomaly don&rsquo;t count as adjacent to it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2274453/article/32920647#32920647" target="_blank" rel="noopener">csouth154 on BGG, 2019-09-12</a>: &ldquo;They clearly say &lsquo;adjacent to&rsquo;, which is not the same thing as being &lsquo;in&rsquo;.&rdquo;</li>
         </ul></li>
     <li>Any ground forces or structures are irrelevant.<sup>*</sup>
         <ul>
@@ -641,7 +641,7 @@
     <li>A system containing a <a href="/F_vuilraith">Vuil&rsquo;raith</a> <a href="https://twilight-imperium.fandom.com/wiki/The_Vuil&#x27;Raith_Cabal#:~:text=Dimensional%20Tear">Dimensional Tear</a> is an anomaly.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Are systems that contain Vuil&rsquo;raith Cabal&rsquo;s Dimensional Tears anomalies? A: Yes, any game effect that references an anomaly includes systems containing Dimensional Tears.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do the Vuil&rsquo;raith roll for ordinary gravity rifts?&rdquo;: &ldquo;Those dock systems are anomalies, which counts for objectives like Making History.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2600971/article/36996818#36996818" target="_blank" rel="noopener">Nurgle84 on BGG, 2021-02-13</a>: &ldquo;a cabal space dock makes its tile an Anomaly and counts for making history&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -653,8 +653,7 @@
         </ul></li>
     <li>Scoring <i>Make an Example of Their World</i> will not prevent that player from scoring a secret objective in any ground combats during this tactical action, as the <b>Bombardment</b> step occurs outside of combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How and when are action-phase secret objectives scored?&rdquo;: &ldquo;only one per combat or step: one in a space combat and another in the ground combat that follows is fine.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Space Cannon, Bombardment or landing on an empty planet count as winning a combat for objectives?&rdquo;: &ldquo;No &mdash; &hellip; bombarding away all defenders &hellip; involves no combat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1951202/article/28444689#28444689" target="_blank" rel="noopener">dr_worm_md on BGG, 2018-03-04</a>: &ldquo;Bombardment happens before Ground Combat begins&rdquo;</li>
         </ul></li>
     <li>If a player&rsquo;s last ground force on a planet is destroyed, but an ability allows that player to then place ground forces onto that planet, <i>Make an Example of Their World</i> may still be scored.<sup>*</sup>
         <ul>
@@ -662,12 +661,12 @@
         </ul></li>
     <li>The <a href="/F_lizix">L1Z1X</a> player may score <i>Make an Example of Their World</i> by using their <a href="https://twilight-imperium.fandom.com/wiki/The_L1Z1X_Mindnet#Faction_Abilities:~:text=Harrow"><sc>Harrow</sc></a> faction ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are there common clarifications for specific objectives &hellip;?&rdquo;: &ldquo;destroying the last ground forces with L1Z1X&rsquo;s Harrow counts for Make an Example, since Harrow is Bombardment.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2007138/article/29277007#29277007" target="_blank" rel="noopener">Clipper on BGG, 2018-06-10</a>: &ldquo;Yes, it should count. The key is to use Bombardment, not necessarily during the Bombardment step.&rdquo;</li>
         </ul></li>
     <ol><li>As <sc>Harrow</sc> is resolved after a round of ground combat, scoring <i>Make an Example of Their World</i> this way counts as the L1Z1X player&rsquo;s one objective for that combat.<sup>1,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>1</sup> LRR, Objective Cards: &ldquo;they can only score one objective during or after each combat.&rdquo; Harrow resolves &ldquo;After each round of ground combat&rdquo; (L1Z1X faction sheet), so it falls within that combat.</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (05_Compiled_Designer_Rulings_2018-2019.txt:1132): &ldquo;Harrow&rsquo;s timing is &ldquo;After each round of ground combat&hellip;&rdquo;&rdquo; A ground combat ends only &ldquo;when only one player or neither player has ground forces on the planet&rdquo;, so Harrow resolves during that combat.</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR, Objective Cards: &ldquo;they can only score one objective during or after each combat.&rdquo; Harrow resolves &ldquo;After each round of ground combat&rdquo; (L1Z1X faction sheet), so it falls within that combat.</li>
         </ul></li></ol>
     </ol>
 
@@ -679,8 +678,7 @@
         </ul></li>
     <li>Scoring <i>Make an Example of Their World &Omega;</i> will not prevent that player from scoring a secret objective in any ground combats during this tactical action, as the <b>Bombardment</b> step occurs outside of combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How and when are action-phase secret objectives scored?&rdquo;: &ldquo;only one per combat or step: one in a space combat and another in the ground combat that follows is fine.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Space Cannon, Bombardment or landing on an empty planet count as winning a combat for objectives?&rdquo;: &ldquo;No &mdash; &hellip; bombarding away all defenders &hellip; involves no combat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1951202/article/28444689#28444689" target="_blank" rel="noopener">dr_worm_md on BGG, 2018-03-04</a>: &ldquo;Bombardment happens before Ground Combat begins&rdquo;</li>
         </ul></li>
     <li>If a player&rsquo;s last ground force on a planet is destroyed, but an ability allows that player to then place ground forces onto that planet, <i>Make an Example of Their World &Omega;</i> may still be scored.<sup>*</sup>
         <ul>
@@ -697,7 +695,7 @@
     <li>The number of units in the system is irrelevant, if there is at least one.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Do objectives that say &ldquo;units&rdquo; require multiple units, or is one enough?: &ldquo;One unit is enough to satisfy these requirements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Defy Space and Time need more than one unit in the Wormhole Nexus?&rdquo;: &ldquo;No &mdash; one unit is enough; the plural is just the card template.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2598416/article/36960958#36960958" target="_blank" rel="noopener">Kazadoom on BGG, 2021-02-09</a>: &ldquo;I assume it is more of a template issue, there are tons of similar objectives that ask you to have units in several systems so our group never questioned that 1 would be enough to qualify.&rdquo;</li>
         </ul></li>
     <li>A ship, ground force, or structure will all qualify for <i>Make History</i>.<sup>*</sup>
         <ul>
@@ -720,7 +718,7 @@
     <li>A system containing a <a href="/F_vuilraith">Vuil&rsquo;raith</a> <a href="https://twilight-imperium.fandom.com/wiki/The_Vuil&#x27;Raith_Cabal#:~:text=Dimensional%20Tear">Dimensional Tear</a> is an anomaly.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Are systems that contain Vuil&rsquo;raith Cabal&rsquo;s Dimensional Tears anomalies? A: Yes, any game effect that references an anomaly includes systems containing Dimensional Tears.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do the Vuil&rsquo;raith roll for ordinary gravity rifts?&rdquo;: &ldquo;Those dock systems are anomalies, which counts for objectives like Making History.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2600971/article/36996818#36996818" target="_blank" rel="noopener">Nurgle84 on BGG, 2021-02-13</a>: &ldquo;a cabal space dock makes its tile an Anomaly and counts for making history&rdquo;</li>
         </ul></li>
     <ol><li>If a Vuil&rsquo;raith player&rsquo;s Dimensional Tear is in a system containing another anomaly, a legendary planet, or Mecatol Rex, that system will only count as one system toward the requirements of <i>Make History</i>.<sup>*</sup>
         <ul>
@@ -733,12 +731,12 @@
     <li>The influence must be spent during the status phase. Any influence that was spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment. So if you want to hit one of those objectives, save those planets and TGs until the Status phase.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     <li>Trade goods may be spent as influence when scoring <i>Manipulate Galactic Law</i>.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Trade goods can stand in for resources or influence there, though a &lsquo;spend trade goods&rsquo; objective needs actual trade goods.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2030947/article/29611237#29611237" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-07-25</a>: &ldquo;You can spend Trade Goods as either type to fulfill either spending objective.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 93.4: a trade good can be spent &ldquo;In place of spending one resource&rdquo; or &ldquo;In place of spending one influence.&rdquo;</li>
         </ul></li>
     </ol>
@@ -768,7 +766,7 @@
     <li>The trade goods must be spent during the status phase. Any trade goods that were spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment. So if you want to hit one of those objectives, save those planets and TGs until the Status phase.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     </ol>
@@ -777,7 +775,7 @@
     <ol class="note">
     <li>The <a href="/F_saar">Saar</a> player&rsquo;s Floating Factories are never on a planet.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Where do Saar Floating Factories go &hellip;?&rdquo;: &ldquo;In the space area, never on a planet.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2277451/article/32955557#32955557" target="_blank" rel="noopener">CplPunishment on BGG, 2019-09-17</a>: &ldquo;No it counts as being in space.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -790,7 +788,7 @@
     <li>The number of units in the system is irrelevant, if there is at least one.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Do objectives that say &ldquo;units&rdquo; require multiple units, or is one enough?: &ldquo;One unit is enough to satisfy these requirements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Defy Space and Time need more than one unit in the Wormhole Nexus?&rdquo;: &ldquo;No &mdash; one unit is enough; the plural is just the card template.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2598416/article/36960958#36960958" target="_blank" rel="noopener">Kazadoom on BGG, 2021-02-09</a>: &ldquo;I assume it is more of a template issue, there are tons of similar objectives that ask you to have units in several systems so our group never questioned that 1 would be enough to qualify.&rdquo;</li>
         </ul></li>
     <li>A system that contains a planet destroyed by the <i>Stellar Converter</i> relic, and no other planets, is considered to contain no planets.<sup>4,6</sup>
         <ul>
@@ -804,7 +802,7 @@
     <li>The number of units in the system is irrelevant, if there is at least one.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Do objectives that say &ldquo;units&rdquo; require multiple units, or is one enough?: &ldquo;One unit is enough to satisfy these requirements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Defy Space and Time need more than one unit in the Wormhole Nexus?&rdquo;: &ldquo;No &mdash; one unit is enough; the plural is just the card template.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2598416/article/36960958#36960958" target="_blank" rel="noopener">Kazadoom on BGG, 2021-02-09</a>: &ldquo;I assume it is more of a template issue, there are tons of similar objectives that ask you to have units in several systems so our group never questioned that 1 would be enough to qualify.&rdquo;</li>
         </ul></li>
     <li>A ship, ground force, or structure will all qualify for <i>Populate the Outer Rim</i>.<sup>*</sup>
         <ul>
@@ -830,12 +828,12 @@
     <li>If the edge of a system tile is touching a hyperlane tile, that edge does not cause that system tile to be on the edge of the game board.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Intention is that one of the edges of a system tile does not touch another system tile OR hyperlane tile in order to be considered on the edge of the board.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With hyperlanes, which systems are on the edge of the board?&rdquo;: &ldquo;A system is on the edge only if one of its sides touches neither another system nor a hyperlane tile.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2714915/article/38340735#38340735" target="_blank" rel="noopener">McBartsomeville on BGG, 2021-08-25</a>: &ldquo;a tile isn&rsquo;t considered at the edge of the map because of being adjacent to a hyperlane tile.&rdquo;</li>
         </ul></li>
     <ol>
         <li>When using the five&ndash; and seven&ndash;player hyperlane setups, the system tile in the center of the ring of hyperlanes is not on the edge of the game board.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;tiles beside hyperlanes, and a system enclosed by them, aren&rsquo;t edge systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2586930/article/36822464#36822464" target="_blank" rel="noopener">AgentDrake on BGG, 2021-01-24</a>: &ldquo;The tile in the center of the hyperlane set is not on the edge&rdquo;</li>
         </ul></li>
         <li>When using the seven&ndash; and eight&ndash;player alternate setups, only the system tiles designated as &ldquo;Ring 3&rdquo; and home systems are on the edge of the game board, along with the Creuss home system and the wormhole nexus.<sup>*</sup>
         <ul>
@@ -849,7 +847,7 @@
     <li>The number of units in the system is irrelevant, if there is at least one.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Do objectives that say &ldquo;units&rdquo; require multiple units, or is one enough?: &ldquo;One unit is enough to satisfy these requirements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Defy Space and Time need more than one unit in the Wormhole Nexus?&rdquo;: &ldquo;No &mdash; one unit is enough; the plural is just the card template.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2598416/article/36960958#36960958" target="_blank" rel="noopener">Kazadoom on BGG, 2021-02-09</a>: &ldquo;I assume it is more of a template issue, there are tons of similar objectives that ask you to have units in several systems so our group never questioned that 1 would be enough to qualify.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -885,7 +883,7 @@
     <ol class="note">
     <li>If a player has units or controls a planet in a system containing an alpha wormhole, and the <a href="/F_creuss">Creuss</a> player has units or controls a planet in a system containing a beta wormhole, or vice versa, those two players are neighbors.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who counts as my neighbor?&rdquo;: &ldquo;Players with a unit or controlled planet in the same system or adjacent systems, wormholes included.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2483759/article/35569313#35569313" target="_blank" rel="noopener">Melkor101 on BGG, 2020-08-13</a>: &ldquo;Players are neighbors with the Ghosts of Creuss if the Ghosts of Creuss&rsquo; &lsquo;Quantum Entanglement&rsquo; faction ability is causing adjacency&rdquo; Quoting LRR 51.3.</li>
         </ul></li>
     </ol>
 
@@ -906,7 +904,7 @@
     <li>If the <a href="/F_nekro">Nekro</a> player owns multiple unit upgrade technologies of the same type, only one of them counts for <i>Revolutionize Warfare</i>.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;If the Nekro Virus owns multiple unit upgrade technologies of the same type &hellip; A: No. Only one upgrade of a given type counts toward those objectives.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;when a copied faction upgrade covers a generic one, like Dreadnought II, only one of them counts.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1953498/article/28483331#28483331" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-03-07</a>: &ldquo;if you have Dreadnought II and then Super Dreadnought II, you still only count ONE of them for objectives.&rdquo; Dane Beltrami replied: &ldquo;That&rsquo;s correct, or at least, what is intended.&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Mar 7, 2018): &ldquo;That&rsquo;s correct, or at least, what is intended.&rdquo; Answer addresses Develop Weaponry; Revolutionize Warfare is the same unit-upgrade count.</li>
         </ul></li>
     </ol>
@@ -916,7 +914,7 @@
     <li>A player will qualify for <i>Rule Distant Lands</i> if they can select two home systems other than their own, and they control a planet in or adjacent to each of those systems.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;You must control 2 planets and each planet must be in or adjacent to one of 2 different opposing player&rsquo;s Home Systems.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are there common clarifications for specific objectives &hellip;?&rdquo;: &ldquo;Rule Distant Lands needs planets near two different players&rsquo; home systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2755765/article/38812198#38812198" target="_blank" rel="noopener">pkitty on BGG, 2021-11-08</a>: &ldquo;Two different players. It&rsquo;s phrased awkwardly, but that&rsquo;s the reason &lsquo;different&rsquo; is in there&rdquo;</li>
         </ul></li>
     <li>The planets may meet the criteria by being adjacent to an eliminated player&rsquo;s home system.<sup>6</sup>
         <ul>
@@ -936,19 +934,19 @@
     <ol class="note">
     <li>A player that currently outright has the most victory points cannot score <i>Spark a Rebellion</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I score an objective for beating &lsquo;the player with the most victory points&rsquo; &hellip; if I&rsquo;m the leader?&rdquo;: &ldquo;If you lead alone, nobody else qualifies.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641120/article/37495749#37495749" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-04-14</a>: &ldquo;You can score it if you are tied, but you cannot score it if you are leading.&rdquo;</li>
         </ul></li>
     <li>If multiple players are tied for the most victory points, <i>Spark a Rebellion</i> may be scored by winning a combat against any of them.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;when players are tied for most points, each of them counts as having the most.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3760425/article/48114880#48114880" target="_blank" rel="noopener">Marcial on BGG, 2026-08-29</a>: &ldquo;If an ability refers to the player with the &lsquo;most&rsquo; or &lsquo;fewest&rsquo; victory points, and more than one player is tied in that respect, the effect applies to all of the tied players.&rdquo; Quoting LRR 98.5.</li>
         </ul></li>
     <ol><li><i>Spark a Rebellion</i> may be scored by winning a combat against a player with zero victory points if all players have zero victory points.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: &ldquo;when players are tied for most points, each of them counts as having the most.&rdquo; A 0&ndash;0 tie is a tie for most.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3760425/article/48114880#48114880" target="_blank" rel="noopener">Marcial on BGG, 2026-08-29</a>: &ldquo;more than one player is tied in that respect, the effect applies to all of the tied players.&rdquo; A 0&ndash;0 tie is a tie for most.</li>
         </ul></li></ol>
     <li class="removed">A player who wins a combat against the owner of the Shard of the Throne law, who has the most victory points, may both score <i>Spark a Rebellion</i> and gain Shard of the Throne.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If I beat the Shard of the Throne holder, who leads on points, can I score Spark a Rebellion and take the Shard?&rdquo;: &ldquo;Yes, both.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2587965/article/36834316#36834316" target="_blank" rel="noopener">Clipper on BGG, 2021-01-25</a>: &ldquo;You cannot play the SO until you have won the combat and that is the same timing as the Shard.&rdquo; Each resolves in turn.</li>
         </ul></li>
     </ol>
 
@@ -957,7 +955,7 @@
     <li>A player coexisting on a planet may score <i>Stake Your Claim</i> using that planet, even if it is the only planet in its system, as the planet is also controlled by another player.<sup>2,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Can a player score Stake Your Claim by coexisting on a planet in a single planet system? A: Yes, you control a planet in a system that contains a planet controlled by another player if you are in coexistence.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does coexistence work?&rdquo; (general rules; does not mention Stake Your Claim).</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666333/article/47330814#47330814" target="_blank" rel="noopener">IncrediSteve on BGG, 2026-02-21</a>: &ldquo;they will count as controlling that planet for the purposes of scoring objectives or creating Neighbors&rdquo;</li>
         </ul></li>
     <li>The player who controls a planet cannot use it to score <i>Stake Your Claim</i> because another player is coexisting on it, as the controlling player does not count a coexisting player as also controlling that planet.<sup>6,9</sup>
         <ul>
@@ -986,7 +984,7 @@
     <ol class="note">
     <li>The planets cannot be in any player&rsquo;s home system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do other players&rsquo; home planets count for &lsquo;non-home system&rsquo; objectives like Subdue the Galaxy?&rdquo;: &ldquo;No &mdash; &lsquo;non-home&rsquo; excludes every home system, including other players&rsquo; that you control.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1914642/article/27889588#27889588" target="_blank" rel="noopener">hooliganj on BGG, 2018-01-06</a>: &ldquo;Planets in home systems - any home systems - don&rsquo;t count.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -995,12 +993,12 @@
     <li>The influence must be spent during the status phase. Any influence that was spent during the action phase will have no effect.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 61.10: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For objectives that require spending resources, influence, tokens or trade goods, does earlier spending count?&rdquo;: &ldquo;No &mdash; you pay the full amount in one go when you score the objective, as its cost; nothing spent earlier in the round counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2458803/article/35247327#35247327" target="_blank" rel="noopener">zamoose on BGG, 2020-07-02</a>: &ldquo;It isn&rsquo;t an aggregate, it&rsquo;s an in-the-moment. So if you want to hit one of those objectives, save those planets and TGs until the Status phase.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;To score such an objective, a player must pay the specified cost at the time indicated on the card.&rdquo;</li>
         </ul></li>
     <li>Trade goods may be spent as influence when scoring <i>Sway the Council</i>.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Trade goods can stand in for resources or influence there, though a &lsquo;spend trade goods&rsquo; objective needs actual trade goods.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2030947/article/29611237#29611237" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-07-25</a>: &ldquo;You can spend Trade Goods as either type to fulfill either spending objective.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 93.4: a trade good can be spent &ldquo;In place of spending one resource&rdquo; or &ldquo;In place of spending one influence.&rdquo;</li>
         </ul></li>
     </ol>
@@ -1030,13 +1028,13 @@
     <li>If the last ship is destroyed using a <i>Direct Hit</i> action card, <i>Turn Their Fleets to Dust</i> cannot be scored.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Can the &lsquo;Turn Their Fleets to Dust&rsquo; objective be fulfilled by using a &lsquo;Direct Hit&rsquo; action card &hellip;? A: No.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Direct Hit&rsquo;s own text destroys the ship, not the Space Cannon.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1843549/article/29669860#29669860" target="_blank" rel="noopener">Dane Beltrami, relayed by 0 hr on BGG, 2018-08-01</a>: &ldquo;because it is being destroyed by the action card and not by the PDS, it does not count.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Would using a Direct Hit to finish off a Dreadnaught after a PDS hit qualify for &lsquo;Turn Their Fleets to Dust&rsquo;? Dane&rsquo;s Answer: It would not.&rdquo;</li>
         </ul></li>
     <li>If a player still has fighters in a system after assigning all hits produced during the <b>Space Cannon Offense</b> step, but is forced to remove all of them to meet capacity limits, <i>Turn Their Fleets to Dust</i> cannot be scored.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;or by destroying a unit with capacity and allowing transported fighters to be removed as a result? A: No. In both situations, the &lsquo;Space Cannon&rsquo; ability did not destroy the last ship in the system.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;fighters lost to the capacity rule weren&rsquo;t destroyed by Space Cannon.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1843549/article/29662441#29662441" target="_blank" rel="noopener">Dane Beltrami, relayed by 0 hr on BGG, 2018-07-31</a>: &ldquo;Nope.&rdquo; Asked about fighters removed because their carrier was destroyed by Space Cannon.</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (Milty, 08/02/2018): &ldquo;You can&rsquo;t claim &ldquo;Turn Their Fleets to Dust&rdquo; in this manner.&rdquo; Fighters immediately destroyed for lack of capacity after PDS hits do not qualify.</li>
         </ul></li>
     <li>If a player&rsquo;s last ship in a system is destroyed, but an ability allows that player to then place ships into that system, <i>Turn Their Fleets to Dust</i> may still be scored.<sup>4</sup>
@@ -1045,7 +1043,7 @@
         </ul></li>
     <li>Scoring <i>Turn Their Fleets to Dust</i> will not prevent that player from scoring a secret objective in the <b>Space Combat</b> step during this tactical action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How and when are action-phase secret objectives scored?&rdquo;: &ldquo;only one per combat or step: one in a space combat and another in the ground combat that follows is fine.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2039645/article/29727478#29727478" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-08-08</a>: &ldquo;Per 52.7, you can only score one objective per combat.&rdquo; Space Cannon Offense comes before the combat.</li>
         </ul></li>
     </ol>
 
@@ -1077,7 +1075,7 @@
         </ul></li>
     <li>Scoring <i>Turn Their Fleets to Dust &Omega;</i> will not prevent that player from scoring a secret objective in the <b>Space Combat</b> step during this tactical action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How and when are action-phase secret objectives scored?&rdquo;: &ldquo;only one per combat or step: one in a space combat and another in the ground combat that follows is fine.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2039645/article/29727478#29727478" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-08-08</a>: &ldquo;Per 52.7, you can only score one objective per combat.&rdquo; Space Cannon Offense comes before the combat.</li>
         </ul></li>
     </ol>
 
@@ -1090,7 +1088,7 @@
     <li>If a player&rsquo;s flagship is destroyed during combat, but a later effect places it into the same combat, that player cannot score <i>Unveil Flagship</i>.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;the wording on Unveil Flagship would prevent you from scoring it since your flagship was destroyed in the combat, regardless of the fact that it returned.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Unveil Flagship needs your flagship to survive the combat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2273521/article/32907462#32907462" target="_blank" rel="noopener">IncrediSteve on BGG, 2019-09-10</a>: &ldquo;the Objective card specifies the Flagship must survive.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

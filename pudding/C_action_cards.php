@@ -5,9 +5,9 @@
 
 <h2><a href="https://twilight-imperium.fandom.com/wiki/Action_Cards#Twilight_Imperium_Fourth_Edition:~:text=Ancient%20Burial%20Sites">Ancient Burial Sites</a></h2>
     <ol class="note">
-    <li><i>Ancient Burial Sites</i> is played before the first agenda is revealed.<sup>*</sup>
+    <li><i>Ancient Burial Sites</i> is played before the first agenda is revealed.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When must Rider action cards be played&rdquo;: &ldquo;Riders go after the agenda is revealed and before the first vote is cast.&rdquo; The card&rsquo;s own timing (&ldquo;At the start of the agenda phase&rdquo;) puts it earlier still.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2381220/article/34191398#34191398" target="_blank" rel="noopener">hooliganj on BGG, 2020-03-03</a>: &ldquo;Abilities may be used that take effect &lsquo;after&rsquo; an agenda is revealed (Riders, Nekro prediction, etc.)&rdquo; The card&rsquo;s own timing (&ldquo;At the start of the agenda phase&rdquo;) puts it earlier still.</li>
         </ul></li>
     <li>A player with zero cultural planets may be chosen.<sup>5</sup>
         <ul>
@@ -27,7 +27,7 @@
     <ol class="note">
     <li>The chosen player may still play rider cards or use other abilities.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can a player hit by Assassinate Representative still play riders?&rdquo;: &ldquo;Yes &mdash; it only stops that player voting; unlike Political Secret, it doesn&rsquo;t block action cards.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1989197/article/29018347#29018347" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-05-07</a>: &ldquo;Assassinate Representative only prevents the player from voting, nothing else. Since the Rider cards just say you can&rsquo;t vote (not &lsquo;instead of voting&rsquo;), you can play them even if you couldn&rsquo;t vote anyway&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -44,13 +44,13 @@
     <li>The text of <i>Bribery</i> is changed to: &ldquo;After the speaker votes on an agenda: Spend any number of trade goods. For each trade good spent, cast 1 additional vote for the outcome on which you voted.&rdquo;<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR errata: &ldquo;The text of the action card &lsquo;Bribery&rsquo; should read as follows: &lsquo;After the speaker votes on an agenda: Spend any number of trade goods. For each trade good spent, cast 1 additional vote for the outcome on which you voted.&rsquo;&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who can play Bribery, and when?&rdquo;: &ldquo;Per its errata, Bribery is played after the speaker votes and each trade good spent adds a vote to the outcome you voted for.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2281582/article/33006644#33006644" target="_blank" rel="noopener">Clipper on BGG, 2019-09-24</a>: &ldquo;the card should read: &lsquo;After the speaker votes on an agenda: Spend any number of trade goods. For each trade good spent, cast 1 additional vote for the outcome on which you voted.&rsquo;&rdquo;</li>
         </ul></li>
     <li><i>Bribery</i> may be played after the speaker has abstained, or would vote if they are unable to.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;even if the speaker cannot vote, or chooses not to vote, the &lsquo;Bribery&rsquo; action card &hellip; can still be played after the timing window in which the speaker would have cast votes.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Mar 7, 2018): &ldquo;You can still play Bribery even if the speaker does not vote.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who can play Bribery, and when?&rdquo;: &ldquo;nor can a speaker who abstained, but others who voted still can.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2281582/article/33006644#33006644" target="_blank" rel="noopener">Clipper on BGG, 2019-09-24</a>: &ldquo;anyone else can use Bribery even if the Speaker does not vote, though. The timing window for the Speaker voting (or not) still exists even when they choose not to vote.&rdquo;</li>
         </ul></li>
     <li>A player may spend zero trade goods when they play <i>Bribery</i>.<sup>1</sup>
         <ul>
@@ -59,12 +59,12 @@
     <li>A player must have cast votes for an outcome to play <i>Bribery</i>, and the additional votes must be cast for the same outcome.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Jun 11, 2018): &ldquo;You can&rsquo;t use Bribery after abstaining and you can&rsquo;t use it if another effect is stopping you from casting votes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who can play Bribery, and when?&rdquo;: &ldquo;Only a player who actually voted. &hellip; each trade good spent adds a vote to the outcome you voted for.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2281582/article/33006106#33006106" target="_blank" rel="noopener">hooliganj on BGG, 2019-09-24</a>: &ldquo;Bribery provides &lsquo;additional votes&rsquo;, which means there has to be at least 1 original vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR errata, Bribery: &ldquo;cast 1 additional vote for the outcome on which you voted.&rdquo;</li>
         </ul></li>
-    <ol><li>If the <a href="/F_argent">Argent</a> player is speaker, only they can play <i>Bribery</i>, and must do so immediately after they cast votes.<sup>2</sup>
+    <ol><li>If the <a href="/F_argent">Argent</a> player is speaker, only they can play <i>Bribery</i>, and must do so immediately after they cast votes.<sup>*</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who can play Bribery, and when?&rdquo;: &ldquo;If an Argent speaker votes first with Zeal, Bribery comes right after that vote.&rdquo;</li>
+        <li><b>Unverified</b>: <sup>2</sup> Conflicts: <a href="https://boardgamegeek.com/thread/2710123/article/38289656#38289656" target="_blank" rel="noopener">Clipper on BGG, 2021-08-16</a>: &ldquo;Once they have stated whether they have voted or abstained, Bribery would be played immediately afterwards. &hellip; I note that the original player hasn&rsquo;t voted yet when they play Bribery&rdquo; Confirms the timing, but allows a player other than Argent to play it.</li>
         </ul></li></ol>
     <li>Casting additional votes with <i>Bribery</i> does not allow a player to play <i>Distinguished Councilor</i>; it can only be played after their normal vote.<sup>1</sup>
         <ul>
@@ -82,13 +82,13 @@
 
 <h2><a href="https://twilight-imperium.fandom.com/wiki/Action_Cards#Thunder's_Edge:~:text=Brilliance">Brilliance</a></h2>
     <ol class="note">
-    <li>A player may choose themself as the player who gains their breakthrough.<sup>*</sup>
+    <li>A player may choose themself as the player who gains their breakthrough.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Are there quick answers for &hellip; Brilliance&rdquo;: &ldquo;Brilliance&rsquo;s chosen player gains their own breakthrough.&rdquo; Does not address choosing oneself.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3678412/article/47429597#47429597" target="_blank" rel="noopener">StrangeBeacon on BGG, 2026-03-16</a>: &ldquo;the chosen player gains their breakthrough. This could be yourself, of course&rdquo;</li>
         </ul></li>
     <li>The chosen player gains their own faction&rsquo;s breakthrough.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are there quick answers for &hellip; Brilliance&rdquo;: &ldquo;Brilliance&rsquo;s chosen player gains their own breakthrough.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3678412/article/47429597#47429597" target="_blank" rel="noopener">StrangeBeacon on BGG, 2026-03-16</a>: &ldquo;the chosen player gains their breakthrough.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -104,7 +104,7 @@
     <ol class="note">
     <li>Any predictions made on the outcome of the agenda resolve based on the newly elected player.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Confusing and Confounding Legal Text interact with riders and Drive the Debate?&rdquo;: &ldquo;They act before the outcome resolves, so riders and agenda-phase secrets like Drive the Debate use the final elected player.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1915912/article/27905747#27905747" target="_blank" rel="noopener">Clipper on BGG, 2018-01-08</a>: &ldquo;Only the final outcome should be considered when determining Riders, as they are resolved after the outcome is resolved.&rdquo;</li>
         </ul></li>
     <li><i>Confounding Legal Text</i> is played after any effects that allow a player to cast additional votes.<sup>*</sup>
         <ul>
@@ -124,7 +124,7 @@
     <ol class="note">
     <li>Any predictions made on the outcome of the agenda resolve based on the newly elected player.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Confusing and Confounding Legal Text interact with riders and Drive the Debate?&rdquo;: &ldquo;They act before the outcome resolves, so riders and agenda-phase secrets like Drive the Debate use the final elected player.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1915912/article/27905747#27905747" target="_blank" rel="noopener">Clipper on BGG, 2018-01-08</a>: &ldquo;Only the final outcome should be considered when determining Riders, as they are resolved after the outcome is resolved.&rdquo;</li>
         </ul></li>
     <li><i>Confusing Legal Text</i> is played after any effects that allow a player to cast additional votes.<sup>*</sup>
         <ul>
@@ -145,17 +145,17 @@
     <li>After playing a <i>Construction Rider</i>, a player may play other rider cards.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can one player play several riders on the same agenda, on different outcomes?&rdquo;: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (MATTPROV3, Nov 17, 2017): &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each rider is played on its own, so each can predict a different outcome, letting you cover both For and Against.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;since each Rider is played individually, if you played two of them on a For/Against law, you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Construction Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3036703/article/41802266#41802266" target="_blank" rel="noopener">Clipper on BGG, 2023-02-26</a>: &ldquo;Riders resolve after you resolve the outcome of an Agenda.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 8.22b: &ldquo;After resolving the outcome of the agenda, any abilities that were dependent upon predicting the outcome are resolved.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play a <i>Construction Rider</i>.<sup>1</sup>
@@ -165,7 +165,7 @@
     <li>If a player wishes to place a space dock, but there are none left in their reinforcements, they may remove a space dock from any system that does not contain one of their command tokens and place that instead.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 23.4a: &ldquo;When a player would place a unit, if there are none of that type left in their reinforcements, that player can remove a unit from any system that does not contain one of their command tokens and place that unit in their reinforcements.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If all my space docks or PDS are on the board, can I place another?&rdquo;: &ldquo;if none are in reinforcements, you may take one from a system without your command token and place it where the effect directs.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3268313/article/43982996#43982996" target="_blank" rel="noopener">hooliganj on BGG, 2024-03-19</a>: &ldquo;Whenever you need to place a unit on the board and you have none of that unit in your reserves, you are allowed to remove one of your units of that type from any system on the board that does not have one of your command tokens. That even works for space docks and PDS.&rdquo;</li>
         </ul></li>
     <li>The <a href="/F_saar">Saar</a> player may play a <i>Construction Rider</i>, and may place a space dock in a system containing a planet they control if successful.<sup>*</sup>
         <ul>
@@ -173,7 +173,7 @@
         </ul></li>
     <li>If a player successfully resolves a <i>Construction Rider</i> while they own the <i>Minister of Industry</i> law, they use the <sc>Production</sc> ability of their units in the system where they place their space dock. They may exhaust planets for resources, but those planets cannot be used to cast votes for the remainder of the agenda phase.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What triggers Minister of Industry?&rdquo;: &ldquo;a dock placed by a Construction Rider in the agenda phase does, payable only with planets you haven&rsquo;t exhausted.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1903947/article/27742050#27742050" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-12-18</a>: &ldquo;As written, I&rsquo;d say &lsquo;yes, you are allowed to do it&rsquo;, but you&rsquo;d have to use only planets you&rsquo;ve not yet exhausted during voting &hellip; If there was still another vote, though, you would only be able to use whatever planets you had left after producing.&rdquo;</li>
         </ul></li>
     <ol><li>All planets will be readied at the end of the agenda phase.<sup>3</sup>
         <ul>
@@ -202,7 +202,7 @@
         </ul></li>
     <li><i>Coup D&rsquo;etat</i> cannot be played when a player resolves the primary ability of a strategy card through a component action, such as with the <a href="/F_winnu">Winnu</a> player&rsquo;s hero, <a href="https://twilight-imperium.fandom.com/wiki/The_Winnu#Leaders:~:text=Mathis%20Mathinus">Mathis Mathinus</a>, as that is not a strategic action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Coup d&rsquo;Etat stop a primary ability resolved through the Winnu hero or Overrule?&rdquo;: &ldquo;No &mdash; those are component actions that resolve a primary, not strategic actions, and Coup d&rsquo;Etat only cancels strategic actions.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2550570/article/36394264#36394264" target="_blank" rel="noopener">Clipper on BGG, 2020-11-29</a>: &ldquo;The card is triggered by strategic actions. The action taken was not a strategic action.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -210,12 +210,12 @@
     <ol class="note">
     <li>Any combat roll modifiers will not apply to the dice roll for <i>Courageous to the End</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Morale Boost, faction modifiers and rerolls affect &hellip;&rdquo;: &ldquo;only rolls made against a unit&rsquo;s combat value are combat rolls. &hellip; Sardakk&rsquo;s Courageous to the End are abilities.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2016124/article/29404383#29404383" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-06-27</a>: &ldquo;this is not a combat roll. &hellip; So the N&rsquo;orr/Jol-Nar abilities would not apply, nor would Morale Boost if it happened to be in effect at the time.&rdquo;</li>
         </ul></li>
     <li>Effects that cancel hits, such as <sc>Sustain Damage</sc>, cannot be used to prevent ships from being destroyed.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 87.5: &ldquo;The &lsquo;Sustain Damage&rsquo; ability cannot be used to cancel an effect that directly destroys a unit.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Sustain Damage save a ship from &hellip; &lsquo;destroy&rsquo; effects?&rdquo;: &ldquo;No &mdash; Sustain Damage only cancels hits, and these effects destroy units without producing hits.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1845272/article/26954840#26954840" target="_blank" rel="noopener">Dane Beltrami, relayed by garfielder on BGG, 2017-09-19</a>: &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (on Exotrireme II and Assault Cannon): &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
         </ul></li>
     </ol>
@@ -281,17 +281,17 @@
     <li>After playing a <i>Diplomacy Rider</i>, a player may play other rider cards.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (MATTPROV3, Nov 17, 2017): &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each rider is played on its own, so each can predict a different outcome.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;since each Rider is played individually, if you played two of them on a For/Against law, you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Diplomacy Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3036703/article/41802266#41802266" target="_blank" rel="noopener">Clipper on BGG, 2023-02-26</a>: &ldquo;Riders resolve after you resolve the outcome of an Agenda.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 8.22b: &ldquo;After resolving the outcome of the agenda, any abilities that were dependent upon predicting the outcome are resolved.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play a <i>Diplomacy Rider</i>.<sup>1</sup>
@@ -308,7 +308,7 @@
     <ol class="note">
     <li>The target player chooses which promissory note they give.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With Diplomatic Pressure or the Mentak commander, who picks the promissory note handed over?&rdquo;: &ldquo;The target does; the other player can&rsquo;t look at or name a specific note.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2714161/article/38331046#38331046" target="_blank" rel="noopener">TinTeardrop on BGG, 2021-08-23</a>: &ldquo;the target of Diplomatic Pressure decides which promissory note to give up from their hand.&rdquo;</li>
         </ul></li>
     <li>Giving a promissory note because of <i>Diplomatic Pressure</i> is not resolving a transaction.<sup>*</sup>
         <ul>
@@ -316,16 +316,16 @@
         </ul></li>
     <li>A player cannot play a second <i>Diplomatic Pressure</i> targeting the same player during the same agenda.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play two copies of the same action card &hellip; in one timing window?&rdquo;: &ldquo;you cannot play more than one action card with the same name in a single timing window to affect the same units or effect.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2683375/article/37987722#37987722" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-06-27</a>: &ldquo;Multiple action cards with the same name cannot be played during a single timing window to affect the same units or game effect.&rdquo;</li>
         </ul></li>
     <ol>
         <li>A player may play a second <i>Diplomatic Pressure</i> targeting a different player during the same agenda.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play two copies of the same action card &hellip; in one timing window?&rdquo;: &ldquo;you cannot play more than one action card with the same name in a single timing window to affect the same units or effect.&rdquo; A different target is a different effect.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2879775/article/40225752#40225752" target="_blank" rel="noopener">Clipper on BGG, 2022-06-08</a>: &ldquo;There are two things that must remain the same for a duplicate card to be unplayable: the timing window and the targeted component/s.&rdquo; A different target is a different component.</li>
         </ul></li>
         <li>A player may play a second <i>Diplomatic Pressure</i> targeting the same player during a later agenda.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play two copies of the same action card &hellip; in one timing window?&rdquo;: the limit applies only within &ldquo;a single timing window.&rdquo; A later agenda is a new window.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2879775/article/40225752#40225752" target="_blank" rel="noopener">Clipper on BGG, 2022-06-08</a>: &ldquo;There are two things that must remain the same for a duplicate card to be unplayable: the timing window and the targeted component/s.&rdquo; A later agenda is a new window.</li>
         </ul></li>
     </ol>
     </ol>
@@ -335,18 +335,18 @@
     <li>If multiple ships use their <sc>Sustain Damage</sc> ability, a <i>Direct Hit</i> may be played for each.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Direct Hit&rsquo; can be used to follow up hits that are assigned by &lsquo;Ambush,&rsquo; &lsquo;Dimensional Splicer,&rsquo; &lsquo;Devotion,&rsquo; and other similar abilities.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can several Direct Hits or Shields Holdings be played in the same combat round?&rdquo;: &ldquo;Several Direct Hits, yes: each Sustain Damage use is its own trigger, so you can answer each with a Direct Hit on that ship.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27763984#27763984" target="_blank" rel="noopener">Dane Beltrami, relayed by mjdomask on BGG, 2017-12-20</a>: &ldquo;Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed.&rdquo;</li>
         </ul></li>
     <li>A <i>Direct Hit</i> may be used whenever hits produced by a player&rsquo;s units or abilities are canceled by a ship using its <sc>Sustain Damage</sc> ability.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Can the &lsquo;Direct Hit&rsquo; action cards be played when a ship uses &lsquo;Sustain Damage&rsquo; to cancel a hit produced by one of your abilities? A: Yes.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;each Sustain Damage use is its own trigger.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3052394/article/41965185#41965185" target="_blank" rel="noopener">zamoose on BGG, 2023-03-23</a>: &ldquo;Each use of Sustain Damage is a separate window.&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling: Direct Hits target &ldquo;different ships/instances of sustain damage use.&rdquo;</li>
         </ul></li>
     <li>When a player uses the <sc>Sustain Damage</sc> ability of one of their ships, they do not have to decide if another of their ships in the same combat will use its <sc>Sustain Damage</sc> ability until after their opponent has used or declined to use a <i>Direct Hit</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can several Direct Hits or Shields Holdings be played in the same combat round?&rdquo;: &ldquo;Sustain Damage is used unit by unit, so you can wait to see a Direct Hit before sustaining with more.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2186846/article/31752859#31752859" target="_blank" rel="noopener">Clipper on BGG, 2019-04-16</a>: &ldquo;I play it as sustaining individually with each unit. The rules don&rsquo;t appear to provide any implication to choose all the ships that are sustaining before allowing play of Direct Hits.&rdquo;</li>
         </ul></li>
     <li>When <i>Direct Hit</i> is used outside of combat, if used on a ship with capacity, then fighters and/or ground forces must immediately be removed from the space area to meet the capacity limit.<sup>5</sup>
         <ul>
@@ -354,7 +354,7 @@
         </ul></li>
     <li>A mech cannot be destroyed by <i>Direct Hit</i>, as it is not a ship.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Direct Hit destroy a mech that uses Sustain Damage?&rdquo;: &ldquo;No &mdash; Direct Hit targets ships, and mechs are ground forces.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2476462/article/35499363#35499363" target="_blank" rel="noopener">BestCheckedIn on BGG, 2020-08-04</a>: &ldquo;They pointed out the direct hit doesn&rsquo;t hurt mech&rsquo;s on purpose either during the un-boxing or on space cats.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -366,11 +366,11 @@
         </ul></li>
     <li class="removed"><i>Disable</i> has no effect on the <i>Magen Defense Grid &Omega;</i> technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Codex (Omega) Magen Defense Grid still work if the PDS on the planet has been hit by Disable?&rdquo;: &ldquo;Yes &mdash; Disable only strips the PDS&rsquo;s Planetary Shield and Space Cannon; it is still a structure, so Magen Defense Grid still produces its hit.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2443173/article/35043814#35043814" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-06-07</a>: &ldquo;nothing in the text says the PDS stops being a structure &hellip; The text only causes it to lose two ability keywords during that invasion - nothing more, nothing less.&rdquo;</li>
         </ul></li>
     <li><i>Disable</i> does not affect the <b>Space Cannon Offense</b> step, and is not played until the start of the <b>Invasion</b> step.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Ceasefire or Disable stop Space Cannon?&rdquo;: &ldquo;Disable is played at invasion and only shuts off PDS on the planets being invaded; Space Cannon Offense has already been fired by then.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1994464/article/29095008#29095008" target="_blank" rel="noopener">Clipper on BGG, 2018-05-16</a>: &ldquo;Invasion occurs long after Space Cannon Offense (it is the step after Space Combat). You only play Disable at the Invasion step.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -379,7 +379,7 @@
     <li>A player must have cast votes for an outcome to play <i>Distinguished Councilor</i>.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;The &lsquo;Distinguished Councilor&rsquo; action card can only be played after you vote during the &lsquo;Vote&rsquo; step of resolving an agenda.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;cards that add to votes you cast, like Distinguished Councilor, need at least one real vote first.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1946418/article/28436113#28436113" target="_blank" rel="noopener">Dane Beltrami, relayed by Clipper on BGG, 2018-03-02</a>: &ldquo;you are not allowed to cast zero votes. Consider zero votes to be mechanically the same as abstaining. Thus you cannot use Distinguished Councilor in the scenario you have suggested.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;you are not allowed to cast zero votes. Consider zero votes to be mechanically the same as abstaining. Thus you cannot use Distinguished Councilor in the scenario you have suggested.&rdquo;</li>
         </ul></li>
     <li>A player may only play <i>Distinguished Councilor</i> after their normal vote, not after they cast additional votes at another point.<sup>1</sup>
@@ -424,7 +424,7 @@
         </ul></li>
     <li>If the <a href="/F_nekro">Nekro</a> player plays <i>Divert Funding</i>, they return a technology, but gain 3 command tokens instead of researching a technology, due to their <a href="https://twilight-imperium.fandom.com/wiki/The_Nekro_Virus#Faction_Abilities:~:text=Propagation"><sc>Propagation</sc></a> faction ability.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Nekro Virus pay normally to use the Technology secondary?&rdquo;: &ldquo;because they can&rsquo;t research, Propagation gives them 3 command tokens instead.&rdquo; The same applies to the research in Divert Funding.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2714161/article/38331046#38331046" target="_blank" rel="noopener">TinTeardrop on BGG, 2021-08-23</a>: &ldquo;due to the Nekro Virus&rsquo; faction trait, the Nekro player would not gain a tech, but would gain 3 command tokens due to the fact that the action card uses the specific term &lsquo;research&rsquo;.&rdquo; On Reveal Prototype; Divert Funding also says &ldquo;research&rdquo;.</li>
         </ul></li>
     </ol>
 
@@ -448,7 +448,7 @@
         </ul></li>
     <li><i>Emergency Repairs</i> cannot prevent a ship from being destroyed by the <i>Direct Hit</i> action card, as <i>Emergency Repairs</i> is played at the end of the combat round.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Emergency Repairs save a ship from Direct Hit?&rdquo;: &ldquo;No &mdash; Direct Hit is played as Sustain Damage is used, while hits are being assigned; Emergency Repairs comes at the end of the round, too late.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2190263/article/31800098#31800098" target="_blank" rel="noopener">sigmazero13 on BGG, 2019-04-21</a>: &ldquo;This happens as part of the Assign Hits step, which is not the end of the combat round. Thus, Emergency Repairs can&rsquo;t be played yet, and cannot &lsquo;block&rsquo; a Direct Hit.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -470,19 +470,19 @@
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Experimental Battlestation&rsquo; operates in the same timing window as &lsquo;Space Cannon Offense.&rsquo;&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Clipper, Nov 2018): &ldquo;The intent is that the experimental battle station is part of space cannon offense.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can Experimental Battlestation be used, and what can it shoot?&rdquo;: &ldquo;It fires as part of Space Cannon Offense.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2095190/article/30492450#30492450" target="_blank" rel="noopener">Designer Dane Beltrami (CreussEmissary) on BGG, 2018-11-14</a>: &ldquo;I had already ruled experimental battlestation to be part of space cannon offense&rdquo;</li>
         </ul></li>
     <li>Hits may only be assigned to the active player&rsquo;s ships.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: Experimental Battlestation &ldquo;can only target the active player&rsquo;s ships.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;It can only target the active player.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;During Space Cannon Offense, who can shoot at whom?&rdquo;: other players fire &ldquo;only at the active player&rsquo;s ships.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1890940/article/27537709#27537709" target="_blank" rel="noopener">hooliganj on BGG, 2017-11-26</a>: &ldquo;Any other player targeting the active system with PDS fire must shoot at the active player.&rdquo;</li>
         </ul></li>
     <li><i>Experimental Battlestation</i> cannot be played if no ships are moved into the active system, even if the active player already has ships in that system.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: it &ldquo;can only be resolved if ships actually move into the active system.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Unlike normal Space Cannon Offense, this card appears to require ships to actually be moved into the system. &hellip; A3. Correct.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;not when nothing moves in.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2095190/article/30492596#30492596" target="_blank" rel="noopener">Dane Beltrami, relayed by Clipper on BGG, 2018-11-14</a>: &ldquo;You cannot play experimental battlestation to actively use space cannon.&rdquo; Asked whether the card requires ships to actually be moved into the system: &ldquo;Correct.&rdquo;</li>
         </ul></li>
     <ol>
         <li>If ships are moved into the active system, ships that were already in that system may be assigned any hits produced.<sup>5</sup>
@@ -491,17 +491,17 @@
         </ul></li>
         <li>If a ship is moved out of the active system and then back in, <i>Experimental Battlestation</i> may be played.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When can Experimental Battlestation be used, and what can it shoot?&rdquo;: &ldquo;Only when another player&rsquo;s ships actually move during the movement step of a tactical action.&rdquo; A ship moving back in has moved in.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2095190/article/30496644#30496644" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-11-15</a>: &ldquo;the trigger to play the card is ships actually moving.&rdquo; A ship moving back in has moved in.</li>
         </ul></li>
         <li>If all moving ships are lost to a gravity rift, and none arrive in the active system, <i>Experimental Battlestation</i> cannot be played.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;Only when another player&rsquo;s ships actually move &hellip; not when nothing moves in.&rdquo; Ships lost in a rift never arrive.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2095190/article/30496644#30496644" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-11-15</a>: &ldquo;the trigger to play the card is ships actually moving.&rdquo; Ships lost in a rift never arrive.</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: &ldquo;can only be resolved if ships actually move into the active system.&rdquo;</li>
         </ul></li>
     </ol>
     <li><i>Experimental Battlestation</i> cannot be played if ships are moved outside of the <b>Move Ships</b> step, such as during a retreat, or while resolving the <a href="/F_mahact">Mahact</a> player&rsquo;s <i>Benediction</i> hero ability.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can Experimental Battlestation be used, and what can it shoot?&rdquo;: &ldquo;Only when another player&rsquo;s ships actually move during the movement step of a tactical action: not on retreats.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2095190/article/30492450#30492450" target="_blank" rel="noopener">Designer Dane Beltrami (CreussEmissary) on BGG, 2018-11-14</a>: &ldquo;it is only triggered by the move step of the tactical action&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;I think the cleanest way to handle this is just to say that it is only triggered by the move step.&rdquo;</li>
         </ul></li>
     </ol>
@@ -554,11 +554,11 @@
     <ol class="note">
     <li>A second <i>Flank Speed</i> cannot be played to give +2 to the move value of each ship.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play two copies of the same action card, like Morale Boost or Flank Speed, in one timing window?&rdquo;: &ldquo;No &mdash; you cannot play more than one action card with the same name in a single timing window to affect the same units or effect.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2683375/article/37987722#37987722" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-06-27</a>: &ldquo;Multiple action cards with the same name cannot be played during a single timing window to affect the same units or game effect. &hellip; if you have 2 Flank Speeds and they Sabotage the first one, you can play another.&rdquo;</li>
         </ul></li>
     <li>Canceling <i>Flank Speed</i> will not cancel the system activation.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If my component action card is cancelled by Sabotage, have I used my action for the turn?&rdquo;: &ldquo;Anything that happened before you played it stands: if Flank Speed or Upgrade is Sabotaged after you activated a system, the system stays activated.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2801538/article/39331111#39331111" target="_blank" rel="noopener">Quadrature_Strategy on BGG, 2022-01-25</a>: &ldquo;The token has been placed and stays in place.&rdquo; On Upgrade, which has the same timing.</li>
         </ul></li>
     </ol>
 
@@ -575,7 +575,7 @@
     <li>Other players must decide whether to play <i>Sabotage</i>, or otherwise cancel the action card, before the player playing <i>Focused Research</i> announces which technology they are researching.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;You would not have to decide which technology you are researching when &lsquo;Focused Research&rsquo; is played before the sabotage window.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly is Sabotage played&rdquo;: &ldquo;Focused Research is the exception: its technology is chosen during resolution, after the Sabotage window.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2050608/article/31060599#31060599" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2019-01-23</a>: &ldquo;You would not have to decide which technology you are researching when &lsquo;Focused Research&rsquo; is played before the sabotage window.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -628,7 +628,7 @@
     <li>The <a href="/F_ul">Ul</a> player cannot use <i>Ghost Squad</i> to move a Hel&ndash;Titan.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Q: Can the Titans Hel-Titan move via abilities like the action card Ghost Squad &hellip;? A: No, structures cannot move.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Titans move Hel Titan PDS with Ghost Squad?&rdquo;: &ldquo;Probably not &mdash; Hel Titans are structures as well as ground forces, and structures can&rsquo;t move or be transported.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2789001/article/39193139#39193139" target="_blank" rel="noopener">Somnambulix on BGG, 2022-01-07</a>: &ldquo;Ghost Squad allows to move ground forces, the &lsquo;counts as both&rsquo; denies it for Hel Titans to be moved because they fit the structure bill as well.&rdquo;</li>
         </ul></li>
     <li>A player may move zero ground forces with <i>Ghost Squad</i>.<sup>10</sup>
         <ul>
@@ -681,17 +681,17 @@
     <li>After playing an <i>Imperial Rider</i>, a player may play other rider cards.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (MATTPROV3, Nov 17, 2017): &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each rider is played on its own, so each can predict a different outcome.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;since each Rider is played individually, if you played two of them on a For/Against law, you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Imperial Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3036703/article/41802266#41802266" target="_blank" rel="noopener">Clipper on BGG, 2023-02-26</a>: &ldquo;Riders resolve after you resolve the outcome of an Agenda.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 8.22b: &ldquo;After resolving the outcome of the agenda, any abilities that were dependent upon predicting the outcome are resolved.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play an <i>Imperial Rider</i>.<sup>1</sup>
@@ -737,8 +737,8 @@
     <li>If a player wishes to place a structure, but there are none of that type left in their reinforcements, they may remove a structure of that type from any system that does not contain one of their command tokens and place that instead. That player may make the choice for each structure.<sup>1,2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 23.4a: &ldquo;if there are none of that type left in their reinforcements, that player can remove a unit from any system that does not contain one of their command tokens.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3268313/article/43982996#43982996" target="_blank" rel="noopener">hooliganj on BGG, 2024-03-19</a>: &ldquo;Whenever you need to place a unit on the board and you have none of that unit in your reserves, you are allowed to remove one of your units of that type from any system on the board that does not have one of your command tokens. That even works for space docks and PDS.&rdquo;</li>
         <li><b>Implicit</b>: <sup>4</sup> Designer ruling: &ldquo;You also cannot DEPLOY a mech if you have no PDS in reinforcements, but could remove a PDS from the board and then DEPLOY your mech.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If all my space docks or PDS are on the board, can I place another?&rdquo;: &ldquo;if none are in reinforcements, you may take one from a system without your command token and place it where the effect directs&rdquo;</li>
         </ul></li>
     <ol><li>The <a href="/F_ul">Ul</a> player will place each of their Hel Titan PDS undamaged.<sup>4</sup>
         <ul>
@@ -754,7 +754,7 @@
         </ul></li>
     <li>If the <i>Covert Legislation</i> agenda is revealed, it resolves before <i>Insider Information</i>; the player looks at the agenda after the one drawn by the speaker.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Insider Information interact with Covert Legislation?&rdquo;: &ldquo;Covert Legislation is a &lsquo;when&rsquo; effect that takes the next agenda first, so Insider Information, an &lsquo;after&rsquo; effect, sees the card after that.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2555239/article/36451769#36451769" target="_blank" rel="noopener">Geoff Watson on BGG, 2020-12-06</a>: &ldquo;Covert Legisislation will take the next card, then Insider Information will look at the card after that.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -775,7 +775,7 @@
     <li><i>Intercept</i> cannot be played to prevent <i>Skilled Retreat</i>.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Is the &lsquo;Skilled Retreat&rsquo; action card considered to be a retreat, and can it be canceled by the action card &lsquo;Intercept?&rsquo; A: No, &lsquo;Skilled Retreat&rsquo; is not a retreat and cannot be canceled in this way.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;It isn&rsquo;t a retreat in rules terms but a move, so Intercept can&rsquo;t cancel it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1947520/article/45962109#45962109" target="_blank" rel="noopener">harven on BGG, 2025-04-16</a>: &ldquo;No, &lsquo;Skilled Retreat&rsquo; is not a retreat and cannot be canceled in this way.&rdquo; Quoting the LRR FAQ on Intercept.</li>
         </ul></li>
     </ol>
 
@@ -784,17 +784,17 @@
     <li>After playing a <i>Leadership Rider</i>, a player may play other rider cards.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (MATTPROV3, Nov 17, 2017): &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each rider is played on its own, so each can predict a different outcome.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;since each Rider is played individually, if you played two of them on a For/Against law, you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Leadership Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3036703/article/41802266#41802266" target="_blank" rel="noopener">Clipper on BGG, 2023-02-26</a>: &ldquo;Riders resolve after you resolve the outcome of an Agenda.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 8.22b: &ldquo;After resolving the outcome of the agenda, any abilities that were dependent upon predicting the outcome are resolved.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play a <i>Leadership Rider</i>.<sup>1</sup>
@@ -816,8 +816,8 @@
     <li>If the <i>Enforced Travel Ban</i> law is in play, <i>Lost Star Chart</i> will allow a player to move through wormholes during this action.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Feb 2018): &ldquo;Lost Star Charts during Enforced Travel Ban would more or less nullify Enforced Travel Ban.&rdquo;</li>
-        <li><b>Unverified</b>: <sup>2</sup> Conflicts: RulesPal, &ldquo;What does Enforced Travel Ban do&rdquo;: &ldquo;It also cancels the adjacency from Lost Star Chart for movement.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Lost Star Chart work, including with Enforced Travel Ban?&rdquo;: &ldquo;It creates its own adjacency, which a relayed FFG answer says still works under Enforced Travel Ban.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1940243/article/28313682#28313682" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2018-02-19</a>: &ldquo;Lost Star Charts during Enforced Travel Ban would more or less nullify Enforced Travel Ban in the sense that it is creating a second, separate and more extensive method of adjacency beyond the standard wormhole effects.&rdquo;</li>
+        <li><b>Unverified</b>: <sup>2</sup> Conflicts: <a href="https://boardgamegeek.com/thread/2340566/article/33691965#33691965" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-01-01</a>: &ldquo;&rsquo;Lost Star Chart&rsquo; wouldn&rsquo;t override that, either - having the system adjacent is one thing, moving between them is another.&rdquo;</li>
         </ul></li>
     <ol><li>A player may move from a system containing an alpha wormhole to a system containing an alpha wormhole, and similarly for beta wormholes.<sup>5</sup>
         <ul>
@@ -825,7 +825,7 @@
         </ul></li></ol>
     <li>If the active system contains a beta wormhole, a player that has a unit with the <sc>Deep Space Cannon</sc> ability in an alpha wormhole may produce hits against ships in the active system during the <b>Space Cannon Offense</b> step of the tactical action, and vice versa.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Space Cannon fire at ships outside the active system&rdquo;: &ldquo;PDS II&rsquo;s Deep Space Cannon and the Xxcha flagship let a unit in an adjacent system fire into the active system.&rdquo; Lost Star Chart makes alpha and beta systems adjacent.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1911027/article/27840616#27840616" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-01-01</a>: &ldquo;It specifies the entire tactical action, and it specifies all wormhole systems. The PDS shots are valid.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -834,14 +834,14 @@
     <li>A player cannot use <i>Lucky Shot</i> against their own units.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Lucky Shot&rsquo; and other similar effects can only be used against other player&rsquo;s units and planets.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;abilities that destroy units can only be used against other players&rsquo; units and planets.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2281004/article/33000268#33000268" target="_blank" rel="noopener">mliszewski on BGG, 2019-09-24</a>: &ldquo;&rsquo;Lucky Shot&rsquo; and other similar effects can only be used against other player&rsquo;s units and planets.&rdquo; Quoting the LRR FAQ.</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Yin4Life, 12/10/2018): &ldquo;No, You cannot use Lucky Shot to target one of your own ships.&rdquo;</li>
         </ul></li>
     <li>Effects that cancel hits, such as <sc>Sustain Damage</sc>, cannot be used to prevent ships from being destroyed.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Sustain Damage save a ship from &hellip; &lsquo;destroy&rsquo; effects?&rdquo;: &ldquo;No &mdash; Sustain Damage only cancels hits, and these effects destroy units without producing hits.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>1</sup> LRR 87.5: &ldquo;The &lsquo;Sustain Damage&rsquo; ability cannot be used to cancel an effect that directly destroys a unit.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1845272/article/26954840#26954840" target="_blank" rel="noopener">Dane Beltrami, relayed by garfielder on BGG, 2017-09-19</a>: &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (on Exotrireme II and Assault Cannon): &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 87.5: &ldquo;The &lsquo;Sustain Damage&rsquo; ability cannot be used to cancel an effect that directly destroys a unit.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 87.5: &ldquo;The &lsquo;Sustain Damage&rsquo; ability cannot be used to cancel an effect that directly destroys a unit.&rdquo;</li>
         </ul></li>
     </ol>
@@ -850,20 +850,20 @@
     <ol class="note">
     <li><i>Maneuvering Jets</i> may cancel hits produced during either the <b>Space Cannon Offense</b> or the <b>Space Cannon Defense</b> step.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Maneuvering Jets protect infantry from Space Cannon Defense?&rdquo;: &ldquo;Yes &mdash; it cancels Space Cannon hits on your ground forces as well as your ships.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2152471/article/31275284#31275284" target="_blank" rel="noopener">mordai on BGG, 2019-02-17</a>: &ldquo;yes it works for infantry too&rdquo; Asked about Space Cannon Defense.</li>
         </ul></li>
     <li><i>Maneuvering Jets</i> cannot be used to cancel hits during combat.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Maneuvering Jets protect infantry from Space Cannon Defense?&rdquo;: &ldquo;it cancels Space Cannon hits on your ground forces as well as your ships.&rdquo; Space Cannon hits only.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27713846#27713846" target="_blank" rel="noopener">Skootur on BGG, 2017-12-14</a>: &ldquo;&rsquo;player&rsquo;s (singular) SPACE CANNON roll.&rsquo;&rdquo; The card names only a Space Cannon roll.</li>
         </ul></li>
     <li>A player cannot play a second <i>Maneuvering Jets</i> to cancel a second hit produced by the same Space Cannon roll.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play two copies of the same action card &hellip; in one timing window?&rdquo;: &ldquo;you cannot play more than one action card with the same name in a single timing window to affect the same units or effect.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27713846#27713846" target="_blank" rel="noopener">Skootur on BGG, 2017-12-14</a>: &ldquo;Bob can&rsquo;t play two maneuvering jets to apply twice to Anna&rsquo;s roll.&rdquo;</li>
         </ul></li>
     <ol>
         <li>During the <b>Space Cannon Offense</b> step, each player makes their Space Cannon roll independent of each other player, in clockwise order. As such, a player may use one <i>Maneuvering Jets</i> after each other player makes a space cannon roll.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: the limit on same-name cards applies to &ldquo;a single timing window &hellip; the same units or effect.&rdquo; Each player&rsquo;s roll is a separate effect.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27713846#27713846" target="_blank" rel="noopener">Skootur on BGG, 2017-12-14</a>: &ldquo;But he can play one against Anna&rsquo;s roll and one against Charlie&rsquo;s.&rdquo;</li>
         </ul></li>
         <li>During the <b>Space Cannon Defense</b> step, the units on each planet make their Space Cannon roll independent of the units on each other planet. The active player chooses the order. As such, a player may use one <i>Maneuvering Jets</i> for each planet they are committing ground forces to.<sup>*</sup>
         <ul>
@@ -892,7 +892,7 @@
         </ul></li>
     <li>If a player&rsquo;s turn is ended by a game effect, they cannot use <i>Master Plan</i> to perform an additional action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When must Xxcha use Nullification Field&rdquo;: &ldquo;Once the turn ends, nothing more happens in it: no further after-activation abilities, no transactions and no extra action from Master Plan.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2821344/article/39557412#39557412" target="_blank" rel="noopener">ajmarshall on BGG, 2022-02-25</a>: &ldquo;Master Plan lets you take another action, not another turn. Once your turn is ended, you can do nothing else.&rdquo;</li>
         </ul></li>
     <li>A player cannot use <i>Master Plan</i> to pass on the same turn they performed an action.<sup>*</sup>
         <ul>
@@ -900,7 +900,7 @@
         </ul></li>
     <li>If a player&rsquo;s second action would be to use a component action to play an action card, and that card is canceled, they are not required to perform an alternate second action on that turn.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;If my component action card is cancelled by Sabotage, have I used my action for the turn?&rdquo;: &ldquo;If it was the optional extra action from Fleet Logistics, you can just end your turn.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3674506/article/47397944#47397944" target="_blank" rel="noopener">GAFBlizzard on BGG, 2026-03-08</a>: &ldquo;The canceled card is not treated as being played (rule 2.6) and does not use the player&rsquo;s action (rule 21.4). Effects like Fleet Logistics say you &lsquo;may perform 2 actions instead of 1&rsquo;, so the second action is optional.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -960,12 +960,12 @@
         </ul></li>
     <li>A second <i>Morale Boost</i> cannot be played during a combat round to give +2 to the combat rolls of a player&rsquo;s units.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play two copies of the same action card, like Morale Boost or Flank Speed, in one timing window?&rdquo;: &ldquo;No &mdash; you cannot play more than one action card with the same name in a single timing window to affect the same units or effect.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2683375/article/37987722#37987722" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-06-27</a>: &ldquo;Multiple action cards with the same name cannot be played during a single timing window to affect the same units or game effect.&rdquo;</li>
         </ul></li>
     <li><i>Morale Boost</i> has no effect on anti&ndash;fighter barrage rolls.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 10.1c: &ldquo;Game effects that reroll, modify, or otherwise affect combat rolls do not affect anti-fighter barrage rolls.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Morale Boost, faction modifiers and rerolls affect Anti-Fighter Barrage &hellip;?&rdquo;: &ldquo;No &mdash; only rolls made against a unit&rsquo;s combat value are combat rolls.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2594219/article/36911887#36911887" target="_blank" rel="noopener">Clipper on BGG, 2021-02-03</a>: &ldquo;Anti-Fighter Barrage is not a combat roll. Morale Boost won&rsquo;t apply to it&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -973,7 +973,7 @@
     <ol class="note">
     <li>Wormholes are not anomalies.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, anomalies: &ldquo;Only tiles with a red border: asteroid fields, nebulae, gravity rifts and supernovas. Empty systems and wormhole systems are not anomalies unless bordered.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2713673/article/38325263#38325263" target="_blank" rel="noopener">Clipper on BGG, 2021-08-22</a>: &ldquo;There are four types of anomalies: asteroid fields, nebulae, supernovas, and gravity rifts.&rdquo; Quoting LRR 9.2; wormholes are not listed.</li>
         </ul></li>
     <li>An anomaly will retain its regular effect if a player retreats.<sup>*</sup>
         <ul>
@@ -993,7 +993,8 @@
         </ul></li>
     <li>A player may move ships into a supernova. After moving into, those ships may remain there and move out during a later action without harm.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Mirage sit in a supernova, and can I activate a supernova, build there and leave?&rdquo;: &ldquo;A supernova can be activated; it only stops ships moving into or through it, so placing structures, producing, committing ground forces with the Sardakk commander, or entering with Nav Suite all work, and ships can always move out.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560983/article/36530049#36530049" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-12-16</a>: &ldquo;in TI4 you can &lsquo;activate&rsquo; a Supernova tile, you just can&rsquo;t move there. &hellip; it means that you could use Nav Suite&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560983/article/36529070#36529070" target="_blank" rel="noopener">Old_Man_gi on BGG, 2020-12-16</a>: &ldquo;theres nothing in the rules to prevent ships from moving out of supernovas&rdquo;</li>
         </ul></li>
     <li>Other players cannot ignore the effect of anomalies during this tactical action.<sup>*</sup>
         <ul>
@@ -1034,7 +1035,7 @@
         </ul></li>
     <li>The returned ground forces cannot be committed to another planet during the same tactical action.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can ground forces that retreated with my ships &hellip; land on a planet in the new system?&rdquo;: &ldquo;landing only happens in the invasion step of a tactical action in the active system.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2273456/article/32912605#32912605" target="_blank" rel="noopener">csouth154 on BGG, 2019-09-11</a>: &ldquo;GF&rsquo;s can only be landed during the Invasion step of a tactical action.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -1059,7 +1060,7 @@
     <li>The active player must announce which technology they are gaining before other players decide whether to play a <i>Sabotage</i>, or otherwise cancel the action card.<sup>2</sup>
         <ul>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: Sabotage &ldquo;can be played after card targets (such as units, planets, systems, cards, outcomes, or players) have been decided on.&rdquo; The technology is the card&rsquo;s target.</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly is Sabotage played: before or after the card&rsquo;s target is chosen?&rdquo;: &ldquo;After the player announces the card&rsquo;s choices (target planet, ship or player, rider prediction, retreat destination and so on), but before anything changes the game state&rdquo; general rule that card choices are announced before Sabotage; only Focused Research is an exception.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2050608/article/29880548#29880548" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2018-08-28</a>: &ldquo;For sabotage, you would play after the target is chosen.&rdquo; Only Focused Research was ruled an exception.</li>
         </ul></li>
     <li>If a player&rsquo;s neighbor owns a faction&ndash;specific unit upgrade, it cannot be chosen in order to gain the generic version of that unit upgrade by using <i>Plagiarize</i>.<sup>*</sup>
         <ul>
@@ -1071,7 +1072,7 @@
     <ol class="note">
     <li>A planet with zero infantry on it may be targeted by <i>Plague</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play an action card whose effect would amount to nothing, like Plague on a planet with no infantry?&rdquo;: &ldquo;Yes &mdash; doing the card&rsquo;s text with a result of zero still counts as resolving it &hellip; Players relaying an official reply confirmed Plague for zero.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2280071/article/34312353#34312353" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2020-03-18</a>: &ldquo;Yes, it is possible to resolve plague on an empty planet.&rdquo;</li>
         </ul></li>
     <li><i>Plague</i> cannot target a planet that contains neutral infantry, as no player controls that planet.<sup>*</sup>
         <ul>
@@ -1108,17 +1109,17 @@
     <li>After playing a <i>Politics Rider</i>, a player may play other rider cards.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (MATTPROV3, Nov 17, 2017): &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each rider is played on its own, so each can predict a different outcome.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;since each Rider is played individually, if you played two of them on a For/Against law, you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Politics Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3036703/article/41802266#41802266" target="_blank" rel="noopener">Clipper on BGG, 2023-02-26</a>: &ldquo;Riders resolve after you resolve the outcome of an Agenda.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 8.22b: &ldquo;After resolving the outcome of the agenda, any abilities that were dependent upon predicting the outcome are resolved.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play a <i>Politics Rider</i>.<sup>1</sup>
@@ -1132,11 +1133,11 @@
     <li>The player who must choose a different strategy card does not gain any trade goods that are on the strategy card they originally chose. Trade goods on a strategy card are gained by the player who ends up with that strategy card.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Public Disgrace is intended to replace that effect and force them to choose a different card instead. The trade good should go to the person who actually ends up with the card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Whoever ends up choosing that card.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2175771/article/31603948#31603948" target="_blank" rel="noopener">Dane Beltrami, relayed by hooliganj on BGG, 2019-03-28</a>: &ldquo;The trade good should go to the person who actually ends up with the card.&rdquo;</li>
         </ul></li>
     <li><i>Public Disgrace</i> may only be played during the regular choosing of a strategy card during the strategy phase. It cannot be played when other effects cause a player to take a strategy card, such as the <i>Imperial Arbiter</i> agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Public Disgrace be played against a strategy card swap from Quantum Datahub Node or Imperial Arbiter?&rdquo;: &ldquo;No &mdash; Public Disgrace triggers when a player chooses a strategy card, and those swaps at the end of the strategy phase aren&rsquo;t choices.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2653548/article/37639132#37639132" target="_blank" rel="noopener">Clipper on BGG, 2021-05-05</a>: &ldquo;The player using Quantum Datahub Node is not &lsquo;choosing&rsquo; a strategy card for the purposes of Public Disgrace.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -1269,7 +1270,8 @@
         </ul></li>
     <li>The chosen ship cannot be moved out of a system that contains the player&rsquo;s command token. It may transport fighters and ground forces.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How far can the ship moved by Rescue come from, and can it carry units?&rdquo;: &ldquo;not from a system with your command token &hellip; It can transport fighters and ground forces.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3641572/article/47128077#47128077" target="_blank" rel="noopener">keypro42 on BGG, 2026-01-08</a>: &ldquo;you can take a unit from any system no matter the distance as long as it is not locked down by the owning player&rsquo;s command token.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3641572/article/47129665#47129665" target="_blank" rel="noopener">Tobias_H on BGG, 2026-01-09</a>: &ldquo;there you can find &lsquo;Note: You can transport with this&rsquo;&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -1293,7 +1295,8 @@
     <ol class="note">
     <li><i>Reverse Engineer</i> may be played if the action card is discarded after being played or canceled, if it is discarded due to hand size limits, or if it is discarded for another game effect.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Reverse Engineer take an action card another player just played or had Sabotaged &hellip;?&rdquo;: &ldquo;It takes a component action card another player discards for any reason, so one they just played or one cancelled by Sabotage.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2727475/article/38483315#38483315" target="_blank" rel="noopener">Clipper on BGG, 2021-09-18</a>: &ldquo;Action cards used for their action are discarded after they are played. Thus, you can take the card when somebody uses it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2714161/article/38331046#38331046" target="_blank" rel="noopener">TinTeardrop on BGG, 2021-08-23</a>: &ldquo;you can use Reverse Engineer to take an action card that another player discards for any reason.&rdquo;</li>
         </ul></li>
     <li>It is public knowledge which action cards a player takes using <i>Reverse Engineer</i>.<sup>4</sup>
         <ul>
@@ -1314,11 +1317,11 @@
     <li>A player cannot announce a retreat if there is not at least one eligible system to retreat to.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 78.4c: &ldquo;A player cannot announce a retreat if there is not at least one eligible system to retreat to.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who can retreat from a space combat &hellip;?&rdquo;: &ldquo;You can only announce one if you have a legal system to retreat to (so Rout needs one too).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2139994/article/31097526#31097526" target="_blank" rel="noopener">Clipper on BGG, 2019-01-28</a>: &ldquo;if there are no available systems, you cannot announce retreat.&rdquo;</li>
         </ul></li>
     <li>A player cannot announce a retreat from the space combat initiated by the <a href="/F_mahact">Mahact</a> player&rsquo;s <i>Benediction</i> hero ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Mahact hero&rsquo;s Benediction work?&rdquo;: &ldquo;Neither side may retreat or use abilities that move ships, Skilled Retreat included.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2584678/article/36796945#36796945" target="_blank" rel="noopener">Zejety on BGG, 2021-01-21</a>: &ldquo;Benediction explicitly forbids any abilities that would move ships until the combat ends: &lsquo;neither player can retreat or resolve abilities that would move their ships.&rsquo;&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -1327,24 +1330,24 @@
     <li>If a player has a second copy of an action card, they may play it if the first was canceled by <i>Sabotage</i>.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Jan 2018): &ldquo;Because the card was cancelled, yes, you can play another copy of the same action card.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If my action card is cancelled by Sabotage, can I play another copy &hellip;?&rdquo;: &ldquo;Yes &mdash; a cancelled card is treated as never having been played, so the same-name restriction doesn&rsquo;t stop a second copy.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2879775/article/40225752#40225752" target="_blank" rel="noopener">Clipper on BGG, 2022-06-08</a>: &ldquo;a card with the same name can be played if the first is Sabotaged.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 2.6b: &ldquo;Canceled cards are not treated as being played.&rdquo; a canceled card is not played, so a second copy is not barred.</li>
         </ul></li>
     <li>If an action card is canceled by <i>Sabotage</i>, no costs are paid.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;a cancelled card is treated as never having been played.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3058294/article/42023637#42023637" target="_blank" rel="noopener">chrisdk on BGG, 2023-04-02</a>: &ldquo;the cancelled card was never played in the first place.&rdquo;</li>
         </ul></li>
     <li>A player playing an action card announces the following before <i>Sabotage</i> may be played:<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: Sabotage &ldquo;can be played after card targets (such as units, planets, systems, cards, outcomes, or players) have been decided on, but must be played before any effects have been resolved, votes have been cast, or any dice have been rolled.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly is Sabotage played&rdquo;: &ldquo;After the player announces the card&rsquo;s choices (target planet, ship or player, rider prediction, retreat destination and so on).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2050608/article/29880548#29880548" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2018-08-28</a>: &ldquo;For sabotage, you would play after the target is chosen.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Jan 2019) on a card-by-card list of what is announced before Sabotage: &ldquo;This list is mostly correct with one correction.&rdquo;</li>
         </ul></li>
     <ol>
         <li>Any targeted planets, system, units, players, cards, outcomes, and/or other such objects.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: Sabotage &ldquo;can be played after card targets (such as units, planets, systems, cards, outcomes, or players) have been decided on.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly is Sabotage played&rdquo;: &ldquo;After the player announces the card&rsquo;s choices (target planet, ship or player, rider prediction, retreat destination and so on).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2050608/article/29880548#29880548" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2018-08-28</a>: &ldquo;For sabotage, you would play after the target is chosen.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;For sabotage, you would play after the target is chosen.&rdquo;</li>
         </ul></li>
         <li>The value of any variable cost to be paid.<sup>5</sup>
@@ -1355,12 +1358,12 @@
     <li>Any dice are rolled and any cards are drawn only after all other players have declined to play <i>Sabotage</i>.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: Sabotage &ldquo;must be played before any effects have been resolved, votes have been cast, or any dice have been rolled.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;but before anything changes the game state, such as rolling dice or spending trade goods.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2050608/article/29887052#29887052" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-08-29</a>: &ldquo;Sabotage is played after any decisions are made/targets are chosen, but before actually doing any resolution which would change the game state.&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling: &ldquo;For sabotage, you would play after the target is chosen.&rdquo;</li>
         </ul></li>
     <li>If an action card instructs a player to research a technology, that player need not announce what technology they are researching until all other players have declined to play <i>Sabotage</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly is Sabotage played&rdquo;: &ldquo;Focused Research is the exception: its technology is chosen during resolution, after the Sabotage window.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2050608/article/31060599#31060599" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2019-01-23</a>: &ldquo;You would not have to decide which technology you are researching when &lsquo;Focused Research&rsquo; is played before the sabotage window.&rdquo;</li>
         </ul></li>
     <li>If an action card is played that will have an effect later, such as a rider, that card may only be canceled by <i>Sabotage</i> when it is originally played.<sup>5</sup>
         <ul>
@@ -1368,11 +1371,11 @@
         </ul></li>
     <li>If the action card that was canceled by <i>Sabotage</i> was to be used to perform a component action, the active player must perform a different action, or pass.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If my component action card is cancelled by Sabotage, have I used my action for the turn?&rdquo;: &ldquo;No &mdash; a cancelled card counts as not played, so you still take an action (or pass, if allowed).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2170050/article/31518946#31518946" target="_blank" rel="noopener">sigmazero13 on BGG, 2019-03-18</a>: &ldquo;Since it doesn&rsquo;t count as being played, you still have to do something on your turn.&rdquo;</li>
         </ul></li>
     <ol><li>If the component action was to be the second action the active player was to perform on their turn, through an effect such as the <i>Fleet Logistics</i> technology, the active player may end their turn without performing a second action and without passing.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;If it was the optional extra action from Fleet Logistics, you can just end your turn.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3674506/article/47397944#47397944" target="_blank" rel="noopener">GAFBlizzard on BGG, 2026-03-08</a>: &ldquo;Effects like Fleet Logistics say you &lsquo;may perform 2 actions instead of 1&rsquo;, so the second action is optional.&rdquo;</li>
         </ul></li></ol>
     </ol>
 
@@ -1392,7 +1395,7 @@
     <ol class="note">
     <li><i>Scramble Frequency</i> rerolls all of the dice rolled for that ability, including dice rolled against different planets.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Scramble Frequency reroll all the dice of a unit ability?&rdquo;: &ldquo;Yes &mdash; all of that ability&rsquo;s dice are rolled together, so the card rerolls all of them, across different values or bombarded planets.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2650750/article/37608948#37608948" target="_blank" rel="noopener">Clipper on BGG, 2021-04-30</a>: &ldquo;Despite this also involving separate individual rolls for each planet, the card will reroll for all of the dice, thus all of the planets.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -1408,36 +1411,36 @@
     <ol class="note">
     <li><i>Shields Holding</i> may be used to cancel hits produced by any ability during space combat.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which hits can Shields Holding cancel?&rdquo;: &ldquo;Hits during space combat, including Anti-Fighter Barrage in the first round and ability hits like Dimensional Splicer, Ambush or Devotion.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2377204/article/34143337#34143337" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-02-26</a>: &ldquo;&rsquo;Shields Holding&rsquo; may be used to cancel hits that are produced by these abilities.&rdquo; Quoting the LRR FAQ on Ambush, Dimensional Splicer and Devotion.</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: each player may play Shields Holding &ldquo;to cancel hits against their own units&rdquo; during space combat.</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (sigmazero13, May 23, 2018): &ldquo;Shields holding can be used against both of those abilities.&rdquo; Applies to Devotion and Dimensional Splicer hits; generalizes to hit-producing abilities.</li>
         </ul></li>
     <ol><li><i>Shields Holding</i> may be used to cancel hits produced by an anti&ndash;fighter barrage roll.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which hits can Shields Holding cancel?&rdquo;: &ldquo;including Anti-Fighter Barrage in the first round.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2152383/article/31274863#31274863" target="_blank" rel="noopener">Clipper on BGG, 2019-02-16</a>: &ldquo;Anti-Fighter Barrage happens during the first round of a space combat. It is during a Space Combat and Shields Holding will thus work.&rdquo;</li>
         </ul></li></ol>
     <li>During a space combat, each player may play a <i>Shields Holding</i> during the same timing window, as each card cancels a different set of hits.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;During space combat, can each player play a &lsquo;Shields Holding&rsquo; action card to cancel hits against their own units &hellip;? A: Yes. Because each of the &lsquo;Shields Holding&rsquo; cards are targeting different sets of hits.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each combatant may play one in the same round.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27763984#27763984" target="_blank" rel="noopener">Dane Beltrami, relayed by mjdomask on BGG, 2017-12-20</a>: &ldquo;Because the groups of hits are targeting different players, each player can use a Shields Holding card to cancel hits coming against himself.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Only one instance of Shields Holding may be played to cancel hits from an incoming group of hits.&rdquo;</li>
         </ul></li>
     <li>A player cannot play a second <i>Shields Holding</i> to cancel a second pair of hits produced by the same dice roll or other source.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Only one instance of Shields Holding may be played to cancel hits from an incoming group of hits.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Which hits can Shields Holding cancel?&rdquo;: &ldquo;Each combatant may play one in the same round.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27763984#27763984" target="_blank" rel="noopener">Dane Beltrami, relayed by mjdomask on BGG, 2017-12-20</a>: &ldquo;Only one instance of Shields Holding may be played to cancel hits from an incoming group of hits.&rdquo;</li>
         </ul></li>
     <li><i>Shields Holding</i> cannot be used to cancel hits produced by <sc>Space Cannon</sc> abilities.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which hits can Shields Holding cancel?&rdquo;: &ldquo;Not Space Cannon Offense or Defense, which happen outside space combat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2152383/article/31274863#31274863" target="_blank" rel="noopener">Clipper on BGG, 2019-02-16</a>: &ldquo;Space Cannon Offense happens in the Movement step. It is not part of combat and Shields Holding will not work. Space Cannon Defense happens in the Invasion step. It is not part of combat and Shields Holding will not work.&rdquo;</li>
         </ul></li>
     <li><i>Shields Holding</i> cannot be used to prevent an effect that directly destroys a unit.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which hits can Shields Holding cancel?&rdquo;: &ldquo;not &lsquo;destroy&rsquo; effects such as Courageous to the End.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1920144/article/27967997#27967997" target="_blank" rel="noopener">Clipper on BGG, 2018-01-15</a>: &ldquo;Shields Holding cancels hits, not destruction.&rdquo;</li>
         </ul></li>
     <li><i>Shields Holding</i> cannot be used during ground combat.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Which hits can Shields Holding cancel?&rdquo;: &ldquo;Hits during space combat.&rdquo; Ground combat is not space combat.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2152383/article/31274863#31274863" target="_blank" rel="noopener">Clipper on BGG, 2019-02-16</a>: &ldquo;&rsquo;Before you assign hits to your ships during a space combat&rsquo;&rdquo; Quoting the card; ground combat is not space combat.</li>
         </ul></li>
     </ol>
 
@@ -1453,7 +1456,7 @@
         </ul></li>
     <li>The command token is placed from a single chosen player&rsquo;s reinforcements. <i>Signal Jamming</i> cannot be played choosing a player who has no command tokens in their reinforcements.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Signal Jamming take command tokens from more than one player?&rdquo;: &ldquo;No &mdash; it names a single other player, whose reinforcements supply the one token you place; that player must have one there for the card to be playable.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901183/article/27702312#27702312" target="_blank" rel="noopener">Clipper on BGG, 2017-12-13</a>: &ldquo;I would say you must choose a player who has a command token in their reinforcements whn playing Signal Jamming&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -1462,29 +1465,30 @@
     <li>Using <i>Skilled Retreat</i> is not a retreat. As such, it cannot be canceled with the <i>Intercept</i> action card.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Skilled Retreat&rsquo; is not a retreat and cannot be canceled in this way.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;It isn&rsquo;t a retreat in rules terms but a move, so Intercept can&rsquo;t cancel it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/30349026#30349026" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-10-29</a>: &ldquo;Skilled Retreat is not a &lsquo;retreat&rsquo; in the sense of 67.7.&rdquo;</li>
         </ul></li>
     <li>When a player uses <i>Skilled Retreat</i>, the combat is a draw. Neither player can resolve abilities that trigger after winning or losing a combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If the defender leaves with Skilled Retreat or Foresight, does the attacker still invade, and has anyone won a combat?&rdquo;: &ldquo;But no combat was won: after a normal retreat the player left in the system wins, whereas Foresight happens before combat and Skilled Retreat leaves no winner, so &lsquo;win a combat&rsquo; objectives and effects don&rsquo;t trigger.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1914612/article/27889265#27889265" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-01-06</a>: &ldquo;it ends in a Draw (skilled retreat), so in neither case do you &lsquo;Win&rsquo; the combat for effects that care about winning.&rdquo;</li>
         </ul></li>
     <li>A player may use <i>Skilled Retreat</i> to move into a system that does not contain their ships, as long as it does not contain another player&rsquo;s ships.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;It can go to any adjacent system without other players&rsquo; ships, including the one the attacker came from.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159188/article/31367667#31367667" target="_blank" rel="noopener">Marcial on BGG, 2019-02-28</a>: &ldquo;The card say &lsquo;into an adjacent system that does not contain another player&rsquo;s ships&rsquo;.&rdquo;</li>
         </ul></li>
     <li>Ground forces may be transported.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;ships can pick up ground forces from planets.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/28525860#28525860" target="_blank" rel="noopener">Dane Beltrami, relayed by JamesG on BGG, 2018-03-12</a>: &ldquo;Yes, you can pick up ground forces when using either foresight or skilled retreat.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 16.1: &ldquo;A unit&rsquo;s capacity value indicates the maximum combined number of fighters and ground forces that it can transport.&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling on retreats: &ldquo;the number you can attempt to move out of the system is still limited by your ships capacity in the same way that it is when you move.&rdquo;</li>
         </ul></li>
     <li>After moving, capacity and fleet pool limits apply in the destination system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;Capacity and fleet limits apply again at the destination, and you choose which excess units to lose.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159188/article/31808420#31808420" target="_blank" rel="noopener">hooliganj on BGG, 2019-04-22</a>: &ldquo;fleet supply limits are enforced in both hexes before and after the move, and capacity is checked again once the combat is over.&rdquo;</li>
         </ul></li>
     <li>A player may move their ships to a system that already contains one of their command tokens. If they do, no command token is placed.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I retreat or Skilled Retreat into &hellip; systems that contain my command token?&rdquo;: &ldquo;A normal retreat or Skilled Retreat may go into a system that already has your command token; you just don&rsquo;t place a second one.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2169722/article/31515168#31515168" target="_blank" rel="noopener">Clipper on BGG, 2019-03-18</a>: &ldquo;Both normal Retreats and Skilled Retreats can be performed in a system that has your command tokens.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2587977/article/36834488#36834488" target="_blank" rel="noopener">Clipper on BGG, 2021-01-25</a>: &ldquo;Not only do you not need to place the second token, you are not allowed to place it.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (JamesG, Jan 19, 2018): &ldquo;That is correct.&rdquo;</li>
         </ul></li>
     <li>If a player has no command tokens in their reinforcements, they must take one from any pool of their command sheet and place that instead.<sup>1,5</sup>
@@ -1494,7 +1498,7 @@
         </ul></li>
     <li>All of the player&rsquo;s ships in the active system are moved, including fighters, even if there is not enough capacity to transport them.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;fighters move with the fleet without needing capacity. Capacity and fleet limits apply again at the destination.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159188/article/31370453#31370453" target="_blank" rel="noopener">sigmazero13 on BGG, 2019-02-28</a>: &ldquo;Skilled Retreat DOES allow you to move your fighters, with or without Transport&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Jul 18, 2018): &ldquo;Yes, move all of your ships.&rdquo;</li>
         </ul></li>
     </ol>
@@ -1523,7 +1527,7 @@
     <ol class="note">
     <li>The active player must still spend a command token to perform the secondary ability, other than for <i>Leadership</i>.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does a strategy card&rsquo;s primary ability cost a command token, and does the Leadership secondary?&rdquo;: &ldquo;Secondaries cost a strategy pool token, except Leadership&rsquo;s.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2594370/article/36913978#36913978" target="_blank" rel="noopener">AgentDrake on BGG, 2021-02-03</a>: &ldquo;The card doesn&rsquo;t say to spend a strategy token, so you don&rsquo;t have to spend one to do the secondary.&rdquo; On Leadership; the other secondary abilities do say to spend one.</li>
         </ul></li>
     </ol>
 
@@ -1535,11 +1539,11 @@
     <ol class="note">
     <li>A player must have at least one unit with the <sc>Bombardment</sc> ability to play and resolve <i>Tactical Bombardment</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Tactical Bombardment be played in a system with no enemy planets?&rdquo;: &ldquo;it only requires that you have a unit with Bombardment in that system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2632097/article/37388088#37388088" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-03-31</a>: &ldquo;Yes, as long as there is a friendly unit with bombardment in that system.&rdquo;</li>
         </ul></li>
     <li>A player may select a system that contains zero readied planets controlled by other players.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Tactical Bombardment be played in a system with no enemy planets?&rdquo;: &ldquo;Yes &mdash; it only requires that you have a unit with Bombardment in that system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2632097/article/37388088#37388088" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-03-31</a>: &ldquo;Yes, as long as there is a friendly unit with bombardment in that system.&rdquo; Asked about a system &ldquo;not containing enemy planets&rdquo;.</li>
         </ul></li>
     </ol>
 
@@ -1548,17 +1552,17 @@
     <li>After playing a <i>Technology Rider</i>, a player may play other rider cards.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (MATTPROV3, Nov 17, 2017): &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each rider is played on its own, so each can predict a different outcome.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;since each Rider is played individually, if you played two of them on a For/Against law, you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Technology Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3036703/article/41802266#41802266" target="_blank" rel="noopener">Clipper on BGG, 2023-02-26</a>: &ldquo;Riders resolve after you resolve the outcome of an Agenda.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 8.22b: &ldquo;After resolving the outcome of the agenda, any abilities that were dependent upon predicting the outcome are resolved.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play a <i>Technology Rider</i>.<sup>1</sup>
@@ -1572,7 +1576,7 @@
     <ol><li>A player may exhaust a planet with a technology specialty to ignore a prerequisite on a technology.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 90.14: &ldquo;When researching technology, a player can exhaust a planet they control that has a technology specialty to ignore one prerequisite symbol of the matching type.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do technology specialties work when researching?&rdquo;: &ldquo;Exhaust a ready planet with a specialty to ignore one prerequisite of that color.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1918678/article/27951148#27951148" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-01-12</a>: &ldquo;When you exhaust a planet, you can do so to skip a technology, as in 79.14, or to gain its resources.&rdquo;</li>
         </ul></li></ol>
     </ol>
 
@@ -1581,17 +1585,17 @@
     <li>After playing a <i>Trade Rider</i>, a player may play other rider cards.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (MATTPROV3, Nov 17, 2017): &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each rider is played on its own, so each can predict a different outcome.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;since each Rider is played individually, if you played two of them on a For/Against law, you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Trade Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3036703/article/41802266#41802266" target="_blank" rel="noopener">Clipper on BGG, 2023-02-26</a>: &ldquo;Riders resolve after you resolve the outcome of an Agenda.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 8.22b: &ldquo;After resolving the outcome of the agenda, any abilities that were dependent upon predicting the outcome are resolved.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play a <i>Trade Rider</i>.<sup>1</sup>
@@ -1609,16 +1613,16 @@
     <li>The text of <i>Unstable Planet</i> is changed to: &ldquo;Action: Choose 1 hazardous planet. Exhaust that planet and destroy up to 3 infantry on it.&rdquo;<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR errata: &ldquo;The text of the &lsquo;Unstable Planet&rsquo; action card should read as follows: &lsquo;Action: Choose 1 hazardous planet. Exhaust that planet and destroy up to 3 infantry on it.&rsquo;&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;it was errata&rsquo;d to destroy up to 3 infantry.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1902562/article/27725261#27725261" target="_blank" rel="noopener">pkitty on BGG, 2017-12-15</a>: &ldquo;Change &lsquo;destroy 3 infantry&rsquo; to &lsquo;destroy up to 3 infantry.&rsquo;&rdquo;</li>
         </ul></li>
     <li>A player may select a planet with fewer than three infantry on it (including zero).<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Unstable Planet destroy fewer than 3 infantry if there are only 1 or 2?&rdquo;: &ldquo;Yes &mdash; it was errata&rsquo;d to destroy up to 3 infantry, so it removes whatever is there, up to 3.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2280071/article/32994955#32994955" target="_blank" rel="noopener">sigmazero13 on BGG, 2019-09-23</a>: &ldquo;This is true even if the planet has no infantry, because destroying 0 infantry is still part of &lsquo;up to 3&rsquo;.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR errata, Unstable Planet: &ldquo;destroy up to 3 infantry on it.&rdquo;</li>
         </ul></li>
     <li>A player may choose an exhausted hazardous planet.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;It can also target an exhausted hazardous planet, since its effects are joined by &lsquo;and&rsquo;.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2280071/article/34312411#34312411" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2020-03-18</a>: &ldquo;An exhausted planet is not intended to be immune to unstable planet.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Dane, 1/25/2019), &ldquo;Can you use Unstable Planet on an exhausted world?&rdquo;: &ldquo;it SHOULD be allowed, so please play as if that is the case.&rdquo;</li>
         </ul></li>
     </ol>
@@ -1632,7 +1636,7 @@
     <li>The cruiser must be in the system when it is activated for <i>Upgrade</i> to be played. <i>Upgrade</i> cannot be played if the cruiser is moved into the active system later in the turn.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;When playing the &lsquo;Upgrade&rsquo; action card, does the cruiser already have to be present in the active system? A: Yes. The cruiser must already be in the activated system.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can the Upgrade action card be played?&rdquo;: &ldquo;Immediately after you activate a system containing your ships &mdash; not later in that tactical action, such as after producing a new cruiser.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2043101/article/29775232#29775232" target="_blank" rel="noopener">hooliganj on BGG, 2018-08-14</a>: &ldquo;&rsquo;after&rsquo; means immediately after.&rdquo;</li>
         </ul></li>
     <li>If a player wishes to place a dreadnought, but there are none left in their reinforcements, they may remove a dreadnought from any system that does not contain one of their command tokens and place that instead. This dreadnought will be placed undamaged.<sup>1,4</sup>
         <ul>
@@ -1645,11 +1649,11 @@
     <ol class="note">
     <li><i>Uprising</i> cannot target an exhausted planet.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play a component action that I can&rsquo;t fully resolve?&rdquo;: &ldquo;You can&rsquo;t &hellip; use Uprising on an exhausted planet.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1953751/article/28484775#28484775" target="_blank" rel="noopener">Clipper on BGG, 2018-03-07</a>: &ldquo;No, you cannot use Uprising on an exhausted planet.&rdquo;</li>
         </ul></li>
     <li><i>Uprising</i> cannot be played if all planets owned by each other player are exhausted.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play a component action that I can&rsquo;t fully resolve?&rdquo;: &ldquo;You can&rsquo;t &hellip; use Uprising on an exhausted planet.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1953751/article/28484775#28484775" target="_blank" rel="noopener">Clipper on BGG, 2018-03-07</a>: &ldquo;you must be able to exhaust the planet to get the trade goods.&rdquo;</li>
         </ul></li>
     <li><i>Uprising</i> cannot target a planet that contains neutral infantry, as no player controls that planet.<sup>*</sup>
         <ul>
@@ -1662,11 +1666,12 @@
     <li>The text of <i>Veto</i> is changed to: &ldquo;When an agenda is revealed: Discard that agenda and reveal 1 agenda from the top of the deck. Players vote on this agenda instead.&rdquo;<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR errata: &ldquo;The text of the &lsquo;Veto&rsquo; action card should read as follows: &lsquo;When an agenda is revealed: Discard that agenda and reveal 1 agenda from the top of the deck. Players vote on this agenda instead.&rsquo;&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;Veto and Political Favor were errata&rsquo;d to &lsquo;when&rsquo; timing to match Quash.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1893943/article/27773156#27773156" target="_blank" rel="noopener">Dane Beltrami, relayed by maverikki on BGG, 2017-12-21</a>: &ldquo;The timing on Veto (as well as the &lsquo;Political Favor&rsquo; promissory note) should be &lsquo;when an agenda is revealed&rsquo;&rdquo;</li>
         </ul></li>
     <li><i>Veto</i>, the <a href="/F_xxcha">Xxcha</a> <a href="https://twilight-imperium.fandom.com/wiki/The_Xxcha_Kingdom#Faction_Abilities:~:text=Quash"><sc>Quash</sc></a> faction ability, the Xxcha <a href="https://twilight-imperium.fandom.com/wiki/The_Xxcha_Kingdom#Faction_Promissory_Note:~:text=Political%20Favor"><i>Political Favor</i></a> promissory note, and the <i>Political Secret</i> promissory note are all played in the same timing window, before the rider timing window.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do &lsquo;when an agenda is revealed&rsquo; effects like Veto and Quash come before Riders?&rdquo;: &ldquo;Yes &mdash; &lsquo;when&rsquo; effects (Quash, Veto, Political Favor, Political Secret) resolve first, then &lsquo;after&rsquo; effects (Riders &hellip;).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1983065/article/28944137#28944137" target="_blank" rel="noopener">Clipper on BGG, 2018-04-27</a>: &ldquo;Some abilities have the window &lsquo;when an agenda card is revealed&rsquo;. These include Veto (due to errata), Political Secret PNs and Xxcha&rsquo;s Quash. &hellip; The &lsquo;when&rsquo; abilities must definitely happen before any &lsquo;after&rsquo; abilities are played&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1902562/article/27773824#27773824" target="_blank" rel="noopener">Clipper on BGG, 2017-12-21</a>: &ldquo;Political Favor (Xxcha Promissory Note): Timing should be &lsquo;When an agenda is revealed.&rsquo;&rdquo;</li>
         </ul></li>
     <ol><li>If <i>Veto</i> is used after any <i>Political Secret</i> promissory notes have been played, those will have no effect on the replacement agenda.<sup>1</sup>
         <ul>
@@ -1704,17 +1709,17 @@
     <li>After playing a <i>Warfare Rider</i>, a player may play other rider cards.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Yes &mdash; FFG confirmed by email that you can play several riders in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (MATTPROV3, Nov 17, 2017): &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Each rider is played on its own, so each can predict a different outcome.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;since each Rider is played individually, if you played two of them on a For/Against law, you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Warfare Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an agenda outcome and a rider both award points, which resolves first?&rdquo;: &ldquo;The agenda&rsquo;s outcome resolves first, then the riders that predicted it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3036703/article/41802266#41802266" target="_blank" rel="noopener">Clipper on BGG, 2023-02-26</a>: &ldquo;Riders resolve after you resolve the outcome of an Agenda.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 8.22b: &ldquo;After resolving the outcome of the agenda, any abilities that were dependent upon predicting the outcome are resolved.&rdquo;</li>
         </ul></li>
     <li>A player who cannot vote may still play a <i>Warfare Rider</i>.<sup>1</sup>
@@ -1730,9 +1735,9 @@
 
 <h2><a href="https://twilight-imperium.fandom.com/wiki/Action_Cards#Prophecy_of_Kings:~:text=Waylay">Waylay</a></h2>
     <ol class="note">
-    <li>A ship with the <sc>Sustain Damage</sc> ability may cancel a hit produced by an anti&ndash;fighter barrage roll if <i>Waylay</i> causes that ship to be eligible to be hit.<sup>2</sup>
+    <li>A ship with the <sc>Sustain Damage</sc> ability may cancel a hit produced by an anti&ndash;fighter barrage roll if <i>Waylay</i> causes that ship to be eligible to be hit.<sup>*</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Argent Flight&rsquo;s Raid Formation work &hellip;?&rdquo;: &ldquo;With Waylay, those hits still hit ships and the opponent assigns them normally, using Sustain Damage on undamaged ships if they like.&rdquo;</li>
+        <li><b>Unverified</b>: No source found.</li>
         </ul></li>
     </ol>
 </article>

@@ -1,4 +1,4 @@
 @0
-E2 RulesPal, "Does exploring a new planet happen before Integrated Economy?": "Attachments can stack, so a planet may hold several."
+E2 [joepinion on BGG, 2020-12-27](bgg:2567314/36600135): "multiple attachments are possible."
 @1
 N No source found.

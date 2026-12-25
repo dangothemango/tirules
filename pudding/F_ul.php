@@ -7,12 +7,12 @@
     <ol class="note">
     <li>A planet cannot contain more than one sleeper token.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which side of the sleeper token is used &hellip;?&rdquo;: &ldquo;A planet holds one sleeper.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Titans put more than one sleeper on a planet with Terragenesis &hellip;?&rdquo;: &ldquo;a planet holds at most one.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2588507/article/36840017#36840017" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-01-26</a>: &ldquo;Only 1 sleeper token possible on any planet at any time.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2588507/article/36840017#36840017" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-01-26</a>: &ldquo;Only 1 sleeper token possible on any planet at any time.&rdquo;</li>
         </ul></li>
     <li>The Ul player may only move a sleeper token with <sc>Terragenesis</sc> once all of their sleeper tokens are on the game board.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which side of the sleeper token is used, when does Terragenesis move one, and can Awaken work with no PDS left?&rdquo;: &ldquo;Terragenesis moves one only once all yours are on the board.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3595717/article/46762639#46762639" target="_blank" rel="noopener">StrangeBeacon on BGG, 2025-10-20</a>: &ldquo;you&rsquo;d move a token if/when you already have all your Sleeper tokens on the board.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -20,11 +20,11 @@
     <ol class="note">
     <li>Only sleeper tokens present in the system when it is activated may be replaced with PDS.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can the Titans use Awaken, and can Ceasefire or Nullification Field stop it?&rdquo;: &ldquo;Right after activating a system that already held your sleeper token.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641241/article/37498510#37498510" target="_blank" rel="noopener">TreacleMiner on BGG, 2021-04-15</a>: &ldquo;The system must have a sleeper token at the time of activation&rdquo;</li>
         </ul></li>
     <li>A sleeper token that is placed during the <b>Activation</b> step, most commonly by using the <i>Scanlink Drone Network</i> technology and the <a href="https://twilight-imperium.fandom.com/wiki/The_Titans_of_Ul#Faction_Abilities:~:text=Terragenesis"><sc>Terragenesis</sc></a> ability, cannot be replaced via the <sc>Awaken</sc> ability during the same tactical action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can the Titans use Awaken, and can Ceasefire or Nullification Field stop it?&rdquo;: &ldquo;a sleeper placed later in that activation, say by Scanlink exploration, can&rsquo;t be awakened then.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2677716/article/37922750#37922750" target="_blank" rel="noopener">Wakke on BGG, 2021-06-16</a>: &ldquo;You cannot Awaken a sleeper token you placed during the same activation with Scanlink.&rdquo;</li>
         </ul></li>
     <li>The Ul player may place a PDS on a planet that contains two of another player&rsquo;s PDS. They cannot place a PDS on a planet that already contains two of their own PDS.<sup>4</sup>
         <ul>
@@ -36,19 +36,19 @@
         </ul></li>
     <li>If the Ul player activates a system containing their sleeper tokens and the <a href="/F_xxcha">Xxcha</a> player&rsquo;s ships, the Ul player, as the active player, may resolve <sc>Awaken</sc> before the Xxcha player resolves the <a href="https://twilight-imperium.fandom.com/wiki/The_Xxcha_Kingdom#Faction_Technologies:~:text=Nullification%20Field"><i>Nullification Field</i></a> technology. Any resulting ground combat still occurs.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can the Titans use Awaken, and can Ceasefire or Nullification Field stop it?&rdquo;: &ldquo;Awaken and Nullification Field share the after-activation window, and the active Titans go first, so they can awaken before their turn is ended; the resulting ground combat still happens.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2563244/article/36566108#36566108" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-21</a>: &ldquo;active player goes first. - Titan uses Awaken to replace a sleeper token &hellip; Xxcha uses Nullification Field to immediately end the Titans&rsquo; turn. - Ground combat happens anyway, because the ability was already triggered.&rdquo;</li>
         </ul></li>
     <li>A sleeper token is not removed when another player gains control of the planet it is on. The Ul player may still replace it using <sc>Awaken</sc>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is the Titans&rsquo; Hel Titan a ground force, and does a sleeper stay when another player takes the planet?&rdquo;: &ldquo;A sleeper token is only removed by Awaken or by the planet being destroyed, so it stays on a captured planet and can be awakened later.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2564752/article/36576116#36576116" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-23</a>: &ldquo;Nothing* in the rules removes a Sleeper Token aside from the Awaken ability.&rdquo;</li>
         </ul></li>
     <li>If the Ul player retreats into a system containing their sleeper token, <sc>Awaken</sc> is not triggered, as the system is not activated.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If the Titans retreat into a system with a sleeper, does it awaken?&rdquo;: &ldquo;No &mdash; a retreat places a command token but doesn&rsquo;t activate the system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2846482/article/39842397#39842397" target="_blank" rel="noopener">McBartsomeville on BGG, 2022-04-09</a>: &ldquo;the system does not get activated and the Sleeper Token remains inactive.&rdquo;</li>
         </ul></li>
     <li>If another player plays the Ul player&rsquo;s <i>Ceasefire</i> promissory note, the Ul player may still place units into the active system using their <sc>Awaken</sc> ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can the Titans use Awaken, and can Ceasefire or Nullification Field stop it?&rdquo;: &ldquo;Ceasefire only stops movement, so Awaken still works.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2555860/article/36459892#36459892" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-07</a>: &ldquo;you did activate the system, and you may still choose to use the AWAKEN ability to place PDS units. &hellip; despite the Ceasefire.&rdquo;</li>
         </ul></li>
     <li>If the Ul player wishes to place a PDS, but there are none left in their reinforcements, they may remove a PDS from any system that does not contain one of their command tokens and place that instead. The PDS will be placed undamaged.<sup>1,4</sup>
         <ul>
@@ -86,7 +86,7 @@
     <ol class="note">
     <li>Once played, <i>Terraform</i> is never returned to the Ul player.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Titans play their own Terraform note, or reuse it after it&rsquo;s attached?&rdquo;: &ldquo;once attached it can&rsquo;t be played again or traded.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2561968/article/36543535#36543535" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-18</a>: &ldquo;Once the promissory note is attached to the planet, it is not in a player&rsquo;s hand, and nothing will return it to their hand, so it can never be used again.&rdquo;</li>
         </ul></li>
     <li>Once played, <i>Terraform</i> counts as being in the play area of the player who controls the planet.<sup>4</sup>
         <ul>
@@ -99,8 +99,8 @@
     <li>If a planet has multiple traits, the player exploring the planet chooses which of the corresponding exploration decks to draw from.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 11: &ldquo;Planets that have dual planet traits count as having both traits. When exploring one of these planets &hellip;, the exploring player can choose to draw a card matching either&rdquo; trait.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2716886/article/38365170#38365170" target="_blank" rel="noopener">Clipper on BGG, 2021-08-29</a>: &ldquo;You still draw only one card as described in the event. You choose which single deck you draw from.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 35.2c: &ldquo;If a planet has multiple traits, the player exploring the planet chooses which of the corresponding exploration decks to draw from.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which exploration deck do I draw from when a planet has more than one trait?&rdquo;: &ldquo;You choose one of the matching trait decks and draw a single card from it.&rdquo;</li>
         </ul></li>
     <li>If <i>Terraform</i> is attached to a planet in The Fracture, that planet may be explored.<sup>6</sup>
         <ul>
@@ -118,11 +118,11 @@
         <ul>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Production value is totaled when the &lsquo;Production&rsquo; ability of units in a system is used.&rdquo;</li>
         <li><b>Implicit</b>: <sup>3</sup> Learn to Play: &ldquo;When producing multiple units at a time, the cost values of those units are added together.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Production limit the number of units or their total cost?&rdquo;: &ldquo;The number of units.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1850777/article/26946549#26946549" target="_blank" rel="noopener">Dane Beltrami, relayed by Vidyaraja on BGG, 2017-09-18</a>: &ldquo;Letani Warriors in the same system can pool their production.&rdquo; On producing two infantry for one resource with two units.</li>
         </ul></li>
     <li>Effects that remove ground forces, and then place them on the game board without transporting them, such as the <i>Decoy Operation</i> action card or the <i>Transit Diodes</i> technology, may be used on a Hel&ndash;Titan.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Transit Diodes move Titans Hel-Titans or ordinary PDS?&rdquo;: &ldquo;Hel-Titans yes: they are ground forces, and Transit Diodes removes and places units rather than transporting them.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2678543/article/37931411#37931411" target="_blank" rel="noopener">AgentDrake on BGG, 2021-06-17</a>: &ldquo;Hel Titans may be moved with Transit Diodes, because, unlike regular PDS, they are Ground Forces.&rdquo;</li>
         </ul></li>
     <li>Effects that move ground forces, such as the <i>Ghost Squad</i> action card or the ability of the <a href="/F_norr">N&rsquo;orr</a> player&rsquo;s commander, <a href="https://twilight-imperium.fandom.com/wiki/Sardakk_N&#x27;orr#:~:text=G%27hom%20Sek%27kus">G&rsquo;hom Sek&rsquo;kus</a>, (via the <i>Alliance</i> promissory note), cannot be used to move a Hel&ndash;Titan to another planet.<sup>4</sup>
         <ul>
@@ -130,7 +130,7 @@
         </ul></li>
     <li>A Hel&ndash;Titan is a structure, and so cannot be targeted by the <a href="/F_vuilraith">Vuil&rsquo;raith</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Vuil&#x27;Raith_Cabal#:~:text=Vortex"><i>Vortex</i></a> faction technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a Hel-Titan a valid target for effects on non-structures &hellip;?&rdquo;: &ldquo;It is a structure as well as a ground force, so the Vuil&rsquo;raith vortex, which needs a non-structure, can&rsquo;t take it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2582038/article/36764769#36764769" target="_blank" rel="noopener">AgentDrake on BGG, 2021-01-17</a>: &ldquo;Therefore it is a structure. Therefore it is by definition not a &lsquo;non-structure unit,&rsquo; making it an invalid target.&rdquo;</li>
         </ul></li>
     <li>If a player is able to ignore <sc>Planetary Shield</sc>, then Hel&ndash;Titan are eligible units to assign any hits produced by a bombardment roll.<sup>*</sup>
         <ul>
@@ -146,11 +146,11 @@
     <ol class="note">
     <li>Only PDS present in the system when it is activated may be replaced with the <i>Ouranos</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Titans deploy their flagship for free &hellip;?&rdquo;: &ldquo;the PDS must be there when you activate.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3074687/article/42188621#42188621" target="_blank" rel="noopener">McBartsomeville on BGG, 2023-04-29</a>: &ldquo;the deploy ability requires the activation to take place on a system that already contains a PDS. If one shows up after the activation already took place does not matter anymore.&rdquo;</li>
         </ul></li>
     <li>A PDS that is placed during the activation step, most commonly by using the <a href="https://twilight-imperium.fandom.com/wiki/The_Titans_of_Ul#Faction_Abilities:~:text=Awaken"><sc>Awaken</sc></a> ability, cannot be replaced with the <i>Ouranos</i> during the same tactical action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;one placed by Awaken during that activation doesn&rsquo;t qualify.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3074687/article/42188621#42188621" target="_blank" rel="noopener">McBartsomeville on BGG, 2023-04-29</a>: &ldquo;the deploy ability requires the activation to take place on a system that already contains a PDS. If one shows up after the activation already took place does not matter anymore.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -224,7 +224,7 @@
         </ul></li>
     <li>The Ul player may use the <sc>Deploy</sc> ability of a Hecatoncheires when placing a PDS with the <i>Construction</i> strategy card, including for each PDS placed with the primary ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Titans deploy their mech instead of placing a PDS with Construction?&rdquo;: &ldquo;Yes &mdash; Construction places PDS, so the Titans&rsquo; deploy works there, even twice with the primary.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2680588/article/37953669#37953669" target="_blank" rel="noopener">hooliganj on BGG, 2021-06-21</a>: &ldquo;you can use the Hecatonchires ability in combination. If you&rsquo;re executing the primary ability, you can even do it twice.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -232,7 +232,7 @@
     <ol class="note">
     <li>A planet controlled by another player may contain at most one sleeper token.<sup>2,6</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;a planet holds at most one.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2588507/article/36840017#36840017" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-01-26</a>: &ldquo;Only 1 sleeper token possible on any planet at any time.&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus, Slumberstate Computing, limit of Sleeper tokens on another player&rsquo;s planet: &ldquo;Is there a limit to the number of Sleeper tokens that may be placed on another player&rsquo;s planet? A: One per planet&rdquo;</li>
         </ul></li>
     <li>The Ul player does not have to be neighbors with the player that agrees to have a sleeper token placed on their planet.<sup>9</sup>

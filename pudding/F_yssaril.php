@@ -7,7 +7,7 @@
     <ol class="note">
     <li><sc>Stall Tactics</sc> is a faction ability, not an action card, and so cannot be canceled by the <i>Sabotage</i> action card.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What is Yssaril&rsquo;s Stall Tactics for, and can it be Sabotaged?&rdquo;: &ldquo;It is a faction ability, not an action card, so Sabotage cannot cancel it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2704900/article/38229385#38229385" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-08-06</a>: &ldquo;Can another player use a Sabotage against this action? No.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -16,7 +16,7 @@
     <li><sc>Scheming</sc> applies whenever the Yssaril player draws action cards.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;The Yssaril&rsquo;s &lsquo;Scheming&rsquo; ability, however, is triggered each time that action cards are drawn.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Yssaril&rsquo;s Scheming trigger on cards taken from other players &hellip;?&rdquo;: &ldquo;Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2191561/article/31818070#31818070" target="_blank" rel="noopener">Clipper on BGG, 2019-04-24</a>: &ldquo;In Step 3 of the Status Phase (draw action cards), they draw three cards and discard one. After Step 8 of the Status Phase (return strategy cards), they draw two and discard one.&rdquo;</li>
         </ul></li>
     <li>The Yssaril player will draw only one additional action card, regardless of how many action cards they are instructed to draw.<sup>*</sup>
         <ul>
@@ -32,7 +32,7 @@
         </ul></li>
     <li>Effects that give the Yssaril player action cards without drawing them, such as <i>The Codex</i> relic or the <i>Reverse Engineer</i> action card, will not trigger <sc>Scheming</sc>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Yssaril&rsquo;s Scheming trigger on cards taken from other players &hellip;?&rdquo;: &ldquo;Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2191561/article/31818070#31818070" target="_blank" rel="noopener">Clipper on BGG, 2019-04-24</a>: &ldquo;To &lsquo;draw&rsquo; means from the deck. Adding to your hand from anywhere else will not count.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -40,12 +40,12 @@
     <ol class="note">
     <li>The effect of the <i>Executive Sanctions</i> law does not affect the Yssaril player.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Public Execution stop the elected player voting in the next agenda phase, and does Yssaril&rsquo;s Crafty save their hand?&rdquo;: &ldquo;Crafty does beat effects that cap hand size, such as Executive Sanctions.&rdquo; Yssaril is unaffected by Executive Sanctions hand cap.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2157871/article/31345342#31345342" target="_blank" rel="noopener">MollyMae on BGG, 2019-02-25</a>: &ldquo;&rsquo;Game effects&rsquo; are things like Executive Sanctions and the rule book saying that your hand limit is naturally 7. Crafty takes priority.&rdquo;</li>
         </ul></li>
     <li><sc>Crafty</sc> does not prevent the Yssaril player from being made to discard action cards by other effects.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Public Execution &hellip; and does Yssaril&rsquo;s Crafty save their hand?&rdquo;: &ldquo;The discard comes from being elected, not from the hand limit, so Yssaril must discard too.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Yssaril&rsquo;s Scheming trigger on cards taken from other players &hellip;?&rdquo;: &ldquo;Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player.&rdquo; &ldquo;Ignoring the hand limit doesn&rsquo;t stop effects that make you discard.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3406780/article/45194771#45194771" target="_blank" rel="noopener">McBartsomeville on BGG, 2024-11-17</a>: &ldquo;They have to discard because they have been elected, not because they exceeded their hand card limit.&rdquo; On Public Execution.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2191561/article/31818070#31818070" target="_blank" rel="noopener">Clipper on BGG, 2019-04-24</a>: &ldquo;They force you to discard cards, which is independent of your hand limit.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -69,7 +69,7 @@
     <ol class="note">
     <li>When resolving <i>Mageon Implants</i>, the Yssaril player is not drawing a card. As such, <a href="https://twilight-imperium.fandom.com/wiki/The_Yssaril_Tribes#Faction_Abilities:~:text=Scheming"><sc>Scheming</sc></a> will not trigger.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Yssaril&rsquo;s Scheming trigger on cards taken from other players &hellip;?&rdquo;: &ldquo;Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2191561/article/31818070#31818070" target="_blank" rel="noopener">Clipper on BGG, 2019-04-24</a>: &ldquo;To &lsquo;draw&rsquo; means from the deck. Adding to your hand from anywhere else will not count.&rdquo;</li>
         </ul></li>
     <li>The Yssaril player cannot show the other player&rsquo;s hand of action cards to any other players.<sup>*</sup>
         <ul>
@@ -77,7 +77,7 @@
         </ul></li>
     <ol><li>The Yssaril player may claim orally what action cards they saw.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;After looking at another player&rsquo;s action cards (for example with Mageon Implants), can I tell other players what I saw?&rdquo;: &ldquo;Yes &mdash; nothing in the rules stops you from sharing or trading that information.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2142969/article/31144700#31144700" target="_blank" rel="noopener">sigmazero13 on BGG, 2019-02-01</a>: &ldquo;that&rsquo;s perfectly legal information to sell.&rdquo;</li>
         </ul></li></ol>
     </ol>
 
@@ -97,7 +97,7 @@
         </ul></li>
     <li>If the <a href="/F_argent">Argent</a> player owns the <a href="https://twilight-imperium.fandom.com/wiki/The_Argent_Flight#Faction_Technologies:~:text=Aerie%20Hololattice"><i>Aerie Hololattice</i></a> technology, the <i>Y&rsquo;sia Y&rsquo;ssrila</i> cannot move through systems that contain the Argent player&rsquo;s structures.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Argent&rsquo;s Aerie Hololattice stop ships with Light/Wave Deflector moving through?&rdquo;: &ldquo;Yes &mdash; it says other players can&rsquo;t move through systems with Argent structures, and &lsquo;cannot&rsquo; is absolute; Light/Wave Deflector only covers systems with enemy ships.&rdquo; The same applies to the Y&rsquo;sia Y&rsquo;ssrila, which also only ignores systems with other players&rsquo; ships.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2561839/article/36542990#36542990" target="_blank" rel="noopener">Normative on BGG, 2020-12-18</a>: &ldquo;Light/Wave lets you move through systems that contain other players ships, but the blocking units in Hololatice are structures.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -141,7 +141,7 @@
         </ul></li>
     <li>Taking action cards from a player using <i>Guild of Spies</i> will not trigger the Yssaril player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Yssaril_Tribes#Faction_Abilities:~:text=Scheming"><sc>Scheming</sc></a> ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Yssaril&rsquo;s Scheming trigger on cards taken from other players &hellip;?&rdquo;: &ldquo;Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2191561/article/31818070#31818070" target="_blank" rel="noopener">Clipper on BGG, 2019-04-24</a>: &ldquo;To &lsquo;draw&rsquo; means from the deck. Adding to your hand from anywhere else will not count.&rdquo;</li>
         </ul></li>
     </ol>
 

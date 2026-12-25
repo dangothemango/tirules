@@ -2,18 +2,18 @@
 E13 Construction (Thunder's Edge), primary: "Either place 1 structure on a planet you control, or use the PRODUCTION ability of 1 of your space docks. Place 1 structure on a planet you control."
 @r1
 E13 Construction (Thunder's Edge), secondary: "Spend 1 token from your strategy pool to place 1 structure on a planet you control."
-E2 RulesPal, "How does the Thunder's Edge Construction card differ?": "Its secondary spends a strategy token to place a structure on a planet you control, but the token is no longer placed in that system."
+E2 [StrangeBeacon on BGG, 2026-01-24](bgg:3650356/47201292): "you don't place the strategy token."
 @0
 E1 LRR 85.4: "A player can have a maximum of one space dock on each planet."
 I3 Learn to Play describes space docks; the limit is in the LRR.
-E2 RulesPal, "Can I build space docks or PDS with Production?": "A planet holds at most one space dock and two PDS, Mecatol Rex included."
+I2 [StrangeBeacon on BGG, 2026-03-13](bgg:3676174/47417190): "planets are limited to 1 space dock and 2 PDS units completely, rather than it being a per-player limit."
 @1
 E1 LRR 85.5: "A player can have a maximum of two PDS units on each planet."
-E2 RulesPal, "Can I build space docks or PDS with Production?": "A planet holds at most one space dock and two PDS, Mecatol Rex included."
+E2 [Maarten Jeursen on BGG, 2018-10-16](bgg:2076837/30236061): "can have a max of 2 pds on a planet"
 E3 Learn to Play: "Players are limited to two PDS units and one space dock on each planet."
 @2
 I1 LRR FAQ: on a Demilitarized Zone planet, "infantry cannot be placed on the elected planet." Structures are not addressed.
 @3
-E2 RulesPal, "Do I pay resources for the structures placed with Construction?": "No — space docks and PDS have no cost. Construction places them; it isn't production, so production rules don't apply."
+E2 [csouth154 on BGG, 2019-06-25](bgg:2227242/32315876): "It doesn't apply to the Construction SC because 'production' is not involved."
 @4
-E2 RulesPal, "How does the Thunder's Edge Construction card differ?": "It doesn't activate the system or care whether it was activated."
+E2 [GhostTrail on BGG, 2026-05-08](bgg:3705241/47653708): "does not activate the system nor check to see if the system has already been activated that round."

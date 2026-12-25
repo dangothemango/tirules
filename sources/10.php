@@ -74,7 +74,7 @@
 </ul>
 <h2><a href="/F_lizix">The L1Z1X Mindnet</a></h2>
 <ul>
-    <li>The L1Z1X player may use the ability of the <span class="removed"><i>X&ndash;89 Bacterial Weapon &Omega;</i></span> or <i>X&ndash;89 Bacterial Weapon &Omega;&Omega;</i> technologies whenever they bombard.<sup>10,15</sup>
+    <li>The L1Z1X player may use the ability of the <span class="removed"><i>X&ndash;89 Bacterial Weapon &Omega;</i></span> or <i>X&ndash;89 Bacterial Weapon &Omega;&Omega;</i> technologies whenever they bombard.<sup>2,10,15</sup>
         <ul>
         <li><b>Implicit</b>: <sup>10</sup> Codex I, X-89 Bacterial Weapon: &ldquo;After 1 or more of your units use BOMBARDMENT against a planet, if at least 1 of your opponent&rsquo;s infantry was destroyed, you may destroy all of your opponent&rsquo;s infantry on that planet.&rdquo; triggers whenever units use BOMBARDMENT.</li>
         </ul></li>

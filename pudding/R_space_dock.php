@@ -16,12 +16,12 @@
     <li>A Space Dock is both a structure and a unit.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 83 (Structures): &ldquo;A structure is a type of unit. PDS units and space docks are structures.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are PDS and space docks ground forces?&rdquo;: &ldquo;No &mdash; PDS and space docks are structures, a separate unit type.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2119535/article/30820852#30820852" target="_blank" rel="noopener">hooliganj on BGG, 2018-12-26</a>: &ldquo;Space docks and PDS are &lsquo;structures&rsquo;, another type of unit.&rdquo;</li>
         </ul></li>
     <li>Fighters transported during movement remain assigned to the transporting ship until movement is complete. They cannot be counted toward a space dock&rsquo;s allocation until after movement is complete.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 95.1a: &ldquo;These transported units remain with the transporting ship until it is finished moving.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;After ships stop moving, are fighters and ground forces still tied to the ship that carried them?&rdquo;: &ldquo;No &mdash; only while moving.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2281209/article/33000233#33000233" target="_blank" rel="noopener">THLY on BGG, 2019-09-24</a>: &ldquo;These transported units remain with the transporting shipuntil it is finished moving&rdquo; Quoting the LRR.</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Aug 24, 2018): &ldquo;The intent is that the units are dropped off after the ship has ended its movement in the active system.&rdquo; Units stay aboard until movement ends.</li>
         </ul></li>
     <ol><li>If a player moves one of their units with capacity into a system, transporting fighters, they cannot pick up ground forces from a planet in that system with that ship by transferring those fighters to a space dock in that system to free up capacity, as picking up ground forces is part of movement.<sup>1</sup>

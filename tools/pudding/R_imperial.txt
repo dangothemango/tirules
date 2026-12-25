@@ -1,15 +1,16 @@
 @0
 E1 LRR 61.16: "A player cannot score public objectives if that player does not control each planet in their home system."
-E2 RulesPal, "Can I score objectives if another player controls a planet in my home system?": "Not public objectives — you must control every planet in your home system to score one, and the Imperial card doesn't override that."
+E2 [pfischer on BGG, 2018-03-07](bgg:1953574/28481519): "One of the requirements for scoring public objectives is that you control your home system (unless you’re Saar)."
 E3 Learn to Play: "Important: A player cannot score a public objective if they do" not control every planet in their home system.
 @1
-E2 RulesPal, "Can I score objectives if another player controls a planet in my home system?": "Everything else still works: … Imperial's Mecatol Rex point."
+E2 [IncrediSteve on BGG, 2022-01-02](bgg:2785869/39149387): "Valid ways of scoring points without control of your home system: Secret Objectives Control Mecatol Rex with Imperial activation"
 @2
 E1 LRR 45.2: "if the active player controls Mecatol Rex, they gain one victory point; if they do not control Mecatol Rex, they can draw one secret objective card."
 E3 Learn to Play, Imperial card: "Gain 1 victory point if you control Mecatol Rex; otherwise, draw 1 secret objective."
-E2 RulesPal, "What do the Imperial abilities give …?": "gives 1 victory point if you control Mecatol Rex … otherwise you draw a secret objective."
+E2 [Clipper on BGG, 2019-03-10](bgg:2165181/31453556): "It's the status of Mecatol Rex when the strategy card is used for a Strategic action which determines whether you gain the VP or the Secret Objective."
 @3
 E6 Community consensus: "If a player is Coexisting on Mecatol Rex, can they score Imperial Point with Imperial Primary? A: No, Coexistence counts as control for scoring objectives only, this does not include Imperial Point."
 I7 Thunder's Edge Rulebook p. 11, Coexist: "When scoring objectives, a coexisting player counts as controlling the planet they are coexisting on; they do not count as controlling the planet for any other game ability or effect." Imperial is not named.
 @4
-E2 RulesPal, "Can I score a public objective with Imperial and another in the same round's status phase?": "Yes — they are separate scoring windows. Imperial scores a public objective immediately even if it says status phase."
+E2 [pkitty on BGG, 2022-07-22](bgg:2903823/40492650): "Playing the Imperial SC has no effect on your ability to score during the status phase."
+E2 [IncrediSteve on BGG, 2017-11-26](bgg:1890953/27542298): "Imperial's wording 'Immediately' overwrites the Status Phase requirement."

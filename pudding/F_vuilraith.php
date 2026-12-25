@@ -11,11 +11,11 @@
         </ul></li>
     <li>The Vuil&rsquo;raith player cannot capture the <a href="/F_ul">Ul</a> player&rsquo;s Hel Titan PDS.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a Hel-Titan a valid target for effects on non-structures, and can it produce?&rdquo;: &ldquo;It is a structure as well as a ground force, so the Vuil&rsquo;raith vortex, which needs a non-structure, can&rsquo;t take it.&rdquo; Devour also captures only non-structure units.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2582038/article/36764769#36764769" target="_blank" rel="noopener">AgentDrake on BGG, 2021-01-17</a>: &ldquo;It is both a structure and a ground force. Therefore it is a structure.&rdquo;</li>
         </ul></li>
     <li>Units destroyed by <sc>Space Cannon</sc> or <sc>Bombardment</sc> rolls are not destroyed during combat, and are not captured by <sc>Devour</sc>. Units destroyed by <sc>Anti&ndash;Fighter Barrage</sc> are destroyed during combat, and are captured.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Vuil&rsquo;raith Devour ability capture units destroyed by Space Cannon or Bombardment?&rdquo;: &ldquo;No &mdash; those happen outside space and ground combat, so Devour doesn&rsquo;t see them; Anti-Fighter Barrage is part of combat and counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2661680/article/37737824#37737824" target="_blank" rel="noopener">ajmarshall on BGG, 2021-05-18</a>: &ldquo;Bombardment and space cannon occur outside of combat, so any units destroyed by those abilities are not subject to Devour.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -23,7 +23,7 @@
     <ol class="note">
     <li>If the Vuil&rsquo;raith player produces multiple units, their <sc>Amalgamation</sc> ability may be applied to each.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What are captured units good for, and how do Amalgamation and Riftmeld use them?&rdquo;: &ldquo;Each captured unit or token gives one unit.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2557114/article/36478187#36478187" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-09</a>: &ldquo;as it says &lsquo;when you produce a unit&rsquo;, each individual unit build triggers the ability.&rdquo;</li>
         </ul></li>
     <li>If the Vuil&rsquo;raith player has captured their own units, they may use their <sc>Amalgamation</sc> ability when producing a unit of that type, even if they have no other units of that type in their reinforcements.<sup>*</sup>
         <ul>
@@ -31,15 +31,15 @@
         </ul></li>
     <li><sc>Amalgamation</sc> does not change the cost of the produced units, only the resources spent.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What are captured units good for, and how do Amalgamation and Riftmeld use them?&rdquo;: &ldquo;its printed cost still counts toward limits like Integrated Economy&rsquo;s.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560247/article/36518254#36518254" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-15</a>: &ldquo;Returning a captured unit allows you to avoid spending resources, but it does not change the actual cost of the ship.&rdquo;</li>
         </ul></li>
     <ol><li>If the Vuil&rsquo;raith player uses the ability of the <i>Integrated Economy</i> technology, <sc>Amalgamation</sc> will have no effect on the limit to the units they may build.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What are captured units good for, and how do Amalgamation and Riftmeld use them?&rdquo;: &ldquo;its printed cost still counts toward limits like Integrated Economy&rsquo;s.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560247/article/36518254#36518254" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-15</a>: &ldquo;Vuil&rsquo;raith with Integrated Economy would still have the same limit to the ships they can produce&rdquo;</li>
         </ul></li></ol>
     <li>The Vuil&rsquo;raith player produces one fighter or infantry without spending resources for each captured fighter or infantry they spend.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What are captured units good for, and how do Amalgamation and Riftmeld use them?&rdquo;: &ldquo;Each captured unit or token gives one unit, even fighters or infantry.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2546983/article/36351145#36351145" target="_blank" rel="noopener">ajmarshall on BGG, 2020-11-23</a>: &ldquo;returning 1 token allows you to produce 1 corresponding unit.&rdquo;</li>
         </ul></li>
     <li>If the Vuil&rsquo;raith player has the <a href="/F_naalu">Naalu</a> or <a href="/F_yin">Yin</a> player&rsquo;s <i>Alliance</i> promissory note, they may spend one resource for one fighter or infantry, but spend a captured unit instead of that resource, then get one additional fighter or infantry for no cost, which will not count toward their production limit.<sup>*</sup>
         <ul>
@@ -47,11 +47,11 @@
         </ul></li>
     <li>A captured faction&ndash;specific unit counts as a unit of its base type; for example, a captured <a href="https://twilight-imperium.fandom.com/wiki/The_Embers_of_Muaat#War_Sun:~:text=Prototype%20War%20Sun">Prototype War Sun</a> counts as a war sun.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What are captured units good for, and how do Amalgamation and Riftmeld use them?&rdquo;: &ldquo;Any captured unit of the base type works, a Prototype War Sun counting as a war sun.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2861840/article/40017816#40017816" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-05-05</a>: &ldquo;Special unit types (such as Spec Ops, Super Dreadnought, every Mech, etc) still have a base unit type they count as, and the base type is all Cabal really cares about.&rdquo;</li>
         </ul></li>
     <li>The Vuil&rsquo;raith player cannot produce a war sun using <sc>Amalgamation</sc> unless they own their war sun unit upgrade technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Vuil&rsquo;raith produce a captured war sun without the War Sun technology?&rdquo;: &ldquo;No, by analogy with rulings on Mentak&rsquo;s Salvage Operations and Nekro war suns.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560730/article/36524798#36524798" target="_blank" rel="noopener">matenason on BGG, 2020-12-16</a>: &ldquo;I feel confident that the Vuil&rsquo;raith cannot build war suns using Amalgamation without the tech.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -59,7 +59,7 @@
     <ol class="note">
     <li>The returned captured unit may belong to any player, regardless of whether that player owns the corresponding unit upgrade.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With Riftmeld, must the captured unit belong to a player who has the upgrade?&rdquo;: &ldquo;No &mdash; any captured unit of the matching type lets you ignore that upgrade&rsquo;s prerequisites.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2557114/article/36478054#36478054" target="_blank" rel="noopener">jeffwagner on BGG, 2020-12-09</a>: &ldquo;You do not need to capture an upgraded unit to get the tech upgrade ignoring all pre-requisites. Any unit works.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -68,11 +68,11 @@
     <li>Each gravity rift will still provide its usual +1 to each ship&rsquo;s move value.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Can a ship benefit from the Vuil&rsquo;raith Cabal promissory note, The Crucible &hellip;? A: Yes &hellip; the bonus would apply to all ships that can make it to the active system, including the bonuses from the promissory and the rift they are passing through.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How do gravity rifts work &hellip;?&rdquo;: &ldquo;A ship whose path moves out of or through a rift gets +1 move for that path, one per rift.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2643118/article/37518425#37518425" target="_blank" rel="noopener">jboot8 on BGG, 2021-04-18</a>: &ldquo;Ships get +1 movement for each rift they move through.&rdquo;</li>
         </ul></li>
     <li><i>Crucible</i> will provide an additional +1 to each ship&rsquo;s move value, which will not increase if that ship moves through two or more gravity rifts.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do the Crucible note&rsquo;s +1 and a gravity rift&rsquo;s +1 stack, and can I use several end-of-turn abilities?&rdquo;: &ldquo;Yes to both: movement bonuses stack&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2785470/article/39145218#39145218" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-01-01</a>: &ldquo;Correct.&rdquo; Asked whether Crucible&rsquo;s +1 is in addition to the +1 for moving out of a gravity rift.</li>
         </ul></li>
     <ol>
         <li>A ship that moves through or out of no gravity rifts will apply +0 to its move value.<sup>*</sup>
@@ -126,7 +126,7 @@
         </ul></li>
     <li><i>Vortex</i> cannot target the <a href="/F_ul">Ul</a> player&rsquo;s Hel Titan, as it is a structure.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a Hel-Titan a valid target for effects on non-structures, and can it produce?&rdquo;: &ldquo;It is a structure as well as a ground force, so the Vuil&rsquo;raith vortex, which needs a non-structure, can&rsquo;t take it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2582038/article/36764769#36764769" target="_blank" rel="noopener">AgentDrake on BGG, 2021-01-17</a>: &ldquo;it is by definition not a &lsquo;non-structure unit,&rsquo; making it an invalid target.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -135,11 +135,11 @@
     <li>A system containing a Dimensional Tear is an anomaly.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Are systems that contain Vuil&rsquo;raith Cabal&rsquo;s Dimensional Tears anomalies? A: Yes, any game effect that references an anomaly includes systems containing Dimensional Tears.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Vuil&rsquo;raith ships roll for Cormund&rsquo;s gravity rift if their Dimensional Tear dock is there, and do two tears stack?&rdquo;: &ldquo;it is simply a gravity rift, and counts as an anomaly for objectives.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2554104/article/36440217#36440217" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-04</a>: &ldquo;Yes, it does.&rdquo; Asked &ldquo;Does the Cabal gravity rift count as an anomaly then for scoring objectives?&rdquo;</li>
         </ul></li>
     <ol><li>This system qualifies for the <i>Make History</i> and similar such objectives.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do the Vuil&rsquo;raith roll for ordinary gravity rifts?&rdquo;: &ldquo;Those dock systems are anomalies, which counts for objectives like Making History.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2600971/article/36996818#36996818" target="_blank" rel="noopener">Nurgle84 on BGG, 2021-02-13</a>: &ldquo;a cabal space dock makes its tile an Anomaly and counts for making history&rdquo;</li>
         </ul></li></ol>
     <li>If a ship moves through or out of the same gravity rift multiple times, that gravity rift provides +1 to its move value only once, but the ship rolls for removal each time.<sup>6,7</sup>
         <ul>
@@ -148,11 +148,11 @@
         </ul></li>
     <li>Multiple Dimensional Tears in a single system have no additional effects.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Vuil&rsquo;raith ships roll for Cormund&rsquo;s gravity rift if their Dimensional Tear dock is there, and do two tears stack?&rdquo;: &ldquo;Two tears in one system don&rsquo;t stack the bonus either.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2554104/article/36439776#36439776" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-04</a>: &ldquo;A second dock turns the system into a gravity rift, again. A single system cannot be counted as 2 gravity rifts.&rdquo;</li>
         </ul></li>
     <li>If a Dimensional Tear is in a system that is normally a gravity rift (e.g. the Cormund system), the Vuil&rsquo;raith player will not have to roll for removal when moving out of or through that system. There are no additional effects.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Vuil&rsquo;raith ships roll for Cormund&rsquo;s gravity rift if their Dimensional Tear dock is there, and do two tears stack?&rdquo;: &ldquo;No roll: a system with more than one rift counts as one gravity rift, and Dimensional Tear says your ships don&rsquo;t roll for that system&rsquo;s rift.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2597516/article/36949218#36949218" target="_blank" rel="noopener">pkitty on BGG, 2021-02-08</a>: &ldquo;Cormond + Dimensional Tear is treated as a single gravity rift, and per the instructions for Dimensional Tear, your ships do not roll for this gravity rift.&rdquo;</li>
         </ul></li>
     <li>If the <a href="/F_nekro">Nekro</a> player has copied Dimensional Tear II, systems containing the Nekro player&rsquo;s space docks are gravity rifts for the Vuil&rsquo;raith player&rsquo;s ships. The Vuil&rsquo;raith player must roll for removal for each ship that moves out of or through those systems.<sup>*</sup>
         <ul>
@@ -173,7 +173,8 @@
     <li>When <i>The Terror Between</i> is destroyed, it still captures units that were destroyed at the same time.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Does the Cabal Flagship capture other units that are destroyed in the same timing window in which it is destroyed? A: Yes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What does the Vuil&rsquo;raith flagship capture?&rdquo;: &ldquo;the Cabal flagship is destroyed too but still captures everything else destroyed there.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2662760/article/37750630#37750630" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-05-20</a>: &ldquo;Everything is destroyed at the same time, so the flagship ability still triggers.&rdquo;</li>
+        <li><b>Unverified</b>: <sup>2</sup> Conflicts: <a href="https://boardgamegeek.com/thread/2560247/article/36518254#36518254" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-15</a>: &ldquo;the Terror Between will have been removed from the system by the time the ability could activate.&rdquo;</li>
         </ul></li>
     <ol><li>Using the <sc>Sustain Damage</sc> ability of units is done before remaining hits are assigned. As such, if <i>The Terror Between</i> is destroyed by a <i>Direct Hit</i> action card, units destroyed by being assigned hits in the same round of combat, or from the same pool of <sc>Space Cannon</sc> hits, will not be captured.<sup>*</sup>
         <ul>
@@ -181,7 +182,7 @@
         </ul></li></ol>
     <li>If ships are destroyed outside of combat, those ships will still be captured by <i>The Terror Between</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What does the Vuil&rsquo;raith flagship capture?&rdquo;: &ldquo;Every other non-structure unit destroyed in its system, the Cabal&rsquo;s own included, even outside combat: Bombardment, Space Cannon, action cards, agendas.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3023158/article/41670619#41670619" target="_blank" rel="noopener">IncrediSteve on BGG, 2023-02-06</a>: &ldquo;units destroyed outside of combat in its system are captured also: Bombardment, PDS fire, Action Cards, Agendas.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -197,7 +198,7 @@
         </ul></li>
     <li>If the Vuil&rsquo;raith player chooses to capture a fighter or infantry, they will capture one, not two.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How do you capture fighters and infantry?&rdquo;: &ldquo;A captured fighter or infantry goes back to its owner&rsquo;s reinforcements &hellip; and the captor places a matching token on their faction sheet instead.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2716754/article/38360042#38360042" target="_blank" rel="noopener">Clipper on BGG, 2021-08-28</a>: &ldquo;If you capture Fighters or Infantry (regardless of plastic or cardboard), you place a cardboard token onto your faction sheet and return the unit to the owner&rdquo;</li>
         </ul></li>
     <li>When the primary ability of the <i>Trade</i> strategy card is resolved, the Vuil&rsquo;raith player must choose if they will use The Stillness of Stars or not after the active player has replenished their commodities, but before players are chosen to perform the secondary ability without spending a command token.<sup>*</sup>
         <ul>
@@ -229,7 +230,7 @@
         </ul></li>
     <li>Each non&ndash;fighter ship affected will roll only once, regardless of how many Dimensional Tears it is adjacent to.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Vuil&rsquo;raith hero make a ship roll once per adjacent dimensional tear?&rdquo;: &ldquo;No &mdash; each non-fighter ship in or next to a dimensional tear rolls once, however many tears it touches.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2758408/article/38844708#38844708" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-11-13</a>: &ldquo;You are rolling a die for each ship that meets the criteria; being adjacent to multiple rifts does not change the criteria.&rdquo;</li>
         </ul></li>
     <li>Units can only be captured by the dice specifically allocated to them.<sup>*</sup>
         <ul>

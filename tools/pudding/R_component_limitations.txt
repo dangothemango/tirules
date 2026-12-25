@@ -1,7 +1,7 @@
 @0
-E2 RulesPal, "Are fighter and infantry tokens limited, and what are they for?": "each stack of tokens must sit with at least one plastic piece of the same type. So your plastic fighters and infantry limit how many places you can have them."
+E2 [Clipper on BGG, 2018-11-15](bgg:2096053/30497684): "you have a total limit on systems that have fighters in them, one per plastic fighter you have."
 @1
-E2 Same entry: "You may swap a plastic piece on the board for a token at any time to free the plastic for use elsewhere."
+E2 [hehaheho on BGG, 2021-09-24](bgg:2730326/38515912): "he can return a plastic on board back to reinforcement and replace it with a token"
 @2
 E1 LRR 46.4: "Infantry tokens come in values of one and three. A player can swap between these tokens as necessary."
 @3

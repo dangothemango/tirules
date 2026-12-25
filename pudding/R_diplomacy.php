@@ -11,7 +11,7 @@
         </ul></li>
     <li>If the player with <i>Diplomacy</i> controls fewer than two exhausted planets, they may still perform a strategic action. They will ready as many planets as possible.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the revised Diplomacy strategy card work?&rdquo;: the primary player may &ldquo;ready up to 2 exhausted planets they control.&rdquo; &ldquo;Up to&rdquo; covers fewer.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2061316/article/30018234#30018234" target="_blank" rel="noopener">zamoose on BGG, 2018-09-17</a>: &ldquo;&rsquo;up to 2 exhausted planets&rsquo; would include &lsquo;zero exhausted planets&rsquo;&rdquo;</li>
         </ul></li>
     <li>The Diplomacy token represents a command token from each player other than the player with the <i>Diplomacy</i> strategy card. It may be used to simplify play when no player is expected to interact with the command tokens placed by the primary ability.<sup>7</sup>
         <ul>
@@ -24,7 +24,7 @@
         </ul></li>
         <li>Game effects that can remove a command token from a system may still be used to remove a command token from the system containing the Diplomacy token. Should this happen, players may first wish to replace the Diplomacy token with the corresponding command tokens, then remove the required command token, leaving the rest in the system.<sup>2,7</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Warfare, Counterstroke or other effects remove a token placed by Diplomacy?&rdquo;: &ldquo;Yes &mdash; once placed it is an ordinary command token &hellip; Warfare, Counterstroke, Unexpected Action and similar effects can remove it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3527885/article/46215175#46215175" target="_blank" rel="noopener">hooliganj on BGG, 2025-06-15</a>: &ldquo;Any effect that can remove a command token from the game board can pick up a Diplomacy token&rdquo;</li>
         <li><b>Implicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook, Diplomacy Token: &ldquo;should not be used when interacting with abilities that remove command tokens.&rdquo; such abilities handled without the token.</li>
         </ul></li>
         <li>The system that contains the Diplomacy token should be treated as containing a command token of the relevant players for all game effects.<sup>7</sup>

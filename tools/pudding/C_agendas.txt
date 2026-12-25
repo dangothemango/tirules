@@ -1,12 +1,11 @@
 @0
-I2 RulesPal, "How does Anti-Intellectual Revolution work?": "For: after you research a technology you must destroy one of your non-fighter ships." The trigger is researching.
+I2 [Clipper on BGG, 2018-01-14](bgg:1920113/27967515): "The timing on the card is an 'after you research a technology' effect, making it not part of the research ability." The trigger is researching.
 @1
-E2 RulesPal, "How does Anti-Intellectual Revolution work?": "The Nekro are unaffected, since Propagation gains tokens instead of researching."
+E2 [Clipper on BGG, 2021-08-10](bgg:2707289/38255331): "The Nekro gains command tokens instead of researching, so does not end up researching."
 @2
-I2 RulesPal, "Do factions start with their faction technologies …?": "The Nekro Virus is the exception, since its two Valefar Assimilator technologies are listed as starting technologies." The Nekro own both Valefar Assimilator cards from the start, whether or not a token is on another technology, so each counts as a technology they own.
-I2 RulesPal, "Do technologies the Nekro copy with Valefar Assimilator count for objectives?": "a copied technology counts with its colour and type."
+I2 [AgentDrake on BGG, 2025-08-14](bgg:3559123/46471670): "The exception is the Nekro Virus faction, whose two faction techs (Valefar Assimilator X and Valefar Assimilator Y) are listed in their starting technology." They own both cards from the start, whether or not a token is on another technology.
 @3
-E2 RulesPal, "How does Anti-Intellectual Revolution work?": "It is an after-research effect, not a cost, so a player with no such ships can still research."
+E2 [Clipper on BGG, 2018-01-14](bgg:1920113/27967515): "he can indeed still research a tech." Asked about a player with only Fighters.
 @4
 N No source found.
 @5
@@ -15,17 +14,20 @@ I1 LRR 45.4: "If a player has more than three secret objective cards after drawi
 @6
 N No source found. Source 4 gives only the general timing: "Secrets are scored “after”, so … “Legal Text” ACs would be played before Drive the Debate can be scored." The player is elected before the agenda resolves, so they did not hold the card in that window.
 @7
-E2 RulesPal, "How does Armed Forces Standardization affect Mahact holding other players' fleet tokens?": "Mahact chooses which tokens to remove, and other players' tokens removed go back to their owners' reinforcements."
+E2 [sigmazero13 on BGG, 2020-12-19](bgg:2562672/36552038): "if they choose to remove other players tokens as the excess, they go back to their respective reinforcements."
 @8
-E2 RulesPal, "Does Arms Reduction touch ships other than dreadnoughts and cruisers …?": "No — For only cuts dreadnoughts beyond 2 and cruisers beyond 4. Afterwards check capacity; fighters and ground forces that no longer fit are removed, which is not the same as being destroyed."
+E2 [pkitty on BGG, 2018-03-25](bgg:1964092/28641831): "You destroy 'all but 2' of your dreadnoughts and 'all but 4' of your cruisers. It doesn't say anything about other ships."
+E2 [Clipper on BGG, 2021-08-10](bgg:2707289/38255331): "If removed due to lack of capacity, yes, they are not destroyed."
 @9
-E2 RulesPal, "Under Articles of War, do mechs lose Bombardment, Space Cannon and Production too?": "Yes — mechs lose all their printed abilities except Sustain Damage. Their cost and combat stats stay, so they still fight, and a mech that rolls 2 dice still does."
+E2 [Clipper on BGG, 2021-08-14](bgg:2709260/38278058): "They lose all text except for 'Sustain Damage'. So all the things you mentioned would be lost." Asked about Bombardment, Space Cannon and Production.
+E2 [PistonLoop on BGG, 2022-10-30](bgg:2961961/41072161): "the Naaz-Rhokha mechs still have the ability to roll 2 dice, since that isn't a printed ability."
 @10
-E2 RulesPal, "How does strategy card selection work under Checks and Balances?": "on your pick you give the card you choose to a player who doesn't yet have their full number of cards. Only if nobody else can take it, as for the last picker, do you keep it."
+E2 [Clipper on BGG, 2021-09-09](bgg:2722609/38425715): "Every player, instead of picking a card and giving it to themself, picks a card and gives it to somebody that does not have a full set of cards yet. If everybody else already has a full set of cards, then you do choose for yourself."
 @11
-E2 RulesPal, "Under Checks and Balances, does a player who was given a card still pick one on their turn?": "Yes — you always pick and give away a card."
+E2 [hooliganj on BGG, 2022-02-06](bgg:2809901/39425208): "Once Checks and Balances becomes a law, you will never keep the strategy card you select"
 @12
-E2 RulesPal, "How does Checks and Balances' Against outcome work?": "It replaces the readying at the end of the agenda phase for everyone, however they voted: each player readies only 3 exhausted planets, and planets that weren't exhausted stay ready."
+E2 [hooliganj on BGG, 2026-03-28](bgg:3684732/47483776): "All players are affected by this outcome, regardless of how they voted."
+E2 [StrangeBeacon on BGG, 2026-03-28](bgg:3684732/47482907): "Instead of readying all planets, each player readies 3. All planets that are ready stay ready."
 @13
 N No source found.
 @14
@@ -35,21 +37,21 @@ N No source found. Compare RulesPal on Judicial Abolishment: "that law is the on
 @16
 I1 LRR FAQ: "A player may play multiple rider action cards on a single agenda." No exception for a single eligible outcome.
 @17
-E2 RulesPal: "While leaked it is a public objective and no longer counts toward its owner's secret objectives."
+E2 [Clipper on BGG, 2018-11-09](bgg:2092367/30450132): "While it has been leaked, it counts only as a public objective."
 E5 Designer ruling (Dec 2017): "the one he originally completed now counts as public."
 @18
 N No source found.
 @19
-E2 RulesPal, "How does a secret objective made public by Classified Document Leaks work?": "Nobody can score it twice, its original owner included."
+E2 [sigmazero13 on BGG, 2018-11-09](bgg:2092367/30448736): "even if the objective changes to Public, it's still the same objective, and can't be scored again by the same player"
 E5 Designer ruling (Dec 2017): "No, the objective cannot be scored a second time."
 @20
-E2 RulesPal: "While leaked it is a public objective and no longer counts toward its owner's secret objectives, so they may hold another secret."
+E2 [Clipper on BGG, 2018-11-09](bgg:2092367/30450132): "While it has been leaked, it counts only as a public objective. This does mean your limit is relaxed."
 E5 Designer ruling (Dec 2017): "The player whose secret objective became public can now complete another secret objective, as the one he originally completed now counts as public."
 @21
 E1 LRR FAQ: "it does not count toward the secret objective total of the player who originally owned it."
 @22
 E1 LRR FAQ: "If the 'Classified Document Leaks' agenda is discarded, what happens? A: The secret objective remains in play; it is no longer a public objective and cannot by scored by any additional players, but it does not count toward the secret objective total of the player who originally owned it."
-N2 Conflicts: RulesPal says "If the law is later discarded, the card returns to its owner as a secret."
+N2 Conflicts: [Clipper on BGG, 2018-11-09](bgg:2092367/30450132): "Should the CDL law be repealed, or revoted on, the card returns to you as a secret objective, and you may need to discard an unscored one immediately due to being over the limit again."
 @23
 E1 LRR 61.7: "they can only score one objective during or after each combat."
 @24
@@ -61,17 +63,17 @@ E1 LRR FAQ: "Both agendas may target the same planet. However, in that situation
 @27
 I1 LRR, Agenda Phase, Voting: "When electing a planet, a player must cast votes for a planet that is controlled by a player." No player controls a planet that contains neutral infantry.
 @28
-E2 RulesPal, "When is Committee Formation used, and does it combine with riders?": "Just before voting, after the 'when' and 'after' windows, so riders are already down. … Riders that predicted the chosen player pay out."
+E2 [Clipper on BGG, 2021-08-28](bgg:2716411/38357428): "Galactic Threat and Riders work when the correct outcome is resolved. Thus, yes, they can work after Committee Formation."
 @29
-E2 Same entry: "playing a rider and then electing that player works."
+E2 [IncrediSteve on BGG, 2017-10-27](bgg:1872402/27280296): "Riders are played 'After an Agenda is revealed'. Committee Formation is used 'before players vote'. The rider happens first"
 @30
 N No source found.
 @31
 N No source found.
 @32
-E2 RulesPal, "When is Committee Formation used …?": "The Nekro can hold and use it despite not voting."
+E2 [McBartsomeville on BGG, 2024-05-01](bgg:3293538/44201134): "Yes, the Nekro player can be elected and use it during the agenda phase. The ability of this card does not require the Nekro player to be able to cast a vote."
 @33
-E2 RulesPal, "How does Swords to Plowshares work on a planet with one infantry …?": "All the trade goods from Swords to Plowshares or Compensated Disarmament arrive in a single step."
+E2 [Clipper on BGG, 2021-09-01](bgg:2718934/38384890): "You destroy all the units, then gain all the trade goods in one go."
 @34
 N No source found.
 @35
@@ -102,47 +104,50 @@ E4 Designer ruling: "Q: Does the Speaker vote when Covert Legislation is drawn? 
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @48
 E1 LRR FAQ: "the player who gained a victory point from these agendas can only lose that point through the effect stated on the card. If the card is discarded in any other way, such as the 'Repeal Law' action card, the point is not lost."
-E2 RulesPal: "No — a point from these laws is lost only through the condition printed on the card."
+E2 [THLY on BGG, 2019-10-02](bgg:2286288/33066918): "the player who gained a victory point from these agendas can only lose that point through the effect stated on the card. If the card is discarded in any other way, such as the 'Repeal Law' action card, the point is not lost." Quoting the LRR FAQ.
 @49
-I2 RulesPal, "Do I lose The Crown of Emphidia if I lose a planet I control in another player's home system?": "only planets in your own home system count for it."
+I2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "only the planets in Jol-Nar's home system count." With no planets there, there are none to lose.
 @50
-E2 RulesPal: "No — only planets in your own home system count for it."
+E2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "No, only the planets in Jol-Nar's home system count." Asked about Jol-Nar losing a planet in another player's home system.
 @51
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @52
-E2 RulesPal, "Which rolls can The Crown of Thalnos reroll?": "Only combat rolls, not Anti-Fighter Barrage, Bombardment (L1Z1X Harrow included) … You may reroll units that look doomed, because hits aren't assigned until rolling ends; any unit whose reroll fails to hit is destroyed, even if its other dice hit."
+E2 [Marcial on BGG, 2021-09-03](bgg:2719552/38392403): "It refers to 'Combat rolls' only, Harrow and Anti-fighrter are not combat rolls."
+E2 [sigmazero13 on BGG, 2018-05-17](bgg:1994808/29099955): "Hits aren't applied until after the rolling is done. … So using the rerolls seems legal to me in that case"
+E2 [Clipper on BGG, 2018-12-10](bgg:2110919/30702795): "If the flagship originally got a hit with one die and rerolls the other die but misses, it would be destroyed as there was no hit on the reroll even though one of its dice hit."
 @53
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @54
-E2 RulesPal, "Can a home planet … be elected for Demilitarized Zone or Colonial Redistribution?": "A Demilitarized Zone planet given away by Colonial Redistribution gets no units, since none can be placed there."
+E2 [Clipper on BGG, 2021-08-11](bgg:2707289/38256827): "In the case that the Demilitarized Zone planet is chosen for Colonial Redistribution, nothing ends up happening as there were no units there and no player can add their unit."
 I1 LRR FAQ: "infantry cannot be placed on the elected planet."
 @55
 N No source found.
 @56
-E2 RulesPal, "What exactly does Creuss's Quantum Entanglement connect …?": "no game effect, Enforced Travel Ban included, can stop that."
+E2 [pkitty on BGG, 2022-07-23](bgg:2904454/40497599): "Creuss ignores Enforced Travel Ban."
 @57
 E5 Designer ruling: "Lost Star Charts during Enforced Travel Ban would more or less nullify Enforced Travel Ban in the sense that it is creating a second, separate and more extensive method of adjacency."
-N2 Conflicts: RulesPal, "What does Enforced Travel Ban do": "It also cancels the adjacency from Lost Star Chart for movement."
-E2 RulesPal, "How does Lost Star Chart work, including with Enforced Travel Ban?": "It creates its own adjacency, which a relayed FFG answer says still works under Enforced Travel Ban."
+E2 [Dane Beltrami, relayed by sigmazero13 on BGG, 2018-02-19](bgg:1940243/28313682): "Lost Star Charts during Enforced Travel Ban would more or less nullify Enforced Travel Ban in the sense that it is creating a second, separate and more extensive method of adjacency beyond the standard wormhole effects."
+N2 Conflicts: [sigmazero13 on BGG, 2020-01-01](bgg:2340566/33691965): "'Lost Star Chart' wouldn't override that, either - having the system adjacent is one thing, moving between them is another."
 @58
-E2 RulesPal, "Where can my ships retreat to?": "Under Enforced Travel Ban, alpha and beta wormholes give no adjacency for a retreat."
+E2 [Clipper on BGG, 2018-02-14](bgg:1940243/28272502): "Retreat, Skilled or not, is indeed blocked, as that is a different type of movement."
 @59
 E1 LRR FAQ: "Does the 'Enforced Travel Ban' agenda prevent 'Space Cannon' usage through wormholes? A: No."
-E2 RulesPal: "the systems stay adjacent for everything else, so Space Cannon still fires through them."
+E2 [Dane Beltrami, relayed by dheck on BGG, 2019-04-08](bgg:2181342/31688067): "Enforced Travel ban is not intended to prevent PDS from firing through the wormholes"
 @60
-E2 RulesPal, "What does Enforced Travel Ban do": "the systems stay adjacent for everything else."
+E2 [sigmazero13 on BGG, 2020-01-01](bgg:2340566/33691965): "even with 'Enforced Travel Ban' in effect, for the duration of the action the adjacency would still apply for non-movement effects (such as being 'neighbors' and Space Cannon fire)."
 @61
-E2 RulesPal, "What does Enforced Travel Ban do": "Against: every PDS in or next to a system with any wormhole, gamma and delta included, is destroyed."
+N No source found.
 @62
-I2 RulesPal, "Does Public Execution stop the elected player voting in the next agenda phase, and does Yssaril's Crafty save their hand?": "Crafty does beat effects that cap hand size, such as Executive Sanctions." Yssaril is unaffected by Executive Sanctions hand cap.
+E2 [MollyMae on BGG, 2019-02-25](bgg:2157871/31345342): "'Game effects' are things like Executive Sanctions and the rule book saying that your hand limit is naturally 7. Crafty takes priority."
 @63
-E2 RulesPal, "When Fleet Regulations passes, what happens to fleet pool tokens above 4 and ships over the limit?": "Excess fleet tokens return to reinforcements; you can't move them to other pools. Any ships over the new limit must be removed immediately."
+E2 [hooliganj on BGG, 2017-12-03](bgg:1894975/27600774): "Since the agenda doesn't allow for players to rearrange their command tokens, anything fleet supply over 4 when the agenda passes is lost to the reinforcements."
+E2 [IncrediSteve on BGG, 2019-05-01](bgg:2196105/31881400): "You lose the tokens and you'll immediately lose any ships over the new capacity."
 @64
-E2 RulesPal, "When Fleet Regulations passes …": "Abilities that raise fleet limits, like Letnev's, still add on top."
+E2 [IncrediSteve on BGG, 2019-05-01](bgg:2196105/31881400): "The Barony still gets +2, for a functional fleet size of 6."
 @65
 E4 Designer ruling: "If the law Fleet Regulations is in play, and Mahact already has 4 tokens in fleet, can they add another one …? A: The Mahact player can add a 5th token and choose one to return to their reinforcements from their fleet pool afterward."
 @66
-E2 RulesPal, "How does Galactic Crisis Pact work when Leadership is elected?": "there's no token cost to waive, but spending influence for tokens still applies."
+E2 [hooliganj on BGG, 2020-12-07](bgg:2555422/36455570): "There's no command token cost to waive, but the rest of the text can still be followed with no trouble." Asked whether everybody spends influence on tokens when Leadership is elected: "Yes."
 @67
 N No source found.
 @68
@@ -157,7 +162,7 @@ N No source found.
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @73
 E1 LRR FAQ: "the player who gained a victory point from these agendas can only lose that point through the effect stated on the card."
-E2 RulesPal: "No — a point from these laws is lost only through the condition printed on the card."
+E2 [THLY on BGG, 2019-10-02](bgg:2286288/33066918): "the player who gained a victory point from these agendas can only lose that point through the effect stated on the card. If the card is discarded in any other way, such as the 'Repeal Law' action card, the point is not lost." Quoting the LRR FAQ.
 @74
 N No source found.
 @75
@@ -165,43 +170,43 @@ N No source found.
 @76
 E4 Designer ruling: "If an ability instructs you to 'research' a technology, you require the prerequisites on that technology to do so."
 @77
-E2 RulesPal, "Does a technology I just researched … count as a prerequisite?": "the first technology from the Technology primary counts for the second."
+E2 [zamoose on BGG, 2023-04-23](bgg:3071291/42152693): "If it fulfills a Tech prerequisite, all subsequent Research actions may use it as a prerequisite."
 @78
 E1 LRR 90.14: "When researching technology, a player can exhaust a planet they control that has a technology specialty to ignore one prerequisite symbol."
 E3 Learn to Play, Agenda Phase: "3. READY PLANETS Each player readies all of their planet cards. Then, the agenda phase ends"
 @79
 N No source found.
 @80
-E2 RulesPal, "Which units does The Ixthian Artifact destroy?": "3 units of each player in every adjacent system (all of them if a player has fewer)."
+E2 [Clipper on BGG, 2021-08-13](bgg:2707289/38270389): "Yes. You always do as much as you can of an instruction like this." Asked whether a player with 2 units in a system should destroy them.
 @81
 E1 LRR FAQ: "Units destroyed by 'Ixthian Artifact' are destroyed simultaneously."
 E5 Designer ruling (Clipper, Sep 2018): "the intent is that the ancient artifact explosions should happen simultaneously."
 @82
 E1 LRR FAQ: "If there is an 'A' wormhole on Mecatol Rex when the 'Ixthian Artifact' agenda causes units in adjacent systems to be destroyed, does the Quantum Entanglement ability cause the Ghost of Creuss faction to lose units in a system that contains a 'B' wormhole? A: No. Only the Creuss treats those systems as adjacent."
-E2 RulesPal, "Which units does The Ixthian Artifact destroy?": "Adjacency is the normal kind for everyone: a matching wormhole on Mecatol counts, but Creuss's Quantum Entanglement doesn't extend it."
+E2 [Milty on BGG, 2019-09-12](bgg:2274467/32923493): "It says the Creuss units in the system with a beta wormhole are NOT destroyed, as the Quantum Entanglement ability only applies to the Creuss and not to the agenda."
 @83
-I2 RulesPal, "Which units does The Ixthian Artifact destroy?": "a matching wormhole on Mecatol counts" The Hil Colish puts a delta wormhole in its system.
+I2 [Clipper on BGG, 2021-08-11](bgg:2707289/38261123): "you need to calculate all the systems that are adjacent to Mecatol Rex." The Hil Colish puts a delta wormhole in its system.
 @84
 N No source found.
 @85
-E2 RulesPal, "If Judicial Abolishment comes up with only one law in play, can that law be saved?": "No — that law is the only eligible outcome. Abstaining isn't an outcome, and if nobody votes the speaker must break the 0-0 tie by choosing it."
+E2 [sigmazero13 on BGG, 2020-12-14](bgg:2559734/36511051): "if there's only one law in play, then it MUST be the chosen law. Even if everyone passed"
 @86
 I1 LRR FAQ: "A player may play multiple rider action cards on a single agenda." No exception for a single eligible outcome.
 @87
-I2 RulesPal, "How do Minister of Commerce, Industry, Peace and War interact …?": "Minister of Commerce still pays 1 trade good per neighbor when your commodities were already full, since you still replenished."
+I2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "You are still considered to have replenished commodities even if you don't gain any by doing so." Any replenishing counts.
 @88
 N No source found.
 @89
-E2 RulesPal: "Minister of Commerce still pays 1 trade good per neighbor when your commodities were already full, since you still replenished."
+E2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "You are still considered to have replenished commodities even if you don't gain any by doing so."
 @90
-I2 RulesPal, "How does Swords to Plowshares work on a planet with one infantry …?": "All the trade goods from Swords to Plowshares or Compensated Disarmament arrive in a single step."
+I2 [Clipper on BGG, 2021-09-01](bgg:2718934/38384890): "You destroy all the units, then gain all the trade goods in one go." On Compensated Disarmament.
 @91
 N No source found.
 @92
-I2 RulesPal: "Minister of Industry lets you produce in that system right after placing the dock."
+I2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "Yes, that's exactly what the card states to do." Asked about producing "with the help of all my units with PRODUCTION Capability in that System".
 @93
 E1 LRR FAQ: "When an ability other than 'Production' allows you to produce one or more units, do you have to pay for the units produced? A: Yes, a unit that is produced must always be paid for."
-I2 RulesPal, "What can Integrated Economy produce?": "up to the new planet's resource value in cost, paid normally."
+I2 [Clipper on BGG, 2018-03-03](bgg:1917840/28441594): "you are simply producing units, so Sarween Tools cannot be applied to reduce the cost." The units still have a cost.
 @94
 E1 LRR 85.4: "A player can have a maximum of one space dock on each planet."
 @95
@@ -209,15 +214,15 @@ E1 LRR 24.4a: "If a player does not have the unit in their reinforcements, that 
 @96
 E4 Designer ruling: "Any instance of 'replace' can be considered to say 'remove and place' if no units are left in reinforcements … Note, this overturns a previous ruling regarding Minister of Industry." Overturns the Oct 3, 2018 ruling (source 5 line 1457).
 @97
-E2 RulesPal, "What triggers Minister of Industry?": "A Saar Floating Factory moving into a system doesn't trigger it."
+E2 [Clipper on BGG, 2018-12-01](bgg:2106114/30633308): "Movement does not involve placement."
 @98
-E2 RulesPal, "When is Minister of Peace used …?": "Once it ends the active player's turn, no other abilities in that window can be resolved, per the developer's later FAQ ruling."
+E2 [Clipper on BGG, 2021-10-30](bgg:2750411/38749986): "No other abilities that rely on the timing window of a system being activated may be used (whether they are 'when' or 'after')."
 @99
-E2 Same entry: "no other abilities in that window can be resolved."
+E2 [Clipper on BGG, 2021-10-30](bgg:2750411/38749986): "No other abilities that rely on the timing window of a system being activated may be used (whether they are 'when' or 'after')."
 @100
 E6 Community consensus: "A previous ruling has stated that if an effect ends a player's turn, they may still use 'at the end of your turn' abilities."
 @101
-E2 RulesPal, "How do Minister of Commerce, Industry, Peace and War interact …?": "Minister of Peace's owner needn't have units in the activated system."
+E2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "Yes, the Minister of Peace does not need to be involved in the conflict."
 @102
 N No source found.
 @103
@@ -227,10 +232,10 @@ E1 LRR FAQ: "'Neural Motivator' gives only one action card in addition to the st
 E5 Designer ruling (Mar 2019): "NM is intended to refer to the specific step of the status phase, not a blanket rule. I can see the reasoning there, but no."
 @105
 E1 LRR FAQ: "Is the trigger for the 'Minister of War' agenda card's ability 'performing an action'? A: Yes. Performing any action is the trigger for the remainder of the 'Minister of War' agenda card's ability."
-E2 RulesPal, "Can Minister of War be used after any action?": "its owner can discard it after any action … it doesn't need to follow an action that removed a token."
+E2 [Dane Beltrami, relayed by Mattchew222 on BGG, 2018-02-06](bgg:1934428/28188407): "You can discard the Minister of War card after doing ANY action to take an additional action."
 E5 Designer ruling (Mattchew222, Feb 6, 2018): "You can discard the Minister of War card after doing ANY action to take an additional action."
 @106
-E2 RulesPal, "How do Minister of Commerce, Industry, Peace and War interact …?": "Minister of War isn't an action itself, so with Fleet Logistics you can take three actions in a turn."
+E2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "Actions start with the word 'Action:' on the card, which Minister of War does not have. … If you also have Fleet Logistics, you'll be able to take three actions that turn."
 @107
 N No source found.
 @108
@@ -238,25 +243,25 @@ N No source found. Compare RulesPal on Judicial Abolishment: "that law is the on
 @109
 I1 LRR FAQ: "A player may play multiple rider action cards on a single agenda." No exception for a single eligible outcome.
 @110
-E2 RulesPal, "When Miscount Disclosed forces a revote on a law, does that law stay in effect during the revote?": "Yes — the law remains in play until the revote resolves."
+E2 [TomBoombs on BGG, 2021-08-20](bgg:2707675/38310697): "the law that is being voted on because of 'Miscount Disclosed' remains in play during the revote." Quoting the LRR FAQ.
 E1 LRR FAQ: "the law that is being voted on because of 'Miscount Disclosed' remains in play during the revote."
 @111
 N No source found.
 @112
 N No source found.
 @113
-E2 RulesPal: "the law remains in play until the revote resolves, so Representative Government, for example, still limits everyone to 1 vote."
+E2 [TomBoombs on BGG, 2021-08-20](bgg:2707675/38310697): "Representative Government still in play = everyone has 1 vote."
 @114
-E2 RulesPal, "How does the revote from Miscount Disclosed work?": "First vote on Miscount Disclosed, with riders predicting only which law is chosen. Then vote on that law as if it had just been revealed."
+E2 [sigmazero13 on BGG, 2018-01-01](bgg:1911441/27844064): "The result of the election is a law is chosen. The revote on that law is separate."
 @115
 N No source found.
 @116
-E2 RulesPal: "vote on that law as if it had just been revealed, so Veto, Quash and a fresh round of riders can be played on it."
+E2 [Marcial on BGG, 2021-09-02](bgg:2719268/38389823): "You vote it again, the players can use 'Veto', 'Riders'... like a normal agenda."
 E5 Designer ruling: "Yes, the other Agenda can be Quashed."
 @117
-E2 RulesPal: "so Veto, Quash and a fresh round of riders can be played on it."
+E2 [sigmazero13 on BGG, 2018-05-10](bgg:1990979/29046692): "Since Rider's a played after an agenda is revealed, and the text here says 'as if it were just revealed', you could indeed play a Rider."
 @118
-E2 RulesPal: "Planets are not readied in between, and the revote doesn't replace the phase's second agenda, so a phase can have three votes."
+E2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "You don't refresh planets for the reelection. You will draw a second agenda that round (so there will be three votes total)."
 @119
 N No source found.
 @120
@@ -264,14 +269,15 @@ N No source found.
 @121
 E5 Designer ruling, asked whether Miscount Disclosed "refresh[es] the 'transaction allowance'": "I would also say that they could perform new transactions."
 @122
-E2 RulesPal, "If Shard of the Throne, The Crown of Emphidia or Holy Planet of Ixth is discarded or re-elected …": "If the law is discarded some other way, such as Repeal Law, or re-elected via Miscount Disclosed, the old owner keeps the point; a newly elected owner gains one, and the same player re-elected scores again."
+E2 [Clipper on BGG, 2019-10-02](bgg:2286288/33066487): "The Directive that allows you to vote on an in-play Law a second time also creates a permanent point for the prior holder."
+E2 [Clipper on BGG, 2021-08-20](bgg:2707675/38310918): "Even if it is the same elected player, they get the point again as they are regaining the card."
 E5 Designer ruling: "the VP from the original Agenda is now permanently associated with the player who had it when the law was re-voted on, and that the “new” card is now worth a second VP that functions as normal."
 E5 Designer ruling: "Because the losing of the victory points is tied to the combat and not the losing of the card, the former owner would keep the victory point in both cases."
 @123
 N No source found.
 @124
 E4 Designer ruling: "Q: Does New Constitution exhaust home planets if they're not controlled by their owner? A: No, you only exhaust planets in your home system if you control them."
-E2 RulesPal: "A New Constitution only exhausts the planets each player controls in their own home system."
+E2 [TomBoombs on BGG, 2021-08-31](bgg:2707675/38372975): "Any planets that you control in other players' home systems do not exhaust due to this effect."
 I3 Learn to Play: "each player exhausts each planet in his home system."
 @125
 N No source found.
@@ -280,23 +286,22 @@ N No source found.
 @127
 N No source found.
 @128
-I2 RulesPal, "What does Enforced Travel Ban do": "the systems stay adjacent for everything else."
+E2 [sigmazero13 on BGG, 2020-01-01](bgg:2340566/33691965): "even with 'Enforced Travel Ban' in effect, for the duration of the action the adjacency would still apply for non-movement effects (such as being 'neighbors' and Space Cannon fire)."
 @129
-E2 RulesPal, "How do Confusing and Confounding Legal Text interact …?": "only the player originally elected can play them. They act before the outcome resolves."
+I2 [Clipper on BGG, 2018-01-08](bgg:1915912/27905747): "if Confusing Legal Text is used by the originally elected player, the actual outcome is the player of their choice." General rule for the card.
 @130
-E2 RulesPal, "If Miscount Disclosed revotes Political Censure, who gains or loses points?": "the previous owner loses 1 and the new owner gains 1; the same player re-elected loses and regains it."
+E2 [Clipper on BGG, 2021-08-19](bgg:2707675/38305242): "the player loses a VP by losing the card before immediately regaining the card and getting the VP back."
 @131
 I1 LRR FAQ: "Q: During a revote initiated by the “Miscount Disclosed” agenda, does the law that is being voted on remain active and in play? A: Yes, the law that is being voted on because of “Miscount Disclosed” remains in play during the revote." Political Censure stays in play, so its effect on the current owner continues.
-I2 RulesPal, "When Miscount Disclosed forces a revote on a law, does that law stay in effect during the revote?": "Yes — the law remains in play until the revote resolves, so Representative Government, for example, still limits everyone to 1 vote."
+I2 [TomBoombs on BGG, 2021-08-20](bgg:2707675/38310697): "the law that is being voted on because of 'Miscount Disclosed' remains in play during the revote." Quoting the LRR FAQ.
 @132
-E2 RulesPal, "What does Political Censure stop, and how is it removed?": "Only playing action cards; strategy cards are unaffected. The elected player can't discard it themselves."
+E2 [IncrediSteve on BGG, 2021-06-09](bgg:2674012/37879020): "Political Censure does not interact with Strategy Cards in any way; it only applies to Action Cards. … there is no way out of a resolved political censure other than 1 action card and 2 or so other Agendas."
 @133
-E2 RulesPal, "Does producing with Sling Relay trigger the Prophecy of Ixth drawback?": "No — it only applies when you use a unit's Production ability, which Sling Relay doesn't."
+E2 [ajmarshall on BGG, 2021-03-07](bgg:2616272/37189100): "The Prophecy of Ixth only comes into play when using the Production ability, which Sling Relay does not."
 @134
-E2 RulesPal, "Does Public Execution …, and does Yssaril's Crafty save their hand?": "The discard comes from being elected, not from the hand limit, so Yssaril must discard too."
+E2 [McBartsomeville on BGG, 2024-11-17](bgg:3406780/45194771): "They have to discard because they have been elected, not because they exceeded their hand card limit."
 @135
-I2 RulesPal, "After the Xxcha hero resolves agendas in the action phase, do exhausted planets stay exhausted, and does Public Execution carry over?": "A player elected for Public Execution can still vote in the next agenda phase."
-I2 RulesPal, "Does Public Execution stop the elected player voting in the next agenda phase …?": "The voting ban only covers that agenda phase." Neither names Executive Order; it also resolves an agenda outside the agenda phase.
+I2 [McBartsomeville on BGG, 2021-09-13](bgg:2723828/38449734): "Yes, the executed player can vote in the next agenda phase" On the Xxcha hero, which also resolves agendas in the action phase.
 @136
 N No source found.
 @137
@@ -308,7 +313,7 @@ E5 Same ruling, which asked whether it "count[s] against the 'Against' effects o
 @140
 N No source found.
 @141
-I2 RulesPal, "What can the Nekro copy with Valefar Assimilator?": "Faction technology cards another player has actually researched, unit upgrades included."
+E2 [Marcial on BGG, 2020-11-22](bgg:2546485/36345295): "if Nekro did copied the Warsun Prototipe-II from Muaat, yes Nekro own that technology he will suffer the effects of the Publicize Weapon Schematics."
 @142
 N No source found.
 @143
@@ -328,30 +333,30 @@ N No source found.
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @150
 E1 LRR FAQ: "When a 'Research Team' agenda that is attached to a planet is used to ignore a prerequisite, is the planet exhausted? A: No. The agenda is exhausted, not the planet."
-E2 RulesPal, "How do the Research Team agendas work?": "You exhaust the Research Team card, not the planet."
+E2 [Clipper on BGG, 2018-02-12](bgg:1939060/28250509): "it is the agenda card, not the planet, that is exhausted."
 @151
-E2 RulesPal, "How do the Research Team agendas work?": "They don't give the planet a technology specialty, so they don't count for objectives about specialty planets."
+E2 [halbower on BGG, 2020-01-15](bgg:2349578/33799690): "The agendas do not confer technology specialty to planets."
 @152
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @153
 E1 LRR FAQ: "The agenda is exhausted, not the planet."
-E2 RulesPal: "You exhaust the Research Team card, not the planet."
+E2 [Clipper on BGG, 2018-02-12](bgg:1939060/28250509): "it is the agenda card, not the planet, that is exhausted."
 @154
-E2 RulesPal: "They don't give the planet a technology specialty, so they don't count for objectives about specialty planets."
+E2 [halbower on BGG, 2020-01-15](bgg:2349578/33799690): "The agendas do not confer technology specialty to planets."
 @155
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @156
 E1 LRR FAQ: "The agenda is exhausted, not the planet."
-E2 RulesPal: "You exhaust the Research Team card, not the planet."
+E2 [Clipper on BGG, 2018-02-12](bgg:1939060/28250509): "it is the agenda card, not the planet, that is exhausted."
 @157
-E2 RulesPal: "They don't give the planet a technology specialty, so they don't count for objectives about specialty planets."
+E2 [halbower on BGG, 2020-01-15](bgg:2349578/33799690): "The agendas do not confer technology specialty to planets."
 @158
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @159
 E1 LRR FAQ: "The agenda is exhausted, not the planet."
-E2 RulesPal: "You exhaust the Research Team card, not the planet."
+E2 [Clipper on BGG, 2018-02-12](bgg:1939060/28250509): "it is the agenda card, not the planet, that is exhausted."
 @160
-E2 RulesPal: "They don't give the planet a technology specialty, so they don't count for objectives about specialty planets."
+E2 [halbower on BGG, 2020-01-15](bgg:2349578/33799690): "The agendas do not confer technology specialty to planets."
 @161
 E4 Designer ruling, on drawing past the scored-secret limit: "you could draw an additional secret but would then need to return it and shuffle the secret objective deck."
 I1 LRR 45.4: "If a player has more than three secret objective cards after drawing a secret objective, they must choose one of their unscored secret objectives and return it."
@@ -360,24 +365,25 @@ N No source found.
 @163
 N No source found. Source 4 gives only the general timing: "Secrets are scored “after”, so … “Legal Text” ACs would be played before Drive the Debate can be scored." The player is elected before the agenda resolves, so they did not hold the card in that window.
 @164
-E2 RulesPal, "If players are tied for the most or fewest points when Seed of an Empire resolves, who scores?": "Every tied player gains the point. Effects aimed at the player with the most or fewest points hit everyone tied; the speaker doesn't break this kind of tie."
-I2 RulesPal, "When several players are tied for the most or fewest victory points …?": "All of them — every tied player counts." Order is not addressed.
+I2 [Weltenreiter on BGG, 2018-06-25](bgg:2014739/29384079): "If an ability refers to the player with the 'most' or 'fewest' victory points, and more than one player is tied in that respect, the effect applies to all of the tied players." Quoting the LRR. The order is not addressed.
 @165
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @166
 E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda cards from the base game, which are no longer used when playing with the expansion: ✦ Core Mining ✦ Demilitarized Zone ✦ Holy Planet of Ixth ✦ Representative Government ✦ Research Team: Biotic ✦ Research Team: Cybernetic ✦ Research Team: Propulsion ✦ Research Team: Warfare ✦ Senate Sanctuary ✦ Shard of the Throne ✦ Terraforming Initiative ✦ The Crown of Emphidia ✦ The Crown of Thalnos"
 @167
 E1 LRR FAQ: "the player who gained a victory point from these agendas can only lose that point through the effect stated on the card."
-E2 RulesPal: "No — a point from these laws is lost only through the condition printed on the card."
+E2 [THLY on BGG, 2019-10-02](bgg:2286288/33066918): "the player who gained a victory point from these agendas can only lose that point through the effect stated on the card. If the card is discarded in any other way, such as the 'Repeal Law' action card, the point is not lost." Quoting the LRR FAQ.
 E5 Designer ruling: "the former owner would keep the victory point in both cases."
 @168
-E2 RulesPal, "Does Shard of the Throne change hands if both sides' ground forces are wiped out?": "No — if neither player has ground forces left, nobody won the combat, so the Shard stays put. It also never moves through combats that don't happen, such as landing unopposed or bombarding the last defenders."
+E2 [halbower on BGG, 2017-12-17](bgg:1903157/27731847): "Shard of the Throne does not pass to the attacker in this situation because he did not win."
+E2 [Pete Walsh on BGG, 2020-05-30](bgg:2438531/34975327): "If there are no troops on a planet during the invasion step then no ground combat takes place. No ground combat = no possibility to take the Shard."
 @169
 N No numbered source. RulesPal, "Under Shared Research's Against outcome, what if I have no command tokens in reinforcements?" (graded Best reading, unconfirmed; not used): "Then you place nothing — the outcome places a token only if able, so you don't take one from your sheet."
 @170
 N No source found. Twilight Imperium Wiki FAQ (not a numbered source), Agenda Cards: "A home system is always that player's home system meaning they still do place a command counter in that system even though they do not control it"
 @171
-E2 RulesPal, "How does Swords to Plowshares work on a planet with one infantry …?": "Half of one rounded up is one, so the lone infantry is destroyed and you gain 1 trade good. All the trade goods from Swords to Plowshares or Compensated Disarmament arrive in a single step, so Mentak can pillage each affected neighbor only once."
+E2 [afrag on BGG, 2018-02-03](bgg:1933269/28158771): "half of 1 rounded up is 1. So you would lose your 1 GF."
+E2 [Clipper on BGG, 2021-08-19](bgg:2707675/38305049): "You destroy all the units, then gain all the trade goods afterwards in one go, so only one Pillage per neighbour for the Mentak."
 @172
 N No source found.
 @173
@@ -387,14 +393,14 @@ E8 PoK Rulebook p. 6, "Integrating This Expansion": "remove the following agenda
 @175
 N No source found.
 @176
-E2 RulesPal, "Do gamma and delta wormholes count for Wormhole Research and Wormhole Reconstruction?": "Wormhole Reconstruction's Against outcome hits every wormhole system, delta included." Every wormhole system includes gamma and epsilon.
+E2 [sigmazero13 on BGG, 2018-06-29](bgg:2017078/29418515): "it was confirmed that it was NOT an oversight, but that it was indeed intended to affect the D-wormholes as well."
 I5 Designer ruling: "The Creuss home and gate systems are eligible to be affected by Wormhole Reconstruction."
 I9 Designer Q&A, "Using Wormholes": "The Crimson Rebellion's 'Sundered' ability says 'You cannot use wormholes other than epsilon wormholes.'" The ability names epsilon wormholes as a type of wormhole, so they are among the systems that contain wormholes.
 @177
-E2 RulesPal: "ships in any wormhole system, gamma and delta included, qualify … only ships in alpha or beta systems are then destroyed."
+E2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "gamma and delta wormholes (including the Creuss flagship) count for the gaining of tech. … Only ships in alpha and beta wormhole systems are destroyed, though."
 E5 Designer ruling: "only the ships in systems with alpha and beta wormholes (not D) will be destroyed."
 @178
-I2 RulesPal: "only ships in alpha or beta systems are then destroyed." A system with an alpha or beta wormhole qualifies whatever else it has.
+I2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "Only ships in alpha and beta wormhole systems are destroyed, though." A system with an alpha or beta wormhole qualifies whatever else it has.
 @179
 N No source found.
 @180

@@ -12,7 +12,7 @@
     <li>After the active player resolves the primary ability of the <i>Construction</i> strategy card, each other player, beginning with the player to the left of the active player and proceeding clockwise, may spend one command token from their strategy pool to place one structure on a planet they control. The command token is not placed in any system.<sup>2,13</sup>
         <ul>
         <li><b>Explicit</b>: <sup>13</sup> Construction (Thunder&rsquo;s Edge), secondary: &ldquo;Spend 1 token from your strategy pool to place 1 structure on a planet you control.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge Construction card differ?&rdquo;: &ldquo;Its secondary spends a strategy token to place a structure on a planet you control, but the token is no longer placed in that system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3650356/article/47201292#47201292" target="_blank" rel="noopener">StrangeBeacon on BGG, 2026-01-24</a>: &ldquo;you don&rsquo;t place the strategy token.&rdquo;</li>
         </ul></li>
     </ul>
 
@@ -22,12 +22,12 @@
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 85.4: &ldquo;A player can have a maximum of one space dock on each planet.&rdquo;</li>
         <li><b>Implicit</b>: <sup>3</sup> Learn to Play describes space docks; the limit is in the LRR.</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I build space docks or PDS with Production?&rdquo;: &ldquo;A planet holds at most one space dock and two PDS, Mecatol Rex included.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3676174/article/47417190#47417190" target="_blank" rel="noopener">StrangeBeacon on BGG, 2026-03-13</a>: &ldquo;planets are limited to 1 space dock and 2 PDS units completely, rather than it being a per-player limit.&rdquo;</li>
         </ul></li>
     <li>A player may have a maximum of two PDS units on each planet.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 85.5: &ldquo;A player can have a maximum of two PDS units on each planet.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I build space docks or PDS with Production?&rdquo;: &ldquo;A planet holds at most one space dock and two PDS, Mecatol Rex included.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2076837/article/30236061#30236061" target="_blank" rel="noopener">Maarten Jeursen on BGG, 2018-10-16</a>: &ldquo;can have a max of 2 pds on a planet&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;Players are limited to two PDS units and one space dock on each planet.&rdquo;</li>
         </ul></li>
     <li>Structures cannot be placed on the planet with the <i>Demilitarized Zone</i> exploration card attached.<sup>*</sup>
@@ -36,11 +36,11 @@
         </ul></li>
     <li>Placing structures with the Construction strategy card is not producing units; the structures have no cost, and production rules do not apply.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do I pay resources for the structures placed with Construction?&rdquo;: &ldquo;No &mdash; space docks and PDS have no cost. Construction places them; it isn&rsquo;t production, so production rules don&rsquo;t apply.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2227242/article/32315876#32315876" target="_blank" rel="noopener">csouth154 on BGG, 2019-06-25</a>: &ldquo;It doesn&rsquo;t apply to the Construction SC because &lsquo;production&rsquo; is not involved.&rdquo;</li>
         </ul></li>
     <li>Resolving the secondary ability of the <i>Construction</i> strategy card does not activate a system, and it does not matter whether the system has already been activated.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge Construction card differ?&rdquo;: &ldquo;It doesn&rsquo;t activate the system or care whether it was activated.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3705241/article/47653708#47653708" target="_blank" rel="noopener">GhostTrail on BGG, 2026-05-08</a>: &ldquo;does not activate the system nor check to see if the system has already been activated that round.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

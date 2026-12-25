@@ -1,12 +1,12 @@
 @0
-E2 RulesPal, "Do Morale Boost, faction modifiers and rerolls affect Anti-Fighter Barrage, Space Cannon, Bombardment or Ambush?": "No — only rolls made against a unit's combat value are combat rolls."
+E2 [Nurgle84 on BGG, 2021-02-04](bgg:2594219/36915353): "Combat rolls are the rolls done using the combat stat of a unit. Nothing else. No Anti-Fighter, no Space Cannon, no Bombard."
 I1 LRR 10.1c: "Game effects that reroll, modify, or otherwise affect combat rolls do not affect anti-fighter barrage rolls." Bombardment and Space Cannon have the same rule.
 @1
 N No source found.
 @2
-E2 RulesPal, "When Jol-Nar uses Brilliant to resolve the Technology primary as a secondary, do they need another token for the second tech?": "No — they pay one strategy token, then resolve the full primary: research one technology and optionally spend 6 resources for a second."
+E2 [AgentDrake on BGG, 2017-11-30](bgg:1893452/27577044): "the Jol-Nar player may instead spend a command counter to perform the primary ability of the tech card which is to 1. research a technology 2. (optionally,) spend 6 resources to research a second tech."
 @3
-E2 Same entry: "No — they pay one strategy token, then resolve the full primary."
+E2 [AgentDrake on BGG, 2017-11-30](bgg:1893452/27577044): "There is nothing requiring a second command counter to be spent."
 @4
 N No source found.
 @5
@@ -20,9 +20,10 @@ I1 LRR 28.4: "If the terms of a deal cannot be resolved immediately, it is a non
 @9
 N No source found.
 @10
-E2 RulesPal, "How does Jol-Nar's Research Agreement work?": "When Jol-Nar researches a non-faction technology, by any means, while you hold the note, both of you end up with it … It doesn't trigger when Jol-Nar merely gains a tech."
+E2 [sigmazero13 on BGG, 2017-09-16](bgg:1849901/26934992): "The trigger is the action of researching. It doesn't have to be from the technology strategy card"
 @11
-E2 RulesPal, "How does Jol-Nar's Research Agreement work?": "When Jol-Nar researches a non-faction technology, by any means, while you hold the note, both of you end up with it … It doesn't trigger when Jol-Nar merely gains a tech."
+I2 [sigmazero13 on BGG, 2017-09-16](bgg:1849901/26934992): "The trigger is the action of researching."
+I2 [Weltenreiter on BGG, 2017-11-29](bgg:1892844/27567035): "'gaining' a tech is specifically not 'researching' a Tech"
 @12
 N No source found.
 @13
@@ -30,18 +31,18 @@ N No source found.
 @14
 N No source found.
 @15
-E2 RulesPal, "How does Jol-Nar's Spatial Conduit Cylinder work?": "It is exhausted right after activation, before movement, so the system must already contain your units."
+E2 [Clipper on BGG, 2019-03-26](bgg:2174550/31583152): "you cannot move something in before exhausting the card. There must be a unit there immediately after you activate the system."
 @16
-E2 Same entry: "systems with your units count as adjacent to it for that action, so all your PDS II there can fire into it."
+E2 [Clipper on BGG, 2018-10-21](bgg:2079870/30279817): "Each of the PDS-IIs will satisfy the requirement that a Jol-Nar unit is present, so all those systems are adjacent to the active system for the entire activation, including the Space Cannon Offense step."
 @17
 N No source found.
 @18
-E2 RulesPal, "How many hits can the Jol-Nar flagship produce?": "Each die showing 9 or 10 produces its normal hit plus 2 more."
+E2 [Marcial on BGG, 2019-09-09](bgg:2272552/32894706): "each 9 or 0 takes 1 normal + 2 additional hits."
 @19
-E2 RulesPal, "Does Infantry II trigger on infantry removed by the Jol-Nar agent?": "No — removing isn't destroying."
+E2 [Kazadoom on BGG, 2021-09-22](bgg:2729300/38504119): "Correct remove does not trigger destroy effects."
 @20
 E7 Thunder's Edge Rulebook p. 4: "If you are playing with the Prophecy of Kings expansion, replace the Jol-Nar's 'Ta Zern' leader with their 'Agnlan Oln' leader."
-E2 RulesPal, "Do I need to swap Ta Zern for Agnlan Oln when combining Thunder's Edge with Prophecy of Kings?": "Only for theme and clarity — the two cards work identically. Ta Zern now belongs to the Deepwrought, and the swap avoids two components sharing a name."
+E2 [AgentDrake on BGG, 2025-11-03](bgg:3604742/46836252): "The two components are mechanically identical. … Ta Zern (character, not effect) is now the Deepwrought Hero"
 @21
 I1 LRR 1.26: "The following abilities are unit abilities: Anti-Fighter Barrage, Production, Bombardment, Space Cannon, Deploy, Sustain Damage, Planetary Shield." Of these, only Anti-Fighter Barrage, Bombardment and Space Cannon roll dice.
 @22

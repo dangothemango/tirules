@@ -19,7 +19,7 @@
     <ol class="note">
     <li>A system containing a wormhole is not an anomaly.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which systems count as anomalies?&rdquo;: &ldquo;Empty systems and wormhole systems are not anomalies unless bordered.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2713673/article/38325263#38325263" target="_blank" rel="noopener">Clipper on BGG, 2021-08-22</a>: &ldquo;There are four types of anomalies: asteroid fields, nebulae, supernovas, and gravity rifts.&rdquo; Quoting LRR 9.2.</li>
         </ul></li>
     <li>If a system contains multiple wormholes of the same type, those are treated as separate wormholes.<sup>*</sup>
         <ul>
@@ -28,7 +28,7 @@
     <li>A system cannot be adjacent to itself, even if it has multiple wormholes in it.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 6.2a: &ldquo;A system is not adjacent to itself.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do ships in Mecatol Rex&rsquo;s system, or in an anomaly, count as adjacent to it for objectives?&rdquo;: &ldquo;No &mdash; a system isn&rsquo;t adjacent to itself.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2247489/article/32587482#32587482" target="_blank" rel="noopener">IncrediSteve on BGG, 2019-07-31</a>: &ldquo;a system is not adjacent to itself.&rdquo;</li>
         </ul></li>
     <li>A player chooses the path of adjacent systems each ship moves through during movement.<sup>4</sup>
         <ul>
@@ -38,12 +38,12 @@
         <li>If the two systems are adjacent because of a wormhole and because of a shared edge or another reason, the player may choose whether or not the ship moves through the wormhole.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;When you move between systems that both contain a viable wormhole path, you can choose to use those wormholes, a different set of wormholes that are adjacent, or regular adjacency. The player moving the ships chooses the path their ships move through.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do wormholes work, and must my ships use them?&rdquo;: &ldquo;A wormhole only adds connections: you don&rsquo;t have to use it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2292740/article/33144380#33144380" target="_blank" rel="noopener">csouth154 on BGG, 2019-10-14</a>: &ldquo;Using them is never mandatory.&rdquo;</li>
         </ul></li>
         <li>If the two systems are adjacent because of two types of wormholes, the player chooses which type of wormhole the ship moves through.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;When you move between systems that both contain a viable wormhole path, you can choose to use those wormholes, a different set of wormholes that are adjacent, or regular adjacency. The player moving the ships chooses the path their ships move through.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does the Ion Storm flip, and does using a matching wormhole in the same system flip it?&rdquo;: &ldquo;With several wormhole routes, the moving player chooses which, if any, they use&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2635029/article/37924465#37924465" target="_blank" rel="noopener">Neurosion on BGG, 2021-06-16</a>: &ldquo;The player moving the ships chooses the path their ships move through.&rdquo; Quoting the Unofficially Official FAQ.</li>
         </ul></li>
         <li>A player may move a ship back and forth through a wormhole between two systems any number of times, if its movement value is high enough.<sup>*</sup>
         <ul>

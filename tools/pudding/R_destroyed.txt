@@ -1,12 +1,12 @@
 @0
 E10 Codex I: "units that fail to survive the roll are removed from the board and returned to players' reinforcements rather than being destroyed."
-E2 RulesPal, "When a carrier leaves a gravity rift …?": "Units lost this way are removed rather than destroyed."
+E2 [Clipper on BGG, 2021-07-31](bgg:2701339/38185817): "Units that are lost into a Gravity Rift are 'removed' from the board. … They were removed, not destroyed."
 @1
-E2 RulesPal, "After ships stop moving, are fighters and ground forces still tied to the ship that carried them?": "Units removed for lack of capacity are removed, not destroyed, so Infantry II doesn't trigger."
+E2 [THLY on BGG, 2021-12-14](bgg:2774634/39034803): "the units ARE NOT DESTROYED, they are REMOVED."
 @2
 E1 LRR 61.9a: "Forcing a player to remove a unit from the board by reducing the number of command tokens in their fleet pool is not treated as destroying a unit."
 I1 LRR 37.3: "If at any time the number of a player's non-fighter ships in a system exceeds the number of tokens in that player's fleet pool, they choose and remove excess ships in that system, returning those units to their reinforcements."
 @3
 E4 Designer ruling: "When you exceed the number of plastic infantry/fighters available, are unaccompanied tokens removed or destroyed? A: Removed."
 @4
-E2 RulesPal, "Does the Vuil'raith Devour ability capture units destroyed by Space Cannon or Bombardment?": "No — those happen outside space and ground combat, so Devour doesn't see them; Anti-Fighter Barrage is part of combat and counts."
+E2 [ajmarshall on BGG, 2021-05-18](bgg:2661680/37737824): "Bombardment and space cannon occur outside of combat"

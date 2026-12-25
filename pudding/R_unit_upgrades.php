@@ -7,7 +7,7 @@
     <ol class="note">
     <li>If a player is playing a faction with a faction&ndash;specific unit upgrade, they cannot research or otherwise gain the generic upgrade for that unit type.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Do faction technologies replace generic ones?&rdquo;: &ldquo;Only faction unit upgrades replace the matching generic upgrade; all other faction technologies are extras.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2597377/article/36947059#36947059" target="_blank" rel="noopener">Clipper on BGG, 2021-02-07</a>: &ldquo;Only the unit upgrades replace the common techs.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

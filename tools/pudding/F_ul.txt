@@ -1,24 +1,24 @@
 @0
-E2 RulesPal, "Which side of the sleeper token is used …?": "A planet holds one sleeper."
-E2 RulesPal, "Can Titans put more than one sleeper on a planet with Terragenesis …?": "a planet holds at most one."
+E2 [IncrediSteve on BGG, 2021-01-26](bgg:2588507/36840017): "Only 1 sleeper token possible on any planet at any time."
+E2 [IncrediSteve on BGG, 2021-01-26](bgg:2588507/36840017): "Only 1 sleeper token possible on any planet at any time."
 @1
-E2 RulesPal, "Which side of the sleeper token is used, when does Terragenesis move one, and can Awaken work with no PDS left?": "Terragenesis moves one only once all yours are on the board."
+E2 [StrangeBeacon on BGG, 2025-10-20](bgg:3595717/46762639): "you’d move a token if/when you already have all your Sleeper tokens on the board."
 @2
-E2 RulesPal, "When can the Titans use Awaken, and can Ceasefire or Nullification Field stop it?": "Right after activating a system that already held your sleeper token."
+E2 [TreacleMiner on BGG, 2021-04-15](bgg:2641241/37498510): "The system must have a sleeper token at the time of activation"
 @3
-E2 RulesPal, "When can the Titans use Awaken, and can Ceasefire or Nullification Field stop it?": "a sleeper placed later in that activation, say by Scanlink exploration, can't be awakened then."
+E2 [Wakke on BGG, 2021-06-16](bgg:2677716/37922750): "You cannot Awaken a sleeper token you placed during the same activation with Scanlink."
 @4
 E4 Designer ruling: "Does 63.3 (2 PDS on a planet max) mean that Titans couldn't place a PDS via Sleeper token onto a planet where another player already has 2 PDS? … A: 63.3 does not prevent Titans from placing a PDS on a planet that contains 2 of another player's PDS units. You cannot place a structure on a planet with the maximum number of your structures."
 @5
 N No source found.
 @6
-E2 RulesPal, "When can the Titans use Awaken, and can Ceasefire or Nullification Field stop it?": "Awaken and Nullification Field share the after-activation window, and the active Titans go first, so they can awaken before their turn is ended; the resulting ground combat still happens."
+E2 [hooliganj on BGG, 2020-12-21](bgg:2563244/36566108): "active player goes first. - Titan uses Awaken to replace a sleeper token … Xxcha uses Nullification Field to immediately end the Titans' turn. - Ground combat happens anyway, because the ability was already triggered."
 @7
-E2 RulesPal, "Is the Titans' Hel Titan a ground force, and does a sleeper stay when another player takes the planet?": "A sleeper token is only removed by Awaken or by the planet being destroyed, so it stays on a captured planet and can be awakened later."
+E2 [IncrediSteve on BGG, 2020-12-23](bgg:2564752/36576116): "Nothing* in the rules removes a Sleeper Token aside from the Awaken ability."
 @8
-E2 RulesPal, "If the Titans retreat into a system with a sleeper, does it awaken?": "No — a retreat places a command token but doesn't activate the system."
+E2 [McBartsomeville on BGG, 2022-04-09](bgg:2846482/39842397): "the system does not get activated and the Sleeper Token remains inactive."
 @9
-E2 RulesPal, "When can the Titans use Awaken, and can Ceasefire or Nullification Field stop it?": "Ceasefire only stops movement, so Awaken still works."
+E2 [hooliganj on BGG, 2020-12-07](bgg:2555860/36459892): "you did activate the system, and you may still choose to use the AWAKEN ability to place PDS units. … despite the Ceasefire."
 @10
 E1 LRR 23.4a: "that player can remove a unit from any system that does not contain one of their command tokens and place that unit in their reinforcements."
 E4 Designer ruling: "If a unit is damaged, and is 'removed and placed' from the board via a game effect, does it come back repaired …? A: … If it is produced, placed, or replaced which would require a remove and place it is no longer damaged."
@@ -34,15 +34,15 @@ E4 Designer ruling: "Can the L1Z1X use harrow when they're defending during grou
 @15
 E4 Designer ruling: "Coalescence forces combat steps to occur. No other steps of the tactical action occur, and abilities can only be used within combat."
 @16
-E2 RulesPal, "Can the Titans play their own Terraform note, or reuse it after it's attached?": "once attached it can't be played again or traded."
+E2 [IncrediSteve on BGG, 2020-12-18](bgg:2561968/36543535): "Once the promissory note is attached to the planet, it is not in a player's hand, and nothing will return it to their hand, so it can never be used again."
 @17
 E4 Designer ruling: "Yes, when Terraform is attached to a planet it counts as being in that planet owner's play area."
 @18
 I4 Designer ruling: "Yes, when Terraform is attached to a planet it counts as being in that planet owner's play area." Applies when the Ul player owns the planet.
 @19
 E7 Thunder's Edge Rulebook p. 11: "Planets that have dual planet traits count as having both traits. When exploring one of these planets …, the exploring player can choose to draw a card matching either" trait.
+E2 [Clipper on BGG, 2021-08-29](bgg:2716886/38365170): "You still draw only one card as described in the event. You choose which single deck you draw from."
 I1 LRR 35.2c: "If a planet has multiple traits, the player exploring the planet chooses which of the corresponding exploration decks to draw from."
-E2 RulesPal, "Which exploration deck do I draw from when a planet has more than one trait?": "You choose one of the matching trait decks and draw a single card from it."
 @20
 E6 Community consensus: "If Terraform is attached, can planets in The Fracture be explored? A: Yes"
 @21
@@ -50,19 +50,19 @@ E6 Community consensus: "Can Terraform be attached to Thunder's Edge? A: Yes."
 @22
 I1 LRR FAQ: "Production value is totaled when the 'Production' ability of units in a system is used."
 I3 Learn to Play: "When producing multiple units at a time, the cost values of those units are added together."
-I2 RulesPal, "Does Production limit the number of units or their total cost?": "The number of units."
+I2 [Dane Beltrami, relayed by Vidyaraja on BGG, 2017-09-18](bgg:1850777/26946549): "Letani Warriors in the same system can pool their production." On producing two infantry for one resource with two units.
 @23
-E2 RulesPal, "Can Transit Diodes move Titans Hel-Titans or ordinary PDS?": "Hel-Titans yes: they are ground forces, and Transit Diodes removes and places units rather than transporting them."
+E2 [AgentDrake on BGG, 2021-06-17](bgg:2678543/37931411): "Hel Titans may be moved with Transit Diodes, because, unlike regular PDS, they are Ground Forces."
 @24
 E4 Designer ruling: "Can the Titans Hel-Titan move via abilities like the action card Ghost Squad or via the Sardakk N'Orr Alliance? A: No, structures cannot move."
 @25
-E2 RulesPal, "Is a Hel-Titan a valid target for effects on non-structures …?": "It is a structure as well as a ground force, so the Vuil'raith vortex, which needs a non-structure, can't take it."
+E2 [AgentDrake on BGG, 2021-01-17](bgg:2582038/36764769): "Therefore it is a structure. Therefore it is by definition not a 'non-structure unit,' making it an invalid target."
 @26
 N No source found.
 @27
-E2 RulesPal, "Can the Titans deploy their flagship for free …?": "the PDS must be there when you activate."
+E2 [McBartsomeville on BGG, 2023-04-29](bgg:3074687/42188621): "the deploy ability requires the activation to take place on a system that already contains a PDS. If one shows up after the activation already took place does not matter anymore."
 @28
-E2 Same entry: "one placed by Awaken during that activation doesn't qualify."
+E2 [McBartsomeville on BGG, 2023-04-29](bgg:3074687/42188621): "the deploy ability requires the activation to take place on a system that already contains a PDS. If one shows up after the activation already took place does not matter anymore."
 @29
 E4 Designer ruling: "The Titan's Agent will receive an errata to have the same timing as Shields Holding or Sustain Damage. 'Before you assign a hit'. The hit is still produced, VPW triggers, then the hit is canceled."
 @30
@@ -92,9 +92,9 @@ E8 PoK rulebook p. 10: "These abilities can only be resolved to place a unit tha
 @40
 E6 Community consensus: "Can Titans use the Mech's deploy ability for coexistence? A: Yes."
 @41
-E2 RulesPal, "Can the Titans deploy their mech instead of placing a PDS with Construction?": "Yes — Construction places PDS, so the Titans' deploy works there, even twice with the primary."
+E2 [hooliganj on BGG, 2021-06-21](bgg:2680588/37953669): "you can use the Hecatonchires ability in combination. If you're executing the primary ability, you can even do it twice."
 @42
-E2 RulesPal: "a planet holds at most one."
+E2 [IncrediSteve on BGG, 2021-01-26](bgg:2588507/36840017): "Only 1 sleeper token possible on any planet at any time."
 E6 Community consensus, Slumberstate Computing, limit of Sleeper tokens on another player’s planet: "Is there a limit to the number of Sleeper tokens that may be placed on another player's planet? A: One per planet"
 @43
 I9 Designer Q&A, "Titans Breakthrough": "There is no real timing window or other requirement, it is something that can easily be worked into a transaction or deal with friendly players."

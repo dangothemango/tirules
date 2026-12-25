@@ -1,6 +1,6 @@
 @0
-E2 RulesPal, "Does the Nekro commander draw an action card for the very technology that unlocks it?": "No — unlock conditions are checked only after the current effect fully resolves."
+E2 [ajmarshall on BGG, 2021-10-15](bgg:2742097/38654474): "gaining the technology must be completely resolved before unlocking the commander. Therefore, its ability cannot be used for the third technology."
 @1
-I2 Same entry: unlock conditions are checked "after the current effect fully resolves," so a later ability in the window can use it.
+I2 [ajmarshall on BGG, 2021-10-15](bgg:2742097/38654474): "A commander’s unlock conditions cannot be met while an ability or game effect is being resolved." Quoting LRR 51.6.
 @2
-E2 RulesPal, "Is using my agent for another player a transaction, and must we be neighbors?": "No to both — it is just an ability."
+E2 [sigmazero13 on BGG, 2021-01-25](bgg:2587912/36832584): "It's not a transaction, as a transaction is when 'something' changes hands (TGs, etc). They don't need to be neighbors to use their Agent to help another player."

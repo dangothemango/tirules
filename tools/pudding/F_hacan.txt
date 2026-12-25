@@ -1,20 +1,21 @@
 @0
 N No source found.
 @1
-E2 RulesPal, "Who counts as my neighbor?": "The Hacan can transact with non-neighbors, and anyone can with them, but that doesn't make them neighbors for Pillage."
+I2 [IncrediSteve on BGG, 2019-10-14](bgg:2293363/33151939): "it doesn't make everyone your neighbor." On the promissory note with the same effect.
 @2
 E1 LRR FAQ: "Does the Hacan player have to initiate negotiations to perform a transaction with a player who is not their neighbor? A: As long as the active player is involved in the transaction, either player may suggest the opening of negotiations during either player's turn."
 @3
-E2 RulesPal, "How do the Hacan trade action cards?": "still within one transaction per player per turn."
+E2 [AgentDrake on BGG, 2026-01-03](bgg:3638644/47103830): "even then, there's a max of one transaction with any given player per turn"
 @4
-E2 RulesPal: "Any number of action cards can go either way in a transaction the Hacan are part of."
+E2 [Duskwalker on BGG, 2019-01-31](bgg:2142058/31130570): "You can exchange any number of cards in any direction"
 @5
 E1 LRR 2.4: "If a player ever has more than seven action cards, that player must choose seven cards to keep and discard the rest."
 E3 Learn to Play: "If a player exceeds this number, they must choose which seven cards they wish to keep and discard the rest."
 @6
 E4 Designer ruling: "Can Hacan trade action cards after having Political Secret played against them? A: Arbiters is a passive ability and the Emirates of Hacan can trade Action cards regardless."
-E2 RulesPal, "What exactly does Political Secret stop the affected player from doing?": "Mandatory and passive abilities still apply, such as … Hacan's Arbiters."
+E2 [antmarcar1991 on BGG, 2021-09-09](bgg:2722632/38427827): "Arbiters is a passive ability and the Emirates of Hacan can trade Action cards regardless of having their Political Secret played against them."
 E1 LRR FAQ: Political Secret "only prevents the use of faction abilities that a player must choose to use."
+N2 Conflicts: [Clipper on BGG, 2021-08-16](bgg:2707451/38289548): "They would not be able to trade action cards via Arbiters, as that is an optional ability."
 @7
 N No source found.
 @8
@@ -22,19 +23,19 @@ N No source found.
 @9
 N No source found.
 @10
-E2 RulesPal, "How does Hacan's Quantum Datahub Node swap strategy cards?": "trade goods were already collected when the cards were picked."
+E2 [sshiftyp on BGG, 2021-01-25](bgg:2587586/36828916): "he picks a strategy card and gets the card he wants from another player without the bonus that player recieved for picking it."
 E5 Designer ruling: "In both the situations you mentioned there (Quantum Datahub Node and Acquiescence) the player who picked the strategy card originally would get the trade goods."
 @11
-E2 RulesPal, "How does Hacan's Quantum Datahub Node swap strategy cards?": "Hacan chooses both which of their cards to give and which face-up card to take."
+E2 [hooliganj on BGG, 2023-11-13](bgg:3189947/43280735): "the Hacan player (or Nekro if they copy the tech) gets to choose which strategies are swapped."
 @12
 N No source found.
 @13
-E2 RulesPal, "Can Public Disgrace be played against a strategy card swap from Quantum Datahub Node or Imperial Arbiter?": "No — Public Disgrace triggers when a player chooses a strategy card, and those swaps at the end of the strategy phase aren't choices."
+E2 [Clipper on BGG, 2021-05-05](bgg:2653548/37639132): "The player using Quantum Datahub Node is not 'choosing' a strategy card for the purposes of Public Disgrace."
 @14
+E2 [Clipper on BGG, 2021-08-10](bgg:2707295/38255173): "It is once per timing instance, and the timing is per die roll. Thus, you get 1 opportunity per die to increase that die by 1."
 I1 LRR 1.18: "Each ability can be resolved once for each occurrence of that ability's timing event."
-E2 RulesPal, "How does the Hacan flagship's trade-good bonus work?": "spend 1 trade good for +1 on any of your units' dice in its system, at most once per die."
 @15
-E2 RulesPal, "How does the Hacan flagship's trade-good bonus work?": "It only modifies combat rolls, not Space Cannon or other ability rolls."
+E2 [Clipper on BGG, 2021-08-10](bgg:2707295/38255173): "Just combat rolls. Any rolls that affect dice during combat only affect combat rolls unless otherwise specified."
 @16
 E1 LRR FAQ: "Even if that player gains zero commodities when their commodities are refreshed, their 'Trade Agreement' may still be played against them."
 @17

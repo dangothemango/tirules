@@ -136,7 +136,7 @@
     <li>When the <i>Enforced Travel Ban</i> law is in play, units cannot move through wormholes, even by effects that move ships outside of the <b>Movement</b> step of a tactical action, such as while retreating.<sup>2</sup></li>
     <li>When the <i>Enforced Travel Ban</i> law is in play, the <sc>Space Cannon</sc> ability may still be used through wormholes.<sup>1,2</sup></li>
     <li>Players may still be neighbors via systems that are adjacent via wormholes.<sup>2</sup></li>
-    <li>The &ldquo;Against&rdquo; effect of <i>Enforced Travel Ban</i> will affect PDS in or adjacent to systems containing an alpha, beta, delta or gamma wormhole.<sup>2</sup></li>
+    <li>The &ldquo;Against&rdquo; effect of <i>Enforced Travel Ban</i> will affect PDS in or adjacent to systems containing an alpha, beta, delta or gamma wormhole.<sup>*</sup></li>
     </ol>
 
 <h2><a href="https://twilight-imperium.fandom.com/wiki/Agenda_Cards#Directives:~:text=Executive%20Sanctions">Executive Sanctions</a></h2>

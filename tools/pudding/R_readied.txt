@@ -1,9 +1,9 @@
 @0
 E1 LRR 34.4a: "Passive abilities on an exhausted card are still in effect while that card is exhausted."
-I2 RulesPal, "Are breakthroughs technologies …?": "Their passive abilities keep working while exhausted."
+E2 [sigmazero13 on BGG, 2026-01-07](bgg:3640866/47122341): "all components with passive abilities and exhaust abilities still provide their passive ability when exhausted."
 @1
 E1 LRR 8.4: "Each player readies each of their exhausted planets."
-E2 RulesPal, "When does the agenda phase happen, and when are planets readied?": "Planets ready again at the end of the agenda phase."
+E2 [Clipper on BGG, 2018-04-26](bgg:1982680/28927983): "You refresh planets at the end of both phases."
 E3 Learn to Play: "Each player readies all of their planet cards."
 @2
 E3 Learn to Play p. 21, Agenda Phase, "3. READY PLANETS": "Each player readies all of their planet cards."

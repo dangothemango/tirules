@@ -7,11 +7,11 @@
     <ol class="note">
     <li><sc>Distant Suns</sc> may be used if the planet contains more than one of the Naaz&ndash;Rokha player&rsquo;s mechs.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Naaz-Rokha&rsquo;s Distant Suns work with more than one mech on the planet?&rdquo;: &ldquo;Yes &mdash; &lsquo;contains 1 of your mechs&rsquo; means at least one.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2613881/article/37160302#37160302" target="_blank" rel="noopener">Clipper on BGG, 2021-03-04</a>: &ldquo;If they somehow wanted an ability to trigger when you had exactly one unit, they would make it clearer (e.g. using &lsquo;exactly&rsquo;).&rdquo;</li>
         </ul></li>
     <ol><li>If the Naaz&ndash;Rokha player has multiple Eidolon on the planet they explore, they will draw only one additional exploration card.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Naaz-Rokha&rsquo;s Distant Suns work with more than one mech on the planet?&rdquo;: &ldquo;Yes &mdash; &lsquo;contains 1 of your mechs&rsquo; means at least one.&rdquo; The ability triggers once, so one additional card.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2613881/article/37160302#37160302" target="_blank" rel="noopener">Clipper on BGG, 2021-03-04</a>: &ldquo;The &lsquo;or more&rsquo; is superfluous to avoid pedants trying to argue that more than one doesn&rsquo;t work.&rdquo;</li>
         </ul></li></ol>
     <li>The Naaz&ndash;Rokha player must choose to use this ability before seeing the first exploration card.<sup>4</sup>
         <ul>
@@ -56,7 +56,7 @@
     <ol class="note">
     <li>The planet is not readied until after the planet is explored.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does exploration work?&rdquo;: exploring &ldquo;happens before &lsquo;after you gain control&rsquo; effects like Integrated Economy or Pre-Fab Arcologies.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2774297/article/39024237#39024237" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-12-12</a>: &ldquo;Exploration is a when trigger, Integrated Economy and Pre-Fab Arcologies are after triggers&rdquo;</li>
         </ul></li>
     <li>If the <i>Freelancers</i> exploration card is revealed, then:<sup>*</sup>
         <ul>
@@ -106,7 +106,7 @@
     <ol class="note">
     <li>The Naaz&ndash;Rokha player may choose to perform the secondary ability of zero, one or two strategy cards.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which strategy cards can the Winnu and Naaz-Rokha heroes use, and do players pay for secondaries?&rdquo;: &ldquo;The Naaz-Rokha hero resolves the secondaries of up to two readied or unchosen cards&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2556676/article/36471969#36471969" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-09</a>: &ldquo;NRA can choose any two card Secondaries with the restriction it can&rsquo;t have been used already.&rdquo;</li>
         </ul></li>
     <ol><li>The Naaz&ndash;Rokha player cannot choose the same strategy card twice.<sup>*</sup>
         <ul>
@@ -150,7 +150,7 @@
         </ul></li>
     <li>If the Naaz&ndash;Rokha player had an Eidolon in the space area of the active system, they must mandatorily use its ability to convert it to a Z&ndash;Grav Eidolon.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is flipping Naaz-Rokha mechs to ships mandatory &hellip;?&rdquo;: &ldquo;Flipping is mandatory, as nothing says &lsquo;may&rsquo;, but only for mechs already in the space area when combat starts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2604782/article/37043400#37043400" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-02-18</a>: &ldquo;The ability does not contain any language implying it is optional.&rdquo;</li>
         </ul></li>
     <ol><li>If the Naaz&ndash;Rokha player owns the <i>Assault Cannon</i> technology, they may count their Z&ndash;Grav Eidolon toward the three non&ndash;fighter ships, once they resolve its ability. However, if another player then resolves an ability that reduces the number of non&ndash;fighter ships the Naaz&ndash;Rokha player has in the active system to less than three, the Naaz&ndash;Rokha player will no longer be able to resolve the <i>Assault Cannon</i> technology ability.<sup>6</sup>
         <ul>

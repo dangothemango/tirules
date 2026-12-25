@@ -7,7 +7,7 @@
     <ol class="note">
     <li>The <sc>Fragile</sc> ability does not affect anti&ndash;fighter barrage, bombardment or space cannon rolls.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Morale Boost, faction modifiers and rerolls affect Anti-Fighter Barrage, Space Cannon, Bombardment or Ambush?&rdquo;: &ldquo;No &mdash; only rolls made against a unit&rsquo;s combat value are combat rolls.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2594219/article/36915353#36915353" target="_blank" rel="noopener">Nurgle84 on BGG, 2021-02-04</a>: &ldquo;Combat rolls are the rolls done using the combat stat of a unit. Nothing else. No Anti-Fighter, no Space Cannon, no Bombard.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 10.1c: &ldquo;Game effects that reroll, modify, or otherwise affect combat rolls do not affect anti-fighter barrage rolls.&rdquo; Bombardment and Space Cannon have the same rule.</li>
         </ul></li>
     <li>The effect of the <sc>Fragile</sc> ability is mandatory.<sup>*</sup>
@@ -20,11 +20,11 @@
     <ol class="note">
     <li>When using Brilliant, the Jol&ndash;Nar player spends only the command token from their strategy pool, not the four resources. They then resolve the primary ability of the <i>Technology</i> strategy card, and may research an additional technology by spending six resources.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When Jol-Nar uses Brilliant to resolve the Technology primary as a secondary, do they need another token for the second tech?&rdquo;: &ldquo;No &mdash; they pay one strategy token, then resolve the full primary: research one technology and optionally spend 6 resources for a second.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1893452/article/27577044#27577044" target="_blank" rel="noopener">AgentDrake on BGG, 2017-11-30</a>: &ldquo;the Jol-Nar player may instead spend a command counter to perform the primary ability of the tech card which is to 1. research a technology 2. (optionally,) spend 6 resources to research a second tech.&rdquo;</li>
         </ul></li>
     <li>When the Jol&ndash;Nar player uses <sc>Brilliant</sc>, they may research a second technology by spending six resources, without spending an additional command token.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;No &mdash; they pay one strategy token, then resolve the full primary.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1893452/article/27577044#27577044" target="_blank" rel="noopener">AgentDrake on BGG, 2017-11-30</a>: &ldquo;There is nothing requiring a second command counter to be spent.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -62,12 +62,13 @@
         </ul></li>
     <li><i>Research Agreement</i> may be triggered when the Jol&ndash;Nar player researches a technology outside of the <i>Technology</i> strategy card. For example, it may be triggered by the <i>Divert Funding</i> action card, the <i>Focused Research</i> action card, the <i>Reveal Prototype</i> action card, the <i>Technology Rider</i> action card, the <i>Ixthian Artifact</i> agenda, the <i>Wormhole Research</i> agenda, or the <i>Enigmatic Device</i> exploration card.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Jol-Nar&rsquo;s Research Agreement work?&rdquo;: &ldquo;When Jol-Nar researches a non-faction technology, by any means, while you hold the note, both of you end up with it &hellip; It doesn&rsquo;t trigger when Jol-Nar merely gains a tech.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1849901/article/26934992#26934992" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-09-16</a>: &ldquo;The trigger is the action of researching. It doesn&rsquo;t have to be from the technology strategy card&rdquo;</li>
         </ul></li>
     <ol>
         <li><i>Research Agreement</i> cannot be triggered by a game effect that instructs the Jol&ndash;Nar player to directly gain a technology, without researching. For example, it cannot be triggered by the <a href="https://twilight-imperium.fandom.com/wiki/The_Embers_of_Muaat#Faction_Promissory_Note:~:text=Fires%20of%20the%20Gashlai"><i>Fires of the Gashlai</i></a> <a href="/F_muaat">Muaat</a> faction promissory note, the <i>Plagiarize</i> action card, the <i>Research Grant Reallocation</i> agenda, or the <i>Maw of Worlds</i> relic.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Jol-Nar&rsquo;s Research Agreement work?&rdquo;: &ldquo;When Jol-Nar researches a non-faction technology, by any means, while you hold the note, both of you end up with it &hellip; It doesn&rsquo;t trigger when Jol-Nar merely gains a tech.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1849901/article/26934992#26934992" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-09-16</a>: &ldquo;The trigger is the action of researching.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1892844/article/27567035#27567035" target="_blank" rel="noopener">Weltenreiter on BGG, 2017-11-29</a>: &ldquo;&rsquo;gaining&rsquo; a tech is specifically not &lsquo;researching&rsquo; a Tech&rdquo;</li>
         </ul></li>
         <li><i>Research Agreement</i> cannot be triggered when the Jol&ndash;Nar player resolves <a href="https://twilight-imperium.fandom.com/wiki/The_Universities_of_Jol-Nar#Leaders:~:text=Genetic%20Memory"><i>Genetic Memory</i></a>.<sup>*</sup>
         <ul>
@@ -92,11 +93,11 @@
     <ol class="note">
     <li><i>Spatial Conduit Cylinder</i> is exhausted after the system is activated, before movement; the active system must already contain one of the Jol&ndash;Nar player&rsquo;s units.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Jol-Nar&rsquo;s Spatial Conduit Cylinder work?&rdquo;: &ldquo;It is exhausted right after activation, before movement, so the system must already contain your units.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2174550/article/31583152#31583152" target="_blank" rel="noopener">Clipper on BGG, 2019-03-26</a>: &ldquo;you cannot move something in before exhausting the card. There must be a unit there immediately after you activate the system.&rdquo;</li>
         </ul></li>
     <li>The Jol&ndash;Nar player&rsquo;s PDS II units in systems made adjacent by <i>Spatial Conduit Cylinder</i> may use their <sc>Space Cannon</sc> ability against the active system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;systems with your units count as adjacent to it for that action, so all your PDS II there can fire into it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2079870/article/30279817#30279817" target="_blank" rel="noopener">Clipper on BGG, 2018-10-21</a>: &ldquo;Each of the PDS-IIs will satisfy the requirement that a Jol-Nar unit is present, so all those systems are adjacent to the active system for the entire activation, including the Space Cannon Offense step.&rdquo;</li>
         </ul></li>
     <li>Other players may use the <sc>Deep Space Cannon</sc> ability of units in the same system as a Jol&ndash;Nar player&rsquo;s unit to produce hits during the <b>Space Cannon Offense</b> step.<sup>*</sup>
         <ul>
@@ -108,7 +109,7 @@
     <ol class="note">
     <li>Each result of 9 or 10 produces three hits in total: its normal hit and two additional hits.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How many hits can the Jol-Nar flagship produce?&rdquo;: &ldquo;Each die showing 9 or 10 produces its normal hit plus 2 more.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2272552/article/32894706#32894706" target="_blank" rel="noopener">Marcial on BGG, 2019-09-09</a>: &ldquo;each 9 or 0 takes 1 normal + 2 additional hits.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -116,7 +117,7 @@
     <ol class="note">
     <li>If the Jol&ndash;Nar player has the Infantry II unit upgrade, any of their infantry removed with Doctor Sucaban will not roll for resurrection.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Infantry II trigger on infantry removed by the Jol-Nar agent?&rdquo;: &ldquo;No &mdash; removing isn&rsquo;t destroying.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2729300/article/38504119#38504119" target="_blank" rel="noopener">Kazadoom on BGG, 2021-09-22</a>: &ldquo;Correct remove does not trigger destroy effects.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -125,7 +126,7 @@
     <li>Ta Zern and Agnlan Oln work identically. Thunder&rsquo;s Edge replaces Ta Zern with Agnlan Oln because the <a href="/F_deepwrought">Deepwrought</a> player&rsquo;s hero is also named Ta Zern.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 4: &ldquo;If you are playing with the Prophecy of Kings expansion, replace the Jol-Nar&rsquo;s &lsquo;Ta Zern&rsquo; leader with their &lsquo;Agnlan Oln&rsquo; leader.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do I need to swap Ta Zern for Agnlan Oln when combining Thunder&rsquo;s Edge with Prophecy of Kings?&rdquo;: &ldquo;Only for theme and clarity &mdash; the two cards work identically. Ta Zern now belongs to the Deepwrought, and the swap avoids two components sharing a name.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3604742/article/46836252#46836252" target="_blank" rel="noopener">AgentDrake on BGG, 2025-11-03</a>: &ldquo;The two components are mechanically identical. &hellip; Ta Zern (character, not effect) is now the Deepwrought Hero&rdquo;</li>
         </ul></li>
     <li>The unit abilities that roll dice, and whose dice may be rerolled with this ability, are <sc>Anti&ndash;Fighter Barrage</sc>, <sc>Bombardment</sc> and <sc>Space Cannon</sc>.<sup>1</sup>
         <ul>

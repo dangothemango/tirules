@@ -1,19 +1,19 @@
 @0
 E1 LRR FAQ: "Does the Naalu '0' token move with the strategy card it is placed on if the card is exchanged with or taken by another player? A: No. The Naalu '0' token stays with the Naalu or the faction that gained the token through the 'Gift of Prescience' promissory note and is placed on any of that player's strategy cards."
 @1
-E2 RulesPal, "Must the Naalu place their 0 initiative token?": "Yes — Telepathic has no 'may', so the Naalu always go first in initiative unless they've given the token away with Gift of Prescience."
+E2 [MobRule on BGG, 2024-02-03](bgg:3240135/43729294): "there is no 'may' or similar wording which would indicate an option."
 @2
-E2 RulesPal, "When does Naalu Foresight happen, and where can the ships go?": "Intercept doesn't stop it, as it isn't a combat retreat."
+E2 [IncrediSteve on BGG, 2022-04-20](bgg:2852780/39913933): "Naalu Foresight triggers well ahead of combat even happening, so none of the combat or similar cards and abilities apply."
 @3
 N No source found.
 @4
+E2 [JamesG on BGG, 2018-03-12](bgg:1954990/28525860): "you can pick up ground forces when using either foresight or skilled retreat."
 I1 LRR 16.1: "A unit's capacity value indicates the maximum combined number of fighters and ground forces that it can transport."
 I5 Designer ruling on retreats: "the number you can attempt to move out of the system is still limited by your ships capacity."
-I2 RulesPal, "How does Skilled Retreat differ from a normal retreat?": "ships can pick up ground forces from planets."
 @5
-E2 RulesPal, "How do gravity rifts work …?": "Each ship that leaves or passes through a rift rolls, and is removed on a 1-3."
 E3 Learn to Play: "A ship that moves through or out of a gravity rift applies +1 to its move value and then rolls one die."
 E4 Designer ruling: "Any units moving into, through or out of anomalies must follow the same rules for ships moving into, through or out of anomalies."
+I2 [Clipper on BGG, 2021-09-14](bgg:2725400/38459011): "The rules apply to both leaving or going through."
 I1 LRR quick reference: "Each Ship Moving Through or Out of Applies +1 Move and Rolls 1 die."
 @6
 E11 Codex IV, Circlet of the Void: "Your units do not roll for gravity rifts, and you ignore the movement effects of other anomalies."
@@ -22,40 +22,40 @@ N No source found.
 @8
 E5 Designer ruling: "for Foresight the Naalu player still takes a command token from the their Strategy Pool but they place it in their reinforcements instead of on the map. Dane's Answer: That is correct."
 @9
-E2 RulesPal, "When does Naalu Foresight happen, and where can the ships go?": "Right after the other player's ships move in, before Space Cannon Offense."
-E2 RulesPal, "If the defender leaves with Skilled Retreat or Foresight …?": "The attacker carries on to bombardment, invasion and production as normal."
+E2 [Marcial on BGG, 2021-09-03](bgg:2719589/38393345): "'After move' is before 'Space cannon' step."
 E5 Designer ruling (sigmazero13, Dec 8, 2017): "that is correct, you would trigger foresight before Space Cannon Offense."
 @10
-E2 RulesPal, "How often can the Naalu use Foresight, and what triggers it?": "As often as they have strategy tokens and an eligible system to move to — there is no per-round limit."
+E2 [ajmarshall on BGG, 2022-05-06](bgg:2862122/40021579): "There is no limit to the number of times per round or turn that the Naalu can use Foresight. You're limited only by your strategy pool."
 @11
-E2 RulesPal, "How often can the Naalu use Foresight, and what triggers it?": "not a ship merely passing through."
+E2 [LovingAngel on BGG, 2017-11-21](bgg:1887073/27493543): "Moving into is not the same thing as moving through. The former implies stopping in the system."
 @12
-E2 RulesPal, "When does Naalu Foresight happen, and where can the ships go?": "They may go to any adjacent system without other players' ships, including … one with only enemy structures, but can't land ground forces there."
+E2 [IncrediSteve on BGG, 2022-04-15](bgg:2849842/39883034): "Just remember the Naalu cannot land anything as they are not activating the system"
 @13
 E1 LRR FAQ: "Does the Naalu '0' token move with the strategy card it is placed on if the card is exchanged with or taken by another player? A: No. The Naalu '0' token stays with the Naalu or the faction that gained the token through the 'Gift of Prescience' promissory note and is placed on any of that player's strategy cards."
 @14
 N No source found.
 @15
-E2 RulesPal, "Do Diplomacy tokens, retreats or action cards like Ghost Ship or Plague count as activating a system?": "Tokens placed by Diplomacy or a retreat and cards aimed at a system don't activate it, so they don't trigger Space Cannon Offense, Support for the Throne returns or other 'activate' effects."
+E2 [Clipper on BGG, 2021-01-24](bgg:2587525/36827901): "the only thing that counts as activation is the first step of the tactical action. … Thus, it doesn't matter how the token got there, whether it was through system activation, Diplomacy primary"
 @16
 E1 LRR errata: "The text of the Naalu flagship 'Matriarch' should read as follows: 'During an invasion in this system, you may commit fighters to planets as if they were ground forces. When combat ends, return those units to the space area.'"
-E2 RulesPal, "Can Naalu fighters fighting with the Matriarch win a ground combat or take control of a planet?": "per the errata they return to space when combat ends."
+E2 [Dane Beltrami, relayed by Skootur on BGG, 2017-10-12](bgg:1858921/27155461): "The wording on Matriarch should read “When combat ends, return those units to the space area”"
 E5 Designer ruling (Skootur, Oct 12, 2017): "The wording on Matriarch should read “When combat ends, return those units to the space area”"
 @17
 E1 LRR FAQ: "The Naalu fighters return to the space area when ground combat ends. If no Naalu ground forces are present, the combat is considered to be a draw, and the Naalu do not gain control of the planet."
-E2 RulesPal, "Can Naalu fighters fighting with the Matriarch win a ground combat or take control of a planet?": "You need actual ground forces to take control."
+E2 [Dane Beltrami, relayed by Skootur on BGG, 2017-10-12](bgg:1858921/27155461): "The Naalu’s fighters return to the space area … The combat is considered to be a draw … Neither player has units remaining on the planet, the defender retains control of the planet"
 E5 Designer ruling (Skootur, Oct 12, 2017): "they are not supposed to establish control of a planet without ground force assistance."
 @18
-E2 RulesPal, "What happens to space docks and PDS when an enemy takes the planet?": "Fighters fighting via the Naalu flagship don't destroy them, since they aren't on the planet afterwards."
+E2 [Dane Beltrami, relayed by sigmazero13 on BGG, 2018-09-17](bgg:2059057/30013039): "The Space dock would not be destroyed, in this instance, for the reason you have stated." The reason: the fighters are never "contained" by the planet.
 I5 Designer ruling (sigmazero13, Sep 17, 2018): "The Space dock would not be destroyed, in this instance, for the reason you have stated." Fighters-only invaders are never contained by the planet.
 @19
 E1 LRR FAQ: "Using 'The Matriarch' flagship in combination with the 'Dacxive Animators' technology, can the Naalu gain control of a planet using only fighters? A: No. Because the combat ends in a draw, the 'Dacxive Animators' ability is not triggered."
-E2 RulesPal, "Can Naalu fighters fighting with the Matriarch win a ground combat or take control of a planet?": "If only fighters remain, the combat is a draw, Dacxive Animators doesn't trigger."
+E2 [Dane Beltrami, relayed by Skootur on BGG, 2017-10-12](bgg:1858921/27155461): "Daxcive Animators does not trigger (the combat must be won)."
 E5 Designer ruling (Skootur, Oct 12, 2017): "Daxcive Animators does not trigger (the combat must be won)."
 @20
 N No source found.
 @21
-E2 RulesPal, "What combat value do Naalu fighters use in ground combat …?": "Their own fighter combat value, upgrades included."
+E2 [sigmazero13 on BGG, 2020-02-21](bgg:2374164/34105444): "the fighters participate in the combat, but they would still use their unique combat value."
+E2 [IndyBart on BGG, 2020-02-21](bgg:2374164/34105353): "they use their upgraded combat stats."
 @22
 E12 Codex III p. 13, "The Omega Initiative": "These cards can be found in the high-quality PDF found alongside this document. They are standard American mini cards, and replace their corresponding counterparts from the Prophecy of Kings expansion." The Omega Initiative contents (p. 3) list "Z’eu".
 @23
@@ -72,7 +72,7 @@ I12 Codex III, Z’eu (Naalu agent): "that player may perform a tactical action 
 E4 Designer ruling: "The Naalu Collective agent, Z'eu Omega … effectively makes them the active player for the duration of the tactical action … This DOES NOT count as the tactical action player's turn, so they cannot utilize fleet logistics, however they could use Master Plan or the Minister of War … Minister of Peace and the Mahact Gene-Sorcerers mech, Starlancer ends the turn of the tactical action" player.
 @29
 E4 Designer ruling: "The Naalu Collective agent, Z'eu Omega … effectively makes them the active player for the duration of the tactical action … This DOES NOT count as the tactical action player's turn, so they cannot utilize fleet logistics, however they could use Master Plan or the Minister of War … Minister of Peace and the Mahact Gene-Sorcerers mech, Starlancer ends the turn of the tactical action" player.
-I2 RulesPal, "Does the tactical action granted by the Codex Naalu agent use a token …?": "The tactical action happens during the Naalu player's turn."
+I2 [IncrediSteve on BGG, 2022-06-24](bgg:2888733/40327168): "It is Naalu's turn that ends, which means the other player stops performing the tactical action that was being enabled by Naalu's ability."
 @30
 N No source found.
 @31
@@ -98,24 +98,24 @@ N No source found.
 @41
 E12 Codex III p. 13, "The Omega Initiative": "These cards can be found in the high-quality PDF found alongside this document. They are standard American mini cards, and replace their corresponding counterparts from the Prophecy of Kings expansion." The Omega Initiative contents (p. 3) list "M’aban".
 @42
-E2 RulesPal, "Can I unlock the Naalu commander partway through a production and use it for the rest?": "No — production is one step, so the unlock condition is only met after it finishes; use the commander from your next production."
+E2 [KingOfStumps on BGG, 2021-09-11](bgg:2723733/38439922): "you wouldn’t have twelve fighters until your production step is all over and done if that makes sense. You’d be able to use it on your next production"
 @43
-I2 RulesPal, "Can I unlock the Naalu commander partway through a production and use it for the rest?": "production is one step, so the unlock condition is only met after it finishes" the example follows directly from this rule.
+I2 [KingOfStumps on BGG, 2021-09-11](bgg:2723733/38439922): "all production in game timing happens simultaneously. So you wouldn’t have twelve fighters until your production step is all over and done"
 @44
 N No source found.
 @45
 N No source found.
 @46
 E4 Designer ruling: "Can the Naalu Collective commander, M'aban, or the Yin Brotherhood commander, Brother Omar, allow the player to choose to produce only 1 infantry/fighter and then another with their commander? A: Yes."
-E2 RulesPal, "How do the Yin and Naalu commanders' extra infantry and fighters work?": "When producing those units you may produce one extra for its cost, outside your Production limit."
+I2 [pedro2112 on BGG, 2021-03-07](bgg:2616029/37186222): "if you have a production capacity of 3 and build 2 destroyers and only build one infantry for one resource, you still get the extra infantry." On the Yin commander, which works the same way.
 @47
 E4 Designer ruling: "It also cannot be used to interrupt the primary ability of the Politics strategy card."
-E2 RulesPal: "A FAQ answer quoted by a player says it can't … interrupt the Politics primary."
+E2 [Old_Man_gi on BGG, 2022-10-25](bgg:2958565/41044890): "It also cannot be used to interrupt the primary ability of the Politics strategy card." Quoting an FAQ.
 @48
 E4 Designer ruling: "The Naalu Collective Commander, M'aban Omega, cannot look at the next card when Covert Legislation is revealed before the speaker draws the top card of the agenda deck."
-E2 RulesPal: "it can't peek at the card Covert Legislation draws."
+E2 [Old_Man_gi on BGG, 2022-10-25](bgg:2958565/41044890): "cannot look at the next card when Covert Legislation is revealed before the speaker draws the top card of the agenda deck." Quoting an FAQ.
 @49
-E2 RulesPal, "Are my unplayed promissory notes in my hand …?": "With the Naalu hero, each player chooses which note to give."
+E2 [AgentDrake on BGG, 2021-08-11](bgg:2707832/38261258): "Each other player chooses one note from their own hand to give you."
 @50
 E12 Codex III p. 13, "The Omega Initiative": "These cards can be found in the high-quality PDF found alongside this document. They are standard American mini cards, and replace their corresponding counterparts from the Prophecy of Kings expansion." The Omega Initiative contents (p. 3) list "Iconoclast".
 @51
@@ -125,11 +125,11 @@ I7 Thunder's Edge Rulebook, integrating the codex cards: "If you do have a previ
 @53
 I12 Codex III, Iconoclast (Naalu mech): "Other players cannot use ANTI-FIGHTER BARRAGE against your units in this system." protection applies to units in the system, not just space area.
 @54
-E2 RulesPal, "Does the Naalu Omega mech stop opponents rolling Anti-Fighter Barrage at all?": "Yes — other players can't use barrage in that system, so no dice are rolled and effects tied to it, like Argent's, don't trigger."
+E2 [Cacotopos on BGG, 2025-03-12](bgg:3476779/45789533): "It means you cannot use ANTI-FIGHTER BARRAGE (so during the first round of combat, you don’t roll any dice or do anything associated with the AFB abilities"
 @55
 N No source found.
 @56
 I1 LRR 69.5: a player can trade "one promissory note from their hand."
-I2 RulesPal: unplayed notes "are your hand until placed face up in a play area."
+I2 [AgentDrake on BGG, 2021-08-11](bgg:2707832/38261258): "Each other player chooses one note from their own hand to give you."
 @57
 N No source found.
