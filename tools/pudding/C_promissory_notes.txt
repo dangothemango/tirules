@@ -42,7 +42,8 @@ E2 [Clipper on BGG, 2018-08-01](bgg:2035470/29670962): "If you are adding a comm
 @18
 I2 [zamoose on BGG, 2023-04-25](bgg:3072115/42161193): "it's there unless the player holding it activates a system containing units (not just control tokens!) belonging to the Support player." Only the holder's activations count.
 @19
-E2 [hooliganj on BGG, 2019-07-17](bgg:2237283/32484218): "The result will still be that the player who's turn it is will win (or in the agenda phase the player closest to the speaker)."
+E1 LRR 98.7: "If multiple players would simultaneously gain their 10th victory point, the player who is earliest in initiative order among those players is the winner"
+I4 Designer ruling: "Initiative order determines the winner. Initiative order is always the lowest initiative player onwards, regardless of who the active player is." Asked about the Xxcha hero, not Support for the Throne.
 @20
 E2 [hooliganj on BGG, 2019-07-17](bgg:2237283/32484218): "The result will still be that the player who's turn it is will win (or in the agenda phase the player closest to the speaker)."
 @21

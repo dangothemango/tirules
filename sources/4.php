@@ -1422,6 +1422,13 @@
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;the wording on Unveil Flagship would prevent you from scoring it since your flagship was destroyed in the combat, regardless of the fact that it returned.&rdquo;</li>
         </ul></li>
 </ul>
+<h2><a href="/C_promissory_notes">Promissory Notes</a></h2>
+<ul>
+    <li>If two players trade their <i>Support For The Throne</i> to one another simultaneously, the player who is earliest in initiative order will be the first to gain a victory point, regardless of who the active player is.<sup>1,4</sup>
+        <ul>
+        <li><b>Implicit</b>: <sup>4</sup> Designer ruling: &ldquo;Initiative order determines the winner. Initiative order is always the lowest initiative player onwards, regardless of who the active player is.&rdquo; Asked about the Xxcha hero, not Support for the Throne.</li>
+        </ul></li>
+</ul>
 <h2><a href="/C_relics">Relics</a></h2>
 <ul>
     <li>It is public knowledge which action cards a player takes using <i>The Codex</i>.<sup>4</sup>

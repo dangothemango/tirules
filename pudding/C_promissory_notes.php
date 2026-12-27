@@ -98,9 +98,10 @@
         <ul>
         <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3072115/article/42161193#42161193" target="_blank" rel="noopener">zamoose on BGG, 2023-04-25</a>: &ldquo;it&rsquo;s there unless the player holding it activates a system containing units (not just control tokens!) belonging to the Support player.&rdquo; Only the holder&rsquo;s activations count.</li>
         </ul></li>
-    <li>If two players trade their <i>Support For The Throne</i> to one another simultaneously, the active player will be the first to gain a victory point.<sup>2</sup>
+    <li>If two players trade their <i>Support For The Throne</i> to one another simultaneously, the player who is earliest in initiative order will be the first to gain a victory point, regardless of who the active player is.<sup>1,4</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2237283/article/32484218#32484218" target="_blank" rel="noopener">hooliganj on BGG, 2019-07-17</a>: &ldquo;The result will still be that the player who&rsquo;s turn it is will win (or in the agenda phase the player closest to the speaker).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>1</sup> LRR 98.7: &ldquo;If multiple players would simultaneously gain their 10th victory point, the player who is earliest in initiative order among those players is the winner&rdquo;</li>
+        <li><b>Implicit</b>: <sup>4</sup> Designer ruling: &ldquo;Initiative order determines the winner. Initiative order is always the lowest initiative player onwards, regardless of who the active player is.&rdquo; Asked about the Xxcha hero, not Support for the Throne.</li>
         </ul></li>
     <ol><li>During the agenda phase, the first player in speaker order will be the first to gain a victory point.<sup>2</sup>
         <ul>

@@ -4455,10 +4455,6 @@
         <ul>
         <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3072115/article/42161193#42161193" target="_blank" rel="noopener">zamoose on BGG, 2023-04-25</a>: &ldquo;it&rsquo;s there unless the player holding it activates a system containing units (not just control tokens!) belonging to the Support player.&rdquo; Only the holder&rsquo;s activations count.</li>
         </ul></li>
-    <li>If two players trade their <i>Support For The Throne</i> to one another simultaneously, the active player will be the first to gain a victory point.<sup>2</sup>
-        <ul>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2237283/article/32484218#32484218" target="_blank" rel="noopener">hooliganj on BGG, 2019-07-17</a>: &ldquo;The result will still be that the player who&rsquo;s turn it is will win (or in the agenda phase the player closest to the speaker).&rdquo;</li>
-        </ul></li>
     <li>During the agenda phase, the first player in speaker order will be the first to gain a victory point.<sup>2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2237283/article/32484218#32484218" target="_blank" rel="noopener">hooliganj on BGG, 2019-07-17</a>: &ldquo;The result will still be that the player who&rsquo;s turn it is will win (or in the agenda phase the player closest to the speaker).&rdquo;</li>
