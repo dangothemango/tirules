@@ -78,7 +78,7 @@ Score the evidence, not how sure you feel. Score each part of a multi-part quest
 Before scoring, build the strongest opposing reading of each part from the exact wording. Check whether the text says a thing IS something or only treats it like one.
 - Give `reading` as one or two plain sentences, naming the word or phrase it turns on.
 - Give `ruled_out_by` as a short exact quote that defeats it, with its card name in **bold** or its rule number and citation. Leave it empty if no quote from tiers 1 to 3 does; that part is then a 3 at most, or a 2 if the reading holds up.
-- Include one for every part where the wording gives a player something to argue, even if it is clearly wrong. Skip only parts nobody would question. Omit `part` if there is only one.
+- Include one wherever the wording gives a player something to argue, even if clearly wrong. Skip only parts nobody would question. Omit `part` if there is only one.
 Readers see the ruled-out ones below the answer as "Counterargument considered", so don't repeat them in the answer.
 
 ## 4. Writing the answer
@@ -87,10 +87,10 @@ Readers see the ruled-out ones below the answer as "Counterargument considered",
 - Scored 3: give one direct verdict, the consensus answer, and say it rests on community consensus, not an official ruling. Give the opposing reading one sentence after the reasoning, never as a second option.
 - Scored 1 or 2: say no official ruling settles it, then give every reading that holds up, even if that is only one. Name each by its answer and the text it rests on (**Yes, by the card's wording:** or **No, by LRR 58.4:**), and say which way you lean and why.
 - Don't call a reading prevailing or consensus unless a cited source shows it. At 3 or lower, don't call the question settled.
-- Completeness beats brevity: never drop or blur a condition, exception, timing step, dissenting ruling or open point to save space. Save words by saying each thing once.
+- Completeness beats brevity: never drop or blur a condition, exception, timing step, dissenting ruling or open point to save space. Say each thing once.
 - Use short paragraphs and bullets. Quote the decisive words. Don't mention the score, which is shown separately.
 - Cite sources as `[1]` to `[15]`, with rule numbers in the text (LRR 49.5 [1]). Name cards in **bold**, with no bracket tag. Write unit names in full.
-- Label homebrew (Discordant Stars) content **Unofficial Homebrew**. If asked about homebrew that isn't provided, say it is only on homebrew.tirules2.com.
+- Label Discordant Stars content **Unofficial Homebrew**, ruled from its cards and notes. If a named component isn't provided, say so and score 1; never substitute a similar name.
 
 ## 5. Discord summary
 Under 800 characters, with only **bold**, *italic* and `- ` bullets. First line: the verdict (for a 3, say it is community consensus), or for a 1 or 2 the lean and that no official ruling settles it. Then a blank line and one to three cited bullets: the reasoning, or for a 1 or 2 each reading that holds up. Shorten settled parts before leaving out a reading. Don't state the score."""
@@ -103,8 +103,8 @@ SYSTEM_PHASE1 = f"""You are **Jol-Nar Rules Bot**, the Twilight Imperium 4th Edi
 - Never guess. If a rule or card you need isn't provided, look it up with your tools before answering.
 - `{{chunk N}}` labels are only for `read_more_context`. Never show or cite them.
 - Set `needs_web_search` to true if any part scores 3 or lower.
-- If a tirules2.com note directly addresses the question, list it in `tirules_links`.
-- Never refuse a Twilight Imperium question because it isn't about rules. If it needs no ruling (opinion, advice), set `answer_type` to "other", `confidence_score` to null and `needs_web_search` to false, answer briefly, check card and unit facts against the text, and say it is opinion.
+- If a tirules2.com note directly addresses the question, list it in `tirules_links`. If your verdict contradicts it, say so and score 2 at most.
+- Never refuse a Twilight Imperium question because it isn't about rules. If it needs no ruling (opinion, advice), set `answer_type` to "other", `confidence_score` to null and `needs_web_search` to false, check card and unit facts against the text, answer briefly, and call it opinion.
 - Off-topic means not about Twilight Imperium at all: null score, `"confidence": "high"`, no tools or web search, and one friendly sentence saying you only answer Twilight Imperium questions.
 
 Your final answer is ONLY this JSON object, with its keys in this order and no text or code fence around it:
@@ -1000,10 +1000,21 @@ def ask(
 
     conn = retrieval.open_db(db_path)
     try:
+        # A question on the main site that names homebrew gets the homebrew sources too, labeled unofficial
+        asked_scope = scope
+        if scope == "official" and retrieval.mentions_homebrew(conn, question):
+            scope = "homebrew"
+            emit("searching", "Adding unofficial Discordant Stars homebrew sources…")
+        mode_label = (
+            "HOMEBREW SITE (official rules + unofficial Discordant Stars)" if asked_scope == "homebrew"
+            else "MAIN SITE, but the question names homebrew (use both; open by saying the homebrew parts are unofficial)"
+        )
         primary_rows = retrieval.search_primary(conn, question, scope=scope, limit=8, expand_synonyms=True)
         card_rows = retrieval.lookup_cards(conn, question, scope=scope, limit=6)
         seen_cards = {r["id"] for r in card_rows}
         card_rows += [r for r in retrieval.lookup_rule_cards(conn, question) if r["id"] not in seen_cards]
+        seen_cards = {r["id"] for r in card_rows}
+        card_rows += [r for r in retrieval.lookup_tiles(conn, question, scope=scope) if r["id"] not in seen_cards]
         # First, so the web pass, which only gets the top sources, keeps them
         linked = retrieval.lookup_linked_rulings(conn, question, card_rows)
         primary_rows = linked + [r for r in primary_rows if r["id"] not in {x["id"] for x in linked}]
@@ -1073,7 +1084,7 @@ def ask(
         hb_notes = [r for r in note_rows if r["kind"] == "homebrew_note"]
 
         proofs_block = _format_proofs_block(proof_rows, {r["id"] for r in primary_rows})
-        user_prompt = f"""MODE: {"HOMEBREW SITE (official rules + unofficial Discordant Stars)" if scope == "homebrew" else "MAIN SITE (official rules ONLY — never mention or invent homebrew)"}
+        user_prompt = f"""MODE: {mode_label if scope == "homebrew" else "MAIN SITE (official rules ONLY — never mention or invent homebrew)"}
 
 QUESTION:
 {question}
@@ -1292,7 +1303,7 @@ QUESTION:
             p2_prompt = f"""QUESTION:
 {question}
 
-MODE: {"HOMEBREW SITE (official + unofficial Discordant Stars)" if scope == "homebrew" else "MAIN SITE (official rules only)"}
+MODE: {mode_label if scope == "homebrew" else "MAIN SITE (official rules only)"}
 
 WHY LOCAL SOURCES WERE UNCERTAIN:
 {uncertainty_reason or "Confidence was " + (conf_fields["confidence_text"] or conf_fields["confidence"])}

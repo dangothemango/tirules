@@ -646,7 +646,7 @@ def lookup_cards(
 # Thunder's Edge rule cards, by the words players use for their mechanic. Questions rarely use the
 # card's title ("coexisting", not "Coexist"), and named cards can fill every slot in lookup_cards().
 RULE_CARD_PATTERNS = {
-    "Coexist": r"\bco-?exist",
+    "Coexist": r"\bco-?exist|\bslumberstate\b|\bresearch team\b",
     "Entropic Scar Anomaly": r"\bentropic scars?\b",
     "The Fracture Overview": r"\bfracture\b",
     "Other Fracture Rules/Notes": r"\bfracture\b",
@@ -655,6 +655,57 @@ RULE_CARD_PATTERNS = {
     "Thunder's Edge Expedition": r"\bexpeditions?\b",
     "Breakthroughs and Synergy": r"\b(?:breakthroughs?|synergy|synergies)\b",
 }
+
+
+# Discordant Stars factions and the forms players type. Checked against fold_text() output, lowercased.
+_HOMEBREW_RE = re.compile(
+    r"\bhomebrew\b|\bdis?cord[ae]nt stars?\b|(?<![a-z])(?:"
+    r"shipwrights of axis|bentor|celdauri|cheiran|cymiae|dih-?\s?mohn|edyn|florzen|free systems compact|ghemina|ghoti|"
+    r"gledge|ilyxum|kjalengard|berserkers? of \w+|kollecc|kolume|kortali|kyro|lanefir|li-?\s?zho|l'?tokk|khrask|"
+    r"mirveda|mortheus|myko-?\s?mentori|nivyn|nokar|olradin|rhodun|roh'?\s?dhna|tnelis|vaden|vaylerian|veldyr"
+    r")(?![a-z])"
+)
+
+
+def mentions_homebrew(conn: sqlite3.Connection, query: str) -> bool:
+    """True if the question names Discordant Stars, one of its factions, or a card only it has."""
+    q = fold_text(query).lower()
+    if _HOMEBREW_RE.search(q):
+        return True
+    # Only names of two or more words: "Glory" or "Corsair" alone could mean anything
+    titles = [r[0] for r in conn.execute(
+        "SELECT DISTINCT title FROM chunks WHERE kind = 'card_text' AND scope = 'homebrew' AND instr(trim(title), ' ') > 0")]
+    for title in titles:
+        t = fold_text(title).lower().strip()
+        if len(t) < 8 or not re.search(r"(?<![a-z0-9])" + re.escape(t) + r"(?![a-z0-9])", q):
+            continue
+        if not conn.execute(
+            "SELECT 1 FROM chunks WHERE scope = 'official' AND instr(lower(title || ' ' || content), ?) LIMIT 1", (t,)
+        ).fetchone():
+            return True
+    return False
+
+
+MAX_TILE_CARDS = 90
+
+
+def lookup_tiles(conn: sqlite3.Connection, query: str, scope: str = "official") -> list[dict]:
+    """Return the planets on tiles named by number: "tile 97", or a draft slice such as "97,20,67,105,114"."""
+    ids = re.findall(r"\btiles?\s*#?\s*(\d{1,3})\b", query, re.I)
+    for run in re.findall(r"(?<![\d.])\d{1,3}(?:[ \t]*,[ \t]*\d{1,3}){2,}(?![\d.])", query):
+        ids += re.findall(r"\d+", run)
+    wanted = list(dict.fromkeys(str(int(i)) for i in ids))
+    if not wanted:
+        return []
+    scope_sql = "scope IN ('official', 'homebrew')" if scope == "homebrew" else "scope = 'official'"
+    by_tile: dict[str, list[dict]] = {}
+    for r in conn.execute(
+        f"SELECT * FROM chunks WHERE kind = 'card_text' AND section LIKE 'planets%' AND {scope_sql} ORDER BY id"
+    ):
+        m = re.search(r"\| Tile (\d+)\b", r["content"])
+        if m:
+            by_tile.setdefault(str(int(m.group(1))), []).append(_row_to_dict(r))
+    return [r for i in wanted for r in by_tile.get(i, [])][:MAX_TILE_CARDS]
 
 
 def lookup_rule_cards(conn: sqlite3.Connection, query: str) -> list[dict]:
@@ -702,6 +753,14 @@ LINKED_RULINGS = [
       ("question", r"\b(?:combats?|fights?|battles?|fighting)\b"),
       ("card", r"\bat the start of (?:a|the|any) (?:space |ground )?combat\b")],
      ("must be played during a combat you are participating in",)),
+    # Thunder's Edge when no system is a legal place for it [6]
+    ([("question", r"\bthunder'?s edge\b"),
+      ("question", r"\b(?:no|nowhere|none|every|without|not any|isn't any|aren't any)\b[^.?!]*\b(?:systems?|tiles?|places?|spots?|where|legal|valid|eligible)\b|\bnowhere\b")],
+     ("printed wormhole following the other restrictions",)),
+    # Who counts as coexisting, and who as controlling the planet [9]
+    ([("any", r"\bco-?exist"),
+      ("question", r"\b(?:controls?|controlling|controller|owns?|owner|host|guest)\b")],
+     ("Only the coexisting player counts themselves as controlling",)),
 ]
 
 

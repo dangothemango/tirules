@@ -2811,7 +2811,8 @@ class TestAuditDrivenFixes(unittest.TestCase):
 class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
     def test_official_vs_homebrew_isolation_on_local_corpus(self):
         q = "How does Industry Secrets (Shipwrights of Axis promissory note) interact with a unit's Production value?"
-        off = bot.ask(q, scope="official", dry_run=True)
+        # Nothing homebrew reaches an official question that names no homebrew
+        off = bot.ask("How does a promissory note interact with a unit's Production value?", scope="official", dry_run=True)
         hb_in_off = sum(1 for r in off["retrieved"]["cards"] if r["scope"] == "homebrew") + sum(
             1 for r in off["retrieved"]["notes"] if r["kind"] == "homebrew_note"
         )
@@ -2913,6 +2914,50 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
         self.assertEqual(retrieval.search_note_proofs(conn, ["Saar home system"]), [])
         self.assertEqual(bot._question_parts("Setup here for all.\n(1) First part of it?\n(2) Second part of it?"),
                          ["Setup here for all.", "First part of it?", "Second part of it?"])
+
+    def test_log_audit_rulings_are_retrieved(self):
+        """Questions the bot got wrong or answered inconsistently in the Dec 2026 log audit."""
+        def got(q):
+            r = bot.ask(q, scope="official", dry_run=True)["retrieved"]
+            return " ".join(x["content"] for x in r["primary"]), r
+        text, _ = got("What if the final breakthrough is gained but there is no system that can take Thunder's Edge into it?")
+        self.assertIn("If this is still impossible it may be placed in a supernova", " ".join(text.split()))
+        _, r = got("Can Make an Example of Their World be scored by destroying the last neutral infantry with bombardment?")
+        self.assertTrue(any("there is no neutral player" in n["content"] for n in r["notes"]))
+        for q in ("Slumberstate Computing (Titans): Are cards also drawn when Titans control the planet and the other player is the guest?",
+                  "Others coexist on a planet Deepwrought controls. Do Deepwrought's own units there count as coexisting?"):
+            text, r = got(q)
+            self.assertIn("Only the coexisting player counts themselves as controlling", " ".join(text.split()), q)
+            self.assertIn("Coexist", [c["title"] for c in r["cards"]], q)
+
+    def test_homebrew_questions_on_the_main_site(self):
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            for q in ("Do berserker of calendar can have more than one glory token in a system ?",
+                      "can i move wound token with nivyn mech", "as li-zho can you put two traps on one planet",
+                      "can i use folded space from dicordant stars to go to malace", "What does Industry Secrets do?"):
+                self.assertTrue(retrieval.mentions_homebrew(conn, q), q)
+            for q in ("Can I play Direct Hit after a retreat?", "How does the Fracture work?", "Can Yin use Brother Milor?",
+                      "Does the Mentak flagship stop sustain damage?", "What is the glory of winning?"):
+                self.assertFalse(retrieval.mentions_homebrew(conn, q), q)
+        finally:
+            conn.close()
+        res = bot.ask("Can the Berserkers of Kjalengard have more than one glory token in a system?", scope="official", dry_run=True)
+        self.assertIn("There is no limit to the number of glory tokens in a single system.",
+                      [n["content"] for n in res["retrieved"]["notes"]])
+
+    def test_tiles_named_by_number(self):
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            def titles(q):
+                return [r["title"] for r in retrieval.lookup_tiles(conn, q)]
+            self.assertEqual(titles("What is on tile 97?"), ["Faunus"])
+            slices = titles("Which is best?\n97,20,67,105,114\n35, 63, 41, 74, 40")
+            for name in ("Faunus", "Tinnes", "Vorhal", "Bereg"):
+                self.assertIn(name, slices)
+            self.assertEqual(titles("I have 3 infantry, 2 mechs and 10,000 reasons"), [])
+        finally:
+            conn.close()
 
     def test_rule_cards_included_when_named_cards_fill_the_limit(self):
         q = ("Muaat has Stellar Genesis, Prototype War Sun II and Light/Wave Deflector. Creuss has 1 infantry "
