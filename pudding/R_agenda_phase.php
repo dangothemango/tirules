@@ -29,7 +29,7 @@
     <li>Casting zero votes for an outcome is the same as abstaining. A player that casts zero votes gains no positive or negative effects of voting for that outcome.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ, Agendas: &ldquo;A vote of zero is the same as abstaining; that player gains no positive or negative effects of voting &lsquo;For&rsquo; or &lsquo;Against&rsquo; on an agenda if they contributed zero votes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1946418/article/28436113#28436113" target="_blank" rel="noopener">Clipper on BGG, 2018-03-02</a>: &ldquo;Consider zero votes to be mechanically the same as abstaining.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1946418/article/28436113#28436113" target="_blank" rel="noopener">Dane Beltrami, relayed by Clipper on BGG, 2018-03-02</a>: &ldquo;Consider zero votes to be mechanically the same as abstaining.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Consider zero votes to be mechanically the same as abstaining.&rdquo;</li>
         </ul></li>
     <li>The speaker decides tied outcomes even if they cannot vote on that agenda, such as when they are the <a href="/F_nekro">Nekro</a> player or have played a rider, as deciding a tie is not a vote.<sup>2</sup>

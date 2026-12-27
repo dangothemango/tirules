@@ -32,7 +32,7 @@
     <li>If multiple ships use their <sc>Sustain Damage</sc> ability, a <i>Direct Hit</i> action card may be played for each.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Direct Hit&rsquo; can be used to follow up hits that are assigned by &lsquo;Ambush,&rsquo; &lsquo;Dimensional Splicer,&rsquo; &lsquo;Devotion,&rsquo; and other similar abilities.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27763984#27763984" target="_blank" rel="noopener">mjdomask on BGG, 2017-12-20</a>: &ldquo;Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27763984#27763984" target="_blank" rel="noopener">Dane Beltrami, relayed by mjdomask on BGG, 2017-12-20</a>: &ldquo;Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed.&rdquo;</li>
         </ul></li>
     <ol>

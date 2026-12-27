@@ -246,7 +246,7 @@
         </ul></li>
     <li>For the <i>Adapt New Strategies</i> objective, a <i>Valefar Assimilator</i> technology will count if and only if it is currently copying another technology.<sup>2,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1843366/article/26955000#26955000" target="_blank" rel="noopener">stephen986 on BGG, 2017-09-19</a>: &ldquo;after placing an assimilator token on another faction&rsquo;s faction specific technology, it would then count toward the secret objective.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1843366/article/26955000#26955000" target="_blank" rel="noopener">Dane Beltrami, relayed by stephen986 on BGG, 2017-09-19</a>: &ldquo;after placing an assimilator token on another faction&rsquo;s faction specific technology, it would then count toward the secret objective.&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> FFG ruling (stephen986, Sep 19 2017): &ldquo;The intent was that after placing an assimilator token on another faction&rsquo;s faction specific technology, it would then count toward the secret objective.&rdquo; Counting only once a token is placed on another technology implies the if-and-only-if.</li>
         </ul></li>
     <li>If the Nekro player has copied certain technology (possibly two or more at different points in time), the following apply:<sup>*</sup>

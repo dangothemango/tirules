@@ -1,5 +1,5 @@
 @0
-I1 LRR 60 (Neighbors) treats a unit or planet "in the same system" as sharing that system. Compare RulesPal, "Can Stellar Converter target a planet in the same system …?": "a planet counts as adjacent to the system containing it."
+I1 LRR 60 (Neighbors) treats a unit or planet "in the same system" as sharing that system.
 I2 [IncrediSteve on BGG, 2024-03-19](bgg:3268609/43986145): "A planet is treated as being adjacent to the system that contains that planet." Quoting the Living Rules Reference.
 I5 Designer ruling (maverikki, Nov 29, 2017): "Yes, the second planet is considered adjacent for the purpose of peace accords." Planet in the same system counts as adjacent.
 @1

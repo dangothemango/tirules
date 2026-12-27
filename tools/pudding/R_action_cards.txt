@@ -22,7 +22,7 @@ E1 LRR FAQ: "'Lucky Shot' and other similar effects can only be used against oth
 E2 [mliszewski on BGG, 2019-09-24](bgg:2281004/33000268): "'Lucky Shot' and other similar effects can only be used against other player's units and planets."
 E5 Designer ruling (Yin4Life, 12/10/2018): "No, You cannot use Lucky Shot to target one of your own ships."
 @9
-E2 [sigmazero13 on BGG, 2020-03-18](bgg:2280071/34312353): "it is possible to resolve plague on an empty planet."
+E2 [Dane Beltrami, relayed by sigmazero13 on BGG, 2020-03-18](bgg:2280071/34312353): "it is possible to resolve plague on an empty planet."
 @10
 I5 Designer ruling (x3n d0g, 1/25/2019): "think Repeal Law when there are no laws in play" Repeal Law is the cited example of a card with no legal target that cannot be played.
 @11

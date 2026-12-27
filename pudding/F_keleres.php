@@ -58,12 +58,12 @@
     <ol class="note">
     <li>After playing <i>Keleres Rider</i>, a player may use additional abilities, including playing other rider cards.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <ol><li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: &ldquo;A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes.&rdquo;</li>
         </ul></li></ol>
     <li>The effect of a successful <i>Keleres Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>

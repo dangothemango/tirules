@@ -114,7 +114,7 @@ I2 [Clipper on BGG, 2022-07-11](bgg:2897949/40422828): "if The Nomad are also in
 @48
 E4 Designer ruling: "The token stays on the tech in the tech-deck and Valefar Assimilator still has that technology's text."
 @49
-I2 [stephen986 on BGG, 2017-09-19](bgg:1843366/26955000): "after placing an assimilator token on another faction’s faction specific technology, it would then count toward the secret objective."
+I2 [Dane Beltrami, relayed by stephen986 on BGG, 2017-09-19](bgg:1843366/26955000): "after placing an assimilator token on another faction’s faction specific technology, it would then count toward the secret objective."
 I5 FFG ruling (stephen986, Sep 19 2017): "The intent was that after placing an assimilator token on another faction’s faction specific technology, it would then count toward the secret objective." Counting only once a token is placed on another technology implies the if-and-only-if.
 @50
 N No source found.

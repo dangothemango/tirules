@@ -50,7 +50,7 @@
         </ul></li>
     <li>If an action card targets &ldquo;each&rdquo; of a particular type of object, that action card may target zero of those objects. As such, these cards may be played even if they would cause no effect.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2280071/article/34312353#34312353" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-03-18</a>: &ldquo;it is possible to resolve plague on an empty planet.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2280071/article/34312353#34312353" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2020-03-18</a>: &ldquo;it is possible to resolve plague on an empty planet.&rdquo;</li>
         </ul></li>
     <li>If an action card targets a specific number of a particular type of object, that action card cannot be played if those objects do not currently exist. For example, <i>Repeal Law</i> cannot be played if there are no laws in play.<sup>5</sup>
         <ul>

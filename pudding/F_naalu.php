@@ -27,7 +27,7 @@
         </ul></li>
     <li>Ground forces may be transported.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/28525860#28525860" target="_blank" rel="noopener">JamesG on BGG, 2018-03-12</a>: &ldquo;you can pick up ground forces when using either foresight or skilled retreat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/28525860#28525860" target="_blank" rel="noopener">Dane Beltrami, relayed by JamesG on BGG, 2018-03-12</a>: &ldquo;you can pick up ground forces when using either foresight or skilled retreat.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 16.1: &ldquo;A unit&rsquo;s capacity value indicates the maximum combined number of fighters and ground forces that it can transport.&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling on retreats: &ldquo;the number you can attempt to move out of the system is still limited by your ships capacity.&rdquo;</li>
         </ul></li>

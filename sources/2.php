@@ -90,7 +90,7 @@
         </ul></li>
     <li>If an action card targets &ldquo;each&rdquo; of a particular type of object, that action card may target zero of those objects. As such, these cards may be played even if they would cause no effect.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2280071/article/34312353#34312353" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-03-18</a>: &ldquo;it is possible to resolve plague on an empty planet.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2280071/article/34312353#34312353" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2020-03-18</a>: &ldquo;it is possible to resolve plague on an empty planet.&rdquo;</li>
         </ul></li>
     <li>If a player has more than seven action cards, they must discard the excess.<sup>1,2,3</sup>
         <ul>
@@ -153,7 +153,7 @@
         </ul></li>
     <li>Casting zero votes for an outcome is the same as abstaining. A player that casts zero votes gains no positive or negative effects of voting for that outcome.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1946418/article/28436113#28436113" target="_blank" rel="noopener">Clipper on BGG, 2018-03-02</a>: &ldquo;Consider zero votes to be mechanically the same as abstaining.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1946418/article/28436113#28436113" target="_blank" rel="noopener">Dane Beltrami, relayed by Clipper on BGG, 2018-03-02</a>: &ldquo;Consider zero votes to be mechanically the same as abstaining.&rdquo;</li>
         </ul></li>
     <li>The speaker decides tied outcomes even if they cannot vote on that agenda, such as when they are the <a href="/F_nekro">Nekro</a> player or have played a rider, as deciding a tie is not a vote.<sup>2</sup>
         <ul>
@@ -1297,7 +1297,7 @@
         </ul></li>
     <li>If multiple ships use their <sc>Sustain Damage</sc> ability, a <i>Direct Hit</i> action card may be played for each.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27763984#27763984" target="_blank" rel="noopener">mjdomask on BGG, 2017-12-20</a>: &ldquo;Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1901762/article/27763984#27763984" target="_blank" rel="noopener">Dane Beltrami, relayed by mjdomask on BGG, 2017-12-20</a>: &ldquo;Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed.&rdquo;</li>
         </ul></li>
     <li>When a player uses the <sc>Sustain Damage</sc> ability of one of their ships, they do not have to decide if another of their ships in the same combat will use its <sc>Sustain Damage</sc> ability until after their opponent has used or declined to use a <i>Direct Hit</i>.<sup>2</sup>
         <ul>
@@ -1757,12 +1757,12 @@
         </ul></li>
     <li>After playing <i>Keleres Rider</i>, a player may use additional abilities, including playing other rider cards.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <li>Any other riders may be played to predict the same or a different outcome.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27253438#27253438" target="_blank" rel="noopener">sigmazero13 on BGG, 2017-10-24</a>: &ldquo;you could choose &lsquo;For&rsquo; for one rider and &lsquo;Against&rsquo; for the other one&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1870105/article/27463574#27463574" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17</a>: &ldquo;You can indeed play multiple rider cards in the same vote.&rdquo;</li>
         </ul></li>
     <li>The effect of a successful <i>Keleres Rider</i> will be resolved after the effect of the agenda.<sup>2</sup>
         <ul>
@@ -2394,7 +2394,7 @@
         </ul></li>
     <li>Ground forces may be transported.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/28525860#28525860" target="_blank" rel="noopener">JamesG on BGG, 2018-03-12</a>: &ldquo;you can pick up ground forces when using either foresight or skilled retreat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/28525860#28525860" target="_blank" rel="noopener">Dane Beltrami, relayed by JamesG on BGG, 2018-03-12</a>: &ldquo;you can pick up ground forces when using either foresight or skilled retreat.&rdquo;</li>
         </ul></li>
     <li>Ships moving out of a gravity rift with <sc>Foresight</sc> must roll for removal.<sup>1,2,3,4</sup>
         <ul>
@@ -2600,7 +2600,7 @@
         </ul></li>
     <li>For the <i>Adapt New Strategies</i> objective, a <i>Valefar Assimilator</i> technology will count if and only if it is currently copying another technology.<sup>2,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1843366/article/26955000#26955000" target="_blank" rel="noopener">stephen986 on BGG, 2017-09-19</a>: &ldquo;after placing an assimilator token on another faction&rsquo;s faction specific technology, it would then count toward the secret objective.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1843366/article/26955000#26955000" target="_blank" rel="noopener">Dane Beltrami, relayed by stephen986 on BGG, 2017-09-19</a>: &ldquo;after placing an assimilator token on another faction&rsquo;s faction specific technology, it would then count toward the secret objective.&rdquo;</li>
         </ul></li>
     <li>If the Muaat player&rsquo;s <i>Magmus Reactor</i> is lost, the Nekro player&rsquo;s units may remain in any supernovae they are currently in, but cannot move additional units into or through.<sup>2,5</sup>
         <ul>
@@ -3244,10 +3244,6 @@
 </ul>
 <h2><a href="/C_action_cards">Action Cards</a></h2>
 <ul>
-    <li><i>Ancient Burial Sites</i> is played before the first agenda is revealed.<sup>2</sup>
-        <ul>
-        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2381220/article/34191398#34191398" target="_blank" rel="noopener">hooliganj on BGG, 2020-03-03</a>: &ldquo;Abilities may be used that take effect &lsquo;after&rsquo; an agenda is revealed (Riders, Nekro prediction, etc.)&rdquo; The card&rsquo;s own timing (&ldquo;At the start of the agenda phase&rdquo;) puts it earlier still.</li>
-        </ul></li>
     <li>The chosen player may still play rider cards or use other abilities.<sup>2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1989197/article/29018347#29018347" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-05-07</a>: &ldquo;Assassinate Representative only prevents the player from voting, nothing else. Since the Rider cards just say you can&rsquo;t vote (not &lsquo;instead of voting&rsquo;), you can play them even if you couldn&rsquo;t vote anyway&rdquo;</li>

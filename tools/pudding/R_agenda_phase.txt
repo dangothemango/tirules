@@ -9,7 +9,7 @@ E6 Community consensus, Space Stations: "Space Stations are used for voting but 
 E2 [UnalignedMagi on BGG, 2019-08-27](bgg:2264947/32805334): "Yes you can spend the planets for resources"
 @3
 E1 LRR FAQ, Agendas: "A vote of zero is the same as abstaining; that player gains no positive or negative effects of voting 'For' or 'Against' on an agenda if they contributed zero votes."
-E2 [Clipper on BGG, 2018-03-02](bgg:1946418/28436113): "Consider zero votes to be mechanically the same as abstaining."
+E2 [Dane Beltrami, relayed by Clipper on BGG, 2018-03-02](bgg:1946418/28436113): "Consider zero votes to be mechanically the same as abstaining."
 E5 Designer ruling: "Consider zero votes to be mechanically the same as abstaining."
 @4
 E2 [Clipper on BGG, 2017-12-11](bgg:1900311/27688459): "You're barred from voting, but you can still break ties."

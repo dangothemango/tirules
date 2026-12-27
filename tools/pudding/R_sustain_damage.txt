@@ -14,7 +14,7 @@ E2 [hooliganj on BGG, 2020-12-27](bgg:2567314/36600261): "Just like a player can
 E4 Designer ruling: "the same unit could not use its Sustain Damage ability multiple times during the same timing window."
 @5
 E1 LRR FAQ: "'Direct Hit' can be used to follow up hits that are assigned by 'Ambush,' 'Dimensional Splicer,' 'Devotion,' and other similar abilities."
-E2 [mjdomask on BGG, 2017-12-20](bgg:1901762/27763984): "Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed."
+E2 [Dane Beltrami, relayed by mjdomask on BGG, 2017-12-20](bgg:1901762/27763984): "Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed."
 E5 Designer ruling: "Because the Direct Hits are targeting different ships/instances of sustain damage use, this is allowed."
 @6
 E2 [Clipper on BGG, 2019-04-16](bgg:2186846/31752859): "I play it as sustaining individually with each unit. The rules don't appear to provide any implication to choose all the ships that are sustaining before allowing play of Direct Hits."

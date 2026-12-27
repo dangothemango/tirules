@@ -1588,7 +1588,7 @@
 <ul>
     <li>A planet is adjacent to both the system it is in, and every system adjacent to that.<sup>1,2,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>1</sup> LRR 60 (Neighbors) treats a unit or planet &ldquo;in the same system&rdquo; as sharing that system. Compare RulesPal, &ldquo;Can Stellar Converter target a planet in the same system &hellip;?&rdquo;: &ldquo;a planet counts as adjacent to the system containing it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 60 (Neighbors) treats a unit or planet &ldquo;in the same system&rdquo; as sharing that system.</li>
         </ul></li>
     <li>If <sc>Quash</sc> is used after any <i>Political Secret</i> promissory notes have been played, those will have no effect on the replacement agenda.<sup>1,5</sup>
         <ul>

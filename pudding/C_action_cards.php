@@ -5,9 +5,9 @@
 
 <h2><a href="https://twilight-imperium.fandom.com/wiki/Action_Cards#Twilight_Imperium_Fourth_Edition:~:text=Ancient%20Burial%20Sites">Ancient Burial Sites</a></h2>
     <ol class="note">
-    <li><i>Ancient Burial Sites</i> is played before the first agenda is revealed.<sup>2</sup>
+    <li><i>Ancient Burial Sites</i> is played before the first agenda is revealed.<sup>*</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2381220/article/34191398#34191398" target="_blank" rel="noopener">hooliganj on BGG, 2020-03-03</a>: &ldquo;Abilities may be used that take effect &lsquo;after&rsquo; an agenda is revealed (Riders, Nekro prediction, etc.)&rdquo; The card&rsquo;s own timing (&ldquo;At the start of the agenda phase&rdquo;) puts it earlier still.</li>
+        <li><b>Unverified</b>: No source found.</li>
         </ul></li>
     <li>A player with zero cultural planets may be chosen.<sup>5</sup>
         <ul>

@@ -7,7 +7,7 @@ E2 [IncrediSteve on BGG, 2022-04-20](bgg:2852780/39913933): "Naalu Foresight tri
 @3
 N No source found.
 @4
-E2 [JamesG on BGG, 2018-03-12](bgg:1954990/28525860): "you can pick up ground forces when using either foresight or skilled retreat."
+E2 [Dane Beltrami, relayed by JamesG on BGG, 2018-03-12](bgg:1954990/28525860): "you can pick up ground forces when using either foresight or skilled retreat."
 I1 LRR 16.1: "A unit's capacity value indicates the maximum combined number of fighters and ground forces that it can transport."
 I5 Designer ruling on retreats: "the number you can attempt to move out of the system is still limited by your ships capacity."
 @5

@@ -3,7 +3,7 @@
 <article>
 <h2><a href="https://twilight-imperium.fandom.com/wiki/Action_Cards#Twilight_Imperium_Fourth_Edition:~:text=Ancient%20Burial%20Sites">Ancient Burial Sites</a></h2>
     <ol class="note">
-    <li><i>Ancient Burial Sites</i> is played before the first agenda is revealed.<sup>2</sup></li>
+    <li><i>Ancient Burial Sites</i> is played before the first agenda is revealed.<sup>*</sup></li>
     <li>A player with zero cultural planets may be chosen.<sup>5</sup></li>
     </ol>
 

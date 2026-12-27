@@ -20,10 +20,10 @@ N No source found.
 @8
 N No source found.
 @9
-I2 [MATTPROV3 on BGG, 2017-11-17](bgg:1870105/27463574): "You can indeed play multiple rider cards in the same vote."
+I2 [Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17](bgg:1870105/27463574): "You can indeed play multiple rider cards in the same vote."
 @10
 E2 [sigmazero13 on BGG, 2017-10-24](bgg:1870105/27253438): "you could choose 'For' for one rider and 'Against' for the other one"
-E2 [MATTPROV3 on BGG, 2017-11-17](bgg:1870105/27463574): "You can indeed play multiple rider cards in the same vote."
+E2 [Dane Beltrami, relayed by MATTPROV3 on BGG, 2017-11-17](bgg:1870105/27463574): "You can indeed play multiple rider cards in the same vote."
 I1 LRR FAQ: "A player may play multiple rider action cards on a single agenda, and they may be played on opposing outcomes."
 @11
 E2 [halbower on BGG, 2020-04-29](bgg:2417840/34680572): "The effects of the agenda are resolved first."

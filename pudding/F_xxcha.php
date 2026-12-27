@@ -7,7 +7,7 @@
     <ol class="note">
     <li>A planet is adjacent to both the system it is in, and every system adjacent to that.<sup>1,2,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>1</sup> LRR 60 (Neighbors) treats a unit or planet &ldquo;in the same system&rdquo; as sharing that system. Compare RulesPal, &ldquo;Can Stellar Converter target a planet in the same system &hellip;?&rdquo;: &ldquo;a planet counts as adjacent to the system containing it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 60 (Neighbors) treats a unit or planet &ldquo;in the same system&rdquo; as sharing that system.</li>
         <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3268609/article/43986145#43986145" target="_blank" rel="noopener">IncrediSteve on BGG, 2024-03-19</a>: &ldquo;A planet is treated as being adjacent to the system that contains that planet.&rdquo; Quoting the Living Rules Reference.</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (maverikki, Nov 29, 2017): &ldquo;Yes, the second planet is considered adjacent for the purpose of peace accords.&rdquo; Planet in the same system counts as adjacent.</li>
         </ul></li>
