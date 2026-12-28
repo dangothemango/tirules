@@ -9,6 +9,9 @@ RulesPal's FAQ page lists only the questions (and an "Updated <date>" line); eac
 its own page. The index is checked every run. All answer pages (about 740, fetched one per
 second) are only re-read when the index changes or there is no answers snapshot yet.
 
+The site doesn't cite RulesPal. Source 2 is the BoardGameGeek threads its answers link to, so a
+RulesPal change is a lead: find the post behind the new answer and quote that.
+
 Usage:
     tools/check_sources.py SNAPSHOT_DIR [--report FILE]
 
@@ -30,7 +33,7 @@ import urllib.request
 
 GDOC = "https://docs.google.com/document/d/{}/export?format=txt"
 SOURCES = [
-    (2, "RulesPal TI4 FAQ", "https://www.rulespal.com/twilight-imperium-4/faq", "rulespal"),
+    (2, "RulesPal TI4 FAQ (not cited; its answers point to BoardGameGeek threads)", "https://www.rulespal.com/twilight-imperium-4/faq", "rulespal"),
     (4, "Unofficially Official FAQ and Errata", GDOC.format("1_93kw7KkzvAXoQAxRioxo7iAt-Ar6BMIxdNf4Lv25rI"), "text"),
     (5, "Compiled Designer Rulings", GDOC.format("1Bgl9OpP-162sifCcratI9RtbOSTNXtFGnKEU_-89rZI"), "text"),
     (6, "RAW and Community Consensus Rulings", GDOC.format("1Un6F7oDY-b5oUx2RIbGH7644HJvb9jF1wtM399FuFts"), "text"),

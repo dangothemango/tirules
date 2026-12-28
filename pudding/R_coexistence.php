@@ -21,7 +21,7 @@
         <li>If a game effect instructs a player to coexist on a planet they do control, then another player will gain control of that planet (which will exhaust that planet).<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 11, Coexist: &ldquo;if they already controlled it, the player they are now coexisting with gains control of it instead, exhausted.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does coexistence work?&rdquo;: &ldquo;if they held it, they lose control&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666333/article/47330814#47330814" target="_blank" rel="noopener">IncrediSteve on BGG, 2026-02-21</a>: &ldquo;The other player gains control of the planet, takes the card etc, but the Deepwrought units remain. They are now coexisting.&rdquo;</li>
         </ul></li>
     </ol>
     <li>If multiple players may choose to coexist on a planet during the same timing window, the active player chooses first; if they decline, the other player may then choose to coexist.<sup>6</sup>
@@ -45,8 +45,8 @@
     <li>If only one player has units on a planet that was in coexistence, and that player was coexisting, they gain control of that planet.<sup>6,7,9</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 11, Coexist: &ldquo;If a player&rsquo;s coexisting units become the only units on a planet, that player gains control of the planet.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>9</sup> Designer Q&amp;A, &ldquo;Coexistence Control Default (With Multiple Coexisting Players).&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;control is exchanged immediately after the coexisting player becomes the only player with units on the planet&rdquo;</li>
+        <li><b>Implicit</b>: <sup>9</sup> Designer Q&amp;A, &ldquo;Coexistence Control Default (With Multiple Coexisting Players).&rdquo;</li>
         </ul></li>
     <ol>
         <li>Outside of the <b>Invasion</b> step of a tactical action, this happens immediately, such as when the controlling player moves all of their units off that planet.<sup>6</sup>
@@ -68,12 +68,11 @@
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Control resolves to the player next in initiative order (starting with the Active Player) in the Action Phase and in Speaker order in all other phases.&rdquo;</li>
         </ul></li>
     </ol>
-    <li>All coexisting units are blockaded, regardless of what ships, if any, are in the system. This includes units that are not structures, such as mechs with the <sc>Production</sc> ability.<sup>2,6,7,9</sup>
+    <li>All coexisting units are blockaded, regardless of what ships, if any, are in the system. This includes units that are not structures, such as mechs with the <sc>Production</sc> ability.<sup>6,7,9</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 11, Coexist: &ldquo;Coexisting structures are always blockaded.&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;coexisting units are always blockaded.&rdquo;</li>
         <li><b>Explicit</b>: <sup>9</sup> Designer Q&amp;A: &ldquo;Coexisting units &hellip; are always blockaded.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does coexistence work?&rdquo;: &ldquo;Coexisting structures still work but count as blockaded&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Are coexisting non-structure units with PRODUCTION blockaded? A: Yes, coexisting units are always blockaded.&rdquo;</li>
         <li><b>Explicit</b>: <sup>9</sup> Designer Q&amp;A, &ldquo;Coexistence and PRODUCTION&rdquo;: &ldquo;Coexisting units can produce ground forces but are always blockaded and cannot produce ships.&rdquo;</li>
         </ul></li>
@@ -107,7 +106,7 @@
     <li>A player who is coexisting on a planet may start a ground combat against the player that controls that planet during the invasion step of a tactical action.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 11, Coexist: &ldquo;a coexisting player may choose to end their coexistence by activating the coexisting unit&rsquo;s system and committing the coexisting units against the planet they are coexisting on.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can a coexisting player end coexistence and attack?&rdquo;: &ldquo;activate the system and commit the coexisting units against the planet; win the ground combat and you take control as normal&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3602588/article/46824802#46824802" target="_blank" rel="noopener">IncrediSteve on BGG, 2025-11-01</a>: &ldquo;you can simply activate the system and attack if you have sufficient grounds forces.&rdquo;</li>
         </ul></li>
     <li>A player who had no units on a planet, but commits 1 or more ground forces during the invasion step of a tactical action must start a ground combat against the player that controls that planet (unless they have an ability that would allow them to coexist).<sup>7</sup>
         <ul>
@@ -127,7 +126,7 @@
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Yes, coexist&rsquo;s control counts for any rule regarding &lsquo;scoring objectives&rsquo;.&rdquo;</li>
         <li><b>Explicit</b>: <sup>9</sup> Designer Q&amp;A, &ldquo;Coexistence, Perspective During Scoring&rdquo;: &ldquo;the coexisting player sees both themselves and the controlling player as controlling that planet when scoring objectives.&rdquo;</li>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 11, Coexist: &ldquo;When scoring objectives&rdquo; a coexisting player counts as controlling the planet.</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does coexistence work?&rdquo;: &ldquo;they count as controlling it for objectives and neighbors&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3666333/article/47330814#47330814" target="_blank" rel="noopener">IncrediSteve on BGG, 2026-02-21</a>: &ldquo;they will count as controlling that planet for the purposes of scoring objectives or creating Neighbors&rdquo;</li>
         <li><b>Explicit</b>: <sup>9</sup> Designer Q&amp;A, &ldquo;Coexistence, Perspective During Scoring&rdquo;: &ldquo;Only the coexisting player counts themselves as controlling that planet. The player the coexisting player is coexisting with does not count the coexisting player as also controlling that planet.&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Control via coexistence is only seen by the player coexisting, so the other players see 3 planets controlled&rdquo;</li>
         </ul></li>

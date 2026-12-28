@@ -1,20 +1,20 @@
 @0
-E2 RulesPal, "Can Sol's Orbital Drop be used more than once a round …?": "It can be used as many times as you have tokens in your strategy pool, each use as a separate action."
+E2 [DauntlessK on BGG, 2019-02-24](bgg:2156962/31333485): "as long as they are in your strategy pool, yes." Asked about using Orbital Drop repeatedly.
 @1
-E2 RulesPal, "Is Hyper Metabolism misprinted?": "It stacks with Sol's extra token, so Sol with it gains 4."
+E2 [Falcone1983 on BGG, 2017-11-05](bgg:1877608/27351516): "once the Sol has Hypermetabolism, they get 4 CCs every status phase."
 @2
 E1 LRR FAQ: "a promissory note with 'At the start of your turn:' timing may be immediately played if the transaction occurred" in that window.
 I5 Designer ruling: "You can trade a promissory note and have it be immediately used during the start of turn window."
 @3
-I1 LRR 1.18: "Each ability can be resolved once for each occurrence of that ability's timing event."
 E5 Designer ruling: "because of rule 1.16, that PN cannot be traded and resolved multiple times during the same window (in the case of the Federation of Sol's case, for example)."
-E2 RulesPal, "How often can Sol's Military Support be used?": "At most once per Sol turn."
+E2 [isterbat on BGG, 2023-06-13](bgg:3099937/42443307): "that other player should wait for Sol's next turn to use it again."
+I1 LRR 1.18: "Each ability can be resolved once for each occurrence of that ability's timing event."
 @4
 N No source found.
 @5
-I2 RulesPal, "How often can Sol's Military Support be used?": "it is used at the start of Sol's turn." The turn Sol passes still starts.
+I2 [sigmazero13 on BGG, 2020-12-03](bgg:2553452/36430729): "It's still your turn when you pass."
 @6
-E2 RulesPal, "Does Sol's Military Support work if Sol has no strategy token …?": "It works without a token — the note only spends Sol's strategy token if able."
+E2 [Clipper on BGG, 2018-04-12](bgg:1974740/28802950): "Sol's uses 'if able'. You can thus use it when Sol has no tokens."
 E5 Designer ruling, quoting the card: "Remove 1 token from the Sol player's strategy pool, if able."
 @7
 N No source found.
@@ -25,7 +25,7 @@ N No source found.
 @10
 N No source found.
 @11
-E2 RulesPal, "Is there a ground combat if Bombardment or Space Cannon Defense wipes out one side first?": "No — ground combat only happens if both players still have ground forces on the planet after those steps."
+E2 [ajmarshall on BGG, 2020-05-08](bgg:2286628/34777180): "Ground combat now only occurs if there are ground forces from both players on the planet after Space Cannon Defense."
 @12
 N No source found.
 @13

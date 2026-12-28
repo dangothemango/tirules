@@ -21,7 +21,7 @@
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 35.1: &ldquo;When a player takes control of a planet that is not already controlled by another player, they explore that planet.&rdquo;</li>
         <li><b>Implicit</b>: <sup>8</sup> PoK rulebook quick reference lists &ldquo;Establish Control&rdquo; as the last invasion step.</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does exploration work?&rdquo;: &ldquo;When you gain control of a planet nobody controlled, draw a card from the exploration deck matching its trait&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2774297/article/39024237#39024237" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-12-12</a>: &ldquo;Exploration is a when trigger, Integrated Economy and Pre-Fab Arcologies are after triggers&rdquo;</li>
         </ul></li>
     <li>If a player gains control of a legendary planet, they gain the legendary planet ability card in addition to the planet card.<sup>1,7,8</sup>
         <ul>
@@ -32,12 +32,13 @@
     <li>If Mecatol Rex has the custodians token on it, a player must remove it before they may commit ground forces to it.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 27.1: &ldquo;players cannot commit ground forces to land on Mecatol Rex until the custodians token is removed from the planet.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do I take Mecatol Rex &hellip;?&rdquo;: &ldquo;during invasion, before committing ground forces, spend 6 influence to remove the custodians token.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2868762/article/40098689#40098689" target="_blank" rel="noopener">donmakaron on BGG, 2022-05-19</a>: &ldquo;the active player can remove the custodians token from Mecatol Rex by spending six influence. Then, that player must commit at least one ground force to land on the planet&rdquo; Quoting the LRR.</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;Players may freely move units into the Mecatol Rex system, but cannot land ground forces on the planet while the custodians token is present.&rdquo;</li>
         </ul></li>
     <li>Unless an ability states otherwise, ground forces can only land on a planet by being committed during the Commit Ground Forces step, even if the player already controls that planet. Abilities that move ships as part of a component action do not allow ground forces to land on planets.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I land ground forces on a planet, even one I control, outside the invasion step?&rdquo;: &ldquo;No &mdash; ground forces land on planets only by being committed in the invasion step of a tactical action &hellip; Movement abilities used as component actions skip the tactical action steps and can&rsquo;t land anyone.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2280754/article/32994114#32994114" target="_blank" rel="noopener">csouth154 on BGG, 2019-09-23</a>: &ldquo;You can only land ground troops during the Invasion Step of your tactical action. It is not allowed at any other time.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3216789/article/43534328#43534328" target="_blank" rel="noopener">Cacotopos on BGG, 2023-12-31</a>: &ldquo;You are not performing a tactical action, you are performing a component action. None of the many steps of a tactical action apply.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

@@ -7,16 +7,16 @@
     <ol class="note">
     <li>Game effects that reroll, modify, or otherwise affect combat rolls do not affect dice rolls made when resolving the <sc>Ambush</sc> ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Mentak&rsquo;s Ambush work?&rdquo;: &ldquo;It isn&rsquo;t a combat roll, so Morale Boost doesn&rsquo;t apply.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2556692/article/36471497#36471497" target="_blank" rel="noopener">Surge72 on BGG, 2020-12-09</a>: &ldquo;Ambush isn&rsquo;t a combat roll.&rdquo;</li>
         </ul></li>
     <li>If a cruiser or destroyer is removed before the Mentak player can resolve their <sc>Ambush</sc> ability, that ship cannot be one of the ships used when they do resolve their <sc>Ambush</sc> ability.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: &ldquo;roll one die for each of up to 2 cruisers or destroyers.&rdquo; A removed ship cannot roll.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2224251/article/32278340#32278340" target="_blank" rel="noopener">sigmazero13 on BGG, 2019-06-20</a>: &ldquo;If you have 1 cruiser (or destroyer), you only roll 1 die.&rdquo;</li>
         </ul></li>
     <li>The <i>Shields Holding</i> action card may be used to cancel the hit.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Shields Holding&rsquo; may be used to cancel hits that are produced by these abilities,&rdquo; including &ldquo;Ambush.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Direct Hit and Shields Holding work on hits from Dimensional Splicer or Yin Devotion?&rdquo;: &ldquo;Yes to both.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1996325/article/29147251#29147251" target="_blank" rel="noopener">Clipper on BGG, 2018-05-23</a>: &ldquo;Shields Holding works with both abilities, despite the change of who is technically assigning the damage.&rdquo; On Dimensional Splicer and Devotion.</li>
         </ul></li>
     <li>A ship may cancel the hit by using its <sc>Sustain Damage</sc> ability, if present.<sup>1</sup>
         <ul>
@@ -28,7 +28,7 @@
         </ul></li></ol>
     <li>Ships that roll dice for <sc>Ambush</sc> still make combat rolls as normal, starting in the first round of combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Mentak&rsquo;s Ambush work?&rdquo;: &ldquo;the ambushing ships still roll normally from the first round.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1892306/article/27558067#27558067" target="_blank" rel="noopener">Crikrunner on BGG, 2017-11-28</a>: &ldquo;These are just extra attacks before the fight.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -36,7 +36,7 @@
     <ol class="note">
     <li>While the agenda phase allows a player to resolve transactions with all other players, it does not make that player neighbors with the Mentak player.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How often can the Mentak use Pillage, and does it work in the agenda phase against everyone?&rdquo;: &ldquo;the agenda phase does not make everyone neighbors: transactions with non-neighbors are allowed then, yet Pillage still only works on the Mentak&rsquo;s actual neighbors, as the developer ruled.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2132987/article/31003989#31003989" target="_blank" rel="noopener">Designer Dane Beltrami (CreussEmissary) on BGG, 2019-01-17</a>: &ldquo;Simply being in the agenda phase does not confer neighbor status to all players. In other words, the Mentak can only pillage their actual neighbors&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (x3n d0g, 01/17/2019): &ldquo;Simply being in the agenda phase does not confer neighbor status to all players.&rdquo;</li>
         </ul></li>
     <li>If the <a href="/F_creuss">Creuss</a> player has units or controls planets in a system with an alpha wormhole, and the Mentak player has units or controls planets in a system with a beta wormhole, or vice versa, then the Creuss player and Mentak player are neighbors. The Mentak player may thus use their <sc>Pillage</sc> ability against the Creuss player.<sup>1</sup>
@@ -50,16 +50,16 @@
         </ul></li>
     <li>The Mentak player may use their <sc>Pillage</sc> ability even if the transaction does not involve trade goods.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly can Mentak use Pillage?&rdquo;: &ldquo;After each instance of a neighbor gaining trade goods or resolving a transaction.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159870/article/31378462#31378462" target="_blank" rel="noopener">MollyMae on BGG, 2019-03-01</a>: &ldquo;You can pillage each player once per transaction or instance of them gaining Trade Goods.&rdquo;</li>
         </ul></li>
     <li>The Mentak player may use their <sc>Pillage</sc> ability against both players involved in a transaction.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly can Mentak use Pillage?&rdquo;: &ldquo;Both sides of a transaction between two neighbors can each be pillaged, in the order Mentak chooses.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2272913/article/32899180#32899180" target="_blank" rel="noopener">hooliganj on BGG, 2019-09-09</a>: &ldquo;you can use Mentak&rsquo;s Pillage ability on both parties in a transaction if they are both your neighbors.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Aug 15, 2018): &ldquo;so yes, you would be able to steal from both.&rdquo;</li>
         </ul></li>
     <li>If the Mentak player resolves a transaction with another player, they may then use their <sc>Pillage</sc> ability against that player.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly can Mentak use Pillage?&rdquo;: &ldquo;After each instance of a neighbor &hellip; resolving a transaction.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159870/article/31378020#31378020" target="_blank" rel="noopener">donmakaron on BGG, 2019-03-01</a>: &ldquo;the ability triggers even when you make a deal with another player&rdquo;</li>
         </ul></li>
     <ol><li>The Mentak player does not decide to use their <sc>Pillage</sc> ability until after the transaction has been resolved. Any deal made to not use their <sc>Pillage</sc> ability before the transaction has been resolved is non&ndash;binding.<sup>*</sup>
         <ul>
@@ -75,7 +75,7 @@
         </ul></li></ol>
     <li>If a player would gain multiple trade goods one at a time, the Mentak player can use their <sc>Pillage</sc> ability for each trade good.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How often can the Mentak use Pillage, and does it work in the agenda phase against everyone?&rdquo;: &ldquo;Pillage triggers separately each time a neighbor gains trade goods or resolves a transaction.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159870/article/31378462#31378462" target="_blank" rel="noopener">MollyMae on BGG, 2019-03-01</a>: &ldquo;You can pillage each player once per transaction or instance of them gaining Trade Goods.&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Aug 15, 2018): &ldquo;This ability triggers for each instance of a neighbor gaining trade goods or resolving a transaction&rdquo; Pillage triggers per instance of gaining.</li>
         </ul></li>
     <li>The Mentak player may use their <sc>Pillage</sc> ability each time the <a href="/F_saar">Saar</a> player gains a trade good from their <a href="https://twilight-imperium.fandom.com/wiki/The_Clan_of_Saar#Faction_Abilities:~:text=Scavenge"><sc>Scavenge</sc></a> faction ability during a single turn, if all of the conditions of <sc>Pillage</sc> are met.<sup>1</sup>
@@ -88,7 +88,7 @@
         </ul></li>
     <li>A player cannot spend trade goods after the conditions of <sc>Pillage</sc> are met and before the Mentak player resolves it.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly can Mentak use Pillage?&rdquo;: &ldquo;Nobody can dump trade goods between the trigger and Pillage.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2922305/article/40676265#40676265" target="_blank" rel="noopener">pkitty on BGG, 2022-08-23</a>: &ldquo;You can&rsquo;t do something &lsquo;in between a trigger.&rsquo;&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -96,11 +96,11 @@
     <ol class="note">
     <li>If the player with <i>Promise of Protection</i> in their play area resolves a transaction with another player, the Mentak player may still use their <a href="https://twilight-imperium.fandom.com/wiki/The_Mentak_Coalition#Faction_Abilities:~:text=Pillage"><sc>Pillage</sc></a> ability on that other player.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: Pillage needs a neighbor with &ldquo;no face-up Promise of Protection.&rdquo; The protection belongs only to the holder.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159870/article/31378462#31378462" target="_blank" rel="noopener">MollyMae on BGG, 2019-03-01</a>: &ldquo;The player must not have Promise of Protection face-up in his player area.&rdquo;</li>
         </ul></li>
     <li><i>Promise of Protection</i> has no effect while it is in a player&rsquo;s hand.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If I hold Mentak&rsquo;s Promise of Protection without playing it &hellip;?&rdquo;: &ldquo;it also doesn&rsquo;t protect you from Pillage until it is face up in your play area.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2159870/article/31378462#31378462" target="_blank" rel="noopener">MollyMae on BGG, 2019-03-01</a>: &ldquo;The player must not have Promise of Protection face-up in his player area.&rdquo;</li>
         </ul></li>
     <li><i>Promise of Protection</i> is returned when the system is activated, even if the active player will perform no hostile acts toward the Mentak player this turn.<sup>*</sup>
         <ul>
@@ -120,7 +120,7 @@
     <ol class="note">
     <li>If an effect specifically requires that trade goods are spent (for example, the <i>Negotiate Trade Routes</i> objective), <i>Mirror Computing</i> does not increase the value of those trade goods.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Mentak&rsquo;s Mirror Computing interact with Bribery or spend-trade-goods objectives?&rdquo;: &ldquo;still 1 when spent as trade goods, so Bribery and objectives that spend trade goods get no bonus.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2030947/article/29611237#29611237" target="_blank" rel="noopener">IncrediSteve on BGG, 2018-07-25</a>: &ldquo;does not let them count double for the trade good spending objectives. 1 Trade Good is 1 Trade Good, regardless of worth.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -143,12 +143,12 @@
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Without war sun technology, they cannot produce a war sun, even using &lsquo;Salvage Operations.&rsquo;&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play, war sun: &ldquo;You cannot produce this unit unless you own its unit upgrade technology.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;the Mentak player cannot use Salvage Operations to produce a War Sun if he does not have War Sun technology.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, on the Vuil&rsquo;raith: &ldquo;by analogy with rulings on Mentak&rsquo;s Salvage Operations.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2560730/article/36524798#36524798" target="_blank" rel="noopener">matenason on BGG, 2020-12-16</a>: &ldquo;the Mentak cannon use &lsquo;Salvage Operations&rsquo; to produce war suns without the war sun tech.&rdquo;</li>
         </ul></li>
     <li>The produced unit must be paid for.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;a unit that is produced must always be paid for.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Saar&rsquo;s Chaos Mapping production work?&rdquo;: &ldquo;you still pay for it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1894386/article/27593789#27593789" target="_blank" rel="noopener">Xelvonar on BGG, 2017-12-01</a>: &ldquo;Any time an ability says &lsquo;produce&rsquo; a unit you have to pay for it.&rdquo;</li>
         </ul></li>
     <li>If the Mentak player wishes to place a unit using their <i>Salvage Operations</i> ability, but there are none of that type left in their reinforcements, they can remove a unit of that type from any system that does not contain one of their command tokens and place that instead.<sup>1,3</sup>
         <ul>
@@ -161,7 +161,7 @@
     <ol class="note">
     <li>The <i>Fourth Moon</i> prevents other players&rsquo; ships from using <sc>Sustain Damage</sc> during a combat round in which it is destroyed, as <sc>Sustain Damage</sc> is used before the <i>Fourth Moon</i> is removed.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Mentak ships that Ambush still roll in the first round, and how does The Fourth Moon block Sustain Damage?&rdquo;: &ldquo;The Fourth Moon stops other players&rsquo; Sustain Damage in any round it takes part in, including the round it is destroyed, because Sustain Damage is used before hits remove it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2722278/article/38421165#38421165" target="_blank" rel="noopener">Clipper on BGG, 2021-09-08</a>: &ldquo;If the Fourth Moon is destroyed due to combat damage, then Sustain Damage can&rsquo;t be used that round. &hellip; Both sides roll, then both sides use Sustain Damage, then both sides apply hits.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -173,7 +173,7 @@
     <ol class="note">
     <li>The Mentak player&rsquo;s opponent chooses which promissory note they give to the Mentak player.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With Diplomatic Pressure or the Mentak commander, who picks the promissory note handed over?&rdquo;: &ldquo;The target does.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2777667/article/39065641#39065641" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-12-18</a>: &ldquo;The opponent chooses. There is no mechanism to name a card, nor look at what cards they have.&rdquo;</li>
         </ul></li>
     <li>Giving a promissory note because of S&rsquo;ula Mentarion is not resolving a transaction.<sup>*</sup>
         <ul>
@@ -210,12 +210,12 @@
     <li>Unlike capacity, the fleet pool limit applies at all times, including during combat. If placing ships with this ability causes the number of the Mentak player&rsquo;s non-fighter ships in the active system to exceed the number of command tokens in their fleet pool, they must immediately remove the excess ships, returning them to their reinforcements.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 37.3: &ldquo;If at any time the number of a player&rsquo;s non-fighter ships in a system exceeds the number of tokens in that player&rsquo;s fleet pool, they choose and remove excess ships in that system, returning those units to their reinforcements.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When is the fleet pool limit checked, and can I bring extra ships into a fight and trim afterwards?&rdquo;: &ldquo;At all times, except for ships that are only moving through other systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1946560/article/28371100#28371100" target="_blank" rel="noopener">Clipper on BGG, 2018-02-24</a>: &ldquo;Fleet Supply limits always apply &hellip; It&rsquo;s only capacity that you can ignore during a battle&rdquo;</li>
         </ul></li>
     <li>If all of the Mentak player&rsquo;s ships are destroyed, they may still place ships with this ability. If they do, combat will continue.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;If Mentak&rsquo;s Hero, Sleeper Cell, is used and their last ship is destroyed during a round of combat in which they also destroy an opponent&rsquo;s ship, does combat continue? A: Yes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Mentak hero work, and can it be escaped?&rdquo;: &ldquo;the combat can continue even if your other ships died.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2625554/article/37307154#37307154" target="_blank" rel="noopener">Clipper on BGG, 2021-03-21</a>: &ldquo;Even if all the other Mentak ships were destroyed, if you destroyed any of the opposing force in the same round, you get those ships before you determine the winner of the combat, so you continue the combat into the next round&rdquo;</li>
         </ul></li>
     <li>No costs are paid for the placed units.<sup>*</sup>
         <ul>
@@ -252,7 +252,7 @@
         </ul></li>
     <li>The opponent may still retreat during combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Mentak hero work, and can it be escaped?&rdquo;: &ldquo;The opponent can limit it by retreating.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3510313/article/46069450#46069450" target="_blank" rel="noopener">IncrediSteve on BGG, 2025-05-11</a>: &ldquo;nothing stops your opponent from retreating (or using a skilled retreat action card)&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -281,7 +281,7 @@
     <li>The <a href="/F_nekro">Nekro</a> player cannot place a Valefar token on the Corsair card.<sup>2,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Corsair (Breakthrough Unit): Can Nekro copy Corsair from Mentak? &hellip; A: They cannot copy corsair.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Are breakthroughs technologies, and do their passive abilities work while exhausted?&rdquo;: &ldquo;They aren&rsquo;t technologies, so a breakthrough like Mentak&rsquo;s Corsair doesn&rsquo;t count as a unit upgrade&rdquo; Valefar Assimilator copies faction technologies only.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3718187/article/47763774#47763774" target="_blank" rel="noopener">StrangeBeacon on BGG, 2026-06-03</a>: &ldquo;Breakthroughs aren&rsquo;t technologies &hellip; It wouldn&rsquo;t count for objectives, AIDA, or anything else that cares about unit upgrades and/or technologies (such as Nekro Virus&rsquo; abilities).&rdquo;</li>
         </ul></li>
     <li>The Mentak player is still considered to own Cruiser II while it is under Corsair. As such, the Nekro player may copy Cruiser II.<sup>6</sup>
         <ul>

@@ -8,12 +8,12 @@
     <li>Passive abilities on an exhausted card are still in effect while that card is exhausted.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 34.4a: &ldquo;Passive abilities on an exhausted card are still in effect while that card is exhausted.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Are breakthroughs technologies &hellip;?&rdquo;: &ldquo;Their passive abilities keep working while exhausted.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3640866/article/47122341#47122341" target="_blank" rel="noopener">sigmazero13 on BGG, 2026-01-07</a>: &ldquo;all components with passive abilities and exhaust abilities still provide their passive ability when exhausted.&rdquo;</li>
         </ul></li>
     <li>Planets will also ready at the end of each agenda phase.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 8.4: &ldquo;Each player readies each of their exhausted planets.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does the agenda phase happen, and when are planets readied?&rdquo;: &ldquo;Planets ready again at the end of the agenda phase.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1982680/article/28927983#28927983" target="_blank" rel="noopener">Clipper on BGG, 2018-04-26</a>: &ldquo;You refresh planets at the end of both phases.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;Each player readies all of their planet cards.&rdquo;</li>
         </ul></li>
     <ol><li>This includes the Deepwrought player&rsquo;s <a href="/F_deepwrought">ocean cards</a>, space stations and <i>The Triad</i>.<sup>3,6,7</sup>

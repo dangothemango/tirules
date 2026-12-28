@@ -1,8 +1,8 @@
 @0
-E2 RulesPal, "What is Yssaril's Stall Tactics for, and can it be Sabotaged?": "It is a faction ability, not an action card, so Sabotage cannot cancel it."
+I2 [IncrediSteve on BGG, 2021-08-06](bgg:2704900/38229385): "Can another player use a Sabotage against this action? No."
 @1
 E1 LRR FAQ: "The Yssaril's 'Scheming' ability, however, is triggered each time that action cards are drawn."
-E2 RulesPal, "Does Yssaril's Scheming trigger on cards taken from other players …?": "Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player."
+E2 [Clipper on BGG, 2019-04-24](bgg:2191561/31818070): "In Step 3 of the Status Phase (draw action cards), they draw three cards and discard one. After Step 8 of the Status Phase (return strategy cards), they draw two and discard one."
 @2
 N No source found.
 @3
@@ -10,12 +10,12 @@ E6 Community consensus: "Draw 3 instead of 2, discard 1 from the 3 drawn or hand
 @4
 N No source found.
 @5
-E2 RulesPal, "Does Yssaril's Scheming trigger on cards taken from other players …?": "Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player."
+E2 [Clipper on BGG, 2019-04-24](bgg:2191561/31818070): "To 'draw' means from the deck. Adding to your hand from anywhere else will not count."
 @6
-I2 RulesPal, "Does Public Execution stop the elected player voting in the next agenda phase, and does Yssaril's Crafty save their hand?": "Crafty does beat effects that cap hand size, such as Executive Sanctions." Yssaril is unaffected by Executive Sanctions hand cap.
+I2 [MollyMae on BGG, 2019-02-25](bgg:2157871/31345342): "'Game effects' are things like Executive Sanctions and the rule book saying that your hand limit is naturally 7. Crafty takes priority."
 @7
-E2 RulesPal, "Does Public Execution … and does Yssaril's Crafty save their hand?": "The discard comes from being elected, not from the hand limit, so Yssaril must discard too."
-E2 RulesPal, "Does Yssaril's Scheming trigger on cards taken from other players …?": "Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player." "Ignoring the hand limit doesn't stop effects that make you discard."
+E2 [McBartsomeville on BGG, 2024-11-17](bgg:3406780/45194771): "They have to discard because they have been elected, not because they exceeded their hand card limit." On Public Execution.
+E2 [Clipper on BGG, 2019-04-24](bgg:2191561/31818070): "They force you to discard cards, which is independent of your hand limit."
 @8
 N No source found.
 @9
@@ -23,17 +23,17 @@ E1 LRR FAQ: "a promissory note with 'At the start of your turn:' timing may be i
 @10
 I1 LRR 1.18: "Each ability can be resolved once for each occurrence of that ability's timing event." Spy Net's "start of your turn" timing occurs once per turn.
 @11
-E2 RulesPal, "Does Yssaril's Scheming trigger on cards taken from other players …?": "Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player."
+E2 [Clipper on BGG, 2019-04-24](bgg:2191561/31818070): "To 'draw' means from the deck. Adding to your hand from anywhere else will not count."
 @12
 N No source found.
 @13
-E2 RulesPal, "After looking at another player's action cards (for example with Mageon Implants), can I tell other players what I saw?": "Yes — nothing in the rules stops you from sharing or trading that information."
+E2 [sigmazero13 on BGG, 2019-02-01](bgg:2142969/31144700): "that's perfectly legal information to sell."
 @14
 N No source found.
 @15
 N No source found.
 @16
-I2 RulesPal, "Does Argent's Aerie Hololattice stop ships with Light/Wave Deflector moving through?": "Yes — it says other players can't move through systems with Argent structures, and 'cannot' is absolute; Light/Wave Deflector only covers systems with enemy ships." The same applies to the Y'sia Y'ssrila, which also only ignores systems with other players' ships.
+I2 [Normative on BGG, 2020-12-18](bgg:2561839/36542990): "Light/Wave lets you move through systems that contain other players ships, but the blocking units in Hololatice are structures."
 @17
 N No source found.
 @18
@@ -49,7 +49,7 @@ N No source found.
 @23
 N No source found.
 @24
-E2 RulesPal, "Does Yssaril's Scheming trigger on cards taken from other players …?": "Scheming only triggers when you draw action cards from the deck, not when you take or receive them from a player."
+E2 [Clipper on BGG, 2019-04-24](bgg:2191561/31818070): "To 'draw' means from the deck. Adding to your hand from anywhere else will not count."
 @25
 N No source found.
 @26

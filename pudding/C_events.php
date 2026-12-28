@@ -107,7 +107,7 @@
     <ol class="note">
     <li>Players cannot look through the mercenaries deck. Only the faceup top card is known.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can players look through the Mercenaries for Hire deck?&rdquo;: &ldquo;No &mdash; only the face-up top card is known.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3633474/article/47068200#47068200" target="_blank" rel="noopener">GhostTrail on BGG, 2025-12-26</a>: &ldquo;There&rsquo;s nothing which explicitly allows you to look through the mercenary deck. To me, that implies that only the top card is available for players to look at.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -248,11 +248,11 @@
     </ol>
     <li>Units that are captured without being destroyed, such as by the <a href="/F_vuilraith">Vuil&rsquo;raith</a> player&rsquo;s hero, do not add commodities.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Total War variant&rsquo;s commodity tally work?&rdquo;: &ldquo;Units captured without being destroyed, as by the Vuil&rsquo;raith hero, add nothing.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3554720/article/46433433#46433433" target="_blank" rel="noopener">zamoose on BGG, 2025-08-06</a>: &ldquo;&rsquo;Capture&rsquo; is not &lsquo;Destroy&rsquo; and Total War keys off &lsquo;destroys or produces hits that destroy&rsquo;.&rdquo;</li>
         </ul></li>
     <li>Neutral units have no cost; destroying them does not count toward <i>Total War</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do neutral fighters need capacity, and do neutral units count for Total War?&rdquo;: &ldquo;They have no cost, so destroying them adds nothing for Total War.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3616146/article/46928267#46928267" target="_blank" rel="noopener">AgentDrake on BGG, 2025-11-22</a>: &ldquo;Destroying them does *not* count for Total War. Neutral units do not have a cost value&rdquo;</li>
         </ul></li>
     </ol>
 

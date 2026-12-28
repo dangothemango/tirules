@@ -12,7 +12,7 @@
     <li>If an agenda requires the Mahact player to remove one of their command tokens from their fleet pool, and they only have other players&rsquo; command tokens in their fleet pool, they must remove one of those tokens, and return it to the reinforcements of the player that owns it.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;If you are the Mahact player, what happens when an agenda tells you to &lsquo;remove one of your command tokens from your fleet pool &hellip;&rsquo; but you only have tokens from&rdquo; other players? &ldquo;A: You are required to remove another player&rsquo;s token and return it to that player&rsquo;s reinforcements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Armed Forces Standardization affect Mahact holding other players&rsquo; fleet tokens?&rdquo;: &ldquo;other players&rsquo; tokens removed go back to their owners&rsquo; reinforcements.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2562672/article/36552038#36552038" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-12-19</a>: &ldquo;if they choose to remove other players tokens as the excess, they go back to their respective reinforcements.&rdquo;</li>
         </ul></li>
     <li>If the <i>Fleet Regulations</i> law limits the number of tokens the Mahact player may have in their fleet pool, they may still add a command token to their fleet pool when they are at the limit, but must then remove one command token and return it to the corresponding reinforcements.<sup>4</sup>
         <ul>
@@ -73,7 +73,7 @@
     <li>A player that cannot vote due to a game effect or because they have zero influence on readied planets cannot be targeted by <i>Genetic Recombination</i>.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Genetic Recombination happens before a player would exhaust planets to vote. So if a player cannot vote, or does not have votes to cast, they cannot be targeted by the tech.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Genetic Recombination target a player who isn&rsquo;t voting, such as one who played a rider?&rdquo;: &ldquo;No &mdash; it triggers before a player casts votes, and a non-voter never reaches that point.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2580885/article/36754485#36754485" target="_blank" rel="noopener">THLY on BGG, 2021-01-16</a>: &ldquo;this card can&rsquo;t be played against a player that doesn&rsquo;t vote.&rdquo;</li>
         </ul></li>
     <ol><li>If a player then gains the ability to vote, they may then be targeted by <i>Genetic Recombination</i>.<sup>4</sup>
         <ul>
@@ -85,11 +85,11 @@
     <ol class="note">
     <li>If multiple Crimson Legionnaires are destroyed at the same time, the Mahact player decides whether to gain a commodity or convert a commodity to a trade good individually for each.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;If several Crimson Legionnaires die at once, does each trigger separately?&rdquo;: &ldquo;Yes &mdash; each has its own trigger, resolved one after another.&rdquo; each triggers separately, so the choice is made per Legionnaire.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3202813/article/43405788#43405788" target="_blank" rel="noopener">hooliganj on BGG, 2023-12-05</a>: &ldquo;even events with simultaneous triggers must be resolved one after the other.&rdquo;</li>
         </ul></li>
     <ol><li>If two Crimson Legionnaires are destroyed at the same time, the Mahact player may choose to gain a commodity, then immediately convert that commodity to a trade good.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;If several Crimson Legionnaires die at once, does each trigger separately?&rdquo;: &ldquo;Yes &mdash; each has its own trigger, resolved one after another.&rdquo; triggers resolve one after another, so a gained commodity can then be converted by the next.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3202813/article/43405418#43405418" target="_blank" rel="noopener">MollyMae on BGG, 2023-12-05</a>: &ldquo;You can gain two commodities and convert one of them to a TG. Each one of the infantry has its own window.&rdquo;</li>
         </ul></li></ol>
     </ol>
 
@@ -101,7 +101,7 @@
     <ol class="note">
     <li>Jae Mir Kan may be used even if the Mahact player has no command tokens in their strategy pool.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Mahact agent, or other effects used instead of spending a strategy token, work with an empty strategy pool?&rdquo;: &ldquo;Yes &mdash; they replace the token, so none is needed.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2863147/article/40034511#40034511" target="_blank" rel="noopener">ajmarshall on BGG, 2022-05-09</a>: &ldquo;&rsquo;when you would&rsquo; is a timing window, not a statement of your capabilities.&rdquo;</li>
         </ul></li>
     <li>If the Mahact player has the <a href="/F_muaat">Muaat</a> player&rsquo;s <i>Alliance</i> promissory note, they will not gain a trade good from it when they use the ability of Jae Mir Kan.<sup>*</sup>
         <ul>
@@ -114,13 +114,13 @@
     <li>The Mahact player cannot use any &ldquo;when/after you activate a system&rdquo; abilities.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;In regards to the Mahact Commander, Il Na Viroset, when does your turn end? &hellip; Is this different from Nullification Field or Starlancer? A: &hellip; when/after you activate and other abilities within your turn cannot be used when the Mahact player places a second token in a system. End of turn abilities can still be used. Any ability that ends your turn should be treated as ending your turn when they occur, and no further abilities during that same trigger window can take place.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I use Scanlink Drone Network or other activation abilities when activating a system with the Mahact commander?&rdquo;: &ldquo;the commander ends your turn as part of resolving it, so no window for other abilities opens&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2788406/article/39178112#39178112" target="_blank" rel="noopener">antmarcar1991 on BGG, 2022-01-05</a>: &ldquo;when/after you activate and other abilities within your turn cannot be used when the Mahact player places a second token in a system.&rdquo; Quoting an FAQ answer.</li>
         </ul></li>
     <ol>
         <li>Other players cannot use any &ldquo;when/after another player activates a system that&hellip;&rdquo; abilities.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;In regards to the Mahact Commander, Il Na Viroset, when does your turn end? &hellip; Is this different from Nullification Field or Starlancer? A: &hellip; when/after you activate and other abilities within your turn cannot be used when the Mahact player places a second token in a system. End of turn abilities can still be used. Any ability that ends your turn should be treated as ending your turn when they occur, and no further abilities during that same trigger window can take place.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I use Scanlink Drone Network or other activation abilities when activating a system with the Mahact commander?&rdquo;: &ldquo;the commander ends your turn as part of resolving it, so no window for other abilities opens&rdquo; No window opens for any player.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2788406/article/39178112#39178112" target="_blank" rel="noopener">antmarcar1991 on BGG, 2022-01-05</a>: &ldquo;Any ability that ends your turn should be treated as ending your turn when they occur, and no further abilities during that same trigger window can take place.&rdquo; Quoting an FAQ answer.</li>
         </ul></li>
         <li>If the Mahact player activates a system containing another player&rsquo;s units, they must still return any promissory notes with such an activation as the return condition.<sup>*</sup>
         <ul>
@@ -134,7 +134,7 @@
     <li>If the Mahact player places a second command token in a system using Il Na Viroset, the <i>Counterstroke</i> action card cannot be played.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;What&rsquo;s the interaction with the Mahact Commander, Il Na Viroset, and the Counterstroke action card? A: Counterstroke cannot be played.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play Counterstroke on a system I activate that already has my command token?&rdquo;: &ldquo;Mahact&rsquo;s commander doesn&rsquo;t help either, since activating that way ends your turn at once with no after-activation abilities&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2788406/article/39178112#39178112" target="_blank" rel="noopener">antmarcar1991 on BGG, 2022-01-05</a>: &ldquo;Any ability that ends your turn should be treated as ending your turn when they occur, and no further abilities during that same trigger window can take place.&rdquo; Quoting an FAQ answer.</li>
         </ul></li>
     <li>If the Mahact player places a second command token in a system using Il Na Viroset, the <i>Dark Energy Tap</i> technology does not trigger.<sup>4</sup>
         <ul>
@@ -146,8 +146,8 @@
     <ol class="note">
     <li>If the Mahact player moves another player&rsquo;s ships, ground forces on planets are left behind.<sup>2,4</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Mahact hero&rsquo;s Benediction work?&rdquo;: &ldquo;move all units in its space area.&rdquo; Ground forces on planets are not in the space area.</li>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;When using the Mahact Hero, Benediction, can the Mahact player transport other players&rsquo; ground forces from planets? Can the units&rsquo; owner transport ground forces from planets? A: No in both circumstances.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2539827/article/36281545#36281545" target="_blank" rel="noopener">AgentDrake on BGG, 2020-11-14</a>: &ldquo;The hero moved &lsquo;all units in the space area.&rsquo;&rdquo; Ground forces on planets are not in the space area.</li>
         </ul></li>
     <ol>
         <li>If the Mahact player moves their own ships, they may transport ground forces on planets.<sup>4</sup>
@@ -156,7 +156,7 @@
         </ul></li>
         <li>If the Mahact player moves the <a href="/F_saar">Saar</a> player&rsquo;s units, any Floating Factories in the origin system will also be moved.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Mahact hero&rsquo;s Benediction work?&rdquo;: &ldquo;move all units in its space area (fighters, ground forces in space and Saar docks included).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2539827/article/36281545#36281545" target="_blank" rel="noopener">AgentDrake on BGG, 2020-11-14</a>: &ldquo;This would include Saar spacedocks, which are both units (though not ships) and in the space area.&rdquo;</li>
         </ul></li>
     </ol>
     <li>Abilities that trigger on ships moving resolve according to their wording:<sup>*</sup>
@@ -179,12 +179,13 @@
     </ol>
     <li>The Mahact player may move another player&rsquo;s ships into an asteroid field only if that player owns the <i>Antimass Deflectors</i> technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Mahact hero&rsquo;s Benediction work?&rdquo;: &ldquo;The moved ships&rsquo; owner must be able to enter that system, so no pushing them into asteroid fields or supernovas they can&rsquo;t enter.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641241/article/37497088#37497088" target="_blank" rel="noopener">ajmarshall on BGG, 2021-04-15</a>: &ldquo;the player whose ships the Mahact player is moving must possess the ability to move into the chosen system.&rdquo; The question&rsquo;s example is Antimass Deflectors and an asteroid field.</li>
         </ul></li>
     <li>The Mahact player may move another player&rsquo;s ships into a supernova only if that player owns the <a href="https://twilight-imperium.fandom.com/wiki/The_Embers_of_Muaat#Faction_Technologies:~:text=Magmus%20Reactor"><i>Magmus Reactor</i></a> <a href="/F_muaat">Muaat</a> factional technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Mahact hero&rsquo;s Benediction work?&rdquo;: &ldquo;no pushing them into asteroid fields or supernovas they can&rsquo;t enter.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Who can move into or through a supernova?&rdquo;: &ldquo;Magmus Reactor lets ships move into and stop in one.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641241/article/37497088#37497088" target="_blank" rel="noopener">ajmarshall on BGG, 2021-04-15</a>: &ldquo;the player whose ships the Mahact player is moving must possess the ability to move into the chosen system.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3569517/article/46552056#46552056" target="_blank" rel="noopener">AgentDrake on BGG, 2025-09-01</a>: &ldquo;Mahact could move a Magmus Reactor Muaat/Nekro fleet into a supernova&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2679726/article/37947321#37947321" target="_blank" rel="noopener">Marcial on BGG, 2021-06-20</a>: &ldquo;If they learn &lsquo;Magmus Reactor&rsquo; they can move into (stop) in na Supernova.&rdquo;</li>
         </ul></li>
     <!--li>The Mahact player may only move the <a href="/F_empyrean">Empyrean</a> player&rsquo;s ships into a nebula.</li-->
     <li>If the Mahact player moves a player&rsquo;s ships out of a gravity rift, that player must roll for removal.<sup>3,4</sup>
@@ -198,7 +199,7 @@
         </ul></li></ol>
     <li>The Mahact player cannot move the <a href="/F_creuss">Creuss</a> player&rsquo;s ships from a system with an alpha wormhole into a system with a beta wormhole (and no alpha wormhole), or vice versa.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Mahact hero&rsquo;s Benediction work?&rdquo;: &ldquo;Creuss&rsquo;s alpha-beta adjacency can&rsquo;t be used.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641241/article/37497088#37497088" target="_blank" rel="noopener">ajmarshall on BGG, 2021-04-15</a>: &ldquo;Can Benediction be used to move Creuss ships from a system with an alpha wormhole to one with a beta wormhole, or vice versa? No. Only the Creuss treat alpha and beta wormholes as adjacent.&rdquo;</li>
         </ul></li>
     <li>If the Mahact player moves the Muaat player&rsquo;s war sun, the Muaat player cannot trigger their <a href="https://twilight-imperium.fandom.com/wiki/The_Embers_of_Muaat#Leaders:~:text=Nova%20Seed"><i>Nova Seed</i></a> hero ability.<sup>*</sup>
         <ul>

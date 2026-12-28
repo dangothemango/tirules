@@ -1,5 +1,5 @@
 @0
 E1 LRR 20.5a: "A player does not spend a command token to resolve the secondary ability of the 'Leadership' strategy card."
-E2 RulesPal, "Does a strategy card's primary ability cost a command token, and does the Leadership secondary?": "No to both."
+E2 [AgentDrake on BGG, 2021-02-03](bgg:2594370/36913978): "The card doesn't say to spend a strategy token, so you don't have to spend one to do the secondary."
 @1
 N No source found.

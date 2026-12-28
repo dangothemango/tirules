@@ -57,7 +57,7 @@ if (empty($is_lite)) {
         // Homebrew notes are community clarifications that were not checked against a ruling
         echo '<p class="sources"><sup>*</sup>&nbsp;Community clarifications of fan-made homebrew factions, gathered from Reddit. Not official, and not checked against a designer ruling.</p>' . "\n";
     } elseif ($cited === null || isset($cited['*'])) {
-        echo '<p class="sources"><sup>*</sup>&nbsp;I could not find a source for these rulings but kept them in as they fit with my understanding of the game.</p>' . "\n";
+        echo '<p class="sources"><sup>*</sup>&nbsp;These were present on tirules before I took over, or I otherwise couldn&rsquo;t find a source for them.</p>' . "\n";
     }
 }
 ?>

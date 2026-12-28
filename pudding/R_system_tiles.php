@@ -7,7 +7,7 @@
     <ol class="note">
     <li>A home system remains its original owner&rsquo;s home system, even if another player gains control of its planets.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does a home system stop being a home system when another player takes it?&rdquo;: &ldquo;No &mdash; it stays its original owner&rsquo;s home system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1888170/article/27497950#27497950" target="_blank" rel="noopener">hooliganj on BGG, 2017-11-21</a>: &ldquo;it&rsquo;s still a homeworld to Player A, even if they don&rsquo;t currently control it.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

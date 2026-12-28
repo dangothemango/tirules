@@ -146,6 +146,10 @@ Follow `style.md` for writing style and markup. Highlights:
   which renumbers the later `@n` blocks. When you remove, merge, split or reorder notes, renumber
   by hand. Then rebuild the proof page and check in `pudding/<page>.php` that each proof sits under
   its note. Commit the `.txt` and the regenerated `.php` with the page.
+- Source 2 is BoardGameGeek forum threads. Quote the post itself, word for word, never RulesPal's summary
+  of it, as `E2 [<user> on BGG, <date>](bgg:<thread>/<article>): "<quote>"`; `build_pudding.py` links the post.
+  When a post passes on a designer's answer, the label is `Dane Beltrami, relayed by <user> on BGG, <date>`.
+  `tools/check_sources.py` still watches RulesPal, as a lead to new threads.
 - Citations must match the proofs: don't cite a source the proof file doesn't quote. If a cited
   number's only proof is `N`, or says it doesn't address the note, drop the number (or use `*` if
   nothing is left). The owner prefers `*` to a misleading number.

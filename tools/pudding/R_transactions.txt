@@ -1,6 +1,6 @@
 @0
 E5 Designer ruling: "You can make transactions during the Action Phase (restricted by neighbors and player turns) and during the Agenda Phase (freely) but not during the Strategy or Status Phases."
-E2 RulesPal, "When is a deal binding?": "Only when its terms resolve immediately."
+I2 [Sande24 on BGG, 2017-08-24](bgg:1831975/26738505): "the player has to make the decision NOW. Deals that have any prerequisite do not count."
 @1
 N No source found. Related site notes (also *): F_nomad Temporal Command Suite and F_yssaril Deepgloom Executable, "may allow … to perform a transaction at a time they usually could not."
 @2
@@ -16,11 +16,11 @@ I1 LRR 94.1: "During the active player’s turn, they may resolve up to one tran
 @6
 E4 Designer ruling: "Does Nomad's Temporal Command Suite faction technology bypass transaction limits? A: Yes, Temporal Command Suite's transaction does not affect performing a second transaction with the same player that turn."
 @7
-E2 RulesPal, "Is a transaction an action, and when during a turn can it happen?": "the active player can make one with each neighbor at any point in their turn, even mid-combat."
+E2 [sigmazero13 on BGG, 2020-02-11](bgg:2367710/34022288): "A player can resolve a transaction at any time during his turn, even during a combat." Quoting the LRR.
 @8
-E2 RulesPal, "When do commodities turn into trade goods, and can I give them and get them back in one transaction?": "A transaction is one simultaneous exchange, so commodities you receive can't be sent back in it; that would be a second transaction."
+E2 [Clipper on BGG, 2021-02-16](bgg:2602981/37019453): "You cannot trade the commodities that you are turning into trade goods back to the other side of the transaction. That would require a second transaction"
 @9
-E2 RulesPal, "Is a transaction an action, and when during a turn can it happen?": "the active player can make one with each neighbor at any point in their turn."
+E2 [TerTer on BGG, 2020-06-04](bgg:2441509/35016412): "you can have 1 transaction with each player each turn."
 I1 LRR 94.1: "During the active player’s turn, they may resolve up to one transaction with each of their neighbors." limit is per turn, not per action.
 @10
 E5 Designer ruling, asked whether a replacement agenda refreshes "the 'transaction allowance'": "I would also say that they could perform new transactions."

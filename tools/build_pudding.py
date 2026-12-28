@@ -9,6 +9,7 @@ the nth cited item in the Rules Reference section (an <li> or <p> with a <sup>, 
     I1 LRR 8.4: "Each player readies each of their exhausted planets." Names only planets.
     N No source found.
 E = explicit, I = implicit, N = no support found; the number is the source's footnote number.
+[label](bgg:<thread>/<article>) in a proof becomes a link to that BoardGameGeek post.
 """
 import html, os, re, sys, unicodedata
 
@@ -51,7 +52,9 @@ def page_title(h1):
 def proof_li(kind, src, text):
     kind = {"E": "Explicit", "I": "Implicit", "N": "Unverified"}[kind]
     sup = f" <sup>{src}</sup>" if src else ""
-    return f"<li><b>{kind}</b>:{sup} {typo(text)}</li>"
+    text = re.sub(r"\[([^\]]+)\]\(bgg:(\d+)/(\d+)\)",
+                  r'<a href="https://boardgamegeek.com/thread/\2/article/\3#\3" target="_blank" rel="noopener">\1</a>', typo(text))
+    return f"<li><b>{kind}</b>:{sup} {text}</li>"
 
 def build(page, write=True):
     """Write the proof page (unless write is False). Returns the page title and a list of

@@ -1,9 +1,9 @@
 @0
-E2 RulesPal, "Where can my ships retreat to?": "Movement bonuses don't matter, as a retreat always goes to an adjacent system."
+E2 [Clipper on BGG, 2018-09-22](bgg:2063574/30055126): "you have to choose an adjacent system to retreat to, so the move value is irrelevant."
 I1 LRR 58.9: "If an ability moves a unit outside of the 'Movement' step of a tactical action, players follow the rules specified by that ability; neither a unit's move value nor the rules specified above apply."
 @1
 E4 Designer ruling: "The LRR will be updated to reflect that transportation of units out of systems that contain your command tokens are only applicable during tactical actions. During Movement abilities, you can transport units out of systems that contain your tokens."
-E2 RulesPal, "When an ability moves units outside a tactical action, like the Argent or L1Z1X hero, do normal movement rules apply?": "the command-token restriction and other tactical-action movement rules are ignored."
+E2 [ajmarshall on BGG, 2021-10-01](bgg:2733997/38561698): "during any ability that moves ships, other than the movement step of the tactical action, you can transport units out of systems that contain your command token."
 I1 LRR 58.9: "If an ability moves a unit outside of the 'Movement' step of a tactical action, players follow the rules specified by that ability."
 @2
 E10 Codex I: "when a ship moves as part of a retreat, it can transport ground forces that are on planets in its system as normal."
@@ -13,14 +13,15 @@ E5 FFG answer: "the fighters' movement is not legal. Because there is no partial
 I1 LRR 58.6: "The active player declares which of their ships are moving before any ships move. Those ships arrive in the active system simultaneously." movement is declared up front and simultaneous.
 @4
 E4 Designer ruling: "When ships move, do they move 'into' systems other than the destination system? A: Only the destination system is considered moved 'into,' other systems are moved 'through.'"
-I2 RulesPal, "Can I move more ships into a system that already has my command token on a later turn?": "ships only move into the active system" ships move into the destination; other systems are only passed through.
+I2 [Clipper on BGG, 2020-02-11](bgg:2367804/34023772): "You must have a valid path, but the ship ends up going from its original system to the active system without stopping along the way."
 @5
-E2 RulesPal, "What blocks my ships from moving through a system?": "Any other player's ships in it, fighters included. The Living Rules Reference dropped the old exception for fighters, so even Fighter I next to a space dock blocks."
+E2 [Skootur on BGG, 2017-10-16](bgg:1860109/27180025): "Lone advanced fighters can block other players’ ship movement." Quoting an email from Dane Beltrami.
 E1 LRR FAQ: "Can fighters block ship movement? A: Yes."
 E5 Designer ruling: "Lone advanced fighters can block other players' ship movement."
+I2 [AgentDrake on BGG, 2021-10-03](bgg:2735666/38574350): "The ship cannot move through a system that contains ships that are controlled by another player." Quoting the LRR; an earlier rule excluded fighters.
 @6
-E2 RulesPal, "What blocks my ships from moving through a system?": "neither do enemy ground forces or PDS."
+E2 [hooliganj on BGG, 2017-12-18](bgg:1903832/27740187): "Ground forces, PDS and basic fighters do not block"
 @7
-E2 RulesPal, "What blocks my ships from moving through a system?": "A deal can't let you through."
+E2 [hooliganj on BGG, 2017-12-18](bgg:1903832/27740187): "Deals do not allow either player to break the rules of the game."
 @8
-E2 RulesPal, "When an ability moves units outside a tactical action, like the Argent or L1Z1X hero, do normal movement rules apply?": "Anomaly rules still apply, so no ability moves ships into a supernova unless it says so."
+E2 [AgentDrake on BGG, 2025-09-01](bgg:3569517/46552056): "Rule 86.1 ('A ship cannot move through or into a supernova') is not among the rules which are listed exceptions for ability movement, and so still applies"

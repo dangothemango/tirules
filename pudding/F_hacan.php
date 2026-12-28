@@ -15,7 +15,7 @@
     <ol class="note">
     <li>This ability does not make the Hacan player neighbors with all other players.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Who counts as my neighbor?&rdquo;: &ldquo;The Hacan can transact with non-neighbors, and anyone can with them, but that doesn&rsquo;t make them neighbors for Pillage.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2293363/article/33151939#33151939" target="_blank" rel="noopener">IncrediSteve on BGG, 2019-10-14</a>: &ldquo;it doesn&rsquo;t make everyone your neighbor.&rdquo; On the promissory note with the same effect.</li>
         </ul></li>
     <li>Either player may initiate negotiations for a transaction.<sup>1</sup>
         <ul>
@@ -23,7 +23,7 @@
         </ul></li>
     <li>The Hacan player is still limited to one transaction with every other player per turn.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Hacan trade action cards?&rdquo;: &ldquo;still within one transaction per player per turn.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3638644/article/47103830#47103830" target="_blank" rel="noopener">AgentDrake on BGG, 2026-01-03</a>: &ldquo;even then, there&rsquo;s a max of one transaction with any given player per turn&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -31,7 +31,7 @@
     <ol class="note">
     <li>Any number of action cards may be traded.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Any number of action cards can go either way in a transaction the Hacan are part of.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2142058/article/31130570#31130570" target="_blank" rel="noopener">Duskwalker on BGG, 2019-01-31</a>: &ldquo;You can exchange any number of cards in any direction&rdquo;</li>
         </ul></li>
     <li>If the Hacan player has more than seven action cards, they must immediately discard down to seven action cards.<sup>1,3</sup>
         <ul>
@@ -41,8 +41,9 @@
     <li>If the Hacan player has their <i>Political Secret</i> played during an agenda, they may still trade action cards, as <sc>Arbiters</sc> is a passive ability.<sup>1,2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Can Hacan trade action cards after having Political Secret played against them? A: Arbiters is a passive ability and the Emirates of Hacan can trade Action cards regardless.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What exactly does Political Secret stop the affected player from doing?&rdquo;: &ldquo;Mandatory and passive abilities still apply, such as &hellip; Hacan&rsquo;s Arbiters.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2722632/article/38427827#38427827" target="_blank" rel="noopener">antmarcar1991 on BGG, 2021-09-09</a>: &ldquo;Arbiters is a passive ability and the Emirates of Hacan can trade Action cards regardless of having their Political Secret played against them.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: Political Secret &ldquo;only prevents the use of faction abilities that a player must choose to use.&rdquo;</li>
+        <li><b>Unverified</b>: <sup>2</sup> Conflicts: <a href="https://boardgamegeek.com/thread/2707451/article/38289548#38289548" target="_blank" rel="noopener">Clipper on BGG, 2021-08-16</a>: &ldquo;They would not be able to trade action cards via Arbiters, as that is an optional ability.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -70,12 +71,12 @@
     <ol class="note">
     <li>If either strategy card had trade goods on it at the start of the strategy phase, those trade goods remain with the player that originally chose the strategy card.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Hacan&rsquo;s Quantum Datahub Node swap strategy cards?&rdquo;: &ldquo;trade goods were already collected when the cards were picked.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2587586/article/36828916#36828916" target="_blank" rel="noopener">sshiftyp on BGG, 2021-01-25</a>: &ldquo;he picks a strategy card and gets the card he wants from another player without the bonus that player recieved for picking it.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;In both the situations you mentioned there (Quantum Datahub Node and Acquiescence) the player who picked the strategy card originally would get the trade goods.&rdquo;</li>
         </ul></li>
     <li>In a three&ndash; or four&ndash;player game, the Hacan player chooses which strategy cards are swapped.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Hacan&rsquo;s Quantum Datahub Node swap strategy cards?&rdquo;: &ldquo;Hacan chooses both which of their cards to give and which face-up card to take.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3189947/article/43280735#43280735" target="_blank" rel="noopener">hooliganj on BGG, 2023-11-13</a>: &ldquo;the Hacan player (or Nekro if they copy the tech) gets to choose which strategies are swapped.&rdquo;</li>
         </ul></li>
     <li>The Hacan player must have three trade goods before they spend the command token; they cannot use the <a href="/F_muaat">Muaat</a> player&rsquo;s <i>Alliance</i> promissory note to gain the third trade good.<sup>*</sup>
         <ul>
@@ -83,7 +84,7 @@
         </ul></li>
     <li>The <i>Public Disgrace</i> action card cannot be played against a strategy card the Hacan player takes with <i>Quantum Datahub Node</i>, as <i>Quantum Datahub Node</i> is resolved at the end of the strategy phase and is not a player &ldquo;choosing a strategy card.&rdquo;<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Public Disgrace be played against a strategy card swap from Quantum Datahub Node or Imperial Arbiter?&rdquo;: &ldquo;No &mdash; Public Disgrace triggers when a player chooses a strategy card, and those swaps at the end of the strategy phase aren&rsquo;t choices.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2653548/article/37639132#37639132" target="_blank" rel="noopener">Clipper on BGG, 2021-05-05</a>: &ldquo;The player using Quantum Datahub Node is not &lsquo;choosing&rsquo; a strategy card for the purposes of Public Disgrace.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -91,12 +92,12 @@
     <ol class="note">
     <li>This ability may be triggered only once for each die rolled. The Hacan player cannot spend two (or more) trade goods to apply +2 (or more) to a single die, but they may spend two (or more) trade goods to apply +1 to each of two (or more) dice.<sup>1,2</sup>
         <ul>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2707295/article/38255173#38255173" target="_blank" rel="noopener">Clipper on BGG, 2021-08-10</a>: &ldquo;It is once per timing instance, and the timing is per die roll. Thus, you get 1 opportunity per die to increase that die by 1.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 1.18: &ldquo;Each ability can be resolved once for each occurrence of that ability&rsquo;s timing event.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Hacan flagship&rsquo;s trade-good bonus work?&rdquo;: &ldquo;spend 1 trade good for +1 on any of your units&rsquo; dice in its system, at most once per die.&rdquo;</li>
         </ul></li>
     <li>This ability only affects combat rolls. It cannot modify rolls for <sc>Space Cannon</sc>, <sc>Anti&ndash;Fighter Barrage</sc>, or other unit abilities.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Hacan flagship&rsquo;s trade-good bonus work?&rdquo;: &ldquo;It only modifies combat rolls, not Space Cannon or other ability rolls.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2707295/article/38255173#38255173" target="_blank" rel="noopener">Clipper on BGG, 2021-08-10</a>: &ldquo;Just combat rolls. Any rolls that affect dice during combat only affect combat rolls unless otherwise specified.&rdquo;</li>
         </ul></li>
     </ol>
 

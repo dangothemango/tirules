@@ -1,8 +1,8 @@
 @0
-E2 RulesPal, "Do players start the game with commodities, trade goods or action cards?": "No — nobody starts with commodities, trade goods or action cards."
+E2 [lebowskiachiever on BGG, 2020-06-28](bgg:2456403/35215157): "no one has commodities when the game starts."
 @1
 E1 LRR FAQ: "Even if that player gains zero commodities when their commodities are refreshed, their 'Trade Agreement' may still be played against them."
-E2 RulesPal, "How do Minister of Commerce, Industry, Peace and War interact …?": "Minister of Commerce still pays 1 trade good per neighbor when your commodities were already full, since you still replenished."
+E2 [Clipper on BGG, 2021-08-11](bgg:2707675/38260945): "You are still considered to have replenished commodities even if you don't gain any by doing so."
 @2
 E7 Thunder's Edge Rulebook p. 10: "A player's commodity value is increased by 1 for each space station they control."
 @3

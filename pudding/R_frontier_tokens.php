@@ -17,7 +17,7 @@
     <li>Frontier tokens are not placed in systems in The Fracture when it is brought into play, as frontier tokens are only placed during setup. However, if The Fracture is in play when the <a href="/F_empyrean">Empyrean</a> player resolves their <a href="https://twilight-imperium.fandom.com/wiki/The_Empyrean#Leaders:~:text=Multiverse%20Shift"><i>Multiverse Shift</i></a> hero ability, frontier tokens will be placed in the systems in The Fracture that do not contain a planet.<sup>2,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Are frontier tokens placed in The Fracture when it enters play? What about when the Empyrean hero is purged? A: No, Frontier tokens are placed during setup and the fracture is not in play at this time. The Empyrean Hero will place frontier tokens into the empty systems of the Fracture if it is in play.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do empty Fracture systems get frontier tokens, and can wormholes go there?&rdquo;: &ldquo;Not at the start: frontier tokens are placed at setup, before the Fracture is in play, though the Empyrean hero can later put them on its empty systems.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3600824/article/46850367#46850367" target="_blank" rel="noopener">zamoose on BGG, 2025-11-06</a>: &ldquo;purges their hero, at which point all of the &lsquo;lightning&rsquo; empty Fracture systems receive a Frontier Token apiece.&rdquo;</li>
         </ul></li>
     <li>If <a href="https://twilight-imperium.fandom.com/wiki/Thunder&#x27;s_Edge">Thunder&rsquo;s Edge</a> is placed in a system containing a frontier token, that token is not removed.<sup>7</sup>
         <ul>

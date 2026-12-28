@@ -2,18 +2,18 @@
 E13 Warfare (Thunder's Edge), primary: "Perform a tactical action in any system without placing a command token, even if the system already has your command token in it; that system still counts as being activated. You may redistribute your command tokens before and after this action."
 @r1
 E13 Warfare (Thunder's Edge), primary: "Perform a tactical action in any system without placing a command token, even if the system already has your command token in it; that system still counts as being activated."
-E2 RulesPal, "How does the Thunder's Edge Warfare strategy card work?": "The primary lets you redistribute your tokens and perform a tactical action without placing a command token, even in a system that already holds yours or a Diplomacy token … that system still counts as activated."
+E2 [toskk on BGG, 2026-01-01](bgg:3635913/47093878): "Perform a tactical action in any system without placing a command token, even if the system already has your command token in it; that system still counts as being activated." Quoting the card.
 @r2
 E13 Warfare (Thunder's Edge), primary: "You may redistribute your command tokens before and after this action."
-E2 RulesPal, "How does the Thunder's Edge Warfare strategy card work?": "The primary lets you redistribute your tokens and perform a tactical action without placing a command token."
+E2 [toskk on BGG, 2026-01-01](bgg:3635913/47093878): "You may redistribute your command tokens before and after this action." Quoting the card.
 @r3
 E13 Warfare (Thunder's Edge), secondary: "Spend 1 token from your Strategy Pool to use the PRODUCTION abilities of units in your home system."
-E2 RulesPal, "How does the Thunder's Edge Warfare strategy card work?": "The secondary produces with all your units in your home system."
+E2 [dmalus on BGG, 2026-01-02](bgg:3635913/47096404): "You can now produce with all units in your home system instead of with one space dock"
 @0
-E2 RulesPal, "How does the Warfare secondary work?": "It doesn't activate the system and works even if your home system already has your token."
+E2 [hooliganj on BGG, 2017-11-19](bgg:1886985/27479520): "You can build (respecting your fleet supply limit) even if your home system has already been activated, and if it has not been activated you can move the new ships out in the same round."
 @1
 E7 Thunder's Edge Rulebook p. 16: "If a tactical action that is part of the Warfare primary is canceled, or the resolving player's turn is ended, the rest of the strategy card is still resolved."
 @2
-E2 RulesPal, "How does the Thunder's Edge Warfare strategy card work?": "You can move ships into an already-activated system that way, but not out of one."
+E2 [zamoose on BGG, 2026-02-14](bgg:3662542/47299453): "You may move ships into an already-actuated system though."
 @3
-E2 RulesPal, "How does the Thunder's Edge Warfare strategy card work?": "perform a tactical action without placing a command token, even in a system that already holds yours or a Diplomacy token, so newly produced ships can move later that round; that system still counts as activated."
+E2 [gpoirier on BGG, 2026-04-12](bgg:3692222/47542768): "you don't place a control token there, so you'll be able to move the newly build ships in the same round, yes."

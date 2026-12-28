@@ -57,7 +57,7 @@
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Control resolves to the player next in initiative order (starting with the Active Player) in the Action Phase and in Speaker order in all other phases.&rdquo;</li>
         </ul></li>
-    <li>All coexisting units are blockaded, regardless of what ships, if any, are in the system. This includes units that are not structures, such as mechs with the <sc>Production</sc> ability.<sup>2,6,7,9</sup>
+    <li>All coexisting units are blockaded, regardless of what ships, if any, are in the system. This includes units that are not structures, such as mechs with the <sc>Production</sc> ability.<sup>6,7,9</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;coexisting units are always blockaded.&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Are coexisting non-structure units with PRODUCTION blockaded? A: Yes, coexisting units are always blockaded.&rdquo;</li>

@@ -11,7 +11,7 @@
     <ol class="note">
     <li>Placing the structure will occur after the <b>Production</b> step. If the Winnu player places a Space Dock, they cannot produce out of it during the same action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If Winnu place a mech with Hope&rsquo;s End &hellip;?&rdquo;: &ldquo;a dock placed by Winnu&rsquo;s Reclamation comes after the tactical action, too late to produce in it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2794812/article/39255072#39255072" target="_blank" rel="noopener">ajmarshall on BGG, 2022-01-15</a>: &ldquo;You cannot use the space dock during the same turn, since production is part of the tactical action and the space dock is placed after the tactical action.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -24,7 +24,7 @@
     <li>If either strategy card had trade goods on it at the start of the strategy phase, those trade goods remain with the player that originally chose the strategy card.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;In both the situations you mentioned there (Quantum Datahub Node and Acquiescence) the player who picked the strategy card originally would get the trade goods.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Hacan&rsquo;s Quantum Datahub Node swap strategy cards?&rdquo;: &ldquo;trade goods were already collected when the cards were picked.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2587586/article/36828916#36828916" target="_blank" rel="noopener">sshiftyp on BGG, 2021-01-25</a>: &ldquo;without the bonus that player recieved for picking it.&rdquo; On Quantum Datahub Node.</li>
         </ul></li>
     <li>In a three&ndash; or four&ndash;player game, the player that played <i>Acquiescence</i> chooses which one strategy card from each player are swapped.<sup>*</sup>
         <ul>
@@ -48,7 +48,7 @@
         </ul></li>
     <li>Changing a planet&rsquo;s resource value will affect the <sc>Production</sc> value of a Space Dock on that planet.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How many units can a space dock produce?&rdquo;: &ldquo;A Space Dock I has Production equal to its planet&rsquo;s resource value plus 2.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2520136/article/36021476#36021476" target="_blank" rel="noopener">Clipper on BGG, 2020-10-12</a>: &ldquo;Space Dock I has the ability Production X where X is the resource value of the planet + 2.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -56,7 +56,7 @@
     <ol class="note">
     <li>While <i>Lazax Gate Folding</i> is exhausted, the wormhole passive effect still applies if its conditions are met.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Winnu use Lazax Gate Folding&rsquo;s action without Mecatol Rex, and does the wormhole part work while exhausted?&rdquo;: &ldquo;The passive part &hellip; doesn&rsquo;t need the card ready, so it works while exhausted.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1980312/article/29261586#29261586" target="_blank" rel="noopener">Dane Beltrami, relayed by Falcone1983 on BGG, 2018-06-07</a>: &ldquo;Since the passive portion of LGF doesn&rsquo;t require exhausting the card as part of a cost, you can still use it.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Since the passive portion of LGF doesn&rsquo;t require exhausting the card as part of a cost, you can still use it.&rdquo;</li>
         </ul></li>
     <li><i>Lazax Gate Folding</i> may cause the Mecatol Rex system to be adjacent to other systems containing an alpha or beta wormhole for all players during the Winnu player&rsquo;s tactical actions.<sup>5</sup>
@@ -84,7 +84,7 @@
     </ol>
     <li>The action ability of <i>Lazax Gate Folding</i> cannot be used if the Winnu player does not control Mecatol Rex.<sup>2,3,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;The action needs you to control Mecatol Rex, so it can&rsquo;t be used as a stall.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1980312/article/28898871#28898871" target="_blank" rel="noopener">Dane Beltrami, relayed by Falcone1983 on BGG, 2018-04-23</a>: &ldquo;The intent is that the action is unusable if you do no control Mecatol Rex.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play, Lazax Gate Folding: &ldquo;exhaust this card to place 1 infantry from your reinforcements on Mecatol Rex.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Falcone1983, Apr 23, 2018): &ldquo;The intent is that the action is unusable if you do no control Mecatol Rex.&rdquo;</li>
         </ul></li>
@@ -94,12 +94,12 @@
     <ol class="note">
     <li>If the Winnu player&rsquo;s opponent has only fighters participating in the combat, the <i>Salai Sai Corian</i> will roll no dice.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can each Winnu flagship die score a hit?&rdquo;: &ldquo;it rolls one die per enemy non-fighter ship.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1947019/article/28376140#28376140" target="_blank" rel="noopener">Amuk on BGG, 2018-02-25</a>: &ldquo;it rolls a number of dice equal to the number of your opponent&rsquo;s non-fighter ships in this system.&rdquo; Quoting the Salai Sai Corian.</li>
         </ul></li>
     <li>During a combat against the <a href="/F_nekro">Nekro</a> player in a system containing each player&rsquo;s flagships, the <i>Salai Sai Corian</i> will count the Nekro player&rsquo;s infantry participating in the combat when determining how many dice to roll.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Does the Winnu &lsquo;Salai Sai Corian&rsquo; flagship get additional dice for infantry participating in a fight due to the Nekro &lsquo;Alastor&rsquo; flagship? A: Yes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Nekro ground forces fighting via the flagship count for other effects?&rdquo;: &ldquo;they count as non-fighter ships for things like the Winnu flagship&rsquo;s extra dice.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1916774/article/38609014#38609014" target="_blank" rel="noopener">divzip on BGG, 2021-10-08</a>: &ldquo;The &ldquo;Salai Sai Corian&rdquo; would get one additional die per infantry&rdquo; Quoting the Living Rules Reference FAQ.</li>
         </ul></li>
     </ol>
 
@@ -123,7 +123,7 @@
     <ol class="note">
     <li>A player chosen to perform the secondary ability must still spend a command token from their strategy pool to do so, except for the <i>Leadership</i> strategy card.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does a strategy card&rsquo;s primary ability cost a command token, and does the Leadership secondary?&rdquo;: &ldquo;Secondaries cost a strategy pool token, except Leadership&rsquo;s.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2556676/article/36471093#36471093" target="_blank" rel="noopener">Sartavos on BGG, 2020-12-09</a>: &ldquo;Other players do not get the Secondary for free, only the opportunity to use it.&rdquo;</li>
         </ul></li>
     <ol><li>If the Winnu player resolves the <i>Trade</i> strategy card, the players they choose with its primary ability must resolve the secondary ability without spending a command token. Other players chosen with <i>Imperial Seal</i> may choose whether to resolve the secondary ability, but must spend a command token to do so.<sup>1</sup>
         <ul>
@@ -131,8 +131,8 @@
         </ul></li></ol>
     <li><a href="https://twilight-imperium.fandom.com/wiki/The_Winnu#Faction_Promissory_Note:~:text=Acquiescence"><i>Acquiescence &Omega;</i></a> cannot be triggered by this ability, as using <i>Imperial Seal</i> is a component action, not a strategic action.<sup>2,10</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Coup d&rsquo;Etat stop a primary ability resolved through the Winnu hero or Overrule?&rdquo;: &ldquo;No &mdash; those are component actions that resolve a primary, not strategic actions, and Coup d&rsquo;Etat only cancels strategic actions.&rdquo;</li>
         <li><b>Explicit</b>: <sup>10</sup> Codex I, Acquiescence: &ldquo;When the Winnu player resolves a strategic action: You do not have to spend or place a command token to resolve the secondary ability of that strategy card.&rdquo; It triggers only on a strategic action.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2550570/article/36394264#36394264" target="_blank" rel="noopener">Clipper on BGG, 2020-11-29</a>: &ldquo;The card is triggered by strategic actions. The action taken was not a strategic action.&rdquo; On Coup d&rsquo;Etat.</li>
         </ul></li>
     </ol>
 
@@ -140,11 +140,11 @@
     <ol class="note">
     <li>If the Winnu player places a Reclaimer with the <i>Imperial Arms Vault</i> ability of <a href="https://twilight-imperium.fandom.com/wiki/Hope&#x27;s_End">Hope&rsquo;s End</a>, it cannot use its ability to place a structure that turn, as that happens at the end of the turn, after the tactical action has been resolved.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If Winnu place a mech with Hope&rsquo;s End, can the Winnu mech ability then place a space dock?&rdquo;: &ldquo;No &mdash; Hope&rsquo;s End resolves at the end of your turn, after the window where the mech&rsquo;s ability triggers.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3005358/article/41488942#41488942" target="_blank" rel="noopener">Clipper on BGG, 2023-01-10</a>: &ldquo;Hope&rsquo;s End triggers at the end of your turn while the Winnu Mech&rsquo;s ability triggers after you resolve a tactical action. &hellip; Thus, the Mech is not present during the timing window of its ability.&rdquo;</li>
         </ul></li>
     <li>Placing the structure will occur after the <b>Production</b> step. If the Winnu player places a Space Dock, they cannot produce out of it during the same action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;a dock placed by Winnu&rsquo;s Reclamation comes after the tactical action, too late to produce in it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2794812/article/39255072#39255072" target="_blank" rel="noopener">ajmarshall on BGG, 2022-01-15</a>: &ldquo;You cannot use the space dock during the same turn, since production is part of the tactical action and the space dock is placed after the tactical action.&rdquo;</li>
         </ul></li>
     <li>If the Winnu player gains control of a planet with multiple Reclaimers, they may place a structure for each one, if they may do so without exceeding the maximum number of that structure allowed on a planet.<sup>*</sup>
         <ul>

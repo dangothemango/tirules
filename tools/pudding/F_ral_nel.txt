@@ -22,7 +22,7 @@ I9 Designer Q&A: "RalNel Linkships and PDS 2": "range probably shouldn't be tran
 @10
 E6 Community consensus: "What is the interaction between Experimental Battlestation and Linkship II? … A: Yes, previous rulings on EBS have clarified that the dock gains the ability during the movement step, thus it can be used by Linkship's ability."
 @11
-E2 RulesPal, "Are there quick answers for … Ral Nel Linkships?": "Each Linkship II rolls one Space Cannon die however many PDS share its space."
+E2 [GhostTrail on BGG, 2025-12-22](bgg:3631634/47053652): "Each Linkship II gets one space cannon shot when there is one or more PDS in the space area of their activated system."
 @12
 E7 Same text: "you may destroy 1 ship in the active system."
 @13
@@ -32,9 +32,9 @@ I7 Same text: the target must be a ship "that does not have SUSTAIN DAMAGE."
 @15
 E6 Community consensus: "What happens if the flagship ability destroys the last player's ship in the system? Do you still retreat? A: Yes, the ships retreat and the ability resolves."
 @16
-I2 RulesPal, "How does Skilled Retreat differ from a normal retreat?": "It isn't a retreat in rules terms but a move." The Last Dispatch triggers "When this unit retreats."
+I2 [sigmazero13 on BGG, 2018-10-29](bgg:1954990/30349026): "Skilled Retreat is not a 'retreat' in the sense of 67.7." The Last Dispatch triggers "When this unit retreats."
 @17
-E2 RulesPal, "How does Skilled Retreat differ from a normal retreat?": "It isn't a retreat in rules terms but a move."
+E2 [sigmazero13 on BGG, 2018-10-29](bgg:1954990/30349026): "Skilled Retreat is not a 'retreat' in the sense of 67.7."
 @18
 N No source found.
 @19

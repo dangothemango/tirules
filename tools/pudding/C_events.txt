@@ -27,7 +27,7 @@ N No source found.
 @13
 N No source found.
 @14
-E2 RulesPal, "Can players look through the Mercenaries for Hire deck?": "No — only the face-up top card is known."
+E2 [GhostTrail on BGG, 2025-12-26](bgg:3633474/47068200): "There's nothing which explicitly allows you to look through the mercenary deck. To me, that implies that only the top card is available for players to look at."
 @15
 I11 Codex IV p. 15: "that player places 3 neutral infantry on that system's planets, split as evenly as possible." The placing player's choice is not stated.
 @16
@@ -84,9 +84,9 @@ N No source found.
 @41
 N No source found.
 @42
-E2 RulesPal, "How does the Total War variant's commodity tally work?": "Units captured without being destroyed, as by the Vuil'raith hero, add nothing."
+E2 [zamoose on BGG, 2025-08-06](bgg:3554720/46433433): "'Capture' is not 'Destroy' and Total War keys off 'destroys or produces hits that destroy'."
 @43
-E2 RulesPal, "Do neutral fighters need capacity, and do neutral units count for Total War?": "They have no cost, so destroying them adds nothing for Total War."
+E2 [AgentDrake on BGG, 2025-11-22](bgg:3616146/46928267): "Destroying them does *not* count for Total War. Neutral units do not have a cost value"
 @44
 E7 Thunder's Edge Rulebook p. 16, Wild, Wild Galaxy: "if there are no planets in a player's home system, they still control every planet in their home system and can score public objectives."
 @45

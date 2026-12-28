@@ -863,6 +863,57 @@ class TestDiscordFormat(unittest.TestCase):
         self.assertIn("\n\n", flat_desc)
         self.assertIn("\n\u2022 ", flat_desc)
 
+    def test_discord_format_homebrew_hint_field(self):
+        msgs = discord_format.format_answer_messages({
+            "question": "How does Industry Secrets work?",
+            "scope": "official",
+            "homebrew_hint": True,
+            "confidence": "low",
+            "discord_summary": "**Confidence: Low** — Not in official rules.",
+        })
+        fields = msgs[0]["embeds"][0].get("fields") or []
+        self.assertGreaterEqual(len(fields), 1)
+        self.assertEqual(fields[0]["name"], "Are you asking a homebrew question?")
+        self.assertIn("homebrew: true", fields[0]["value"])
+        self.assertIn("https://homebrew.tirules2.com/askjolnar?q=How%20does%20Industry%20Secrets%20work%3F", fields[0]["value"])
+
+        # Omitted when homebrew_hint is False or scope is already homebrew
+        msgs_off = discord_format.format_answer_messages({
+            "question": "Can PDS shoot?",
+            "scope": "official",
+            "homebrew_hint": False,
+            "confidence": "high",
+            "discord_summary": "**Confidence: High** — Yes.",
+        })
+        self.assertFalse(any(f["name"] == "Are you asking a homebrew question?" for f in (msgs_off[0]["embeds"][0].get("fields") or [])))
+        msgs_hb = discord_format.format_answer_messages({
+            "question": "How does Industry Secrets work?",
+            "scope": "homebrew",
+            "homebrew_hint": True,
+            "confidence": "high",
+            "discord_summary": "**Confidence: High** — Yes.",
+        })
+        self.assertFalse(any(f["name"] == "Are you asking a homebrew question?" for f in (msgs_hb[0]["embeds"][0].get("fields") or [])))
+
+    def test_shared_answer_preserves_homebrew_hint(self):
+        stored = {}
+        fake_ddb = mock.MagicMock()
+        fake_ddb.put_item.side_effect = lambda TableName, Item: stored.__setitem__(Item["pk"]["S"], Item)
+        fake_ddb.get_item.side_effect = lambda TableName, Key: {"Item": stored[Key["pk"]["S"]]} if Key["pk"]["S"] in stored else {}
+        result = {
+            "question": "What does Industry Secrets do?",
+            "scope": "official",
+            "homebrew_hint": True,
+            "confidence": "low",
+            "used_web_search": False,
+            "answer_markdown": "Not found in official sources.",
+            "retrieved": {"primary": [], "cards": [], "notes": []},
+        }
+        sid = state.save_shared_answer(result, source="web", table="tirules-jolnar-state", ddb=fake_ddb)
+        loaded = state.get_shared_answer(sid, table="tirules-jolnar-state", ddb=fake_ddb)
+        self.assertIsNotNone(loaded)
+        self.assertTrue(loaded["homebrew_hint"])
+
     def test_link_fields_escaping_and_footer_disclaimer(self):
         msgs = discord_format.format_answer_messages(
             {
@@ -2415,11 +2466,39 @@ class TestAnswerConsistency(unittest.TestCase):
         self.assertEqual(bot._counterarguments_markdown([], bot._score_fields(5, [])), "")
 
     def test_discord_summary_keeps_every_reading(self):
-        raw = ("**(1) No, (2) Yes, (3) 2 units at -2 cost.** Placement on Avernus is unresolved.\n\n"
-               "- **No, by LRR 68.4:** " + "space only. " * 20 + "\n- **Yes, by the Coexist wording:** " + "it may coexist. " * 15)
+        raw = ("**(1) No, (2) Yes.** Unresolved.\n\n"
+               "- **No, by LRR 68.4:** space only, cannot coexist on a planet.\n"
+               "- **Yes, by the Coexist wording:** it may coexist there.")
         out = bot.compress_for_discord("", confidence="medium", confidence_text="2/5 \u00b7 Disputed", raw_summary=raw)
-        self.assertGreater(len(out), 500)
+        self.assertLessEqual(len(out), bot.DISCORD_SUMMARY_MAX_CHARS)
+        self.assertLess(len(out), 500)
+        self.assertIn("No, by LRR 68.4", out)
         self.assertIn("Yes, by the Coexist wording", out)
+
+    def test_off_topic_returns_other_without_web_search(self):
+        resp_data = {
+            "answer_type": "other",
+            "opposing_readings": [],
+            "confidence_score": None,
+            "confidence_parts": [],
+            "needs_web_search": False,
+            "uncertainty_reason": "",
+            "web_search_queries": [],
+            "answer_markdown": "I only answer Twilight Imperium 4th Edition questions.",
+            "discord_summary": "I only answer Twilight Imperium 4th Edition questions.",
+            "cited_sources": [],
+            "tirules_links": [],
+        }
+        fake_resp = {"candidates": [{"content": {"role": "model", "parts": [{"text": json.dumps(resp_data)}]}}], "usageMetadata": {}}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "corpus.sqlite")
+            _make_sample_db(db_path)
+            with mock.patch.object(bot, "call_gemini", return_value=fake_resp) as mock_call:
+                res = bot.ask("What is the capital of France?", db_path=db_path, api_key="k", brave_api_key="")
+        self.assertEqual(mock_call.call_count, 1)
+        self.assertEqual(res["confidence"], "other")
+        self.assertIsNone(res["confidence_score"])
+        self.assertFalse(res["used_web_search"])
 
     def test_confidence_scale_discord_header(self):
         kw = {"confidence": "medium", "confidence_text": "2/5 \u00b7 Disputed"}
@@ -2811,17 +2890,22 @@ class TestAuditDrivenFixes(unittest.TestCase):
 class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
     def test_official_vs_homebrew_isolation_on_local_corpus(self):
         q = "How does Industry Secrets (Shipwrights of Axis promissory note) interact with a unit's Production value?"
+        # Official scope must stay strictly isolated even when the question names homebrew; hint is set instead
         off = bot.ask(q, scope="official", dry_run=True)
         hb_in_off = sum(1 for r in off["retrieved"]["cards"] if r["scope"] == "homebrew") + sum(
             1 for r in off["retrieved"]["notes"] if r["kind"] == "homebrew_note"
         )
+        self.assertEqual(off["scope"], "official")
         self.assertEqual(hb_in_off, 0)
+        self.assertTrue(off["homebrew_hint"])
 
         hb = bot.ask(q, scope="homebrew", dry_run=True)
         hb_in_hb = sum(1 for r in hb["retrieved"]["cards"] if r["scope"] == "homebrew") + sum(
             1 for r in hb["retrieved"]["notes"] if r["kind"] == "homebrew_note"
         )
+        self.assertEqual(hb["scope"], "homebrew")
         self.assertGreater(hb_in_hb, 0)
+        self.assertFalse(hb["homebrew_hint"])
 
     def test_argent_breakthrough_includes_lrr_transport_on_turn_zero(self):
         q = (
@@ -2894,9 +2978,22 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
             conn = sqlite3.connect(path)
             notes, total, linked = build_corpus.add_note_proofs(conn)
             conn.commit()
+            non_bgg_total = non_bgg_linked = 0
+            bgg_proofs = []
+            for (raw_proofs,) in conn.execute("SELECT proofs FROM note_proofs"):
+                for p in json.loads(raw_proofs):
+                    if p["source_id"] == "2":
+                        bgg_proofs.append(p)
+                    else:
+                        non_bgg_total += 1
+                        non_bgg_linked += p["chunk_id"] is not None
             conn.close()
             self.assertGreater(notes, 1500)
-            self.assertGreater(linked / total, 0.9)
+            self.assertGreater(non_bgg_linked / non_bgg_total, 0.9)
+            self.assertGreater(len(bgg_proofs), 1000)
+            for p in bgg_proofs:
+                self.assertIn("https://boardgamegeek.com/thread/", p["text"])
+                self.assertNotIn("](bgg:", p["text"])
             q = "Saar blew up their own home system with a relic. Can they still get points for public objectives?"
             got = bot.ask(q, db_path=path, dry_run=True)["retrieved"]
             self.assertIn("unaffected by the negative", bot._format_proofs_block(got["proofs"], set()))
@@ -2913,6 +3010,58 @@ class TestOptionalLocalCorpusBenchmark(unittest.TestCase):
         self.assertEqual(retrieval.search_note_proofs(conn, ["Saar home system"]), [])
         self.assertEqual(bot._question_parts("Setup here for all.\n(1) First part of it?\n(2) Second part of it?"),
                          ["Setup here for all.", "First part of it?", "Second part of it?"])
+
+    def test_log_audit_rulings_are_retrieved(self):
+        """Questions the bot got wrong or answered inconsistently in the Dec 2026 log audit."""
+        def got(q):
+            r = bot.ask(q, scope="official", dry_run=True)["retrieved"]
+            return " ".join(x["content"] for x in r["primary"]), r
+        text, _ = got("What if the final breakthrough is gained but there is no system that can take Thunder's Edge into it?")
+        self.assertIn("If this is still impossible it may be placed in a supernova", " ".join(text.split()))
+        _, r = got("Can Make an Example of Their World be scored by destroying the last neutral infantry with bombardment?")
+        self.assertTrue(any("there is no neutral player" in n["content"] for n in r["notes"]))
+        for q in ("Slumberstate Computing (Titans): Are cards also drawn when Titans control the planet and the other player is the guest?",
+                  "Others coexist on a planet Deepwrought controls. Do Deepwrought's own units there count as coexisting?"):
+            text, r = got(q)
+            self.assertIn("Only the coexisting player counts themselves as controlling", " ".join(text.split()), q)
+            self.assertIn("Coexist", [c["title"] for c in r["cards"]], q)
+
+    def test_homebrew_questions_on_the_main_site(self):
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            for q in ("Do berserker of calendar can have more than one glory token in a system ?",
+                      "can i move wound token with nivyn mech", "as li-zho can you put two traps on one planet",
+                      "can i use folded space from dicordant stars to go to malace", "What does Industry Secrets do?"):
+                self.assertTrue(retrieval.mentions_homebrew(conn, q), q)
+            for q in ("Can I play Direct Hit after a retreat?", "How does the Fracture work?", "Can Yin use Brother Milor?",
+                      "Does the Mentak flagship stop sustain damage?", "What is the glory of winning?"):
+                self.assertFalse(retrieval.mentions_homebrew(conn, q), q)
+        finally:
+            conn.close()
+        off = bot.ask("Can the Berserkers of Kjalengard have more than one glory token in a system?", scope="official", dry_run=True)
+        self.assertEqual(off["scope"], "official")
+        self.assertTrue(off["homebrew_hint"])
+        self.assertEqual(sum(1 for n in off["retrieved"]["notes"] if n["kind"] == "homebrew_note"), 0)
+        self.assertEqual(sum(1 for c in off["retrieved"]["cards"] if c["scope"] == "homebrew"), 0)
+
+        hb = bot.ask("Can the Berserkers of Kjalengard have more than one glory token in a system?", scope="homebrew", dry_run=True)
+        self.assertEqual(hb["scope"], "homebrew")
+        self.assertFalse(hb["homebrew_hint"])
+        self.assertIn("There is no limit to the number of glory tokens in a single system.",
+                      [n["content"] for n in hb["retrieved"]["notes"]])
+
+    def test_tiles_named_by_number(self):
+        conn = retrieval.open_db(retrieval.DEFAULT_DB)
+        try:
+            def titles(q):
+                return [r["title"] for r in retrieval.lookup_tiles(conn, q)]
+            self.assertEqual(titles("What is on tile 97?"), ["Faunus"])
+            slices = titles("Which is best?\n97,20,67,105,114\n35, 63, 41, 74, 40")
+            for name in ("Faunus", "Tinnes", "Vorhal", "Bereg"):
+                self.assertIn(name, slices)
+            self.assertEqual(titles("I have 3 infantry, 2 mechs and 10,000 reasons"), [])
+        finally:
+            conn.close()
 
     def test_rule_cards_included_when_named_cards_fill_the_limit(self):
         q = ("Muaat has Stellar Genesis, Prototype War Sun II and Light/Wave Deflector. Creuss has 1 infantry "

@@ -7,16 +7,16 @@
     <ol class="note">
     <li>When a player gains control of a planet that is not controlled by another player, they explore it before resolving any &ldquo;after you gain control of a planet&rdquo; abilities, such as the <i>Integrated Economy</i> technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does exploration work?&rdquo;: &ldquo;When you gain control of a planet nobody controlled, draw a card from the exploration deck matching its trait; this happens before &lsquo;after you gain control&rsquo; effects like Integrated Economy or Pre-Fab Arcologies.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2774297/article/39024237#39024237" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-12-12</a>: &ldquo;Exploration is a when trigger, Integrated Economy and Pre-Fab Arcologies are after triggers&rdquo;</li>
         </ul></li>
     <li>Before resolving an exploration card, it is revealed to all players.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: transactions may occur &ldquo;after an exploration card is revealed but before it resolves.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2716886/article/38367197#38367197" target="_blank" rel="noopener">Clipper on BGG, 2021-08-30</a>: &ldquo;The only thing you can do after revealing the card but before resolving the card is transactions with your neighbors.&rdquo;</li>
         </ul></li>
     <li>A player may perform transactions after revealing an exploration card and before resolving it.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Can a transaction be performed in the middle of an exploration? A: Yes, transactions may occur after an exploration card is revealed, before the effect is resolved.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can abilities be used after an exploration card is revealed but before it resolves?&rdquo;: &ldquo;Only transactions, per a FAQ entry players quote.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2716886/article/38367197#38367197" target="_blank" rel="noopener">Clipper on BGG, 2021-08-30</a>: &ldquo;The only thing you can do after revealing the card but before resolving the card is transactions with your neighbors.&rdquo;</li>
         </ul></li>
     <li>If a player is to gain multiple planets in a system, they choose the order in which they gain them, and explore each planet as they gain it before gaining the next.<sup>4,8</sup>
         <ul>

@@ -1,14 +1,14 @@
 @0
 E1 LRR 16.4c: "A player's fighters and ground forces do not count against capacity during combat. At the end of combat, any excess units are removed."
-E2 RulesPal, "If my carrier is destroyed in combat …?": "capacity isn't checked during combat, so they stay while it lasts."
-I3 Learn to Play: the excess units are destroyed "If at any time" capacity is exceeded, outside combat.
+E2 [hooliganj on BGG, 2024-10-16](bgg:3388282/45031342): "capacity isn't considered while space combat is still going on."
 E5 Designer ruling: "During a combat, the fighters would persist until the end of combat."
+I3 Learn to Play: the excess units are destroyed "If at any time" capacity is exceeded, outside combat.
 @1
-E2 RulesPal, "Can I deliberately go over my fleet pool by moving or producing, then remove ships of my choice?": "Yes — nothing stops you; you just remove the excess right away, choosing which."
+E2 [IncrediSteve on BGG, 2020-09-27](bgg:2511121/35912290): "You could intentionally go over your fleet supply and then lose ships"
 E5 Designer ruling: "Once all ships are in, fleet supply is in violation and must immediately be dealt with."
 E6 Community consensus, on Auto-Factories: "with zero in fleet you can produce 3 ships, gain the fleet token, then remove 2 ships to fleet pool."
 @2
-E2 RulesPal, "Can fighters stay in a system without a carrier or space dock?": "Fighter IIs that don't fit in capacity count against your fleet pool like other ships."
+E2 [Clipper on BGG, 2020-09-24](bgg:2509203/35886892): "the ones that don't fit within the capacity will be treated like normal ships"
 @3
-E2 RulesPal, "When is the fleet pool limit checked …?": "At all times, except for ships that are only moving through other systems."
+E2 [AgentDrake on BGG, 2021-03-25](bgg:2627916/37338234): "Fleet Pool does not apply to ships moving through systems"
 E5 Designer ruling (Bocks, Mar 17, 2018): "In neither instance do you need to destroy any ships due to fleet supply"

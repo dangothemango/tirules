@@ -47,6 +47,7 @@ if ($ask_turnstile_site_key === false) {
 
 <section id="ask-result" class="ask-panel" hidden>
 <div id="ask-badges"></div>
+<div id="ask-homebrew-hint" class="ask-homebrew-hint" hidden></div>
 <div id="ask-answer" class="ask-answer"></div>
 <div id="ask-feedback" class="ask-feedback" hidden>
 <span class="ask-meta">Was this answer helpful?</span>
@@ -84,6 +85,7 @@ if ($ask_turnstile_site_key === false) {
   var stepsEl = document.getElementById('ask-steps');
   var resPanel = document.getElementById('ask-result');
   var badgesEl = document.getElementById('ask-badges');
+  var hbHintEl = document.getElementById('ask-homebrew-hint');
   var answerEl = document.getElementById('ask-answer');
   var fbWrap = document.getElementById('ask-feedback');
   var fbStatus = document.getElementById('ask-feedback-status');
@@ -437,6 +439,10 @@ if ($ask_turnstile_site_key === false) {
     resetFeedback();
     stepsEl.innerHTML = '';
     badgesEl.innerHTML = '';
+    if (hbHintEl) {
+      hbHintEl.hidden = true;
+      hbHintEl.innerHTML = '';
+    }
     answerEl.innerHTML = '';
     linksEl.innerHTML = '';
     webEl.innerHTML = '';
@@ -556,6 +562,18 @@ if ($ask_turnstile_site_key === false) {
       (r.cached ? '<span class="ask-badge">cached</span>' : '');
     refreshBudget();
 
+    if (hbHintEl) {
+      if (r.homebrew_hint && SCOPE === 'official') {
+        var hbQ = String(r.question || (qEl ? qEl.value : '') || '').trim();
+        var hbUrl = 'https://homebrew.tirules2.com/askjolnar' + (hbQ ? '?q=' + encodeURIComponent(hbQ) : '');
+        hbHintEl.innerHTML = '<b>Are you asking a homebrew question?</b> This site only checks official rules. <a href="' + esc(hbUrl) + '">Ask on homebrew.tirules2.com</a> (includes unofficial <i>Discordant Stars</i> rules).';
+        hbHintEl.hidden = false;
+      } else {
+        hbHintEl.hidden = true;
+        hbHintEl.innerHTML = '';
+      }
+    }
+
     answerEl.innerHTML = renderMd(r.answer_markdown || '(empty answer)');
     resetFeedback();
     if (fbWrap && r.log_id) {
@@ -614,9 +632,17 @@ if ($ask_turnstile_site_key === false) {
     if (!window.URLSearchParams) return;
     var params = new URLSearchParams(window.location.search);
     var shareId = (params.get('id') || '').trim();
-    if (!shareId || !/^[A-Za-z0-9_-]{16,32}$/.test(shareId)) return;
+    if (!shareId || !/^[A-Za-z0-9_-]{16,32}$/.test(shareId)) {
+      var prefillQ = (params.get('q') || '').trim();
+      if (prefillQ && qEl) qEl.value = prefillQ.slice(0, 1200);
+      return;
+    }
     resPanel.hidden = false;
     badgesEl.innerHTML = '';
+    if (hbHintEl) {
+      hbHintEl.hidden = true;
+      hbHintEl.innerHTML = '';
+    }
     linksEl.innerHTML = '';
     webEl.innerHTML = '';
     cardsBody.innerHTML = '';

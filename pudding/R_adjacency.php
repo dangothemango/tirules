@@ -7,7 +7,7 @@
     <ol class="note">
     <li>A unit is not adjacent to the system it is in.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do ships in Mecatol Rex&rsquo;s system, or in an anomaly, count as adjacent to it for objectives?&rdquo;: &ldquo;No &mdash; a system isn&rsquo;t adjacent to itself.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2247489/article/32587482#32587482" target="_blank" rel="noopener">IncrediSteve on BGG, 2019-07-31</a>: &ldquo;a system is not adjacent to itself.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 6.2a: &ldquo;A unit or planet is adjacent to all system tiles that are adjacent to the system tile that contains that unit or planet. a A system is not adjacent to itself.&rdquo; a system is not adjacent to itself, so a unit in it is not adjacent to it.</li>
         </ul></li>
     </ol>

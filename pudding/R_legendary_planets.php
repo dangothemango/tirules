@@ -7,7 +7,7 @@
     <ol class="note">
     <li>Legendary planet ability cards exhaust and ready independently from their respective planet card.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a legendary planet&rsquo;s ability card exhausted when I take the planet?&rdquo;: &ldquo;It works independently of the planet: you can use it after spending the planet.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2878578/article/40208561#40208561" target="_blank" rel="noopener">sigmazero13 on BGG, 2022-06-05</a>: &ldquo;Yes. The ability card is exhausted separately.&rdquo;</li>
         </ul></li>
     <li>A legendary planet ability card will ready in the status phase.<sup>1</sup>
         <ul>
@@ -15,7 +15,7 @@
         </ul></li>
     <li>An ability that readies a planet cannot be used to ready a legendary planet ability card.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a legendary planet&rsquo;s ability card exhausted when I take the planet?&rdquo;: &ldquo;effects that ready the planet don&rsquo;t ready it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2564072/article/36567563#36567563" target="_blank" rel="noopener">LovingAngel on BGG, 2020-12-22</a>: &ldquo;If the exploration card allows you to refresh a planet card, it only allows to refresh the planet card, not the Legendary card.&rdquo;</li>
         </ul></li>
     <li>If an effect instructs a player to &ldquo;end your turn&rdquo;, that player may still resolve any &ldquo;at the end of your turn&rdquo; abilities, including those of legendary planets.<sup>4,6</sup>
         <ul>

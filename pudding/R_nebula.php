@@ -19,7 +19,7 @@
         </ul></li>
     <li>Movement bonuses, such as those from the <i>Gravity Drive</i> technology or the <i>Flank Speed</i> action card, are added to the move value of 1.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do nebulae work for movement, and does Gravity Drive help?&rdquo;: &ldquo;A ship leaving a nebula has move 1, and bonuses like Gravity Drive or Flank Speed are then added on top.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3495600/article/45949096#45949096" target="_blank" rel="noopener">Old_Man_gi on BGG, 2025-04-13</a>: &ldquo;The movement is set to one, then bonuses can be applied (such as GD and Flank speed)&rdquo;</li>
         </ul></li>
     <li>The defender&rsquo;s +1 applies only to combat rolls during space combat; like other <a href="/R_modifiers">combat roll modifiers</a>, it does not modify anti&ndash;fighter barrage, bombardment or space cannon rolls.<sup>1</sup>
         <ul>

@@ -1,21 +1,23 @@
 @0
-E2 RulesPal, "Can I mark an objective as soon as I meet it and score it later …?": "You must qualify at the moment you score. Status-phase objectives check the condition then."
+E2 [IncrediSteve on BGG, 2020-11-08](bgg:2537469/36232826): "You definitely have to still be actively blockading it during the Status Phase"
+E2 [sigmazero13 on BGG, 2019-03-14](bgg:2167860/31491303): "you have to still meet the requirement at the exact moment you score it."
 E1 LRR 61.5a: "When a player scores an objective during the status phase, they must fulfill the requirement on the card during the “Score Objectives” step of the status phase to score that objective."
 E3 Learn to Play: "requirement on the card during the 'Score Objectives' step of the status phase to score that objective."
 @1
-E2 RulesPal, "Do revealed public objectives stay in play, and can several players score the same one?": "Any number of players can score each, but each player scores a given objective only once."
+E2 [AgentDrake on BGG, 2020-06-21](bgg:2452043/35158022): "Any number of players may score public objectives"
 E3 Learn to Play: "Any number of players can score each of these objectives."
 @2
-E2 RulesPal, "How and when are action-phase secret objectives scored?": "Secret objectives marked Action Phase are scored the moment you meet them, even on another player's turn and even after you have passed."
+E2 [Cacotopos on BGG, 2021-02-27](bgg:2610970/37124036): "You don’t have to be the active player."
 I1 LRR 61.5b: "When a player scores an objective during the action phase, they can do so at any time during that phase." any time in the phase, not limited to own turn.
 @3
-E2 RulesPal, "If two players could each score an action-phase objective in the same combat, who scores first?": "Whichever condition is met first. Destroying a flagship or war sun happens during a combat round, before the combat ends and has a winner."
+E2 [Clipper on BGG, 2020-10-02](bgg:2513814/35946181): "The destruction of the flagship happens before the combat result is determined."
+E2 [Clipper on BGG, 2020-10-02](bgg:2513814/35946181): "it will be the active player that gets to score the Secret-made-Public Objective first"
 @4
-E2 RulesPal, "Which kills trigger Nekro's Technological Singularity?": "Kills from Space Cannon, Bombardment … happen outside combat."
+E2 [Clipper on BGG, 2018-01-22](bgg:1857381/28026452): "the Space Cannon Offense happens outside of Space Combat and Bombardment happens outside of ground combat."
 I1 LRR Movement, Step 2: "Space Cannon Offense: After the Move Ships step, players can use the Space Cannon abilities of their units in the active system." Space combat is a later step of the tactical action.
 I1 LRR Invasion: "Step 1 – Bombardment" and "Step 3 – Space Cannon Defense" come before "Step 4 – Ground Combat."
 @5
-E2 Same entry: "Anti-Fighter Barrage is part of combat and counts."
+E2 [Clipper on BGG, 2019-02-16](bgg:2152383/31274863): "Anti-Fighter Barrage happens during the first round of a space combat."
 E1 LRR Space Combat: "Step 1 – Anti-Fighter Barrage: If this is the first round of a space combat, the players may simultaneously use the Anti-Fighter Barrage ability of any of their units in the active system."
 E5 Designer ruling (livestrongbelwas, Feb 08, 2018): "Anti-Fighter Barrage, which is its own distinct timing (essentially the first step of combat)"
 @6
@@ -25,5 +27,5 @@ I1 LRR 45.4: "If a player has more than three secret objective cards after drawi
 N No source found.
 @8
 E1 LRR FAQ: "Can you intentionally reveal hidden information to another player, such as … your secret objective? A: Yes. This information is kept hidden by default, but it is permissible to reveal it."
-E2 RulesPal, "Can I show my action cards or secret objectives to other players?": "Yes — you may reveal your own hidden cards to anyone at any time, and they still count as hidden afterwards."
+E2 [hooliganj on BGG, 2019-02-23](bgg:2156500/31328890): "You are allowed to show any card you hold to any other player, or even to the whole table, whenever you want."
 E5 Designer ruling (x3n d0g, 1/25/2019): "If you feel you have a reason to show someone a card, perhaps as part ot a negotiation or to convince them to do something for you, that is your prerogative and I would prefer not to restrict that."

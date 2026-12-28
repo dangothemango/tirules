@@ -8,7 +8,7 @@
     <li>Players cannot resolve transactions during the strategy phase or the status phase. Players may still negotiate during these phases, but the terms of a deal that involves trade goods cannot be resolved immediately, so that deal is not binding.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;You can make transactions during the Action Phase (restricted by neighbors and player turns) and during the Agenda Phase (freely) but not during the Strategy or Status Phases.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When is a deal binding?&rdquo;: &ldquo;Only when its terms resolve immediately.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1831975/article/26738505#26738505" target="_blank" rel="noopener">Sande24 on BGG, 2017-08-24</a>: &ldquo;the player has to make the decision NOW. Deals that have any prerequisite do not count.&rdquo;</li>
         </ul></li>
     <ol><li>The <a href="/F_nomad">Nomad</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Nomad#Faction_Technologies:~:text=Temporal%20Command%20Suite"><i>Temporal Command Suite</i></a> technology and the <a href="/F_yssaril">Yssaril</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Yssaril_Tribes#Breakthrough:~:text=Deepgloom%20Executable"><i>Deepgloom Executable</i></a> breakthrough may allow a transaction at these times.<sup>*</sup>
         <ul>
@@ -39,16 +39,16 @@
         </ul></li></ol>
         <li>A player may perform a transaction during combat with their opponent, even if they are neighbors only in the active system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a transaction an action, and when during a turn can it happen?&rdquo;: &ldquo;the active player can make one with each neighbor at any point in their turn, even mid-combat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2367710/article/34022288#34022288" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-02-11</a>: &ldquo;A player can resolve a transaction at any time during his turn, even during a combat.&rdquo; Quoting the LRR.</li>
         </ul></li>
     <li>Commodities received in a transaction cannot be given back as part of that same transaction; doing so would require a second transaction.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When do commodities turn into trade goods, and can I give them and get them back in one transaction?&rdquo;: &ldquo;A transaction is one simultaneous exchange, so commodities you receive can&rsquo;t be sent back in it; that would be a second transaction.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2602981/article/37019453#37019453" target="_blank" rel="noopener">Clipper on BGG, 2021-02-16</a>: &ldquo;You cannot trade the commodities that you are turning into trade goods back to the other side of the transaction. That would require a second transaction&rdquo;</li>
         </ul></li>
     </ol>
     <li>If a player may perform multiple actions on their turn, they may still only resolve one transaction with each of their neighbors.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a transaction an action, and when during a turn can it happen?&rdquo;: &ldquo;the active player can make one with each neighbor at any point in their turn.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2441509/article/35016412#35016412" target="_blank" rel="noopener">TerTer on BGG, 2020-06-04</a>: &ldquo;you can have 1 transaction with each player each turn.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 94.1: &ldquo;During the active player&rsquo;s turn, they may resolve up to one transaction with each of their neighbors.&rdquo; limit is per turn, not per action.</li>
         </ul></li>
     <li>If an agenda is discarded and replaced with another, players who resolved a transaction during the discarded agenda may resolve another transaction during the replacement agenda.<sup>5</sup>

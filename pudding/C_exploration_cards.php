@@ -44,7 +44,7 @@
     <ol class="note">
     <li>The <a href="/F_xxcha">Xxcha</a> player may use their <a href="https://twilight-imperium.fandom.com/wiki/The_Xxcha_Kingdom#Faction_Abilities:~:text=Peace%20Accords"><sc>Peace Accords</sc></a> faction ability to gain control of a planet with <i>Demilitarized Zone</i> attached.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can a planet with the Demilitarized Zone attachment be invaded?&rdquo;: &ldquo;Effects that take control without placing units, such as Peace Accords, still can.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2581843/article/36762487#36762487" target="_blank" rel="noopener">zamoose on BGG, 2021-01-17</a>: &ldquo;Xxcha&rsquo;s Peace Accord is the only exception to a DMZ planet changing hands.&rdquo;</li>
         </ul></li>
     <li>Ground forces cannot be committed to a planet with <i>Demilitarized Zone</i> attached.<sup>*</sup>
         <ul>
@@ -153,7 +153,7 @@
     <li>If the Ion Storm token is in a system containing a wormhole of the same type, a player chooses which wormhole they use when moving through a wormhole of that type. The Ion Storm token only flips if it was the chosen wormhole.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;When you move between systems that both contain a viable wormhole path, you can choose to use those wormholes, a different set of wormholes that are adjacent, or regular adjacency. The player moving the ships chooses the path.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does the Ion Storm flip &hellip;?&rdquo;: &ldquo;With several wormhole routes, the moving player chooses which, if any, they use, which decides whether the Ion Storm flips.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2635029/article/37924465#37924465" target="_blank" rel="noopener">Neurosion on BGG, 2021-06-16</a>: &ldquo;The player moving the ships chooses the path their ships move through.&rdquo; Quoting the Unofficially Official FAQ.</li>
         </ul></li>
     <li>If ships are moved through the Ion Storm token wormhole outside of the <b>Move Ship</b> or <b>Retreat</b> substeps of a tactical action, such as by the effect of the <i>Skilled Retreat</i> action card, the Ion Storm token is not flipped.<sup>*</sup>
         <ul>
@@ -215,7 +215,8 @@
     <ol class="note">
     <li>The player that gains the Mirage planet card gains control of Mirage and places a control token on it. As it was not controlled by another player, they explore it as a cultural planet.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When I find Mirage by exploring, do I control it and explore it too?&rdquo;: &ldquo;Yes &mdash; take the planet card, place a control token, and explore it as a cultural planet, since you gained control of a planet nobody controlled.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2640948/article/37493570#37493570" target="_blank" rel="noopener">Kazadoom on BGG, 2021-04-14</a>: &ldquo;you grab the card, explore and put a control token onto it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2640948/article/37493579#37493579" target="_blank" rel="noopener">pkitty on BGG, 2021-04-14</a>: &ldquo;When a player takes control of a planet that is not already controlled by another player, they explore that planet.&rdquo; Quoting LRR 35.1.</li>
         </ul></li>
     </ol>
 

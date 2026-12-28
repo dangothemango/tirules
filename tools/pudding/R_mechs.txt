@@ -1,3 +1,4 @@
 @0
-E2 RulesPal, "Are mechs ground forces?": "Yes, for every purpose. They aren't infantry, so infantry-only rules … don't apply to them."
+E2 [Clipper on BGG, 2021-07-25](bgg:2698246/38150760): "Mechs are ground forces for every purpose."
+E2 [Clipper on BGG, 2021-08-08](bgg:2705516/38239651): "Mechs are not infantry."
 I1 LRR 43: "All infantry and mech units in the game are ground forces."

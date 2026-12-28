@@ -1,35 +1,35 @@
 @0
-E2 RulesPal, "Do players start the game with commodities, trade goods or action cards?": "No — nobody starts with commodities, trade goods or action cards."
+E2 [Clipper on BGG, 2018-02-25](bgg:1947274/28378957): "Nor do you get any action cards"
 @1
 N No source found.
 @2
 E1 LRR FAQ: "Can you intentionally reveal hidden information to another player, such as an action card from your hand …? A: Yes. This information is kept hidden by default, but it is permissible to reveal it."
-E2 RulesPal, "Can I show my action cards or secret objectives to other players?": "Yes — you may reveal your own hidden cards to anyone at any time, and they still count as hidden afterwards."
+E2 [hooliganj on BGG, 2019-02-23](bgg:2156500/31328890): "You are allowed to show any card you hold to any other player, or even to the whole table, whenever you want."
 E5 Designer ruling (sigmazero13, Jan 16, 2018): "There are no rules preventing players from showing an an action card from their hand."
 @3
 E1 LRR 23.5: "When a deck is depleted, players shuffle the deck's discard pile and place it facedown to create a new deck."
 @4
-E2 RulesPal, "In what order are action cards drawn in the status phase?": "In initiative order, though it rarely matters in practice."
+E2 [sigmazero13 on BGG, 2017-12-19](bgg:1904465/27749957): "Strictly speaking it should be in initiative order, but practically speaking I don't think it really matters."
 @5
 N No source found.
 @6
 N No source found.
 @7
-E2 RulesPal, "If my action card is cancelled by Sabotage, can I play another copy …?": "Yes — a cancelled card is treated as never having been played."
+E2 [Clipper on BGG, 2022-06-08](bgg:2879775/40225752): "a card with the same name can be played if the first is Sabotaged."
 E5 Designer ruling: "Because the card was cancelled, yes, you can play another copy of the same action card."
 @8
 E1 LRR FAQ: "'Lucky Shot' and other similar effects can only be used against other player's units and planets."
-E2 RulesPal: "abilities that destroy units can only be used against other players' units and planets."
+E2 [mliszewski on BGG, 2019-09-24](bgg:2281004/33000268): "'Lucky Shot' and other similar effects can only be used against other player's units and planets."
 E5 Designer ruling (Yin4Life, 12/10/2018): "No, You cannot use Lucky Shot to target one of your own ships."
 @9
-E2 RulesPal, "Can I play an action card whose effect would amount to nothing …?": "Yes — doing the card's text with a result of zero still counts as resolving it."
+E2 [Dane Beltrami, relayed by sigmazero13 on BGG, 2020-03-18](bgg:2280071/34312353): "it is possible to resolve plague on an empty planet."
 @10
 I5 Designer ruling (x3n d0g, 1/25/2019): "think Repeal Law when there are no laws in play" Repeal Law is the cited example of a card with no legal target that cannot be played.
 @11
 E1 LRR 2.4: "If a player ever has more than seven action cards, that player must choose seven cards to keep and discard the rest."
-E2 RulesPal, "If I have 7 action cards and draw 2 …?": "Draw both, then discard down to seven."
+E2 [Clipper on BGG, 2018-05-22](bgg:1997278/29132560): "just draw both cards and decide which two to discard."
 E3 Learn to Play: "If a player exceeds this number, they must choose which seven cards they wish to keep and discard the rest."
 @12
-E2 RulesPal, "Is the action card discard pile face up, and can players look through it?": "Yes to both — discards are face up and public."
+E2 [0 hr on BGG, 2018-06-06](bgg:2005549/29254422): "Action cards are discarded faceup and players may look through the discard deck."
 E5 Designer ruling: "Action cards are discarded faceup and players may look through the discard deck."
 E4 Designer ruling: "the discard is public knowledge."

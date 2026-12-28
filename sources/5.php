@@ -258,7 +258,7 @@
 </ul>
 <h2><a href="/R_strategy_phase">Strategy Phase</a></h2>
 <ul>
-    <li>If a player chooses a strategy card, but later loses it, they will keep any trade goods that were on the strategy card.<sup>5</sup>
+    <li>If a player chooses a strategy card, but later loses it, they will keep any trade goods that were on the strategy card.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;In both the situations you mentioned there (Quantum Datahub Node and Acquiescence) the player who picked the strategy card originally would get the trade goods.&rdquo;</li>
         </ul></li>
@@ -386,11 +386,11 @@
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (garfielder, Sep 19 2017), asked whether &ldquo;lonely Space Dock can still be saved if all enemy ships destroyed by Space Cannon fire&rdquo;: &ldquo;I&rsquo;m afraid not&mdash;if the Saar Space dock was alone when the ships move in, it is destroyed, though the space cannons can certainly attempt to avenge it.&rdquo;</li>
         </ul></li>
-    <li>If another player&rsquo;s ships move through a system that contains a Floating Factory and none of the Saar player&rsquo;s ships, the Floating Factory is not destroyed; it is destroyed only if those ships end their movement in that system.<sup>5</sup>
+    <li>If another player&rsquo;s ships move through a system that contains a Floating Factory and none of the Saar player&rsquo;s ships, the Floating Factory is not destroyed; it is destroyed only if those ships end their movement in that system.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Yin4Life, 12/10/2018): &ldquo;No, only if you stop in the system.&rdquo;</li>
         </ul></li>
-    <li>If the Saar player announces a retreat during a space combat, but all their ships are destroyed that round, any Floating Factories in that system are destroyed without retreating.<sup>5</sup>
+    <li>If the Saar player announces a retreat during a space combat, but all their ships are destroyed that round, any Floating Factories in that system are destroyed without retreating.<sup>2,5</sup>
         <ul>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (garfielder, Sep 19 2017): &ldquo;As a rule, in any situation where a Floating Factory is alone with enemy ships, it is destroyed before it can retreat.&rdquo; Factory with no surviving Saar ships is alone with enemies.</li>
         </ul></li>
@@ -569,7 +569,7 @@
         <ul>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling (sigmazero13, Mar 7, 2018): &ldquo;That&rsquo;s correct, or at least, what is intended.&rdquo; Answer addresses Develop Weaponry; Revolutionize Warfare is the same unit-upgrade count.</li>
         </ul></li>
-    <li>For the <i>Adapt New Strategies</i> objective, a <i>Valefar Assimilator</i> technology will count if and only if it is currently copying another technology.<sup>5</sup>
+    <li>For the <i>Adapt New Strategies</i> objective, a <i>Valefar Assimilator</i> technology will count if and only if it is currently copying another technology.<sup>2,5</sup>
         <ul>
         <li><b>Implicit</b>: <sup>5</sup> FFG ruling (stephen986, Sep 19 2017): &ldquo;The intent was that after placing an assimilator token on another faction&rsquo;s faction specific technology, it would then count toward the secret objective.&rdquo; Counting only once a token is placed on another technology implies the if-and-only-if.</li>
         </ul></li>

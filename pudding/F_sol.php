@@ -7,7 +7,7 @@
     <ol class="note">
     <li><sc>Orbital Drop</sc> may be used multiple times each round, once for each command token spent from the Sol player&rsquo;s strategy pool. Each use is a separate action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Sol&rsquo;s Orbital Drop be used more than once a round &hellip;?&rdquo;: &ldquo;It can be used as many times as you have tokens in your strategy pool, each use as a separate action.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2156962/article/31333485#31333485" target="_blank" rel="noopener">DauntlessK on BGG, 2019-02-24</a>: &ldquo;as long as they are in your strategy pool, yes.&rdquo; Asked about using Orbital Drop repeatedly.</li>
         </ul></li>
     </ol>
 
@@ -15,7 +15,7 @@
     <ol class="note">
     <li>If the Sol player owns the <i>Hyper Metabolism</i> technology, they gain four command tokens during the status phase.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is Hyper Metabolism misprinted?&rdquo;: &ldquo;It stacks with Sol&rsquo;s extra token, so Sol with it gains 4.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1877608/article/27351516#27351516" target="_blank" rel="noopener">Falcone1983 on BGG, 2017-11-05</a>: &ldquo;once the Sol has Hypermetabolism, they get 4 CCs every status phase.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -28,9 +28,9 @@
         </ul></li>
     <ol><li>If a player received <i>Military Support</i> on a previous turn, they may play it at the start of the Sol player&rsquo;s turn, and immediately perform a transaction with the Sol player to regain it. However, <i>Military Support</i> cannot be played twice in one timing window. The active player cannot play <i>Military Support</i> again until the Sol player&rsquo;s next turn.<sup>1,2,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>1</sup> LRR 1.18: &ldquo;Each ability can be resolved once for each occurrence of that ability&rsquo;s timing event.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;because of rule 1.16, that PN cannot be traded and resolved multiple times during the same window (in the case of the Federation of Sol&rsquo;s case, for example).&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How often can Sol&rsquo;s Military Support be used?&rdquo;: &ldquo;At most once per Sol turn.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3099937/article/42443307#42443307" target="_blank" rel="noopener">isterbat on BGG, 2023-06-13</a>: &ldquo;that other player should wait for Sol&rsquo;s next turn to use it again.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 1.18: &ldquo;Each ability can be resolved once for each occurrence of that ability&rsquo;s timing event.&rdquo;</li>
         </ul></li></ol>
     <li><i>Military Support</i> is played before the Sol player may use <a href="https://twilight-imperium.fandom.com/wiki/The_Federation_of_Sol#Faction_Abilities:~:text=Orbital%20Drop"><i>Orbital Drop</i></a>.<sup>*</sup>
         <ul>
@@ -38,11 +38,11 @@
         </ul></li>
     <li><i>Military Support</i> may be played the turn the Sol player passes.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How often can Sol&rsquo;s Military Support be used?&rdquo;: &ldquo;it is used at the start of Sol&rsquo;s turn.&rdquo; The turn Sol passes still starts.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2553452/article/36430729#36430729" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-12-03</a>: &ldquo;It&rsquo;s still your turn when you pass.&rdquo;</li>
         </ul></li>
     <li><i>Military Support</i> may be played when the Sol player has no command tokens in their strategy pool.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Sol&rsquo;s Military Support work if Sol has no strategy token &hellip;?&rdquo;: &ldquo;It works without a token &mdash; the note only spends Sol&rsquo;s strategy token if able.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1974740/article/28802950#28802950" target="_blank" rel="noopener">Clipper on BGG, 2018-04-12</a>: &ldquo;Sol&rsquo;s uses &lsquo;if able&rsquo;. You can thus use it when Sol has no tokens.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling, quoting the card: &ldquo;Remove 1 token from the Sol player&rsquo;s strategy pool, if able.&rdquo;</li>
         </ul></li>
     </ol>
@@ -83,7 +83,7 @@
         </ul></li>
     <li>If the Sol player has no ground forces on a planet they control, ground combat will not occur, and so they cannot place an infantry on that planet. This includes if they lose the last of their ground forces during the <b>Bombardment</b> step of the invasion.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is there a ground combat if Bombardment or Space Cannon Defense wipes out one side first?&rdquo;: &ldquo;No &mdash; ground combat only happens if both players still have ground forces on the planet after those steps.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2286628/article/34777180#34777180" target="_blank" rel="noopener">ajmarshall on BGG, 2020-05-08</a>: &ldquo;Ground combat now only occurs if there are ground forces from both players on the planet after Space Cannon Defense.&rdquo;</li>
         </ul></li>
     </ol>
 

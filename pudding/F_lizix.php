@@ -7,7 +7,7 @@
     <ol class="note">
     <li>Any space docks that are placed by this ability during a tactical action may produce units during the <b>Production</b> step of that tactical action.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I produce at my home space dock during a tactical action elsewhere &hellip;?&rdquo;: &ldquo;the production step only uses units in the system you just activated.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2047011/article/29827580#29827580" target="_blank" rel="noopener">Clipper on BGG, 2018-08-21</a>: &ldquo;The production step of a Tactical Action only allows units in the active system to use their Production ability.&rdquo;</li>
         </ul></li>
     <li>If the L1Z1X player resolves their <sc>Assimilate</sc> ability, and then plays the <i>Infiltrate</i> action card, or vice versa, they will replace zero PDS and space docks with zero PDS and space docks when they resolve the latter ability.<sup>*</sup>
         <ul>
@@ -17,8 +17,8 @@
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 23.4a: &ldquo;that player can remove a unit from any system that does not contain one of their command tokens and place that unit in their reinforcements.&rdquo;</li>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Any instance of &lsquo;replace&rsquo; can be considered to say &lsquo;remove and place&rsquo; if no units are left in reinforcements, and would be covered by Component Limitations in the LRR.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If my reinforcements are empty, must I take units from the board to place a new one?&rdquo;: &ldquo;No &mdash; the rules let you remove a unit from the board to place it elsewhere, but you are not required to. This matters for effects such as L1Z1X Assimilate or Swords to Plowshares.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If all my space docks or PDS are on the board, can I place another?&rdquo;: &ldquo;if none are in reinforcements, you may take one from a system without your command token and place it where the effect directs.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2222161/article/32248016#32248016" target="_blank" rel="noopener">Kinan_rod on BGG, 2019-06-17</a>: &ldquo;The current L1Z1X faction ability text (Assimilate) forces the L1Z1X player to replace the defeated enemy&rsquo;s buildings. This new rule makes it optional.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3268313/article/43982996#43982996" target="_blank" rel="noopener">hooliganj on BGG, 2024-03-19</a>: &ldquo;you are allowed to remove one of your units of that type from any system on the board that does not have one of your command tokens. That even works for space docks and PDS.&rdquo;</li>
         </ul></li>
     <li>When the L1Z1X player gains control of a planet, they also replace coexisting structures on that planet.<sup>6</sup>
         <ul>
@@ -31,7 +31,7 @@
     <li>The <sc>Planetary Shield</sc> ability will prevent the use of the <sc>Harrow</sc> ability on a planet.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 65.2: &ldquo;The &lsquo;Planetary Shield&rsquo; ability prevents an L1Z1X player from using their &lsquo;Harrow&rsquo; faction ability.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the L1Z1X Harrow ability work?&rdquo;: &ldquo;Planetary Shield stops it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2704135/article/38219895#38219895" target="_blank" rel="noopener">Clipper on BGG, 2021-08-05</a>: &ldquo;The &ldquo;Planetary Shield&rdquo; ability prevents an L1Z1X player from using their &ldquo;Harrow&rdquo; faction ability.&rdquo; Quoting the Living Rules Reference.</li>
         <li><b>Implicit</b>: <sup>3</sup> Learn to Play, Planetary Shield: the planet &ldquo;is not an eligible target&rdquo; for Bombardment.</li>
         </ul></li>
     <li>The L1Z1X player cannot use their <sc>Harrow</sc> ability if they are not the active player.<sup>4</sup>
@@ -40,22 +40,23 @@
         </ul></li>
     <li>The L1Z1X player may use their <sc>Harrow</sc> ability at the end of the round in which their last ground force was destroyed. This may cause the combat to end in a draw.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the L1Z1X Harrow ability work?&rdquo;: &ldquo;It still resolves after the round in which L1Z1X lose their last ground force; if it then kills the last defender, the combat is a draw.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1939769/article/28315225#28315225" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2018-02-19</a>: &ldquo;The combat ending doesn&rsquo;t nullify the end of a round of combat trigger. Harrow, in this case, would still resolve.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1939769/article/28324906#28324906" target="_blank" rel="noopener">Dane Beltrami, relayed by Clipper on BGG, 2018-02-20</a>: &ldquo;Harrow goes off (let&rsquo;s say it destroys he last unit of the enemy) 3. The winner is determined (a draw)&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;The combat ending doesn&rsquo;t nullify the end of a round of combat trigger. Harrow, in this case, would still resolve.&rdquo;</li>
         </ul></li>
     <li>Every unit in the active system with the <sc>Bombardment</sc> ability may use it against the planet the ground combat is taking place on, regardless of whether that unit bombarded that planet during the <b>Bombardment</b> step of the invasion.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the L1Z1X Harrow ability work?&rdquo;: &ldquo;Every ship with Bombardment there can join in, not just those that bombarded that planet.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1939769/article/28291775#28291775" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2018-02-16</a>: &ldquo;Each ship in the system can be part of Harrow.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Dane, Feb 16, 2018), &ldquo;&hellip;can they use EVERY ship in the system, or only those that originally bombarded the planet before the combat?&rdquo;: &ldquo;Each ship in the system can be part of Harrow.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR errata: &ldquo;The text of the L1Z1X&rsquo;s &lsquo;Harrow&rsquo; faction ability should read as follows: &lsquo;At the end of each round of ground combat, your ships in the active system may use their bombardment abilities against your opponent&rsquo;s ground forces on the planet.&rsquo;&rdquo;</li>
         </ul></li>
     <ol><li>An Annihilator may bombard when using <sc>Harrow</sc> if that mech is not currently participating in ground combat, even if it has been committed to a different planet, and has been or will be involved in another ground combat during the current invasion.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can L1Z1X mechs bombard through Harrow?&rdquo;: &ldquo;Only when not in that ground combat: a mech fighting on a planet can&rsquo;t bombard it, but one on another planet in the system can.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2553431/article/36429741#36429741" target="_blank" rel="noopener">pedro2112 on BGG, 2020-12-03</a>: &ldquo;Mechs that have already landed on Planet A can participate in Harrow on Planet B as they are not participating in that ground combat.&rdquo;</li>
         </ul></li></ol>
-    <li>The L1Z1X player may use the ability of the <span class="removed"><i>X&ndash;89 Bacterial Weapon &Omega;</i></span> or <i>X&ndash;89 Bacterial Weapon &Omega;&Omega;</i> technologies whenever they bombard.<sup>10,15</sup>
+    <li>The L1Z1X player may use the ability of the <span class="removed"><i>X&ndash;89 Bacterial Weapon &Omega;</i></span> or <i>X&ndash;89 Bacterial Weapon &Omega;&Omega;</i> technologies whenever they bombard.<sup>2,10,15</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Are there common clarifications for specific objectives &hellip;?&rdquo;: &ldquo;Harrow is Bombardment.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2007138/article/29277007#29277007" target="_blank" rel="noopener">Clipper on BGG, 2018-06-10</a>: &ldquo;The key is to use Bombardment, not necessarily during the Bombardment step.&rdquo;</li>
         <li><b>Implicit</b>: <sup>10</sup> Codex I, X-89 Bacterial Weapon: &ldquo;After 1 or more of your units use BOMBARDMENT against a planet, if at least 1 of your opponent&rsquo;s infantry was destroyed, you may destroy all of your opponent&rsquo;s infantry on that planet.&rdquo; triggers whenever units use BOMBARDMENT.</li>
         <li><b>Implicit</b>: <sup>15</sup> Codex 4.5 Technology Card Updates, X-89 Bacterial Weapon: &ldquo;Double the hits produced by your units&rsquo; BOMBARDMENT and ground combat rolls.&rdquo; applies to any BOMBARDMENT use.</li>
         </ul></li>
@@ -69,7 +70,7 @@
         </ul></li>
     <li>If the L1Z1X player has no command tokens in their strategy pool, <i>Cybernetic Enhancements</i> cannot be played.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can L1Z1X Cybernetic Enhancements or Xxcha Political Favor be used if their owner has no command token in the strategy pool?&rdquo;: &ldquo;No &mdash; &hellip; if there is no token to remove, nothing on it resolves.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1974740/article/28802950#28802950" target="_blank" rel="noopener">Clipper on BGG, 2018-04-12</a>: &ldquo;Xxcha&rsquo;s requires a token as it is one paragraph and uses &lsquo;then&rsquo;. L1z1x&rsquo; requires a token for the same reason as Xxcha.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;The command tokens must be present in order to resolve these PNs.&rdquo;</li>
         </ul></li>
     </ol>
@@ -96,11 +97,11 @@
     </ol>
     <li><i>Inheritance Systems</i> may be used when researching a unit upgrade technology, including the L1Z1X player&rsquo;s own faction technologies such as <a href="https://twilight-imperium.fandom.com/wiki/The_L1Z1X_Mindnet#Dreadnought:~:text=Super-Dreadnought">Super Dreadnought</a> II.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What can L1Z1X&rsquo;s Inheritance Systems be used for?&rdquo;: &ldquo;It ignores all prerequisites for one research, unit upgrades and your own faction technologies like Super Dreadnought included.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2456392/article/35215226#35215226" target="_blank" rel="noopener">Marcial on BGG, 2020-06-28</a>: &ldquo;you can use &lsquo;Inheritance Systems&rsquo; to research &lsquo;Super Dreadnought&rsquo;&rdquo;</li>
         </ul></li>
     <li>If <i>Inheritance Systems</i> is researched as the first of two technologies researched back to back, such as with the primary ability of the <i>Technology</i> strategy card or the <i>Ixthian Artifact</i> agenda, it may be used immediately to ignore the prerequisites of the second technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What can L1Z1X&rsquo;s Inheritance Systems be used for?&rdquo;: &ldquo;Researched as the first tech of the Technology primary, it can pay for the second.&rdquo; Ixthian Artifact and other back-to-back research follow the same timing; no source names them.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3017405/article/41612453#41612453" target="_blank" rel="noopener">pkitty on BGG, 2023-01-28</a>: &ldquo;when you&rsquo;re doing the second research, the tech you already acquired definitely counts as yours.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -141,7 +142,7 @@
     <ol class="note">
     <li>Ships in systems with one of the L1Z1X player&rsquo;s command tokens may move.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Argent and L1Z1X heroes move ships &hellip;?&rdquo;: &ldquo;ignoring command tokens in the systems they leave.&rdquo; (Stated for the Argent hero.)</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2857500/article/39966566#39966566" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-04-28</a>: &ldquo;none of the normal Tactical Action movement rules apply to ability movement (which includes the command counter restriction).&rdquo;</li>
         </ul></li>
     <li>When the L1Z1X player&rsquo;s ships move outside of a tactical action, they may transport units from systems that contain the L1Z1X player&rsquo;s command tokens.<sup>4</sup>
         <ul>
@@ -149,11 +150,11 @@
         </ul></li>
     <li>Ships move directly to their destination system. They may only transport units from their origin system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Argent and L1Z1X heroes move ships &hellip;?&rdquo;: &ldquo;no path or move value &hellip; The ships can carry units starting with them, but can&rsquo;t pick up along a path.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2857500/article/39966566#39966566" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-04-28</a>: &ldquo;you do not trace a path for them to move (no picking up units they didn&rsquo;t start with).&rdquo;</li>
         </ul></li>
     <li>Ships moving out of a gravity rift must roll for removal.<sup>1,2,3,4</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do gravity rifts work &hellip;?&rdquo;: &ldquo;Each ship that leaves or passes through a rift rolls, and is removed on a 1-3.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2184378/article/31721651#31721651" target="_blank" rel="noopener">Clipper on BGG, 2019-04-11</a>: &ldquo;Any ships that left or went through the Rift during movment roll for blowing up after all ships have moved.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;A ship that moves through or out of a gravity rift applies +1 to its move value and then rolls one die.&rdquo;</li>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Do ships roll when moving out of a gravity rift due to the Mahact Hero, Benediction? A: Yes.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR quick reference: &ldquo;Each Ship Moving Through or Out of Applies +1 Move and Rolls 1 die.&rdquo;</li>
@@ -164,7 +165,7 @@
         </ul></li></ol>
     <li>Ships cannot move into a supernova, even with <i>Dark Space Navigation</i>.<sup>1,2,3</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When an ability moves units outside a tactical action &hellip;?&rdquo;: &ldquo;Anomaly rules still apply, so no ability moves ships into a supernova unless it says so.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3569517/article/46552056#46552056" target="_blank" rel="noopener">AgentDrake on BGG, 2025-09-01</a>: &ldquo;Rule 86.1 (&lsquo;A ship cannot move through or into a supernova&rsquo;) is not among the rules which are listed exceptions for ability movement, and so still applies&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play: &ldquo;A ship cannot move through or into a supernova.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR 86.1: &ldquo;A ship cannot move through or into a supernova.&rdquo;</li>
         </ul></li>
@@ -175,7 +176,7 @@
         </ul></li>
         <li>Ships may travel into an asteroid field only if the L1Z1X player owns the <i>Antimass Deflectors</i> technology.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;Anomaly rules still apply.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3569517/article/46552056#46552056" target="_blank" rel="noopener">AgentDrake on BGG, 2025-09-01</a>: &ldquo;the rules which do not apply to ability movement are specifically defined: move value and &lsquo;the rules specified above&rsquo;&rdquo; Anomaly rules are not among them.</li>
         </ul></li>
     </ol>
     <li><i>Dark Space Navigation</i> may be used to move ships into the wormhole nexus. If the nexus is inactive, this will cause it to activate.<sup>1,8</sup>
@@ -189,7 +190,7 @@
     <ol class="note">
     <li>An Annihilator may bombard when using the L1Z1X player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_L1Z1X_Mindnet#Faction_Abilities:~:text=Harrow"><sc>Harrow</sc></a> ability if that mech is not currently participating in ground combat, even if it has been committed to a different planet, and has been or will be involved in another ground combat during the current invasion.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can L1Z1X mechs bombard through Harrow?&rdquo;: &ldquo;a mech fighting on a planet can&rsquo;t bombard it, but one on another planet in the system can.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2553431/article/36429741#36429741" target="_blank" rel="noopener">pedro2112 on BGG, 2020-12-03</a>: &ldquo;Mechs that have already landed on Planet A can participate in Harrow on Planet B as they are not participating in that ground combat.&rdquo;</li>
         </ul></li>
     </ol>
 

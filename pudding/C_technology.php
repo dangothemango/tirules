@@ -7,11 +7,12 @@
     <ol class="note">
     <li>The &minus;1 applies to space cannon rolls during both the <b>Space Cannon Offense</b> and <b>Space Cannon Defense</b> steps.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;What does Antimass Deflectors do?&rdquo;: &ldquo;other players&rsquo; Space Cannon rolls get -1 against all your units, ground forces in Space Cannon Defense included, wherever they are&rdquo; -1 applies to all Space Cannon rolls against the player, Defense explicitly included.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2014994/article/29387580#29387580" target="_blank" rel="noopener">zamoose on BGG, 2018-06-25</a>: &ldquo;ground forces, too&rdquo; Ground forces are only fired on during Space Cannon Defense.</li>
         </ul></li>
     <li>If a player gains then loses the <i>Antimass Deflectors</i> technology, their units may remain in and move out of any asteroid fields they are currently in, but cannot move additional units into or through.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If I lose Antimass Deflectors while my ships sit in an asteroid field, or place units in an anomaly, what happens?&rdquo;: &ldquo;Nothing &mdash; anomaly rules restrict moving into or through them, not being in them or moving out. Ships already there stay and may leave normally&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2790403/article/39201889#39201889" target="_blank" rel="noopener">MollyMae on BGG, 2022-01-08</a>: &ldquo;He wouldn&rsquo;t be able to move through or into asteroid fields in future activations, but his ships that are there can be there.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2790403/article/39202312#39202312" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-01-09</a>: &ldquo;The rules for anomalies cover moving into them, not existing into them.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -23,12 +24,12 @@
         </ul></li>
     <li>Exploring the frontier token happens at the end of the tactical action. Notably, this is after the <b>Space Cannon Offense</b> and/or <b>Space Combat</b> steps.<sup>2,8</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does Dark Energy Tap explore frontier tokens, and is it mandatory?&rdquo;: &ldquo;After the tactical action ends, and only if your ships are still there, so it comes after Space Cannon Offense and production.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641241/article/39005912#39005912" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-12-09</a>: &ldquo;Dark Energy Tap triggers after a tactical action is complete&rdquo;</li>
         <li><b>Implicit</b>: <sup>8</sup> PoK rulebook card text: &ldquo;After you perform a tactical action.&rdquo;</li>
         </ul></li>
     <li>Exploring the frontier token is mandatory if the player has a ship in the active system at the end of the tactical action.<sup>2,8</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;It has no &lsquo;may&rsquo;, so it is mandatory.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2716886/article/38362382#38362382" target="_blank" rel="noopener">Speedy_new on BGG, 2021-08-29</a>: &ldquo;If you have Dark Energy Tap it is mandatory there is no &lsquo;may&rsquo; in text.&rdquo;</li>
         <li><b>Implicit</b>: <sup>8</sup> PoK rulebook card text: &ldquo;if you have 1 or more ships in that system, explore that token.&rdquo;</li>
         </ul></li>
     <li>When a player gains <i>Dark Energy Tap</i>, they do not immediately explore any frontier tokens in systems containing their ships. They must activate those systems to explore those tokens.<sup>8</sup>
@@ -38,7 +39,7 @@
     <ol><li>If a player moves or places a ship into a system outside of a tactical action, they cannot explore a frontier token in that system.<sup>2,8</sup>
         <ul>
         <li><b>Implicit</b>: <sup>8</sup> PoK rulebook card text: the trigger is &ldquo;After you perform a tactical action.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;After the tactical action ends, and only if your ships are still there.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2641241/article/39005912#39005912" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-12-09</a>: &ldquo;Dark Energy Tap triggers after a tactical action is complete&rdquo;</li>
         </ul></li></ol>
     <li>The <a href="/F_saar">Saar</a> player cannot explore a frontier token with a <a href="https://twilight-imperium.fandom.com/wiki/Technology#Faction_Technology:~:text=Floating%20Factory">Floating Factory</a>. However, if they produce a ship during the <b>Production</b> step, they will be able to use that ship to explore the token.<sup>*</sup>
         <ul>
@@ -54,7 +55,7 @@
     <ol class="note">
     <li>The +1 from <i>Gravity Drive</i> may be combined with the +1 from the <i>Flank Speed</i> action card, applying +2 to the move value of that ship.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Do movement effects like Gravity Drive and gravity rifts apply to Saar Floating Factories?&rdquo;: &ldquo;they get Gravity Drive, Flank Speed and rift bonuses.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1904890/article/27882476#27882476" target="_blank" rel="noopener">Designer Dane Beltrami (CreussEmissary) on BGG, 2018-01-05</a>: &ldquo;the Floating Factories are affected by abilities that affect movement (Gravity Drive, Flank Speed&rdquo; Lists them as separate effects.</li>
         </ul></li>
     </ol>
 
@@ -63,12 +64,12 @@
     <li>The produced unit must be paid for.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;When an ability other than &lsquo;Production&rsquo; allows you to produce one or more units, do you have to pay &hellip;? A: Yes, a unit that is produced must always be paid for.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Saar&rsquo;s Chaos Mapping production work?&rdquo;: &ldquo;you still pay for it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1845347/article/26930037#26930037" target="_blank" rel="noopener">Dane Beltrami, relayed by Darkmancer on BGG, 2017-09-15</a>: &ldquo;You still have to pay for the unit, and in this case, you need to do so without the assistance of Sarween Tools.&rdquo; On Chaos Mapping.</li>
         </ul></li>
     <li><i>Sling Relay</i> cannot be used without producing a unit.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Can you Sling Relay without producing anything? A: No, you must produce a ship.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I play a component action that I can&rsquo;t fully resolve?&rdquo;: &ldquo;You can&rsquo;t &hellip; use Sling Relay with nowhere to produce.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3603628/article/46827859#46827859" target="_blank" rel="noopener">zamoose on BGG, 2025-11-02</a>: &ldquo;No, you can&rsquo;t use Sling Relay to stall if you can&rsquo;t actually produce.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -76,11 +77,11 @@
     <ol class="note">
     <li>A player may use the ability of <i>Fleet Logistics</i> the same turn they gain it.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I use a technology right after researching it, such as Fleet Logistics?&rdquo;: &ldquo;Yes. Research Fleet Logistics with the Technology primary on your turn, and once that strategic action, secondaries included, is done you may take a second action that turn.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2154239/article/31297994#31297994" target="_blank" rel="noopener">hooliganj on BGG, 2019-02-19</a>: &ldquo;once the action is done, yes, you can use Fleet Logistics without waiting until your next turn.&rdquo;</li>
         </ul></li>
     <li>If a player&rsquo;s turn is ended by a game effect, they cannot use <i>Fleet Logistics</i> to perform an additional action.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When must Xxcha use Nullification Field&rdquo;: &ldquo;Once the turn ends, nothing more happens in it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2821344/article/39557412#39557412" target="_blank" rel="noopener">ajmarshall on BGG, 2022-02-25</a>: &ldquo;Once your turn is ended, you can do nothing else.&rdquo; On Master Plan.</li>
         </ul></li>
     <li>A player cannot use <i>Fleet Logistics</i> to pass on the same turn they performed an action.<sup>1</sup>
         <ul>
@@ -88,11 +89,11 @@
         </ul></li>
     <li>If a player&rsquo;s second action would be to use a component action to play an action card, and that card is canceled, they are not required to perform an alternate second action on that turn.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If my component action card is cancelled by Sabotage, have I used my action for the turn?&rdquo;: &ldquo;If it was the optional extra action from Fleet Logistics, you can just end your turn.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3674506/article/47397944#47397944" target="_blank" rel="noopener">GAFBlizzard on BGG, 2026-03-08</a>: &ldquo;Effects like Fleet Logistics say you &lsquo;may perform 2 actions instead of 1&rsquo;, so the second action is optional.&rdquo;</li>
         </ul></li>
     <li>If a player&rsquo;s first action is a strategic action, the other players resolve the secondary ability of that strategy card before the player performs their second action.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What does Fleet Logistics allow?&rdquo;: &ldquo;If the first is Warfare, other players resolve its secondary before your second action.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2154239/article/31297994#31297994" target="_blank" rel="noopener">hooliganj on BGG, 2019-02-19</a>: &ldquo;You have to finish the current action first, so everyone else will have a chance to do the secondary ability of Technology.&rdquo;</li>
         </ul></li>
     <li>Effects that trigger at the start or end of a player&rsquo;s turn will not trigger between each of those player&rsquo;s actions.<sup>*</sup>
         <ul>
@@ -104,11 +105,11 @@
     <ol class="note">
     <li>A ship that uses <i>Light/Wave Deflector</i> to move through a system containing another player&rsquo;s ships may pick up and transport units from that system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;With Light/Wave Deflector, can I pick up my ground forces from a system that has enemy ships?&rdquo;: &ldquo;Yes &mdash; moving through such a system is allowed, and ships can pick up units in any system they pass through.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1899375/article/27674952#27674952" target="_blank" rel="noopener">Clipper on BGG, 2017-12-10</a>: &ldquo;if you can move through, then you can pick up troops as you move.&rdquo;</li>
         </ul></li>
     <li><i>Light/Wave Deflector</i> does not allow a player to produce ships in a system that contains another player&rsquo;s ships.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Light/Wave Deflector let my ships ignore blockades?&rdquo;: &ldquo;It doesn&rsquo;t let you produce ships in a blockaded system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2290158/article/33114735#33114735" target="_blank" rel="noopener">sigmazero13 on BGG, 2019-10-09</a>: &ldquo;you can&rsquo;t build, because the tech doesn&rsquo;t allow you to build in a blockaded system, just pass through systems (during movement).&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -147,13 +148,14 @@
     <ol class="note">
     <li>Exhausting planets to gain trade goods can be done at any time during action phase, except when another ability is being resolved. For example, if a player has one of their planets with a technology specialty targeted with the <i>Uprising</i> action card, they cannot use <i>Psychoarchaeology</i> in response to gain a trade good.<sup>2,4</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When can Psychoarchaeology be used?&rdquo;: &ldquo;At any point in the action phase, not only on your turn, but never in the middle of resolving another player&rsquo;s ability&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2555422/article/36455570#36455570" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-07</a>: &ldquo;Nothing on the card restricts it to your turn. It&rsquo;s available at any point during the action phase.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2684360/article/37999840#37999840" target="_blank" rel="noopener">pkitty on BGG, 2021-06-29</a>: &ldquo;No, you cannot resolve an ability in the middle of another player resolving an ability.&rdquo;</li>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling, Nekro agent / Psychoarchaeology / Hacan agent timing: &ldquo;any ability that is used &ldquo;during the action phase&rdquo; cannot be resolved unless there are no other abilities currently being resolved.&rdquo;</li>
         </ul></li>
     <li>If multiple planets are exhausted, the trade goods are gained one at a time.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;When you gain trade goods from multiple planets using the Psychoarchaeology technology, do you gain them 1 at a time or as a group? A: You gain them one at a time.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Psychoarchaeology give 1 trade good per planet or 1 total?&rdquo;: &ldquo;each use exhausts one planet with a specialty for 1 trade good, and you can repeat it for each such planet&rdquo; each use gives one trade good, so multiple planets give them one at a time.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2573817/article/36666160#36666160" target="_blank" rel="noopener">sigmazero13 on BGG, 2021-01-05</a>: &ldquo;you could just activate the ability multiple times in sequence. As written, no errata, and you&rsquo;d still get 1 per planet.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -202,7 +204,7 @@
         </ul></li>
     <li><i>X&ndash;89 Bacterial Weapon &Omega;</i> cannot be used unless the player&rsquo;s <sc>Bombardment</sc> destroys at least one infantry; if all hits are assigned to mechs, it has no effect.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does X-89 Bacterial Weapon Omega work?&rdquo;: &ldquo;It needs your Bombardment to destroy at least one infantry; if hits go to mechs and no infantry dies, nothing happens.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2644520/article/37534061#37534061" target="_blank" rel="noopener">DauntlessK on BGG, 2021-04-20</a>: &ldquo;you need to kill an infantry in order for X89 to trigger&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -234,15 +236,15 @@
         </ul></li>
     <li>A war sun must target the same planet with all three of its <sc>bombardment</sc> dice.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can one ship bombard several planets, or split its dice between them?&rdquo;: &ldquo;a unit bombards a single planet with all its dice.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2567059/article/36598214#36598214" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-27</a>: &ldquo;a single ship cannot split its dice between planets.&rdquo;</li>
         </ul></li>
     <ol><li>If a unit may roll additional <sc>bombardment</sc> dice, such as by the <i>Plasma Scoring</i> technology, that additional die must target the same planet.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;a unit bombards a single planet with all its dice.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2567059/article/36598214#36598214" target="_blank" rel="noopener">IncrediSteve on BGG, 2020-12-27</a>: &ldquo;Each ship can only bombard one planet. This includes ships that have more than one bombardment die&rdquo;</li>
         </ul></li></ol>
     <li>A player may roll for <sc>bombardment</sc> against a planet that contains no ground forces.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;You may pick any planet in the system, since bombardment comes before ground forces are committed.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2543284/article/36306188#36306188" target="_blank" rel="noopener">bearsfan1978 on BGG, 2020-11-17</a>: &ldquo;Bombardment is the 1st step of the invasion and any planet in the system is fair game.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -251,13 +253,14 @@
     <li>Only one additional dice is rolled for each bombardment or space cannon roll, regardless of how many units are using that ability.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Plasma Scoring&rsquo; only grants one additional die for each &lsquo;Bombardment&rsquo; or &lsquo;Space Cannon&rsquo; roll.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How many extra dice does Plasma Scoring add &hellip;?&rdquo;: &ldquo;One extra die per use of the ability, not per unit or per planet.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1937996/article/28235090#28235090" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2018-02-11</a>: &ldquo;You get one extra die for the whole bombardment step&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2030637/article/29606576#29606576" target="_blank" rel="noopener">Weltenreiter on BGG, 2018-07-24</a>: &ldquo;one die per cannon in range to fire into the system, plus another one (total, not per cannon) if you have Plasma Scoring tech.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play, Plasma Scoring: &ldquo;When 1 or more of your units use BOMBARDMENT or SPACE CANNON, 1 of those units may roll 1 additional die.&rdquo;</li>
         </ul></li>
     <ol>
         <li>During an invasion in a system with multiple planets, only one unit will add a dice to its bombardment roll.<sup>1,2,6</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;Bombardment is a single step, so one extra die however many planets you bombard.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1937996/article/28235090#28235090" target="_blank" rel="noopener">Dane Beltrami, relayed by MATTPROV3 on BGG, 2018-02-11</a>: &ldquo;You get one extra die for the whole bombardment step and must declare all of your bombardment targets before any dice are rolled.&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Plasma Scoring is applied to one unit during the bombard step. Plasma will not trigger multiple times.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&ldquo;Plasma Scoring&rdquo; only grants one additional die for each &ldquo;Bombardment&rdquo; or &ldquo;Space Cannon&rdquo; roll, and the unit benefiting from this technology must be decided before rolling.&rdquo; Bombardment is a single roll, so one unit gets the die.</li>
         </ul></li>
@@ -272,7 +275,7 @@
         </ul></li>
     <li>A space dock using the <sc>Space Cannon</sc> ability due to the <i>Experimental Battlestation</i> action card may roll an additional die from <i>Plasma Scoring</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is Plasma Scoring&rsquo;s extra die optional, and does it work with Experimental Battlestation?&rdquo;: &ldquo;It is a &lsquo;may&rsquo;, so you can decline it. It adds a die whenever your units use Space Cannon or Bombardment, including a space dock firing through Experimental Battlestation.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2095190/article/32864518#32864518" target="_blank" rel="noopener">Clipper on BGG, 2019-09-04</a>: &ldquo;Yes.&rdquo; Asked whether Experimental Battlestation rolls &ldquo;4 dice instead of 3&rdquo; with Plasma Scoring.</li>
         </ul></li>
     </ol>
 
@@ -280,11 +283,11 @@
     <ol class="note">
     <li>When a player exhausts <i>AI Development Algorithm</i> to ignore a prerequisite of a unit upgrade technology that they are researching, they may still use <i>AI Development Algorithm</i> itself for meeting a warfare technology (red) prerequisite on that unit upgrade technology in the same manner as any other technology.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does a technology I just researched, or one that is exhausted, count as a prerequisite?&rdquo;: &ldquo;you can exhaust AI Development Algorithm and still count it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3153874/article/42956239#42956239" target="_blank" rel="noopener">Clipper on BGG, 2023-09-15</a>: &ldquo;Exhausting the card doesn&rsquo;t stop you using it as a pre-req type too.&rdquo;</li>
         </ul></li>
     <ol><li>For example, <i>AI Development Algorithm</i> alone may be used to research the Destroyer II unit upgrade.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;you can exhaust AI Development Algorithm and still count it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3153874/article/42956239#42956239" target="_blank" rel="noopener">Clipper on BGG, 2023-09-15</a>: &ldquo;Exhausting the card doesn&rsquo;t stop you using it as a pre-req type too.&rdquo;</li>
         </ul></li></ol>
     </ol>
 
@@ -296,8 +299,8 @@
         </ul></li>
     <li><i>Magen Defense Grid</i> cannot be used if all of a player&rsquo;s units in combat that had the <sc>Planetary Shield</sc> ability have lost it.<sup>2,3</sup>
         <ul>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2703417/article/38216983#38216983" target="_blank" rel="noopener">TinTeardrop on BGG, 2021-08-04</a>: &ldquo;War Suns would render Magen Defense Grid useless.&rdquo;</li>
         <li><b>Implicit</b>: <sup>3</sup> Learn to Play, Magen Defense Grid: &ldquo;contains 1 or more of your units that have PLANETARY SHIELD.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does a war sun shut off Magen Defense Grid?&rdquo;: &ldquo;Only the original version, which needs a unit with Planetary Shield&rdquo; original Magen needs a unit with Planetary Shield, so it fails if all have lost it.</li>
         </ul></li>
     </ol>
 
@@ -321,7 +324,7 @@
         </ul></li>
     <li>The hit is produced at the start of ground combat, before any dice are rolled. A ground force destroyed by this hit does not roll.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Codex (Omega) Magen Defense Grid still work &hellip;?&rdquo;: &ldquo;That hit lands at the start of ground combat, before any dice are rolled.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3693883/article/47557204#47557204" target="_blank" rel="noopener">GAFBlizzard on BGG, 2026-04-15</a>: &ldquo;the unit is gone by the time dice should be rolled.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -361,7 +364,7 @@
     <ol class="note">
     <li>A mech cannot be placed in a space area with <i>Self&ndash;Assembly Routines</i>, and so cannot be placed in a system that does not contain a planet.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Self-Assembly Routines place a mech when Muaat produce in a supernova?&rdquo;: &ldquo;No &mdash; there is no planet in a supernova to place it on.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2552899/article/36422744#36422744" target="_blank" rel="noopener">ajmarshall on BGG, 2020-12-02</a>: &ldquo;on a planet you control in that system&rdquo; Quoting the card.</li>
         </ul></li>
     <li>If a player wishes to place a mech, but there are none left in their reinforcements, they may remove a mech from any system that does not contain one of their command tokens and place that instead. The mech will be placed undamaged.<sup>1,4</sup>
         <ul>
@@ -378,20 +381,20 @@
         </ul></li>
     <li>A player uses <i>Duranium Armor</i> only once during each round of combat, at the end of the <b>Assign Hits</b> substep. Hits assigned outside of this substep will not allow <i>Duranium Armor</i> to repair an additional unit.<sup>1,2</sup>
         <ul>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3053577/article/41976067#41976067" target="_blank" rel="noopener">Clipper on BGG, 2023-03-25</a>: &ldquo;Duranium Armor is specifically referring to the step in which you typically assign hits due to the combat rolls&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 1.18: &ldquo;Each ability can be resolved once for each occurrence of that ability&rsquo;s timing event.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Duranium Armor work?&rdquo;: &ldquo;Once per combat round, after hits are assigned.&rdquo;</li>
         </ul></li>
     <li><i>Duranium Armor</i> is used even if a player&rsquo;s opponent produced no hits during a round of combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;even if you had no hits to assign.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3053577/article/41976067#41976067" target="_blank" rel="noopener">Clipper on BGG, 2023-03-25</a>: &ldquo;it triggers then even if you have no hits to assign.&rdquo;</li>
         </ul></li>
     <li>If a player starts a combat with a damaged unit, they use <i>Duranium Armor</i> in the first round of combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;A unit damaged by Space Cannon before combat can be repaired at the end of round one.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1912507/article/27858019#27858019" target="_blank" rel="noopener">hooliganj on BGG, 2018-01-03</a>: &ldquo;You are correct. Since that unit did not sustain damage during that round of combat, it is eligible to repair.&rdquo;</li>
         </ul></li>
     <ol><li>A player may use <i>Duranium Armor</i> to repair a unit damaged by <sc>Space Cannon</sc> or <sc>Bombardment</sc> hits that occurred immediately before the combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;A unit damaged by Space Cannon before combat can be repaired at the end of round one.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1912507/article/27858019#27858019" target="_blank" rel="noopener">hooliganj on BGG, 2018-01-03</a>: &ldquo;You are correct. Since that unit did not sustain damage during that round of combat, it is eligible to repair.&rdquo;</li>
         </ul></li></ol>
     <li>If a unit is damaged during combat without using its <sc>Sustain Damage</sc> ability, it may be repaired by <i>Duranium Armor</i> during the same combat round.<sup>3</sup>
         <ul>
@@ -400,7 +403,7 @@
     <li>Only units participating in the combat may be chosen to be repaired.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Duranium Armor only affects units participating (rolling dice) in a combat.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;it repairs one of your damaged units in that combat.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2718518/article/38379756#38379756" target="_blank" rel="noopener">Clipper on BGG, 2021-09-01</a>: &ldquo;ships can be repaired in space combat and mechs can be repaired in ground combat, but not the other way around.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -408,17 +411,17 @@
     <ol class="note">
     <li>A player with <i>Assault Cannon</i> must mandatorily resolve its ability if they meet the requirement.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If both players have start-of-combat abilities like Assault Cannon &hellip;&rdquo;: &ldquo;Assault Cannon is mandatory when it applies.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2647210/article/37565541#37565541" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-04-24</a>: &ldquo;The lack of &lsquo;may&rsquo;, and the inclusion of &lsquo;must&rsquo;, makes it pretty clear to me.&rdquo;</li>
         </ul></li>
     <li>If a player loses ships before they can resolve the <i>Assault Cannon</i> ability, they will be unable to resolve it if they no longer have three or more non&ndash;fighter ships.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;each trigger re-checked when its turn comes. So the attacker&rsquo;s Assault Cannon can push the defender below 3 non-fighter ships and deny the defender&rsquo;s own Assault Cannon.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1957836/article/28549840#28549840" target="_blank" rel="noopener">Clipper on BGG, 2018-03-14</a>: &ldquo;You indeed do re-evaluate triggers when it comes to be your turn to use an ability and thus the attacker can destroy a ship and deny the defender destruction of a ship.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (livestrongbelwas, Feb 08, 2018): &ldquo;The second player doesn&rsquo;t get to use his Assault Cannons&rdquo;</li>
         </ul></li>
     <ol>
         <li>This will most commonly happen when both players in a combat have <i>Assault Cannon</i>, and the defender has exactly three non&ndash;fighter ships.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;the attacker&rsquo;s Assault Cannon can push the defender below 3 non-fighter ships and deny the defender&rsquo;s own Assault Cannon.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1957836/article/28549840#28549840" target="_blank" rel="noopener">Clipper on BGG, 2018-03-14</a>: &ldquo;You indeed do re-evaluate triggers when it comes to be your turn to use an ability and thus the attacker can destroy a ship and deny the defender destruction of a ship.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (livestrongbelwas, Feb 08, 2018): &ldquo;The second player doesn&rsquo;t get to use his Assault Cannons&rdquo;</li>
         </ul></li>
         <li>Examples of other abilities that may remove units at the start of a space combat include the <a href="/F_creuss">Creuss</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/Technology#Faction_Technology:~:text=Dimensional%20Splicer"><i>Dimensional Splicer</i></a> faction technology ability, the <a href="/F_mentak">Mentak</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Mentak_Coalition#Faction_Abilities:~:text=Ambush"><sc>Ambush</sc></a> faction ability, the <a href="/F_yin">Yin</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/Technology#Faction_Technology:~:text=Impulse%20Core"><i>Impulse Core</i></a> faction technology ability, as well as abilities such as the <i>Courageous to the End</i> action card or the <i>Reflective Shielding</i> action card that may trigger off of any of the previous abilities.<sup>*</sup>
@@ -442,7 +445,7 @@
     </ol>
     <li>Effects that cancel hits, such as <sc>Sustain Damage</sc>, cannot be used to prevent ships from being destroyed.<sup>1,2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Sustain Damage save a ship from Exotrireme II, Assault Cannon or other &lsquo;destroy&rsquo; effects?&rdquo;: &ldquo;No &mdash; Sustain Damage only cancels hits, and these effects destroy units without producing hits.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1845272/article/26954840#26954840" target="_blank" rel="noopener">Dane Beltrami, relayed by garfielder on BGG, 2017-09-19</a>: &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 87.5: &ldquo;The &lsquo;Sustain Damage&rsquo; ability cannot be used to cancel an effect that directly destroys a unit.&rdquo;</li>
         </ul></li>
@@ -453,7 +456,7 @@
     <li>If units are produced without any unit using its <sc>Production</sc> ability, <i>Sarween Tools</i> will not provide a reduction to the cost.<sup>1,2,3</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;When producing a unit with an ability other than &lsquo;Production,&rsquo; does the price reduction from the &lsquo;Sarween Tools&rsquo; technology apply? A: No.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What can Integrated Economy produce?&rdquo;: &ldquo;It isn&rsquo;t a Production ability, so Sarween Tools &hellip; don&rsquo;t apply.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/28441594#28441594" target="_blank" rel="noopener">Clipper on BGG, 2018-03-03</a>: &ldquo;you are simply producing units, so Sarween Tools cannot be applied to reduce the cost.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play, Sarween Tools: &ldquo;When 1 or more of your units use PRODUCTION, reduce the combined cost of the produced units by 1.&rdquo;</li>
         </ul></li>
     </ol>
@@ -462,7 +465,7 @@
     <ol class="note">
     <li>The units must be on the planet before the <b>Movement</b> step of the tactical action.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I move into a system, fight, invade and then produce there in the same tactical action?&rdquo;: &ldquo;the steps run activation, movement, space combat, invasion, then production.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2121262/article/30840366#30840366" target="_blank" rel="noopener">GrumblingGamer on BGG, 2018-12-30</a>: &ldquo;building is the LAST step.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -470,15 +473,15 @@
     <ol class="note">
     <li><i>Graviton Laser System</i> has no effect during the <b>Space Cannon Defense</b> step, as hits can only be assigned to ground forces.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Graviton Laser System do anything during Space Cannon Defense?&rdquo;: &ldquo;No &mdash; &hellip; the only targets during Space Cannon Defense are the invading ground forces, so there are never non-fighter ships to force hits onto.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3578005/article/46623310#46623310" target="_blank" rel="noopener">hooliganj on BGG, 2025-09-17</a>: &ldquo;the only legal targets during this step are the ground forces invading that specific planet so there&rsquo;s no way to hit any non-fighter ships.&rdquo;</li>
         </ul></li>
     <li>Hits produced while <i>Graviton Laser System</i> is in effect may still be canceled by the <sc>Sustain Damage</sc> ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Graviton Laser System affect Space Cannon hits?&rdquo;: &ldquo;They are still ordinary hits, so Sustain Damage can cancel them before assignment.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1920866/article/30710378#30710378" target="_blank" rel="noopener">Clipper on BGG, 2018-12-10</a>: &ldquo;Sustain Damage happens before you assign hits. You cancel those hits so they no longer get assigned to anything.&rdquo;</li>
         </ul></li>
     <li><i>Graviton Laser System</i> applies to every die rolled for the <sc>Space Cannon</sc> roll, including dice rolled by units using another unit&rsquo;s <sc>Space Cannon</sc>, such as the <a href="/F_ral_nel">Ral Nel</a> player&rsquo;s Linkships.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Graviton Laser System apply to every Space Cannon die, including Ral Nel Linkships &hellip;?&rdquo;: &ldquo;Yes &mdash; it applies to the whole Space Cannon roll, borrowed dice included.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3700771/article/47614402#47614402" target="_blank" rel="noopener">Bluedevil310 on BGG, 2026-04-29</a>: &ldquo;Graviton would apply to all 7 dice.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -519,25 +522,25 @@
     <li>The produced units must be paid for.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;a unit that is produced must always be paid for.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What can Integrated Economy produce?&rdquo;: &ldquo;up to the new planet&rsquo;s resource value in cost, paid normally.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/28441594#28441594" target="_blank" rel="noopener">Clipper on BGG, 2018-03-03</a>: &ldquo;you are simply producing units, so Sarween Tools cannot be applied to reduce the cost.&rdquo; The units still have a cost.</li>
         </ul></li>
     <li>There is no limit on the number of units produced, so long as the combined cost does not exceed the planet&rsquo;s resource value.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What can Integrated Economy produce?&rdquo;: &ldquo;Any units, ships or ground forces, up to the new planet&rsquo;s resource value in cost.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2302502/article/33260294#33260294" target="_blank" rel="noopener">Painkeeper on BGG, 2019-10-30</a>: &ldquo;Any combination of units. Both infantry and ships are units.&rdquo;</li>
         </ul></li>
     <li>A player explores a newly controlled planet before resolving <i>Integrated Economy</i>, so any attachment gained from that exploration affects the planet&rsquo;s resource value.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does exploring a new planet happen before Integrated Economy?&rdquo;: &ldquo;Yes &mdash; exploring triggers when you take control, Integrated Economy after, so you explore first. Attachments can stack, so a planet may hold several.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2718837/article/38383798#38383798" target="_blank" rel="noopener">Marcial on BGG, 2021-09-01</a>: &ldquo;When a player takes control of a planet that is not already controlled by another player, they explore that planet. &hellip; &lsquo;when&rsquo; is before &lsquo;after&rsquo;.&rdquo;</li>
         </ul></li>
     <li>A player may produce ships with <i>Integrated Economy</i>, unless another player has ships in the space area of that planet&rsquo;s system.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What can Integrated Economy produce?&rdquo;: &ldquo;ships appear in that system, unless enemy ships are there.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/28334154#28334154" target="_blank" rel="noopener">Dane Beltrami, relayed by eumaies on BGG, 2018-02-21</a>: &ldquo;You can build ships normally, but if enemy ships are present, you cannot.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> FFG ruling (eumaies, Feb 21, 2018): &ldquo;You can build ships normally, but if enemy ships are present, you cannot.&rdquo;</li>
         </ul></li>
     <li>No unit is using its <sc>Production</sc> ability. The <i>Sarween Tools</i> technology and similar effects will not apply.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Sarween Tools work?&rdquo;: &ldquo;It needs a unit&rsquo;s Production ability, so it doesn&rsquo;t apply to effects that just let you produce.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What can Integrated Economy produce?&rdquo;: &ldquo;It isn&rsquo;t a Production ability, so Sarween Tools &hellip; don&rsquo;t apply.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/28441594#28441594" target="_blank" rel="noopener">Clipper on BGG, 2018-03-03</a>: &ldquo;you are simply producing units, so Sarween Tools cannot be applied to reduce the cost.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1917840/article/28441594#28441594" target="_blank" rel="noopener">Clipper on BGG, 2018-03-03</a>: &ldquo;you are simply producing units, so Sarween Tools cannot be applied to reduce the cost.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR FAQ: &ldquo;When producing a unit with an ability other than &lsquo;Production,&rsquo; does the price reduction from the &lsquo;Sarween Tools&rsquo; technology apply? A: No, &lsquo;Sarween Tools&rsquo; is only used with the &lsquo;Production&rsquo; ability.&rdquo;</li>
         </ul></li>
     <li>Effects that only let a player skip paying for a unit, such as the <a href="/F_nomad">Nomad</a> player&rsquo;s commander, <a href="https://twilight-imperium.fandom.com/wiki/The_Nomad#Leaders:~:text=Navarch%20Feng">Navarch Feng</a>, do not change that unit&rsquo;s cost.<sup>*</sup>

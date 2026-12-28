@@ -15,7 +15,7 @@
     <ol class="note">
     <li>A system is only activated by placing a command token during the Activation step of a tactical action or through the primary ability of the Warfare strategy card. Command tokens placed by other effects, such as the primary ability of the <i>Diplomacy</i> strategy card or a retreat, and action cards that target a system, do not activate that system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Diplomacy tokens, retreats or action cards like Ghost Ship or Plague count as activating a system?&rdquo;: &ldquo;No &mdash; a system is activated only by placing a command token as the first step of a tactical action. Tokens placed by Diplomacy or a retreat and cards aimed at a system don&rsquo;t activate it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2587525/article/36827901#36827901" target="_blank" rel="noopener">Clipper on BGG, 2021-01-24</a>: &ldquo;the only thing that counts as activation is the first step of the tactical action.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

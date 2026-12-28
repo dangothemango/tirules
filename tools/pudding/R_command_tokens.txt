@@ -1,10 +1,10 @@
 @0
 E3 Learn to Play component list: "17 control tokens ✦ 16 command tokens."
 @1
-E2 RulesPal, "What happens if I would gain a command token but have none left in my reinforcements?": "Tokens you spend … go back to your reinforcements, not to your command sheet."
+I2 [IncrediSteve on BGG, 2025-08-13](bgg:3558589/46466863): "A given player has at most 16 Command Tokens. This is a hard limit enforced by the game"
 @2
-E2 RulesPal, "What does spending a command token 'from your reinforcements' mean?": "You need a token in reinforcements to pay; it isn't purged or moved to your sheet, so it normally just stays in reinforcements, or goes on the board if the effect says so."
+E2 [Clipper on BGG, 2020-08-01](bgg:2476462/35480225): "take a token from your reinforcements, hold it up to show everyone, and put it back" Quoting the question, then answering "Yes, this, essentially."
 @3
 E1 LRR 37.4: "Players do not spend command tokens from this pool unless a game effect specifically allows it."
 @4
-E2 RulesPal, "Do Diplomacy tokens, retreats or action cards like Ghost Ship or Plague count as activating a system?": "No — a system is activated only by placing a command token as the first step of a tactical action. Tokens placed by Diplomacy or a retreat and cards aimed at a system don't activate it."
+E2 [Clipper on BGG, 2021-01-24](bgg:2587525/36827901): "the only thing that counts as activation is the first step of the tactical action."

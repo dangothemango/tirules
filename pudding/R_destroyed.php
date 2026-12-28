@@ -8,11 +8,11 @@
     <li>A ship removed by a gravity rift is not destroyed.<sup>2,10</sup>
         <ul>
         <li><b>Explicit</b>: <sup>10</sup> Codex I: &ldquo;units that fail to survive the roll are removed from the board and returned to players&rsquo; reinforcements rather than being destroyed.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When a carrier leaves a gravity rift &hellip;?&rdquo;: &ldquo;Units lost this way are removed rather than destroyed.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2701339/article/38185817#38185817" target="_blank" rel="noopener">Clipper on BGG, 2021-07-31</a>: &ldquo;Units that are lost into a Gravity Rift are &lsquo;removed&rsquo; from the board. &hellip; They were removed, not destroyed.&rdquo;</li>
         </ul></li>
     <li>Units that are removed due to capacity limits are not destroyed. For example, removed Infantry II units do not roll for the Infantry II unit upgrade&rsquo;s ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;After ships stop moving, are fighters and ground forces still tied to the ship that carried them?&rdquo;: &ldquo;Units removed for lack of capacity are removed, not destroyed, so Infantry II doesn&rsquo;t trigger.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2774634/article/39034803#39034803" target="_blank" rel="noopener">THLY on BGG, 2021-12-14</a>: &ldquo;the units ARE NOT DESTROYED, they are REMOVED.&rdquo;</li>
         </ul></li>
     <li>Ships that are removed because they exceed a player&rsquo;s fleet pool limit are not destroyed.<sup>1</sup>
         <ul>
@@ -25,7 +25,7 @@
         </ul></li>
     <li>Units destroyed by space cannon or bombardment rolls are not destroyed during combat. Units destroyed by anti&ndash;fighter barrage rolls are destroyed during combat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Vuil&rsquo;raith Devour ability capture units destroyed by Space Cannon or Bombardment?&rdquo;: &ldquo;No &mdash; those happen outside space and ground combat, so Devour doesn&rsquo;t see them; Anti-Fighter Barrage is part of combat and counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2661680/article/37737824#37737824" target="_blank" rel="noopener">ajmarshall on BGG, 2021-05-18</a>: &ldquo;Bombardment and space cannon occur outside of combat&rdquo;</li>
         </ul></li>
     </ol>
 </article>

@@ -31,7 +31,7 @@
     <li><i>Bribery</i> may be played after the speaker has abstained, or would vote if they are unable to.<sup>1,2,5</sup></li>
     <li>A player may spend zero trade goods when they play <i>Bribery</i>.<sup>1</sup></li>
     <li>A player must have cast votes for an outcome to play <i>Bribery</i>, and the additional votes must be cast for the same outcome.<sup>1,2,5</sup></li>
-    <ol><li>If the <a href="/F_argent">Argent</a> player is speaker, only they can play <i>Bribery</i>, and must do so immediately after they cast votes.<sup>2</sup></li></ol>
+    <ol><li>If the <a href="/F_argent">Argent</a> player is speaker, only they can play <i>Bribery</i>, and must do so immediately after they cast votes.<sup>*</sup></li></ol>
     <li>Casting additional votes with <i>Bribery</i> does not allow a player to play <i>Distinguished Councilor</i>; it can only be played after their normal vote.<sup>1</sup></li>
     <ol><li>The speaker may play <i>Distinguished Councilor</i> after they or another player play <i>Bribery</i>, as both are played in the timing window after the speaker votes.<sup>5</sup></li></ol>
     <li><i>Bribery</i> is played before any effects that change the outcome of an agenda.<sup>*</sup></li>
@@ -39,7 +39,7 @@
 
 <h2><a href="https://twilight-imperium.fandom.com/wiki/Action_Cards#Thunder's_Edge:~:text=Brilliance">Brilliance</a></h2>
     <ol class="note">
-    <li>A player may choose themself as the player who gains their breakthrough.<sup>*</sup></li>
+    <li>A player may choose themself as the player who gains their breakthrough.<sup>2</sup></li>
     <li>The chosen player gains their own faction&rsquo;s breakthrough.<sup>2</sup></li>
     </ol>
 
@@ -745,7 +745,7 @@
 
 <h2><a href="https://twilight-imperium.fandom.com/wiki/Action_Cards#Prophecy_of_Kings:~:text=Waylay">Waylay</a></h2>
     <ol class="note">
-    <li>A ship with the <sc>Sustain Damage</sc> ability may cancel a hit produced by an anti&ndash;fighter barrage roll if <i>Waylay</i> causes that ship to be eligible to be hit.<sup>2</sup></li>
+    <li>A ship with the <sc>Sustain Damage</sc> ability may cancel a hit produced by an anti&ndash;fighter barrage roll if <i>Waylay</i> causes that ship to be eligible to be hit.<sup>*</sup></li>
     </ol>
 </article>
 <?php include "suffix.php"?>

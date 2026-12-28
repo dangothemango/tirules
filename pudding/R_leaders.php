@@ -7,15 +7,15 @@
     <ol class="note">
     <li>A commander&rsquo;s ability cannot be applied to the instance of the effect that unlocked it.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Nekro commander draw an action card for the very technology that unlocks it?&rdquo;: &ldquo;No &mdash; unlock conditions are checked only after the current effect fully resolves.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2742097/article/38654474#38654474" target="_blank" rel="noopener">ajmarshall on BGG, 2021-10-15</a>: &ldquo;gaining the technology must be completely resolved before unlocking the commander. Therefore, its ability cannot be used for the third technology.&rdquo;</li>
         </ul></li>
     <li>A commander may be unlocked between two abilities that occur in the same timing window.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: unlock conditions are checked &ldquo;after the current effect fully resolves,&rdquo; so a later ability in the window can use it.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2742097/article/38654474#38654474" target="_blank" rel="noopener">ajmarshall on BGG, 2021-10-15</a>: &ldquo;A commander&rsquo;s unlock conditions cannot be met while an ability or game effect is being resolved.&rdquo; Quoting LRR 51.6.</li>
         </ul></li>
     <li>Using an agent&rsquo;s ability on behalf of another player is not a transaction, and does not require the players to be neighbors.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is using my agent for another player a transaction, and must we be neighbors?&rdquo;: &ldquo;No to both &mdash; it is just an ability.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2587912/article/36832584#36832584" target="_blank" rel="noopener">sigmazero13 on BGG, 2021-01-25</a>: &ldquo;It&rsquo;s not a transaction, as a transaction is when &lsquo;something&rsquo; changes hands (TGs, etc). They don&rsquo;t need to be neighbors to use their Agent to help another player.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

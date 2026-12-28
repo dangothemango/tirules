@@ -1,7 +1,7 @@
 @0
-E2 RulesPal, "Does Naaz-Rokha's Distant Suns work with more than one mech on the planet?": "Yes — 'contains 1 of your mechs' means at least one."
+E2 [Clipper on BGG, 2021-03-04](bgg:2613881/37160302): "If they somehow wanted an ability to trigger when you had exactly one unit, they would make it clearer (e.g. using 'exactly')."
 @1
-I2 RulesPal, "Does Naaz-Rokha's Distant Suns work with more than one mech on the planet?": "Yes — 'contains 1 of your mechs' means at least one." The ability triggers once, so one additional card.
+I2 [Clipper on BGG, 2021-03-04](bgg:2613881/37160302): "The 'or more' is superfluous to avoid pedants trying to argue that more than one doesn't work."
 @2
 E4 Designer ruling: "For the Naaz-Rokha's Distant Suns ability, do you decide to draw the extra exploration card before you draw the first card, or after? A: Before the initial exploration card is drawn."
 @3
@@ -18,7 +18,7 @@ E4 Designer ruling, "Can a player “gain” a relic by purging fragments if the
 @8
 N No source found.
 @9
-E2 RulesPal, "How does exploration work?": exploring "happens before 'after you gain control' effects like Integrated Economy or Pre-Fab Arcologies."
+E2 [IncrediSteve on BGG, 2021-12-12](bgg:2774297/39024237): "Exploration is a when trigger, Integrated Economy and Pre-Fab Arcologies are after triggers"
 @10
 N No source found.
 @11
@@ -32,7 +32,7 @@ N No source found.
 @15
 N No source found.
 @16
-E2 RulesPal, "Which strategy cards can the Winnu and Naaz-Rokha heroes use, and do players pay for secondaries?": "The Naaz-Rokha hero resolves the secondaries of up to two readied or unchosen cards"
+I2 [IncrediSteve on BGG, 2020-12-09](bgg:2556676/36471969): "NRA can choose any two card Secondaries with the restriction it can't have been used already."
 @17
 N No source found.
 @18
@@ -52,7 +52,7 @@ I6 Community consensus, "Z-Grav Eidolon (Mech): Is flipping to a Z-Grav Eidolon 
 @25
 E6 Community consensus: "Z-Grav Eidolon (Mech): Is flipping to a Z-Grav Eidolon a (mandatory) activated ability …? A: Mech Flips at start of Space Combat in player order timing."
 @26
-E2 RulesPal, "Is flipping Naaz-Rokha mechs to ships mandatory …?": "Flipping is mandatory, as nothing says 'may', but only for mechs already in the space area when combat starts."
+E2 [IncrediSteve on BGG, 2021-02-18](bgg:2604782/37043400): "The ability does not contain any language implying it is optional."
 @27
 I6 Community consensus, "Z-Grav Eidolon (Mech): Is flipping to a Z-Grav Eidolon a (mandatory) activated ability …?": "Mech Flips at start of Space Combat in player order timing." The question concerns Assault Cannon: the flip is an ability resolved in player order at the start of space combat, so the attacker may resolve first.
 @28

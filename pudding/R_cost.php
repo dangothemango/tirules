@@ -7,12 +7,12 @@
     <ol class="note">
     <li>Whenever a unit is produced, its cost must be paid, unless the effect that is producing the unit explicitly says otherwise.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do units &lsquo;placed&rsquo; by an effect cost resources, and do they count as producing?&rdquo;: &ldquo;An effect that says &lsquo;produce&rsquo; means you pay the cost unless it says otherwise.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1894386/article/27593789#27593789" target="_blank" rel="noopener">Xelvonar on BGG, 2017-12-01</a>: &ldquo;Any time an ability says &lsquo;produce&rsquo; a unit you have to pay for it.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;a unit that is produced must always be paid for.&rdquo; The cited LRR passage (30.1) is less direct.</li>
         </ul></li>
     <ol><li>Units that are placed or gained by an effect, rather than produced, are free and do not count as being produced; for example, ships placed with the <a href="/F_muaat">Muaat</a> player&rsquo;s <sc>Star Forge</sc> ability.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do units &lsquo;placed&rsquo; by an effect cost resources, and do they count as producing?&rdquo;: &ldquo;&rsquo;Place&rsquo; or &lsquo;gain&rsquo; is free and isn&rsquo;t producing, so Muaat&rsquo;s Star Forge doesn&rsquo;t count as producing and doesn&rsquo;t trigger Magmus Reactor&rsquo;s trade good.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2636561/article/37439590#37439590" target="_blank" rel="noopener">Marcial on BGG, 2021-04-07</a>: &ldquo;in this case it says &lsquo;Place&rsquo;, you do not need to pay.&rdquo;</li>
         </ul></li></ol>
     <li>A player does not have to pay a unit&rsquo;s cost to resolve that unit&rsquo;s <sc>Deploy</sc> ability. However, the <sc>Deploy</sc> ability itself may have a cost that must be paid.<sup>1</sup>
         <ul>

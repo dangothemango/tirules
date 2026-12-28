@@ -7,7 +7,7 @@
     <ol class="note">
     <li>In general, only the terms of the deal that a player can immediately perform, even without the deal taking place, are binding.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When is a deal binding?&rdquo;: &ldquo;Only when its terms resolve immediately &hellip; Promises about future actions, and if-then conditions, are non-binding and can be broken.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1831975/article/26738505#26738505" target="_blank" rel="noopener">Sande24 on BGG, 2017-08-24</a>: &ldquo;the player has to make the decision NOW. Deals that have any prerequisite do not count.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;The &lsquo;immediate&rsquo; requirement for binding deals is satisfied only when all aspects of the deal can be acted upon during the same game effect.&rdquo;</li>
         </ul></li>
     <li>The following are examples of non&ndash;binding deals:<sup>5</sup>
@@ -21,7 +21,7 @@
         </ul></li>
         <li>Making a deal to not make use of a unit&rsquo;s <sc>Space Cannon</sc> ability during a tactical action, before ships have been moved.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When is a deal binding?&rdquo;: &ldquo;Only when its terms resolve immediately &hellip; Promises about future actions, and if-then conditions, are non-binding and can be broken.&rdquo; &ldquo;taking a trade good not to fire Space Cannon at the moment you decide whether to fire binds you.&rdquo; A deal made earlier does not.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1831975/article/26728401#26728401" target="_blank" rel="noopener">Duskwalker on BGG, 2017-08-24</a>: &ldquo;This deal would only be binding if it was done during the &lsquo;Space Cannon&rsquo; step, i.e. when the player must actually announce if he fires or not.&rdquo;</li>
         </ul></li>
         <li>Making a deal to trade commodities in exchange for the active player to replenish another player&rsquo;s commodities during the resolution of the primary ability of the <i>Trade</i> strategic action.<sup>5</sup>
         <ul>
@@ -29,17 +29,17 @@
         </ul></li>
         <li>Making a deal for a player to vote on an agenda in a certain way, when it is not yet that player&rsquo;s opportunity to vote.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a deal to buy someone&rsquo;s votes binding?&rdquo;: &ldquo;Only for a player about to cast votes right now &hellip; a promise to vote a certain way later can still be broken.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2528426/article/36122279#36122279" target="_blank" rel="noopener">Clipper on BGG, 2020-10-25</a>: &ldquo;It is only binding for the player due to apply their votes next.&rdquo;</li>
         </ul></li>
         <li>Any deal that will resolve after dice are rolled.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can two players agree not to fight &hellip;?&rdquo;: &ldquo;rolling and assigning hits are mandatory and a deal can&rsquo;t override the rules.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1831975/article/26738505#26738505" target="_blank" rel="noopener">Sande24 on BGG, 2017-08-24</a>: &ldquo;the player has to make the decision NOW. Deals that have any prerequisite do not count.&rdquo;</li>
         </ul></li>
     </ol>
     <li>The following are examples of binding deals:<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;&mdash;Binding: Give me two trade goods and I&rsquo;ll let you refresh your commodities without spending a command token.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When is a deal binding?&rdquo;: &ldquo;taking a trade good not to fire Space Cannon at the moment you decide whether to fire binds you not to fire.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1831975/article/26738505#26738505" target="_blank" rel="noopener">Sande24 on BGG, 2017-08-24</a>: &ldquo;the player has to make the decision NOW. Deals that have any prerequisite do not count.&rdquo;</li>
         </ul></li>
     <ol>
         <li>Making a deal to use a promissory note in a specific way, when the player who would resolve it already has that promissory note and can resolve it immediately.<sup>5</sup>
@@ -48,7 +48,7 @@
         </ul></li>
         <li>Making a deal to not make use of a unit&rsquo;s <sc>Space Cannon</sc> ability, at the moment that player decides whether to use it.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When is a deal binding?&rdquo;: &ldquo;taking a trade good not to fire Space Cannon at the moment you decide whether to fire binds you not to fire.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1831975/article/26728401#26728401" target="_blank" rel="noopener">Duskwalker on BGG, 2017-08-24</a>: &ldquo;This deal would only be binding if it was done during the &lsquo;Space Cannon&rsquo; step, i.e. when the player must actually announce if he fires or not.&rdquo;</li>
         </ul></li>
         <li>Making a deal to give trade goods to the active player in exchange for the active player choosing that player to replenish their commodities without spending a command token, during the resolution of the primary ability of the <i>Trade</i> strategic action.<sup>5</sup>
         <ul>
@@ -56,7 +56,7 @@
         </ul></li>
         <li>Making a deal for a player to vote on an agenda in a certain way, when that player is about to cast their votes.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is a deal to buy someone&rsquo;s votes binding?&rdquo;: &ldquo;Only for a player about to cast votes right now. Paying the next voter in exchange for their vote binds it, since nothing can happen in between&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2528426/article/36122279#36122279" target="_blank" rel="noopener">Clipper on BGG, 2020-10-25</a>: &ldquo;It is only binding for the player due to apply their votes next.&rdquo;</li>
         </ul></li>
     </ol>
     </ol>

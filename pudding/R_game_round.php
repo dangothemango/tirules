@@ -8,11 +8,11 @@
     <li>During the strategy, status and agenda phases, players do not take turns for the purpose of game effects.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 40.2: &ldquo;Player turns occur during the action phase.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When do &lsquo;at the start of your turn&rsquo; abilities happen &hellip;?&rdquo;: &ldquo;you don&rsquo;t have turns in the strategy, status or agenda phases.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2344964/article/33739596#33739596" target="_blank" rel="noopener">Clipper on BGG, 2020-01-08</a>: &ldquo;You only have turns in the Action Phase.&rdquo;</li>
         </ul></li>
     <li>A game has a maximum of nine game rounds.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does the game end if nobody reaches 10 victory points?&rdquo;: &ldquo;When the speaker has to reveal a public objective in the status phase and none remain &hellip; With five stage I and five stage II objectives, that is round 9 at the latest.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1830979/article/26656721#26656721" target="_blank" rel="noopener">IncrediSteve on BGG, 2017-08-16</a>: &ldquo;at the end of Round 9, there are no objectives remaining for the speaker to reveal.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

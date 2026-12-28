@@ -27,7 +27,7 @@
     <ol class="note">
     <li>The player chooses which discarded action card to take.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are there quick answers for Watchtower, Reflect, Garbozia&rsquo;s legendary ability &hellip;?&rdquo;: &ldquo;Garbozia&rsquo;s legendary ability lets you choose which discarded action card to take.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3701687/article/47622854#47622854" target="_blank" rel="noopener">GhostTrail on BGG, 2026-05-01</a>: &ldquo;you choose the card that you take from the action card discard pile.&rdquo;</li>
         </ul></li>
     <li><i>Dok &rsquo;N Pic&rsquo;s Salvage Yard</i> need not be readied for a player to play the action cards on it.<sup>*</sup>
         <ul>
@@ -84,7 +84,7 @@
     <ol class="note">
     <li>The player who gains Thunder&rsquo;s Edge may use its ability immediately, as it is gained readied at the end of their turn.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I use Thunder&rsquo;s Edge&rsquo;s ability as soon as I gain it, and does it give a breakthrough?&rdquo;: &ldquo;Gained at the end of your turn, it arrives ready while you&rsquo;re still in that window, so you can use it at once.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3627378/article/47019997#47019997" target="_blank" rel="noopener">GhostTrail on BGG, 2025-12-13</a>: &ldquo;You&rsquo;re still in the same triggering window (&lsquo;at the end of your turn&rsquo;), so yes, you can trigger it right away if you want.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -93,7 +93,7 @@
     <li>If the gained planet was not controlled by another player, it is explored.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 35.1: &ldquo;When a player takes control of a planet that is not already controlled by another player, they explore that planet.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When I find Mirage by exploring &hellip;&rdquo;: explored &ldquo;since you gained control of a planet nobody controlled.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2640948/article/37493579#37493579" target="_blank" rel="noopener">pkitty on BGG, 2021-04-14</a>: &ldquo;When a player takes control of a planet that is not already controlled by another player, they explore that planet.&rdquo; Quoting LRR 35.1.</li>
         </ul></li>
     </ol>
 

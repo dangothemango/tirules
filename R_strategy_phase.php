@@ -19,7 +19,7 @@
 
 <h2>Notes</h2>
     <ol class="note">
-    <li>If a player chooses a strategy card, but later loses it, they will keep any trade goods that were on the strategy card.<sup>5</sup></li>
+    <li>If a player chooses a strategy card, but later loses it, they will keep any trade goods that were on the strategy card.<sup>2,5</sup></li>
     </ol>
 
 <h2>Related Topics</h2>

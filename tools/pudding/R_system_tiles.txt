@@ -1,2 +1,2 @@
 @0
-E2 RulesPal, "Does a home system stop being a home system when another player takes it?": "No — it stays its original owner's home system."
+E2 [hooliganj on BGG, 2017-11-21](bgg:1888170/27497950): "it's still a homeworld to Player A, even if they don't currently control it."

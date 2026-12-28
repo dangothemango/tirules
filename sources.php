@@ -3,7 +3,7 @@
 // Each one has a page at /sources/<n> listing the notes it proves (tools/build_sources.py).
 $sources = [
     1 => '<a href="https://images-cdn.fantasyflightgames.com/filer_public/51/55/51552c7f-c05c-445b-84bf-4b073456d008/ti10_pok_living_rules_reference_20_web.pdf" target="_blank" rel="noopener">Living Rules Reference v2.0</a>',
-    2 => '<a href="https://www.rulespal.com/twilight-imperium-4/faq" target="_blank" rel="noopener">RulesPal TI4 FAQ (community consensus and designer rulings)</a>',
+    2 => '<a href="https://boardgamegeek.com/boardgame/233078/twilight-imperium-fourth-edition/forums/0" target="_blank" rel="noopener">BoardGameGeek forum threads</a>',
     3 => '<a href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/08/ti-k0289_learn_to_play_2020_web.pdf" target="_blank" rel="noopener">Learn to Play</a>',
     4 => '<a href="https://docs.google.com/document/d/1_93kw7KkzvAXoQAxRioxo7iAt-Ar6BMIxdNf4Lv25rI/edit" target="_blank" rel="noopener">The Unofficially Official FAQ and Errata (PoK v3.1.1)</a>',
     5 => '<a href="https://docs.google.com/document/d/1Bgl9OpP-162sifCcratI9RtbOSTNXtFGnKEU_-89rZI/edit" target="_blank" rel="noopener">Compiled Designer Rulings (2018&ndash;2019)</a>',

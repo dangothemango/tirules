@@ -68,7 +68,7 @@
         </ul></li>
     <li>Each Linkship II rolls one space cannon die, regardless of how many PDS are in its system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are there quick answers for &hellip; Ral Nel Linkships?&rdquo;: &ldquo;Each Linkship II rolls one Space Cannon die however many PDS share its space.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3631634/article/47053652#47053652" target="_blank" rel="noopener">GhostTrail on BGG, 2025-12-22</a>: &ldquo;Each Linkship II gets one space cannon shot when there is one or more PDS in the space area of their activated system.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -92,11 +92,11 @@
         </ul></li>
     <li>If the Ral Nel player plays the <i>Skilled Retreat</i> action card, they cannot resolve the ability of the <i>Last Dispatch</i>.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;It isn&rsquo;t a retreat in rules terms but a move.&rdquo; The Last Dispatch triggers &ldquo;When this unit retreats.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/30349026#30349026" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-10-29</a>: &ldquo;Skilled Retreat is not a &lsquo;retreat&rsquo; in the sense of 67.7.&rdquo; The Last Dispatch triggers &ldquo;When this unit retreats.&rdquo;</li>
         </ul></li>
     <ol><li><i>Skilled Retreat</i> is not a retreat.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Skilled Retreat differ from a normal retreat?&rdquo;: &ldquo;It isn&rsquo;t a retreat in rules terms but a move.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1954990/article/30349026#30349026" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-10-29</a>: &ldquo;Skilled Retreat is not a &lsquo;retreat&rsquo; in the sense of 67.7.&rdquo;</li>
         </ul></li></ol>
     </ol>
 

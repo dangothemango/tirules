@@ -12,7 +12,7 @@
     <li>A unit in an entropic scar cannot use unit abilities.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 11, Entropic Scar: &ldquo;(Sustain Damage, Production, Planetary Shield, Space Cannon, Bombardment, Deploy, and Anti-Fighter Barrage) cannot be used by or against units inside of an entropic scar.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Arborec commander work with a Letani in an Entropic Scar?&rdquo;: &ldquo;the scar stops unit abilities being used but doesn&rsquo;t remove them.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3616489/article/46930216#46930216" target="_blank" rel="noopener">AgentDrake on BGG, 2025-11-23</a>: &ldquo;Entropic Scar prevents you from using the Unit Ability, but it doesn&rsquo;t *remove* the unit ability&rdquo;</li>
         </ul></li>
     <ol>
         <li>Only unit abilities cannot be used; text abilities are unaffected.<sup>7</sup>
@@ -21,7 +21,7 @@
         </ul></li>
         <li>A unit in an entropic scar still has its unit abilities, even though it cannot use them. As such, a text ability that only requires a unit with a unit ability may still be used, such as the <a href="/F_arborec">Arborec</a> player&rsquo;s Dirzuga Rophal commander with a unit that has <sc>Production</sc>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Arborec commander work with a Letani in an Entropic Scar?&rdquo;: &ldquo;Yes &mdash; the scar stops unit abilities being used but doesn&rsquo;t remove them, and the commander is a text ability that only needs a unit with Production.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3616489/article/46930216#46930216" target="_blank" rel="noopener">AgentDrake on BGG, 2025-11-23</a>: &ldquo;Entropic Scar prevents you from using the Unit Ability, but it doesn&rsquo;t *remove* the unit ability&rdquo;</li>
         </ul></li>
         <li>If a unit loses its <sc>Deploy</sc> ability, then the text that describes how that unit&rsquo;s <sc>Deploy</sc> ability is used will have no effect.<sup>*</sup>
         <ul>
@@ -66,7 +66,7 @@
     <ol>
         <li>A player need not meet the prerequisites for the technology they gain this way.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;If an effect lets me research a technology, do I pay for it?&rdquo;: &ldquo;&rsquo;Gain&rsquo; is different from &lsquo;research&rsquo;: gaining ignores prerequisites.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2288660/article/33094449#33094449" target="_blank" rel="noopener">THLY on BGG, 2019-10-07</a>: &ldquo;he takes it from his technology deck and places it in his play area, ignoring prerequisites.&rdquo; Quoting the LRR.</li>
         </ul></li>
         <li>If a player has ships in two (or more) entropic scars, they may spend two command tokens from their strategy pool at the start of the status phase to gain both of their faction&ndash;specific technologies.<sup>6</sup>
         <ul>

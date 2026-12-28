@@ -516,6 +516,8 @@ def format_planet(item: dict, faction_names: dict[str, str]) -> str:
         stats.append("Homeworld: " + faction_label(item["factionHomeworld"], faction_names))
     if item.get("legendaryAbilityName") or item.get("legendaryAbilityText"):
         stats.append("Legendary")
+    if re.fullmatch(r"\d+[A-Za-z]?", str(item.get("tileId") or "")):
+        stats.append(f"Tile {item['tileId']}")  # players name draft slices by tile number
     parts.append(" | ".join(stats))
     if is_ocean:
         parts.append("Deepwrought Scholarate ocean card.")

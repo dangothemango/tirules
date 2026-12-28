@@ -72,7 +72,7 @@
     <ol class="note">
     <li>A player may only reroll combat rolls with <i>The Crown of Thalnos</i>. They cannot reroll anti&ndash;fighter barrage rolls and similar.<sup>2,4</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which rolls can The Crown of Thalnos reroll?&rdquo;: &ldquo;Only combat rolls, not Anti-Fighter Barrage, Bombardment.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2719552/article/38395091#38395091" target="_blank" rel="noopener">Clipper on BGG, 2021-09-03</a>: &ldquo;during the combat round is meant to be interpreted as applying to combat rolls only.&rdquo;</li>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;War Funding Omega, War Funding, Munitions Reserves and Crown of Thalnos, are specific to combat rolls.&rdquo;</li>
         </ul></li>
     <li>For each unit that rolls multiple combat dice, the player with <i>The Crown of Thalnos</i> should roll those unit&rsquo;s dice separately from any other combat dice.<sup>*</sup>
@@ -85,7 +85,7 @@
         </ul></li>
     <li>Units destroyed by <i>The Crown of Thalnos</i> are destroyed at the end of the <b>Roll Dice</b> step, before the <b>Assign Hits</b> step.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal: &ldquo;hits aren&rsquo;t assigned until rolling ends; any unit whose reroll fails to hit is destroyed.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1994808/article/29099955#29099955" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-05-17</a>: &ldquo;Hits aren&rsquo;t applied until after the rolling is done.&rdquo;</li>
         </ul></li>
     <li>A unit with the <sc>Sustain Damage</sc> ability cannot use it to avoid being destroyed when it fails to produce a hit with the reroll from <i>The Crown of Thalnos</i>.<sup>*</sup>
         <ul>
@@ -97,7 +97,7 @@
     <ol class="note">
     <li><i>Dominus Orb</i> does not increase the distance units may move; they must still be able to reach the active system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can units leave a system with my command token &hellip; and does Dominus Orb ignore range?&rdquo;: &ldquo;Dominus Orb doesn&rsquo;t extend range; the units still need to reach the active system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2571937/article/36645265#36645265" target="_blank" rel="noopener">cojami on BGG, 2021-01-03</a>: &ldquo;It would specifically state whether or not they could be pulled from any distance, otherwise they must have the movement necessary.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -114,7 +114,7 @@
     <li>The &ldquo;0&rdquo; side of the d10 represents a result of 10.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Are the &lsquo;0&rsquo; faces of the ten-sided dice &hellip; intended to represent the result of a &lsquo;10&rsquo;? A: Yes, the &lsquo;0&rsquo; face is a &lsquo;10&rsquo; result.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the 0 on the ten-sided die count as 0 or 10?&rdquo;: &ldquo;10 &mdash; the Living Rules Reference FAQ confirms the 0 face is a 10.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2570433/article/36631512#36631512" target="_blank" rel="noopener">michaelwood on BGG, 2021-01-01</a>: &ldquo;Yes, the &lsquo;0&rsquo; face is a &lsquo;10&rsquo; result&rdquo; Quoting the LRR FAQ.</li>
         </ul></li>
     </ol>
 
@@ -288,7 +288,7 @@
         </ul></li>
     <li>A command token spent from reinforcements using <i>Scepter of Emelpar</i> instead of from the strategy pool counts toward objectives that require spending command tokens, such as <i>Galvanize the People</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Scepter of Emelpar help pay spend-token objectives?&rdquo;: &ldquo;Yes &mdash; a token spent from reinforcements through the Scepter in place of a strategy token counts.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2897941/article/40422550#40422550" target="_blank" rel="noopener">IncrediSteve on BGG, 2022-07-11</a>: &ldquo;Checks out, can&rsquo;t think of any reason it wouldn&rsquo;t work (or for the equivalent Stage I objective).&rdquo;</li>
         </ul></li>
     <li>If the <a href="/F_muaat">Muaat</a> player uses the ability of the <i>Scepter of Emelpar</i>, they will not gain a trade good from the ability of their commander, Magmus.<sup>*</sup>
         <ul>
@@ -322,7 +322,7 @@
     <li>The &ldquo;0&rdquo; side of the d10 represents a result of 10.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Are the &lsquo;0&rsquo; faces of the ten-sided dice &hellip; intended to represent the result of a &lsquo;10&rsquo;? A: Yes, the &lsquo;0&rsquo; face is a &lsquo;10&rsquo; result.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the 0 on the ten-sided die count as 0 or 10?&rdquo;: &ldquo;10 &mdash; the Living Rules Reference FAQ confirms the 0 face is a 10.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2570433/article/36631512#36631512" target="_blank" rel="noopener">michaelwood on BGG, 2021-01-01</a>: &ldquo;Yes, the &lsquo;0&rsquo; face is a &lsquo;10&rsquo; result&rdquo; Quoting the LRR FAQ.</li>
         </ul></li>
     </ol>
 
@@ -331,8 +331,8 @@
     <li>A system that contains a planet destroyed by <i>Stellar Converter</i>, and no other planets, is considered to contain no planets.<sup>2,4,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;The destroyed planet token is no longer a planet for any purpose, and if it is covering the only planet in a system, that system contains no planets.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2601851/article/37006563#37006563" target="_blank" rel="noopener">Clipper on BGG, 2021-02-14</a>: &ldquo;I would say that system no longer contains a planet, yes. I haven&rsquo;t seen an official ruling&rdquo;</li>
         <li><b>Implicit</b>: <sup>6</sup> Community consensus, on Thunder&rsquo;s Edge: &ldquo;so long as it contains no other planets it meets the requirements.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does a system whose planet was destroyed by Stellar Converter count as having no planets for objectives?&rdquo;: &ldquo;Most likely yes &mdash; the destroyed planet can&rsquo;t be controlled or invaded, so players treat the system as planetless.&rdquo; RulesPal hedges (no official ruling) but supports it.</li>
         </ul></li>
     <li>A player cannot target a planet they control with <i>Stellar Converter</i>.<sup>*</sup>
         <ul>

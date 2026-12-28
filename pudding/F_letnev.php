@@ -27,7 +27,7 @@
         </ul></li>
     <li>A player may play <i>War Funding</i> when the Letnev player has zero or one trade goods. The Letnev player will lose the single trade good, if applicable, and the other effects will resolve as normal.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Letnev War Funding promissory note still work if the Letnev player has fewer than 2 trade goods?&rdquo;: &ldquo;Yes &mdash; the reroll still applies.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1974740/article/28802950#28802950" target="_blank" rel="noopener">Clipper on BGG, 2018-04-12</a>: &ldquo;Letnev&rsquo;s uses multiple paragraphs. That means you evaluate each separately. It does work even when Letnev has fewer than 2 trade goods.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;You can still use the Letnev promissory note in the event that the Letnev has 1 or 0 trade goods. In that case, as you have guessed, the Letnev loses up to 2 trade goods.&rdquo;</li>
         </ul></li>
     <li>A player may receive <i>War Funding</i> in a transaction during a combat. If received at the start of a round, that player may play it immediately.<sup>1</sup>
@@ -91,11 +91,11 @@
         </ul></li>
     <li>If there are multiple hits that can be canceled, then the Letnev player must cancel two hits whenever one of their units uses its <sc>Sustain Damage</sc> ability; they cannot cancel just one.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Non-Euclidean Shielding work?&rdquo;: &ldquo;Every time one of your units uses Sustain Damage, it cancels 2 hits instead of 1.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2045797/article/29810560#29810560" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-08-19</a>: &ldquo;When Sustain Damage is used, Non-Euclidean Shielding reduces the number of hits by 2.&rdquo;</li>
         </ul></li>
     <li>Say the Letnev player has exactly one hit produced against them remaining, and one of their units uses its <sc>Sustain Damage</sc> ability to cancel it. If additional hits are produced against the Letnev player&rsquo;s units, such as with the <i>Reflective Shielding</i> action card, the Letnev player cannot retroactively use the previous use of <sc>Sustain Damage</sc> to allow <i>Non&ndash;Euclidean Shielding</i> to cancel a second hit.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does Non-Euclidean Shielding work?&rdquo;: &ldquo;Unused cancellation is lost; it doesn&rsquo;t carry over to a later hit such as Devotion&rsquo;s.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2045797/article/29810560#29810560" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-08-19</a>: &ldquo;If there are less than two hits to reduce at the time, then the excess hit reduction is &lsquo;lost&rsquo;.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -148,7 +148,7 @@
         </ul></li>
     <li>If multiple units use their <sc>Sustain Damage</sc> ability within a single step, the trade goods are gained one at a time.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Letnev commander give a trade good for each unit that uses Sustain Damage?&rdquo;: &ldquo;Yes &mdash; each use triggers it separately.&rdquo; each use triggers separately, so goods are gained one at a time.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2947542/article/40942771#40942771" target="_blank" rel="noopener">Kazadoom on BGG, 2022-10-09</a>: &ldquo;every time you use the sustain damage ability it triggers the commander. (Sustain damage abilities are not used at the same time but one by one&rdquo;</li>
         </ul></li>
     </ol>
 

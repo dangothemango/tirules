@@ -1,10 +1,12 @@
 @0
 N No source found.
 @1
-E2 RulesPal, "After Politics, is it public whether the agenda cards went to the top or bottom of the deck?": "You also can't show the cards themselves to other players, since you may only reveal hidden components you own."
+E2 [Clipper on BGG, 2021-10-07](bgg:2736009/38603638): "The FAQ entry, if only taken to cover components you own, does not imply you would be able to show the Agenda cards viewed by Politics to other players."
+E2 [pkitty on BGG, 2021-10-07](bgg:2736009/38600485): "You can only reveal -- which means to physically show to another player -- components that you own."
 @2
-E2 RulesPal, "After Politics, is it public whether the agenda cards went to the top or bottom …?": "Yes — everyone can see where each card goes; only the faces stay secret … you can tell them what they are (truthfully or not)."
+E2 [IncrediSteve on BGG, 2020-12-04](bgg:2554121/36440000): "It is public knowledge if one, both, or none were left on top."
+E2 [pkitty on BGG, 2021-10-07](bgg:2736009/38600485): "You can say what it is, but you may be lying."
 @3
-E2 RulesPal, "Can the speaker token be traded or sold?": "Not in a transaction — it isn't a tradeable component. But the Politics player can take payment, or make deals, in exchange for naming someone speaker."
+E2 [IncrediSteve on BGG, 2020-08-04](bgg:2478865/35505515): "It is true that you cannot include the Speaker Token as part of a Transaction, but you can have a transaction when you are using the strategy card."
 @4
-E2 RulesPal, "Can Politics look at and rearrange the agenda deck before anyone takes Mecatol Rex?": "Yes — the agenda deck exists from the start and nothing restricts that part of Politics before the agenda phase begins."
+E2 [sigmazero13 on BGG, 2019-11-04](bgg:2304857/33297012): "While there will be no Agenda Phase until someone takes Mecatol, the Agenda deck still exists and can be manipulated via Politics."

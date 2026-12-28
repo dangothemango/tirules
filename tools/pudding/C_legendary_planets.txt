@@ -3,7 +3,7 @@ N No source found.
 @1
 I8 PoK rulebook, Primor (The Atrament): "You may exhaust this card at the end of your turn to place up to 2 infantry from your reinforcements on any planet you control." "any planet" is singular.
 @2
-E2 RulesPal, "Are there quick answers for Watchtower, Reflect, Garbozia's legendary ability …?": "Garbozia's legendary ability lets you choose which discarded action card to take."
+E2 [GhostTrail on BGG, 2026-05-01](bgg:3701687/47622854): "you choose the card that you take from the action card discard pile."
 @3
 N No source found.
 @4
@@ -22,7 +22,7 @@ E6 Community consensus: "Q: The Galactic Council - Mecatol Rex: Can a player dis
 E1 LRR 23.4a: "that player can remove a unit from any system that does not contain one of their command tokens and place that unit in their reinforcements."
 E4 Designer ruling: "If it is produced, placed, or replaced which would require a remove and place it is no longer damaged."
 @11
-E2 RulesPal, "Can I use Thunder's Edge's ability as soon as I gain it, and does it give a breakthrough?": "Gained at the end of your turn, it arrives ready while you're still in that window, so you can use it at once."
+E2 [GhostTrail on BGG, 2025-12-13](bgg:3627378/47019997): "You're still in the same triggering window ('at the end of your turn'), so yes, you can trigger it right away if you want."
 @12
 E1 LRR 35.1: "When a player takes control of a planet that is not already controlled by another player, they explore that planet."
-I2 RulesPal, "When I find Mirage by exploring …": explored "since you gained control of a planet nobody controlled."
+E2 [pkitty on BGG, 2021-04-14](bgg:2640948/37493579): "When a player takes control of a planet that is not already controlled by another player, they explore that planet." Quoting LRR 35.1.

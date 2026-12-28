@@ -1,2 +1,2 @@
 @0
-E2 RulesPal, "Can Fighter IIs move on their own into a system already at my fleet limit?": "If ships in the destination have room for them, they don't count against your fleet pool."
+E2 [Clipper on BGG, 2022-11-14](bgg:2970918/41159807): "they don't count against the pool limit in the source or destination system either if there is capacity in both systems"

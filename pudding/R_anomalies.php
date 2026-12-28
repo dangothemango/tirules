@@ -15,16 +15,16 @@
     <ol class="note">
     <li>An empty system is not an anomaly.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which systems count as anomalies?&rdquo;: &ldquo;Only tiles with a red border: asteroid fields, nebulae, gravity rifts and supernovas. Empty systems and wormhole systems are not anomalies unless bordered.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2713673/article/38325263#38325263" target="_blank" rel="noopener">Clipper on BGG, 2021-08-22</a>: &ldquo;There are four types of anomalies: asteroid fields, nebulae, supernovas, and gravity rifts.&rdquo; Quoting LRR 9.2.</li>
         </ul></li>
     <li>A system containing a wormhole is not an anomaly.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Which systems count as anomalies?&rdquo;: &ldquo;Empty systems and wormhole systems are not anomalies unless bordered.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2713673/article/38325263#38325263" target="_blank" rel="noopener">Clipper on BGG, 2021-08-22</a>: &ldquo;There are four types of anomalies: asteroid fields, nebulae, supernovas, and gravity rifts.&rdquo; Quoting LRR 9.2.</li>
         </ul></li>
     <li>A system containing a <a href="/F_vuilraith">Vuil&rsquo;raith</a> <a href="https://twilight-imperium.fandom.com/wiki/The_Vuil&#x27;Raith_Cabal#:~:text=Dimensional%20Tear">Dimensional Tear</a> is an anomaly.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Are systems that contain Vuil&rsquo;raith Cabal&rsquo;s Dimensional Tears anomalies? A: Yes, any game effect that references an anomaly includes systems containing Dimensional Tears.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Vuil&rsquo;raith ships roll for Cormund&rsquo;s gravity rift &hellip;?&rdquo;: &ldquo;it is simply a gravity rift, and counts as an anomaly for objectives.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2554104/article/36440217#36440217" target="_blank" rel="noopener">hooliganj on BGG, 2020-12-04</a>: &ldquo;Yes, it does.&rdquo; Asked &ldquo;Does the Cabal gravity rift count as an anomaly then for scoring objectives?&rdquo;</li>
         </ul></li>
     <li>The movement restrictions of anomalies are intended to apply to all units, not only ships.<sup>4</sup>
         <ul>

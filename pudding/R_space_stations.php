@@ -12,7 +12,7 @@
     <li>A player gains control of a space station when they are the only player with ships in that space station&rsquo;s system.<sup>2,6,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Same passage: &ldquo;A player gains control of a space station from the deck or from another player when they are the only player that has ships in its system.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When do I gain and lose control of a space station?&rdquo;: &ldquo;You gain it as soon as you are the only player with ships in its system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3604880/article/46839471#46839471" target="_blank" rel="noopener">AgentDrake on BGG, 2025-11-04</a>: &ldquo;You simply gain control when it happens that you are the only player with ships in-system&rdquo;</li>
         <li><b>Implicit</b>: <sup>6</sup> Community consensus: &ldquo;Does a player gain control of a space station before combat against neutral units, as they will be the only player with units there?&rsquo; Answer: &lsquo;Yes, there is no Neutral Player.&rdquo;</li>
         </ul></li>
     <ol>
@@ -23,7 +23,7 @@
         <li>If the player who controls the space station moves their ships out of the system, they retain control of that space station.<sup>2,7</sup>
         <ul>
         <li><b>Explicit</b>: <sup>7</sup> Same passage: &ldquo;They do not lose control of the station if those ships move out of its system.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;you keep it after leaving until another player becomes the only one with ships there.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3604880/article/46841794#46841794" target="_blank" rel="noopener">Falkman on BGG, 2025-11-05</a>: &ldquo;If you control the station and then no longer have ships in the system you still control the station.&rdquo;</li>
         </ul></li>
     </ol>
     <li>A player does not lose control of a space station if a neutral ship is placed in its system, as there is no neutral player.<sup>6</sup>
@@ -40,9 +40,9 @@
         </ul></li>
     <ol><li>Space stations are also readied at the end of the agenda phase.<sup>1,3,7</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 10: &ldquo;Each space station has a corresponding planet card, which is gained exhausted and is spent, readied as if it were a planet.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR, Agenda Phase, Step 3, Ready Planets: &ldquo;Each player readies each of their exhausted planets.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play p. 21, Agenda Phase, &ldquo;3. READY PLANETS&rdquo;: &ldquo;Each player readies all of their planet cards.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>7</sup> Thunder&rsquo;s Edge Rulebook p. 10: &ldquo;Each space station has a corresponding planet card, which is gained exhausted and is spent, readied as if it were a planet.&rdquo;</li>
         </ul></li></ol>
     <li>A player may exhaust a space station at any time to convert any commodities that they have into trade goods.<sup>7</sup>
         <ul>
@@ -77,7 +77,7 @@
         </ul></li>
     <li>A space station is not a planet; controlling one does not prevent a player from being eliminated.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;A space station isn&rsquo;t a planet, so controlling one doesn&rsquo;t stop you being eliminated.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3668927/article/47351631#47351631" target="_blank" rel="noopener">GhostTrail on BGG, 2026-02-26</a>: &ldquo;The player does not control any planets. So, even if the player controlled a space station&rdquo;</li>
         </ul></li>
     <li>Structures and ground forces cannot be committed to or placed on a space station.<sup>7</sup>
         <ul>

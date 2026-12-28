@@ -1,7 +1,7 @@
 @0
 E9 Designer Q&A, "Using Wormholes": "They can't move through them. Other things are fine."
-I2 RulesPal, "Does the Crimson Rebellion's inability to use wormholes remove wormhole adjacency?": "No — it only stops them moving through wormholes, as players relay from the designer. Adjacency still counts for neighbors, breach placement, Space Cannon and objectives." covers most listed purposes; action cards and Exile not mentioned.
 E6 Community consensus, Crimson Rebellion "cannot use wormholes": "Crimson are unable to move through wormholes. All other uses are permitted including PDS, Neighbors, placing Breaches, etc."
+I2 [axibis on BGG, 2026-10-15](bgg:3782647/48295072): "Crimson's inability to 'use' wormholes only means that they can't travel through them. Tiles that are adjacent via wormholes are still adjacent to Crimson."
 @1
 E6 Community consensus: "Can they use the Creuss IFF? A: Yes, they still may not move through the Creuss wormholes though."
 @2
@@ -13,7 +13,7 @@ E6 Community consensus: "Sundered is a state-based effect which would trigger pr
 @5
 N No source found.
 @6
-E2 RulesPal, "How do Crimson Rebellion breaches work?": "At the end of the status phase a player with ships there may remove any or all active breaches."
+E2 [hooliganj on BGG, 2026-08-21](bgg:3756473/48081946): "A player can remove 'any or all of the active breaches'"
 E6 Community consensus: "If a system contains multiple breaches during the status phase, how many can be removed …? A: All active breaches can be removed."
 @7
 E7 Thunder's Edge Rulebook p. 16: "If the component limit of breaches is reached, inactive breaches can be moved from elsewhere to resolve the effect."
@@ -34,9 +34,10 @@ E6 Community consensus: "Subatomic Splicer (Technology): 'A player cannot produc
 @15
 I1 LRR FAQ: "a unit that is produced must always be paid for."
 @16
-E2 RulesPal, "How do Crimson Rebellion breaches work?": "A breach goes in the combat's system at the end of combat … if one of your destroyers is in range then."
+I2 [IncrediSteve on BGG, 2026-02-04](bgg:3656808/47254025): "Needs an FAQ, but I assume at least one needs to live."
+I2 [Silixe on BGG, 2026-02-05](bgg:3656808/47257151): "it better survive, otherwise you wouldn't have anything with the ability to open breach once you are at the End of Combat window."
 @17
-I2 Same entry: "at the end of combat." Not limited to space combat.
+I2 [IncrediSteve on BGG, 2026-02-04](bgg:3656808/47254025): "the battle end is the trigger. It matters not what happened in that battle."
 @18
 E6 Community consensus: "Can the Crimson destroyer, Exile, place a breach at the end of a combat with neutral units? A: Yes"
 @19
@@ -48,10 +49,10 @@ N No source found.
 @22
 I9 Designer Q&A, "Unit Abilities imply Units?": "Should these things be treated as if they were units … and thus combo with things like Argent commander, and be shut down by things like Crimson flagship? A: Yes I'd say let them combo and be shut down." Metali Void Shielding lets a ship use SUSTAIN DAMAGE as a game effect, so the Quietus shuts it down like any other unit ability.
 @23
-I6 Community consensus, Crimson agent swapping out of a gravity rift: "Swapping is not movement, so no roll is required." only the gravity-rift half is supported; Saar Spacedock claim is not in this source.
 E9 Designer Q&A: "Crimson Agent": "Does not have to abide by anything movement related. Does not work on saar docks."
+I6 Community consensus, Crimson agent swapping out of a gravity rift: "Swapping is not movement, so no roll is required." only the gravity-rift half is supported; Saar Spacedock claim is not in this source.
 @24
-E2 RulesPal, "After a Crimson Rebellion swap, are the ships locked, and can moved units invade?": "A swap is a component action, not a tactical action, so there's no invasion unless the ability says so."
+E2 [IncrediSteve on BGG, 2026-02-01](bgg:3655297/47241251): "A Swap is not a Tactical Action, there is no Invasion step and no system is activated."
 @25
 N No source found. Twilight Imperium Wiki FAQ (not a numbered source), Crimson Rebellion: "Can the Rebellion agent Ahk Ravin be used to swap a non-fighter ship with a fighter? A: Ahk Ravin does not specify non-fighter ship, so yes."
 @26
@@ -66,11 +67,11 @@ N No source found.
 @30
 N No source found.
 @31
-E2 RulesPal, "Can the Crimson Rebellion hero join a combat between two other players?": "No — it is meant for combats you are part of; there are no rules for three-way combat"
+E2 [sigmazero13 on BGG, 2025-11-22](bgg:3616172/46928412): "I'm almost 100% sure that the Rebellion has to be one of the factions involved. Like you point out, there are no rules governing how to handle a 3-way combat."
 @32
-I2 RulesPal, "When is the fleet pool limit checked, and can I bring extra ships into a fight and trim afterwards?": "At all times, except for ships that are only moving through other systems. Once ships arrive in the active system, any non-fighter ships over your fleet pool are removed straight away."
 E1 LRR 16.4c: "A player's fighters and ground forces do not count against capacity during combat. At the end of combat, any excess units are removed."
+I2 [Clipper on BGG, 2018-02-24](bgg:1946560/28371100): "Fleet Supply limits always apply … It's only capacity that you can ignore during a battle, and even then it's only during the battle that you can do so."
 @33
 N No source found.
 @34
-I2 RulesPal, on the similar Lazax Gate Folding: "The passive part … doesn't need the card ready, so it works while exhausted."
+I2 [Dane Beltrami, relayed by Falcone1983 on BGG, 2018-06-07](bgg:1980312/29261586): "Since the passive portion of LGF doesn’t require exhausting the card as part of a cost, you can still use it." On Lazax Gate Folding.

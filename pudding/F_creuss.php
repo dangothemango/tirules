@@ -7,13 +7,13 @@
     <ol class="note">
     <li>The effect of the <i>Enforced Travel Ban</i> law does not affect the Creuss player.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What exactly does Creuss&rsquo;s Quantum Entanglement connect &hellip;?&rdquo;: &ldquo;no game effect, Enforced Travel Ban included, can stop that.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2904454/article/40497599#40497599" target="_blank" rel="noopener">pkitty on BGG, 2022-07-23</a>: &ldquo;Creuss ignores Enforced Travel Ban.&rdquo;</li>
         </ul></li>
     <li>If the Creuss player has units or controls planets in a system with an alpha wormhole, and another player has units or controls planets in a system with a beta wormhole, or vice versa, then the Creuss player and that player are neighbors.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;Can the Mentak Coalition use the &lsquo;Pillage&rsquo; faction ability &hellip; when they are neighbors with another faction as a result of &hellip; &lsquo;Quantum Entanglement&rsquo; faction ability? A: Yes, even in the case of &lsquo;Quantum Entanglement&rsquo; only being active from the Creuss&rsquo; point of view, because the &lsquo;neighbor&rsquo; status is active as a result of the ability.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2483759/article/35569313#35569313" target="_blank" rel="noopener">Melkor101 on BGG, 2020-08-13</a>: &ldquo;Players are neighbors with the Ghosts of Creuss if the Ghosts of Creuss&rsquo; &lsquo;Quantum Entanglement&rsquo; faction ability is causing adjacency from the perspective of the Ghosts of Creuss player.&rdquo; Quoting LRR 51.3.</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 101.3: &ldquo;Players can be neighbors and perform transactions through wormholes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are the Ghosts of Creuss neighbors with a player on a beta wormhole when Creuss sits on an alpha wormhole?&rdquo;: &ldquo;Yes &mdash; Quantum Entanglement makes alpha and beta wormholes adjacent for Creuss, and adjacency created that way also makes them neighbors, so the two players can transact.&rdquo;</li>
         </ul></li>
     <ol><li>The <a href="/F_mentak">Mentak</a> player may use their <a href="https://twilight-imperium.fandom.com/wiki/The_Mentak_Coalition#Faction_Abilities:~:text=Pillage"><sc>Pillage</sc></a> ability against the Creuss player in this manner.<sup>1</sup>
         <ul>
@@ -26,7 +26,7 @@
         </ul></li>
     <li>Other players cannot use <sc>Quantum Entanglement</sc> to produce hits from a unit with the <sc>Deep Space Cannon</sc> ability against the Creuss player&rsquo;s units.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What exactly does Creuss&rsquo;s Quantum Entanglement connect &hellip;?&rdquo;: &ldquo;Other players can&rsquo;t fire Space Cannon or move through that connection.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2776307/article/39048675#39048675" target="_blank" rel="noopener">donmakaron on BGG, 2021-12-16</a>: &ldquo;Creuss can shoot through alfa to beta, but other players cannot.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -34,7 +34,7 @@
     <ol class="note">
     <li>The <i>Enforced Travel Ban</i> law has no effect on <sc>Slipstream</sc>.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does Enforced Travel Ban stop Creuss&rsquo;s Slipstream bonus?&rdquo;: &ldquo;No &mdash; Slipstream only checks for a wormhole in the ship&rsquo;s starting system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1940243/article/28313682#28313682" target="_blank" rel="noopener">Dane Beltrami, relayed by sigmazero13 on BGG, 2018-02-19</a>: &ldquo;Enforced Travel Ban has no effect on Slipstream.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;Enforced Travel Ban has no effect on Slipstream.&rdquo;</li>
         </ul></li>
     <li><sc>Slipstream</sc> does not apply to the <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Faction_Abilities:~:text=Creuss%20Gate">Creuss Gate</a> or to the <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Flagship:~:text=Hil%20Colish"><i>Hil Colish</i></a>, or to gamma wormholes.<sup>*</sup>
@@ -61,13 +61,13 @@
     <li>A player may receive the <i>Creuss IFF</i> in a transaction during their turn. If received at the start of that player&rsquo;s turn, that player may play it immediately.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;a promissory note with &lsquo;At the start of your turn:&rsquo; timing may be immediately played if the transaction occurred&rdquo; in that window.</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can I receive Creuss IFF in a transaction at the start of my turn and play it in that same window?&rdquo;: &ldquo;Yes &mdash; it is still the start of your turn until you actually take an action.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1858530/article/27075554#27075554" target="_blank" rel="noopener">Darkmancer on BGG, 2017-10-03</a>: &ldquo;Yes it&rsquo;s still the start of your turn.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;You can trade a promissory note and have it be immediately used during the start of turn window. That is allowed.&rdquo;</li>
         </ul></li>
     <ol><li>The <i>Creuss IFF</i> cannot be played twice in one timing window.<sup>1,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>1</sup> LRR 1.18: &ldquo;Each ability can be resolved once for each occurrence of that ability&rsquo;s timing event.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Same ruling: &ldquo;because of rule 1.16, that PN cannot be traded and resolved multiple times during the same window.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 1.18: &ldquo;Each ability can be resolved once for each occurrence of that ability&rsquo;s timing event.&rdquo;</li>
         </ul></li></ol>
     <li>Any deal between the Creuss player and another player regarding where the wormhole tokens will be placed, if made before the <i>Creuss IFF</i> is exchanged, is non&ndash;binding.<sup>1,5</sup>
         <ul>
@@ -80,7 +80,7 @@
         </ul></li>
     <li>The <i>Creuss IFF</i> cannot place wormhole tokens in the home system of an eliminated player, unless the player resolving it controls a planet in that system.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Creuss IFF note put a wormhole token in a system with enemy ships if I control a planet there?&rdquo;: &ldquo;the two placement options are alternatives: a system containing a planet you control, or a non-home system with no other players&rsquo; ships. Meeting either is enough&rdquo; An eliminated player&rsquo;s home system is still a home system, so only the planet-control option allows it.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2237328/article/32452354#32452354" target="_blank" rel="noopener">Clipper on BGG, 2019-07-13</a>: &ldquo;Your interpretation of &lsquo;or&rsquo; is definitely wrong as you appear to be treating it as &lsquo;and&rsquo;.&rdquo; The placement options are alternatives; an eliminated player&rsquo;s home system is still a home system, so only the planet-control option can apply.</li>
         </ul></li>
     <li>The <i>Creuss IFF</i> may place wormhole tokens in The Fracture.<sup>6</sup>
         <ul>
@@ -92,7 +92,7 @@
     <ol class="note">
     <li>Any wormhole may trigger <i>Dimensional Splicer</i>, including the one produced by the ability of the <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Flagship:~:text=Hil%20Colish"><i>Hil Colish</i></a>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Creuss flagship&rsquo;s delta wormhole trigger Dimensional Splicer?&rdquo;: &ldquo;Yes &mdash; it is a wormhole.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1939408/article/28255642#28255642" target="_blank" rel="noopener">DarthBatman47 on BGG, 2018-02-13</a>: &ldquo;Delta wormhole is a wormhole, even if the flag ship generated it.&rdquo;</li>
         </ul></li>
     <li>One hit will be produced even if the system contains multiple wormholes.<sup>*</sup>
         <ul>
@@ -100,21 +100,21 @@
         </ul></li>
     <li>The Creuss player chooses which ship the hit is assigned to.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When Dimensional Splicer or Yin&rsquo;s Devotion hits my ship, who picks the target &hellip;?&rdquo;: &ldquo;The Creuss or Yin player chooses which of your ships takes the hit.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1996325/article/29120069#29120069" target="_blank" rel="noopener">Bonitatem on BGG, 2018-05-20</a>: &ldquo;the Creuss get to choose.&rdquo;</li>
         </ul></li>
     <li>The <i>Shields Holding</i> action card may be used to cancel the hit.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Shields Holding&rsquo; may be used to cancel hits that are produced by these abilities,&rdquo; including &ldquo;Dimensional Splicer.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Direct Hit and Shields Holding work on hits from Dimensional Splicer or Yin Devotion?&rdquo;: &ldquo;Yes to both.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1996325/article/29147251#29147251" target="_blank" rel="noopener">Clipper on BGG, 2018-05-23</a>: &ldquo;Shields Holding works with both abilities, despite the change of who is technically assigning the damage.&rdquo;</li>
         </ul></li>
     <li>The chosen ship may cancel the hit by using its <sc>Sustain Damage</sc> ability, if present. A different ship with the <sc>Sustain Damage</sc> ability cannot do so.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When Dimensional Splicer or Yin&rsquo;s Devotion hits my ship &hellip;?&rdquo;: &ldquo;Only that ship can use its own Sustain Damage to cancel it; you can&rsquo;t move the hit elsewhere.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1894145/article/27645205#27645205" target="_blank" rel="noopener">Jatta Pake on BGG, 2017-12-07</a>: &ldquo;If the Yin selects the War Sun, only the War Sun can use SUSTAIN DAMAGE to cancel the hit.&rdquo; On the Yin&rsquo;s Devotion, which works the same way.</li>
         </ul></li>
     <li>If the chosen ship cancels the hit by using its <sc>Sustain Damage</sc> ability, the <i>Direct Hit</i> action card may be used.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Direct Hit&rsquo; can be used to follow up hits that are assigned by &lsquo;Ambush,&rsquo; &lsquo;Dimensional Splicer,&rsquo; &lsquo;Devotion,&rsquo; and other similar abilities.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Creuss flagship&rsquo;s delta wormhole trigger Dimensional Splicer?&rdquo;: &ldquo;which can set up Direct Hit.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1996325/article/29146908#29146908" target="_blank" rel="noopener">Dane Beltrami, relayed by Clipper on BGG, 2018-05-23</a>: &ldquo;The hit from dimensional splicer is intended to be able to trigger a direct hit&rdquo;</li>
         <li><b>Implicit</b>: <sup>5</sup> Designer ruling: Direct Hits target &ldquo;different ships/instances of sustain damage use.&rdquo;</li>
         </ul></li>
     </ol>
@@ -127,8 +127,8 @@
         </ul></li>
     <li>This ability is mandatory for the Creuss player in every status phase after it has been researched.<sup>2,5</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Is Creuss&rsquo;s Wormhole Generator mandatory &hellip;?&rdquo;: &ldquo;A player relays a developer email saying it is mandatory each status phase, since it lacks &lsquo;may&rsquo;.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling (Sep 2017): &ldquo;The effect is mandatory, once researched.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1966405/article/28677435#28677435" target="_blank" rel="noopener">kaiteinomen on BGG, 2018-03-28</a>: &ldquo;I have sent a mail to ask Dane this 2 months ago and the answer is Yes, it&rsquo;s mandatory.&rdquo;</li>
         </ul></li>
     <ol><li>The Creuss player may move a wormhole token from the system it is in into the same system.<sup>5</sup>
         <ul>
@@ -136,12 +136,12 @@
         </ul></li></ol>
     <li><i>Wormhole Generator</i> cannot place wormhole tokens in the home system of an eliminated player, unless the Creuss player controls a planet in that system.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Creuss IFF note put a wormhole token in a system with enemy ships if I control a planet there?&rdquo;: &ldquo;the two placement options are alternatives: a system containing a planet you control, or a non-home system with no other players&rsquo; ships. Meeting either is enough&rdquo; Wormhole Generator uses the same two placement options as the Creuss IFF, and an eliminated player&rsquo;s home system is still a home system, so only the planet-control option allows it.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2237328/article/32452354#32452354" target="_blank" rel="noopener">Clipper on BGG, 2019-07-13</a>: &ldquo;Your interpretation of &lsquo;or&rsquo; is definitely wrong as you appear to be treating it as &lsquo;and&rsquo;.&rdquo; The placement options are alternatives; an eliminated player&rsquo;s home system is still a home system, so only the planet-control option can apply.</li>
         </ul></li>
     <li>Creuss wormhole tokens may be placed in The Fracture.<sup>2,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Wormhole Generator (Technology): Can wormholes be placed in The Fracture? Also applies to placing wormholes with Creuss IFF. A: Yes, wormholes can be placed in the Fracture.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Do empty Fracture systems get frontier tokens, and can wormholes go there?&rdquo;: &ldquo;Wormholes can be placed there, since nothing forbids it.&rdquo; wormhole tokens may be placed in Fracture systems.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3597671/article/46780358#46780358" target="_blank" rel="noopener">zamoose on BGG, 2025-10-23</a>: &ldquo;there is nothing in the rules preventing such.&rdquo; Asked: &ldquo;Can we put Wormholes in fracture?&rdquo;</li>
         </ul></li>
     <li>Neutral ships prevent a Creuss wormhole token from being placed in their system, in the same way as another player&rsquo;s ships.<sup>6</sup>
         <ul>
@@ -157,12 +157,12 @@
     <ol class="note">
     <li><i>Wormhole Generator &Omega;</i> cannot place wormhole tokens in the home system of an eliminated player, unless the Creuss player controls a planet in that system.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Creuss IFF note put a wormhole token in a system with enemy ships if I control a planet there?&rdquo;: &ldquo;the two placement options are alternatives: a system containing a planet you control, or a non-home system with no other players&rsquo; ships. Meeting either is enough&rdquo; Wormhole Generator uses the same two placement options as the Creuss IFF, and an eliminated player&rsquo;s home system is still a home system, so only the planet-control option allows it.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2237328/article/32452354#32452354" target="_blank" rel="noopener">Clipper on BGG, 2019-07-13</a>: &ldquo;Your interpretation of &lsquo;or&rsquo; is definitely wrong as you appear to be treating it as &lsquo;and&rsquo;.&rdquo; The placement options are alternatives; an eliminated player&rsquo;s home system is still a home system, so only the planet-control option can apply.</li>
         </ul></li>
     <li>Creuss wormhole tokens may be placed in The Fracture.<sup>2,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Wormhole Generator (Technology): Can wormholes be placed in The Fracture? Also applies to placing wormholes with Creuss IFF. A: Yes, wormholes can be placed in the Fracture.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Do empty Fracture systems get frontier tokens, and can wormholes go there?&rdquo;: &ldquo;Wormholes can be placed there, since nothing forbids it.&rdquo; wormhole tokens may be placed in Fracture systems.</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3597671/article/46780358#46780358" target="_blank" rel="noopener">zamoose on BGG, 2025-10-23</a>: &ldquo;there is nothing in the rules preventing such.&rdquo; Asked: &ldquo;Can we put Wormholes in fracture?&rdquo;</li>
         </ul></li>
     <li>Neutral ships prevent a Creuss wormhole token from being placed in their system, in the same way as another player&rsquo;s ships.<sup>6</sup>
         <ul>
@@ -178,15 +178,15 @@
     <ol class="note">
     <li>If the <i>Hil Colish</i> moves first, then the Creuss player uses the new position of the <i>Hil Colish</i> when determining if the active system may be reached by their other ships.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Creuss flagship&rsquo;s &lsquo;move before or after your other ships&rsquo; work?&rdquo;: &ldquo;If it moves into the active system first, that system becomes adjacent to other delta wormholes such as the Creuss home system, so your other ships can come in through it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1839583/article/26782163#26782163" target="_blank" rel="noopener">truephoenyx on BGG, 2017-08-30</a>: &ldquo;if you move the flagship before your other ships you can bring in reinforcements directly from your homesystem&rdquo;</li>
         </ul></li>
     <li>If the <i>Hil Colish</i> moves last, then it may move itself into (or through, if its move value is increased) the <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Faction_Abilities:~:text=Creuss%20Gate">Creuss Gate</a> or Creuss home system. Before it does so, the Creuss player&rsquo;s other ships may move through the wormhole created by the <i>Hil Colish</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;or it can move after them. It can also use its own wormhole, for example to go home.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3138223/article/42814430#42814430" target="_blank" rel="noopener">HP12C_guy on BGG, 2023-08-18</a>: &ldquo;Yes, the flagship can use its own wormhole.&rdquo;</li>
         </ul></li>
     <ol><li>The delta wormhole moves with the <i>Hil Colish</i>.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;Its system counts as containing a delta wormhole.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1835568/article/26722270#26722270" target="_blank" rel="noopener">Weltenreiter on BGG, 2017-08-23</a>: &ldquo;Being allowed to move the flagship before other ship means its delta wormhole is in the active system by the time you move other ships&rdquo;</li>
         </ul></li></ol>
     <li>If the <i>Hil Colish</i> moves before or after other ships, it does not generate a second <b>Space Cannon Offense</b> step.<sup>*</sup>
         <ul>
@@ -195,7 +195,7 @@
     <li>If another player uses the <i>Light/Wave Deflector</i> technology to move through a system that contains the Creuss player&rsquo;s ships, that player may move through the delta wormhole in the <i>Hil Colish</i>&rsquo;s system.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;&rsquo;Light/Wave Deflector&rsquo; allows a player other than the Ghosts of Creuss to move their fleet through the &lsquo;Hil Colish&rsquo;s&rsquo; system into the Creuss home system or the Creuss Gate system.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can other players use the Creuss Gate and the Creuss flagship&rsquo;s delta wormhole?&rdquo;: &ldquo;enemies need a way to move through it (such as Light/Wave Deflector).&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2133457/article/31008054#31008054" target="_blank" rel="noopener">hooliganj on BGG, 2019-01-17</a>: &ldquo;the Hil Colish wormhole is in a system with a ship, so you&rsquo;ll need a way to sneak past without fighting. The action card In the Silence of Space or the technology Light/Wave Deflector will help you there.&rdquo;</li>
         </ul></li>
     <li>During space combat involving the <i>Hil Colish</i>, either player may retreat to another system containing a delta wormhole, if that system meets the other requirements for retreating.<sup>*</sup>
         <ul>
@@ -212,7 +212,7 @@
     <li>If the <i>Hil Colish</i> is returned to the reinforcements by a gravity rift, its delta wormhole ceases to exist; other ships cannot use it to reach the active system.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;If the &lsquo;Hil Colish&rsquo; moves before other ships and is returned to reinforcements by a gravity rift, can other ships still use its delta wormhole &hellip;? A: No, the wormhole ceases to exist.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;If it moves first through a gravity rift and is destroyed, the wormhole is gone before the others move.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1921381/article/27989106#27989106" target="_blank" rel="noopener">sigmazero13 on BGG, 2018-01-17</a>: &ldquo;If it blows up, then other ships CANNOT move, because it&rsquo;s no longer there.&rdquo;</li>
         </ul></li>
     <li>The <i>Hil Colish</i> is not a wormhole token. If it is in an entropic scar, its delta wormhole is unaffected by that entropic scar.<sup>6</sup>
         <ul>
@@ -228,7 +228,7 @@
     <ol class="note">
     <li>The Creuss player may use this ability to access the inactive wormhole nexus without a gamma wormhole. Moving ships into the wormhole nexus this way will cause it to flip.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do players reach the Wormhole Nexus, and can the Creuss agent help on the first turn?&rdquo;: &ldquo;the Creuss agent, used after activation and before movement, makes it adjacent to a delta wormhole system, so ships can move in that turn. Once a unit enters &hellip; the Nexus flips.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2677261/article/37915432#37915432" target="_blank" rel="noopener">arcanite on BGG, 2021-06-15</a>: &ldquo;You activate Wormhole nexus, then exhaust your agent. Your home system (with Delta wormhole) is now adjacent to Wormhole nexus.&rdquo;</li>
         </ul></li>
     <li>A delta wormhole in the system (such as from the <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Flagship:~:text=Hil%20Colish"><i>Hil Colish</i></a>) does not prevent this ability from being usable.<sup>8</sup>
         <ul>
@@ -241,7 +241,7 @@
         </ul></li>
     <li>If a ship moves from the system containing the Ion Storm, it will not flip, unless the active player may move ships through the Ion Storm wormhole and chooses to do so.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When does the Ion Storm flip &hellip;?&rdquo;: &ldquo;With several wormhole routes, the moving player chooses which, if any, they use, which decides whether the Ion Storm flips.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2635029/article/37924465#37924465" target="_blank" rel="noopener">Neurosion on BGG, 2021-06-16</a>: &ldquo;The player moving the ships chooses the path their ships move through.&rdquo; Quoting the Unofficially Official FAQ.</li>
         </ul></li>
     <li>The system must have a non&ndash;delta wormhole in it at the moment of activation.<sup>8</sup>
         <ul>
@@ -285,11 +285,11 @@
     </ol>
     <li>A ship only triggers Sai Seravus if it moves through a wormhole, including a wormhole in the system it started its movement in. A ship that moves through a system containing a wormhole without using that wormhole does not trigger Sai Seravus.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Creuss commander trigger if my ship just passes through a wormhole system?&rdquo;: &ldquo;Only if the ship actually moved through the wormhole, whether it started in the wormhole&rsquo;s system or entered it along the way.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2632097/article/37388088#37388088" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-03-31</a>: &ldquo;You will have to use the wormhole; whether the ship was in the wormhole system and moved 1 space to the other end, or moved further to go from another system to a wormhole system and then to another end, makes no difference.&rdquo;</li>
         </ul></li>
     <li>Systems containing Creuss wormhole tokens count toward the unlock condition of Sai Seravus.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Creuss wormhole tokens count for unlocking the Creuss commander?&rdquo;: &ldquo;Yes &mdash; the tokens are wormholes for all purposes.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3579126/article/46633165#46633165" target="_blank" rel="noopener">sigmazero13 on BGG, 2025-09-20</a>: &ldquo;The alpha and beta wormhole tokens count as wormholes for all purposes&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -297,7 +297,7 @@
     <ol class="note">
     <li>Any units in either system are moved with their system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When the Creuss hero swaps two system tiles, do the units move with them?&rdquo;: &ldquo;Yes &mdash; units are on the tile&rsquo;s planets and space area, so they go with it.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2582238/article/36767222#36767222" target="_blank" rel="noopener">IncrediSteve on BGG, 2021-01-17</a>: &ldquo;This does not stop being true if the system tile is moved, so they will move with it as the space they occupy is moved.&rdquo;</li>
         </ul></li>
     <li>Any tokens on either system are moved with their system.<sup>4</sup>
         <ul>
@@ -313,11 +313,11 @@
     <ol class="note">
     <li>The Icarus Drive does not have to be in the activated system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;For the Creuss mech&rsquo;s Icarus Drive, which system does &lsquo;this system&rsquo; mean?&rdquo;: &ldquo;The system the mech was in, not necessarily the one another player activated.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2476462/article/35476359#35476359" target="_blank" rel="noopener">Clipper on BGG, 2020-08-01</a>: &ldquo;If a unit&rsquo;s ability uses the phrase &lsquo;this system&rsquo; or &lsquo;this planet,&rsquo; the ability is referring to the system or planet that contains that unit.&rdquo; Quoting LRR 1.25.</li>
         </ul></li>
     <li>The wormhole token is placed in the system the Icarus Drive was in.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> Same entry: &ldquo;a unit&rsquo;s &lsquo;this system&rsquo; always means its own system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2476462/article/35476238#35476238" target="_blank" rel="noopener">halbower on BGG, 2020-08-01</a>: &ldquo;You remove a mech unit to place a wormhole in the system where the mech unit was.&rdquo;</li>
         </ul></li>
     </ol>
 

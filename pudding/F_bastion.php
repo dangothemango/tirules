@@ -24,7 +24,7 @@
     <li>Galvanize tokens are placed from the Bastion player&rsquo;s reinforcements. If there are none in their reinforcements, a galvanize token cannot be moved from elsewhere on the board.<sup>2,6</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Can a Galvanize token be moved when there is none left in the reinforcements? &hellip; A: No, Galvanise tokens are placed from reinforcements. Unlike Sleepers there is no move or place option.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Last Bastion&rsquo;s spaceport card, Helios upgrade and Galvanize tokens work?&rdquo;: &ldquo;Galvanize tokens are limited; with all 7 in use the effect fails until one is freed.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3599587/article/46795534#46795534" target="_blank" rel="noopener">IncrediSteve on BGG, 2025-10-26</a>: &ldquo;the ability simply fails to do anything, as the Galvanize faction rule does not provide any clause for moving them.&rdquo;</li>
         </ul></li>
     <li>The additional die rolled by a galvanized unit is mandatory.<sup>6</sup>
         <ul>
@@ -77,7 +77,7 @@
     <ol class="note">
     <li>The planet&rsquo;s resource value is increased by two with Helios II, not three; the bonuses of Helios I and Helios II do not stack.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do the Last Bastion&rsquo;s spaceport card, Helios upgrade and Galvanize tokens work?&rdquo;: &ldquo;Helios II replaces Helios I, so +2, not +3.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3630102/article/47042856#47042856" target="_blank" rel="noopener">GhostTrail on BGG, 2025-12-19</a>: &ldquo;The faction technology literally covers up the V1 space dock ability shown on the faction sheet.&rdquo;</li>
         </ul></li>
     <li>The <sc>Production</sc> value of the 4X41C &ldquo;Helios&rdquo; will be calculated from the modified resource value of the planet, after the increase from the 4X41C &ldquo;Helios&rdquo; present.<sup>*</sup>
         <ul>
@@ -129,7 +129,7 @@
         </ul></li>
     <li>Effects that cancel hits, such as <sc>Sustain Damage</sc>, cannot be used to prevent units from being destroyed.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Sustain Damage save a ship from &hellip; &lsquo;destroy&rsquo; effects?&rdquo;: &ldquo;No &mdash; Sustain Damage only cancels hits, and these effects destroy units without producing hits.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1845272/article/26954840#26954840" target="_blank" rel="noopener">Dane Beltrami, relayed by garfielder on BGG, 2017-09-19</a>: &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
         </ul></li>
     <li>All units belonging to other players in the system may be destroyed, including structures.<sup>*</sup>
         <ul>
@@ -160,7 +160,7 @@
         </ul></li>
         <li>During the <b>Space Cannon Offense</b> step of a tactical action, players resolve the <sc>Space Cannon</sc> ability of their eligible units starting with the active player, and going around the table in a clockwise order. Each player will make their space cannon roll and have the hits assigned, likely destroying some units, before the next player begins their own space cannon roll. Should the Bastion player have one of their units destroyed by another player&rsquo;s space cannon roll, and choose to use the ability of <i>Entity 4X41A &ldquo;Apollo&rdquo;</i>, then in doing so they destroy a unit with the <sc>Space Cannon</sc> ability, that unit will not perform a space cannon roll if the player that owns that unit has not yet made their space cannon roll.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When several players fire Space Cannon Offense, are they resolved together?&rdquo;: &ldquo;No &mdash; one player at a time &hellip; Each player&rsquo;s roll, hit assignment, Sustain Damage and responses like Direct Hit finish before the next fires, so a unit destroyed earlier &hellip; never gets to shoot.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2700852/article/38180611#38180611" target="_blank" rel="noopener">Clipper on BGG, 2021-07-30</a>: &ldquo;Each player resolves their Space Cannon abilities before the next player (starting with active, then in clockwise order). If the Xxcha Flagship is destroyed before its chance to fire, then it does not get to fire.&rdquo; General rule; does not mention Apollo.</li>
         </ul></li>
     </ol>
     </ol>

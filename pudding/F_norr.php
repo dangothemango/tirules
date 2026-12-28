@@ -7,7 +7,7 @@
     <ol class="note">
     <li><sc>Unrelenting</sc> does not affect anti&ndash;fighter barrage, bombardment or space cannon rolls.<sup>1,2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Do Morale Boost, faction modifiers and rerolls affect Anti-Fighter Barrage, Space Cannon, Bombardment or Ambush?&rdquo;: &ldquo;No &mdash; only rolls made against a unit&rsquo;s combat value are combat rolls.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2594219/article/36915353#36915353" target="_blank" rel="noopener">Nurgle84 on BGG, 2021-02-04</a>: &ldquo;Combat rolls are the rolls done using the combat stat of a unit. Nothing else. No Anti-Fighter, no Space Cannon, no Bombard.&rdquo;</li>
         <li><b>Implicit</b>: <sup>1</sup> LRR 10.1c: &ldquo;Game effects that reroll, modify, or otherwise affect combat rolls do not affect anti-fighter barrage rolls.&rdquo; Bombardment and Space Cannon have the same rule.</li>
         </ul></li>
     </ol>
@@ -45,7 +45,7 @@
     <li>When resolving the ability of an Exotrireme II, the N&rsquo;orr player chooses which ships are destroyed.<sup>2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;The N&rsquo;orr player selects the units to be destroyed.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can Sustain Damage save a ship from Exotrireme II &hellip;?&rdquo;: &ldquo;For Exotrireme II, the Sardakk player chooses which ships (up to 2) are destroyed.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1845272/article/26954840#26954840" target="_blank" rel="noopener">Dane Beltrami, relayed by garfielder on BGG, 2017-09-19</a>: &ldquo;The N&rsquo;orr player selects the units to be destroyed.&rdquo;</li>
         </ul></li>
     <ol><li>The N&rsquo;orr player cannot choose their own ships as targets.<sup>1</sup>
         <ul>
@@ -54,20 +54,20 @@
     <li>Effects that cancel hits, such as the <sc>Sustain Damage</sc> ability, cannot be used to prevent ships from being destroyed.<sup>1,2,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 87.5: &ldquo;The &lsquo;Sustain Damage&rsquo; ability cannot be used to cancel an effect that directly destroys a unit.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal: &ldquo;No &mdash; Sustain Damage only cancels hits, and these effects destroy units without producing hits.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1845272/article/26954840#26954840" target="_blank" rel="noopener">Dane Beltrami, relayed by garfielder on BGG, 2017-09-19</a>: &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
         <li><b>Explicit</b>: <sup>5</sup> Designer ruling: &ldquo;sustain damage cannot be used against abilities that &lsquo;destroy&rsquo;.&rdquo;</li>
         </ul></li>
     <li>If a player retreats, the N&rsquo;orr player will be unable to use the ability of an Exotrireme II to destroy an opponent&rsquo;s ship.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly can Exotrireme II use its ability?&rdquo;: &ldquo;it can&rsquo;t be used if that Exotrireme was destroyed or a retreat was announced.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1912928/article/27871105#27871105" target="_blank" rel="noopener">TomBoombs on BGG, 2018-01-04</a>: &ldquo;if the Norr&rsquo;s Dreadnaught(s) die or either player declares a retreat, the ability cannot be used.&rdquo;</li>
         </ul></li>
     <li>If the N&rsquo;orr player is in a combat with the <a href="/F_yin">Yin</a> player, then the two players will alternate when resolving end of combat round abilities, starting with the attacker.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When both players have end-of-round abilities, like Yin&rsquo;s Devotion and Sardakk&rsquo;s Exotrireme II, who goes first?&rdquo;: &ldquo;The active player resolves one first, then the players alternate one ability at a time.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2528328/article/36121994#36121994" target="_blank" rel="noopener">hooliganj on BGG, 2020-10-25</a>: &ldquo;Abilities are resolved one at a time &hellip; After the first Exotrireme II unit uses it&rsquo;s ability, the Yin play can use Devotion once, then Sardakk can use another Exotrireme.&rdquo;</li>
         </ul></li>
     <li>An Exotrireme II that used its <sc>Sustain Damage</sc> ability during a combat round may still be destroyed to resolve its ability at the end of that round.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;When exactly can Exotrireme II use its ability?&rdquo;: &ldquo;A dreadnought can use Sustain Damage that round and still be sacrificed afterwards.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1912928/article/27865937#27865937" target="_blank" rel="noopener">Dulkal on BGG, 2018-01-04</a>: &ldquo;they can do both (sustain damage and then destroy the damaged dreadnought to trigger the ability)&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -92,7 +92,7 @@
     <li>This ability allows the N&rsquo;orr player to commit ground forces to a planet even if they did not move any ships into the active system.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Can Sardakk N&rsquo;orr&rsquo;s commander, G&rsquo;hom Sek&rsquo;kus, be used without moving any ships into the active system? A: Yes.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Sardakk commander commit ground forces from adjacent systems without moving any ships in &hellip;?&rdquo;: &ldquo;Yes &mdash; the invasion step happens in every tactical action, so you can activate the system, move nothing, and commit ground forces from adjacent planets.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2541564/article/36286203#36286203" target="_blank" rel="noopener">jeffwagner on BGG, 2020-11-15</a>: &ldquo;Dane specifically confirmed you do invade without ships&rdquo;</li>
         </ul></li>
     <li>The N&rsquo;orr player may use this ability to commit ground forces to any planet in the active system, regardless of who, if anyone, controls it.<sup>*</sup>
         <ul>
@@ -101,7 +101,7 @@
     <li>The N&rsquo;orr player may only commit ground forces as the active player.<sup>2,4</sup>
         <ul>
         <li><b>Explicit</b>: <sup>4</sup> Designer ruling: &ldquo;Can the Sardakk N&rsquo;orr player commit ground forces via their commander, G&rsquo;hom Sek&rsquo;kus, on defense? A: No, only the active player can commit ground forces.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Sardakk commander be used when defending?&rdquo;: &ldquo;only the active player commits ground forces&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2620571/article/37246329#37246329" target="_blank" rel="noopener">Cacotopos on BGG, 2021-03-14</a>: &ldquo;only the active player can commit ground troops.&rdquo;</li>
         </ul></li>
     <li>The N&rsquo;orr player may commit up to one ground force from each eligible planet during each <b>Invasion</b> step, regardless of the number of planets they are committing ground forces to.<sup>*</sup>
         <ul>
@@ -135,7 +135,7 @@
         </ul></li>
     <li>The <i>Parley</i> action card will place the committed ground forces in the space area of the active system. If the N&rsquo;orr player does not have enough capacity in the space area for the extra ground forces, including zero capacity, they will have to remove fighters and ground forces to meet capacity limits.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;What happens to committed ground forces when Parley is played?&rdquo;: &ldquo;They return to the space area rather than being destroyed, within capacity.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1840229/article/26792752#26792752" target="_blank" rel="noopener">CleanAndClear on BGG, 2017-08-31</a>: &ldquo;Ground forces in space area are counted towards the combined capacity of that players&rsquo; ships in that system&rdquo;</li>
         </ul></li>
     <li>Only the active player may use the <sc>Bombardment</sc> ability of their units during an invasion.<sup>3,4</sup>
         <ul>
@@ -164,7 +164,7 @@
         </ul></li>
     <li>The <i>Parley</i> action card will place the committed ground forces in the space area of the active system. As the N&rsquo;orr player will not have enough capacity in the space area for their ground forces, they will have to remove all ground forces from that planet, that are now in the space area of that system.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;What happens to committed ground forces when Parley is played?&rdquo;: &ldquo;They return to the space area rather than being destroyed, within capacity.&rdquo; The N&rsquo;orr player has no capacity in the space area, so all of them are removed.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1840229/article/26792752#26792752" target="_blank" rel="noopener">CleanAndClear on BGG, 2017-08-31</a>: &ldquo;Ground forces in space area are counted towards the combined capacity of that players&rsquo; ships in that system&rdquo;</li>
         </ul></li>
     </ol>
 

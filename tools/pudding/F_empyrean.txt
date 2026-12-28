@@ -3,7 +3,7 @@ N No source found.
 @1
 N No source found.
 @2
-E2 RulesPal, "When is a deal binding?": "Promises about future actions, and if-then conditions, are non-binding and can be broken."
+I2 [Sande24 on BGG, 2017-08-24](bgg:1831975/26738505): "the player has to make the decision NOW. Deals that have any prerequisite do not count."
 @3
 N No source found.
 @4
@@ -30,7 +30,7 @@ N No source found.
 @14
 N No source found.
 @15
-I2 RulesPal, "When is a deal binding?": "Promises about future actions, and if-then conditions, are non-binding and can be broken."
+I2 [Sande24 on BGG, 2017-08-24](bgg:1831975/26738505): "the player has to make the decision NOW. Deals that have any prerequisite do not count."
 @16
 E6 Community consensus: "If one side is an anomaly, and another player activates the other side, can Aetherstream be used (especially if Nekro is copying it)? A: Only if Empyrean allows it."
 @17
@@ -38,42 +38,41 @@ N No source found.
 @18
 N No source found.
 @19
-E2 RulesPal, "Can a ship repaired by the Empyrean flagship use Sustain Damage again in the same round?": "No — a unit can sustain only once per instance of the timing window."
+E2 [hooliganj on BGG, 2020-12-27](bgg:2567314/36600261): "Just like a player can't use the same action card twice in one window, they also cannot use the same unit ability twice in the same window. … even if the ship was repaired."
 E4 Designer ruling: "the same unit could not use its Sustain Damage ability multiple times during the same timing window."
 @20
 N No source found.
 @21
-E2 RulesPal, "Can Direct Hit destroy a mech that uses Sustain Damage?": "A ship repaired by the Empyrean flagship after sustaining can still be Direct Hit, since it did use Sustain Damage."
+E2 [Marcial on BGG, 2021-08-16](bgg:2710070/38291092): "Repeared or not, the Dinamo used the 'Sustain damage', then it will be destroyed."
 @22
 E4 Designer ruling: "The Dynamo's ability can be used multiple times in the same combat round by spending 2 influence, individually, each time."
-E2 RulesPal: "Each repair is paid separately."
+E2 [joepinion on BGG, 2020-12-27](bgg:2567314/36600135): "No, they are not pooled, you must pay for them one at a time."
 @23
 N No source found.
 @24
 E4 Designer ruling: "The destroyed planet token is no longer a planet for any purpose, and if it is covering the only planet in a system, that system contains no planets."
 I6 Community consensus, on Thunder's Edge: "so long as it contains no other planets it meets the requirements."
 @25
-E2 RulesPal, "Can players make transactions with non-neighbors during the agenda phase?": "That doesn't make them neighbors for anything else, as the developer confirmed when asked about Mentak's Pillage."
+E2 [Designer Dane Beltrami (CreussEmissary) on BGG, 2019-01-17](bgg:2132987/31003989): "Simply being in the agenda phase does not confer neighbor status to all players."
 E5 Designer ruling (x3n d0g, 01/17/2019): "Simply being in the agenda phase does not confer neighbor status to all players."
 @26
 N No source found.
 @27
-I2 RulesPal, "When does a commander unlock?": "As soon as its condition is met, mid-turn if need be … It is checked only after the current effect fully resolves." The current effect is the movement, so Xuange unlocks only after the movement resolves, after the window to resolve its ability from that movement.
-I2 RulesPal, "Can I unlock the Naalu commander partway through a production and use it for the rest?": "No — production is one step, so the unlock condition is only met after it finishes; use the commander from your next production." The same applies to movement.
+I2 [ajmarshall on BGG, 2021-10-15](bgg:2742097/38654474): "A commander’s unlock conditions cannot be met while an ability or game effect is being resolved." Quoting LRR 51.6.
 @28
-I2 RulesPal, "Can Saar Floating Factories move and produce in the same action, and how many can share a system?": "A Floating Factory is blockaded, and destroyed, the moment enemy ships arrive without Saar ships."
-I2 RulesPal, "When does a commander unlock?": "It is checked only after the current effect fully resolves." By then the Floating Factory has already been destroyed.
+I2 [sigmazero13 on BGG, 2019-11-14](bgg:2312559/33376494): "Since it's 'in the system' for the interval, however brief, between when the ship moves in and when SPACE CANNON OFFENSE is used, it matches the definition." On a Floating Factory being blockaded.
+I2 [ajmarshall on BGG, 2021-10-15](bgg:2742097/38654474): "A commander’s unlock conditions cannot be met while an ability or game effect is being resolved." Quoting LRR 51.6.
 I6 Community consensus: "Also, if Saar loses their last ship in combat but then gets fighters from the Yin agent, is their Floating Factory blockaded during this time? A: Yes, the floating factory is blockaded and would be destroyed prior to Yin agent being resolved." Blockade destruction happens immediately, before other abilities resolve.
 @29
-E2 RulesPal, "Do abilities that trigger on ships moving into a system … count systems merely passed through?": "No — only the system where movement ends is 'moved into', so the Empyrean commander returns at most one token per move."
+E2 [Cacotopos on BGG, 2021-06-18](bgg:2593554/37933884): "The only system you ‘move into’ is the final system."
 @30
 E4 Designer ruling: "The destroyed planet token is no longer a planet for any purpose, and if it is covering the only planet in a system, that system contains no planets."
 I6 Community consensus, on Thunder's Edge: "so long as it contains no other planets it meets the requirements."
 @31
 E6 Community consensus: "Are frontier tokens placed in The Fracture when it enters play? What about when the Empyrean hero is purged? A: … The Empyrean Hero will place frontier tokens into the empty systems of the Fracture if it is in play."
-E2 RulesPal: "the Empyrean hero can later put them on its empty systems."
+E2 [zamoose on BGG, 2025-11-06](bgg:3600824/46850367): "unless the Empyrean is in the game and purges their hero, at which point all of the 'lightning' empty Fracture systems receive a Frontier Token apiece."
 @32
-I2 RulesPal, "Can Sabotage cancel another Sabotage or a promissory note?": "Other cancel effects that lack that restriction can still cancel a Sabotage."
+I2 [sigmazero13 on BGG, 2018-03-08](bgg:1954002/28489731): "since the Xxcha Nullification Field tech does not have that restriction, you could cancel a Sabotage that way." The same applies to any cancel effect without the restriction.
 @33
 N No source found.
 @34
@@ -84,7 +83,7 @@ N No source found.
 N No source found.
 @37
 I1 LRR FAQ (for Sabotage): "can be played after card targets (such as units, planets, systems, cards, outcomes, or players) have been decided on."
-I2 RulesPal, "When exactly is Sabotage played": "After the player announces the card's choices (target planet, ship or player, rider prediction, retreat destination and so on)."
+I2 [Dane Beltrami, relayed by MATTPROV3 on BGG, 2018-08-28](bgg:2050608/29880548): "For sabotage, you would play after the target is chosen." On Sabotage.
 I5 Designer ruling: "For sabotage, you would play after the target is chosen."
 @38
 I5 Designer ruling (Dane, Jan 23, 2019), confirming a list of Sabotage timings: "Bribery. Player declares how many TGs to be spent and which side he's voting for. Sabotage is played before he actually enacts it." Dane: "This list is mostly correct with one correction" (the correction concerns Focused Research only).
@@ -95,9 +94,9 @@ N No source found.
 @41
 N No source found.
 @42
-I2 RulesPal, "If my component action card is cancelled by Sabotage …?": "a cancelled card counts as not played, so you still take an action (or pass, if allowed)."
+I2 [sigmazero13 on BGG, 2019-03-18](bgg:2170050/31518946): "Since it doesn't count as being played, you still have to do something on your turn." On Sabotage.
 @43
-I2 RulesPal, "If my component action card is cancelled by Sabotage, have I used my action for the turn?": "If it was the optional extra action from Fleet Logistics, you can just end your turn."
+I2 [GAFBlizzard on BGG, 2026-03-08](bgg:3674506/47397944): "Effects like Fleet Logistics say you 'may perform 2 actions instead of 1', so the second action is optional."
 @44
 E6 Community consensus: "Void Tether (Breakthrough): If the Void Tether token is between two systems that both contain a wormhole, do other players consider those systems adjacent? A: No, RAW the systems are not adjacent via any means."
 @45

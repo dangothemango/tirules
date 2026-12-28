@@ -17,14 +17,14 @@
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 83 (Structures): &ldquo;A structure is a type of unit. PDS units and space docks are structures.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR 63: &ldquo;A PDS (planetary defense system) is a structure that allows a player to defend their territory.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Codex (Omega) Magen Defense Grid still work if the PDS &hellip; has been hit by Disable?&rdquo;: &ldquo;it is still a structure.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2443173/article/35040019#35040019" target="_blank" rel="noopener">csouth154 on BGG, 2020-06-06</a>: &ldquo;It&rsquo;s still a present structure.&rdquo;</li>
         </ul></li>
     <li>Each PDS also has the <sc>Planetary Shield</sc> ability.<sup>2,3,8</sup>
         <ul>
         <li><b>Explicit</b>: <sup>8</sup> PoK rulebook unit card: &ldquo;PLANETARY SHIELD ✦ SPACE CANNON 6 PDS I.&rdquo;</li>
         <li><b>Explicit</b>: <sup>3</sup> Learn to Play faction sheet: &ldquo;PLANETARY SHIELD ✦ SPACE CANNON 6 PDS I.&rdquo;</li>
         <li><b>Implicit</b>: <sup>3</sup> Learn to Play (war sun): &ldquo;Your opponents&rsquo; PDS units lose PLANETARY SHIELD.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Codex (Omega) Magen Defense Grid still work if the PDS &hellip; has been hit by Disable?&rdquo;: &ldquo;Disable only strips the PDS&rsquo;s Planetary Shield and Space Cannon.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2443173/article/35043814#35043814" target="_blank" rel="noopener">sigmazero13 on BGG, 2020-06-07</a>: &ldquo;The text only causes it to lose two ability keywords during that invasion&rdquo; On Disable; the two are Planetary Shield and Space Cannon.</li>
         </ul></li>
     </ol>
 </article>

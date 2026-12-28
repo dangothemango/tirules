@@ -3,8 +3,8 @@ E7 Thunder's Edge Rulebook p. 11, Coexist: "The player whose units triggered coe
 @0
 I1 LRR 72.1: "The components in a player's reinforcements are limited." Reinforcements are units and command tokens; control tokens are not listed.
 @1
-E2 RulesPal, "Can different players control different planets in the same system?": "Yes — each planet is controlled separately and nobody controls the space area."
+E2 [Clipper on BGG, 2017-12-09](bgg:1898948/27669858): "it is possible for different planets in a system to be controlled by different players."
 @2
-E2 RulesPal, "When a planet card is given to another player, by an exploration effect or the Hacan mech, does control go with it?": "Yes — control and holding the planet card go together, so the receiver controls the planet."
+E2 [sigmazero13 on BGG, 2020-11-11](bgg:2539071/36254403): "control of a planet is linked to having the planet card"
 @3
-E2 RulesPal, "Do I control both planets in my home system at the start, and does that trigger 'gain control' effects?": "You control every home planet from the start, empty or not; a control token on an empty one is just a reminder. Because you begin with control rather than gaining it, abilities like Saar's Scavenge don't trigger at setup."
+E2 [halbower on BGG, 2017-12-17](bgg:1903135/27731632): "The Clan does not gain control of their home planets at game start and thus do not gain any trade goods."

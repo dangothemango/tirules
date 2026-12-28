@@ -8,7 +8,7 @@
     <li>The wormhole nexus will flip if a unit exists in the system while inactive, even if that unit did not move through a gamma wormhole.<sup>1,2</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR 100.2: &ldquo;After a player moves or places a unit into the wormhole nexus, or gains control of the planet Mallice, that player flips the wormhole nexus to its active side.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;How do players reach the Wormhole Nexus &hellip;?&rdquo;: &ldquo;Once a unit enters or someone gains Mallice, the Nexus flips.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2776163/article/39046854#39046854" target="_blank" rel="noopener">sigmazero13 on BGG, 2021-12-15</a>: &ldquo;After a player moves or places a unit into the wormhole nexus, or gains control of the planet Mallice, that player flips the wormhole nexus to its active side.&rdquo; Quoting the LRR.</li>
         </ul></li>
     <li>Any units and tokens on the inactive side are transferred to the active side when the wormhole nexus flips.<sup>*</sup>
         <ul>

@@ -1,17 +1,19 @@
 @0
 E1 LRR 28.1: "Players can make deals with each other at any time, even if they are not neighbors. However, deals that include a transaction must follow the rules for transactions, including that the players be neighbors."
-I2 RulesPal, "Who can make transactions, and when?": "Deals that don't exchange components can be made with anyone at any time."
+E2 [IncrediSteve on BGG, 2023-02-21](bgg:3033326/41771902): "you can have deals with anyone at any time."
 @1
-E2 RulesPal, "Can players make transactions with non-neighbors during the agenda phase?": "every pair of players may make one transaction, neighbors or not. That doesn't make them neighbors for anything else."
+E2 [hooliganj on BGG, 2019-01-16](bgg:2132987/31000799): "you can trade with other players during the agenda phase even though you aren't neighbors."
 E1 LRR 94.6: "While resolving each agenda during the agenda phase, a player may perform one transaction with each other player."
 E7 Thunder's Edge Rulebook p. 10: "A player that controls a space station can resolve transactions with other players that control a space station, even if they are not neighbors."
+I2 [hooliganj on BGG, 2021-05-18](bgg:2661503/37734941): "Any player can discuss making a trade with any other player at any time."
 @2
-E2 RulesPal, "Can players make transactions with non-neighbors during the agenda phase?": "every pair of players may make one transaction, neighbors or not. That doesn't make them neighbors for anything else."
+E2 [AgentDrake on BGG, 2020-12-05](bgg:2554619/36445405): "you may only perform a transaction with each other player once per agenda."
+E2 [Designer Dane Beltrami (CreussEmissary) on BGG, 2019-01-17](bgg:2132987/31003989): "Simply being in the agenda phase does not confer neighbor status to all players."
 E1 LRR 94.6: "While resolving each agenda during the agenda phase, a player may perform one transaction with each other player."
 E3 Learn to Play: "Each player may negotiate up to one transaction with each other player while resolving the vote for each agenda."
 I5 Designer ruling (x3n d0g, 01/17/2019): "Simply being in the agenda phase does not confer neighbor status to all players." Neighbor clause stated; transaction-per-agenda limit only loosely supported (agenda phase transactions are free, new transactions allowed per new agenda).
 @3
-E2 RulesPal, "Who counts as my neighbor?": "Ships moving through systems don't create neighbors on the way, since they are never in those systems."
+E2 [Clipper on BGG, 2020-02-11](bgg:2367804/34023772): "Your ship doesn't really exist in any system mid-movement."
 @4
-E2 RulesPal, "Who counts as my neighbor?": "Players with a unit or controlled planet in the same system or adjacent systems, wormholes included, so two players fighting in a system are neighbors."
+E2 [IncrediSteve on BGG, 2017-08-26](bgg:1831975/26749483): "Two players are neighbors if they both have a unit or control a planet in the same system." Quoting the LRR.
 I1 LRR 60: "Two players are neighbors if they both have a unit or control a planet in the same system."

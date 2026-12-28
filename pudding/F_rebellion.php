@@ -8,8 +8,8 @@
     <li><sc>Sundered</sc> only prevents the Rebellion player&rsquo;s ships from moving through wormholes other than epsilon wormholes. Other wormholes still make systems adjacent for the Rebellion player for all other purposes, such as <sc>Space Cannon</sc>, neighbors, objectives, action cards, and the ability of the Exile.<sup>2,6,9</sup>
         <ul>
         <li><b>Explicit</b>: <sup>9</sup> Designer Q&amp;A, &ldquo;Using Wormholes&rdquo;: &ldquo;They can&rsquo;t move through them. Other things are fine.&rdquo;</li>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;Does the Crimson Rebellion&rsquo;s inability to use wormholes remove wormhole adjacency?&rdquo;: &ldquo;No &mdash; it only stops them moving through wormholes, as players relay from the designer. Adjacency still counts for neighbors, breach placement, Space Cannon and objectives.&rdquo; covers most listed purposes; action cards and Exile not mentioned.</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus, Crimson Rebellion &ldquo;cannot use wormholes&rdquo;: &ldquo;Crimson are unable to move through wormholes. All other uses are permitted including PDS, Neighbors, placing Breaches, etc.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3782647/article/48295072#48295072" target="_blank" rel="noopener">axibis on BGG, 2026-10-15</a>: &ldquo;Crimson&rsquo;s inability to &lsquo;use&rsquo; wormholes only means that they can&rsquo;t travel through them. Tiles that are adjacent via wormholes are still adjacent to Crimson.&rdquo;</li>
         </ul></li>
     <li>The Rebellion player may use the <a href="/F_creuss">Creuss</a> player&rsquo;s <a href="https://twilight-imperium.fandom.com/wiki/The_Ghosts_of_Creuss#Faction_Promissory_Note:~:text=Creuss%20IFF"><i>Creuss IFF</i></a> promissory note, but their ships still cannot move through Creuss wormholes.<sup>6</sup>
         <ul>
@@ -37,7 +37,7 @@
         </ul></li>
     <li>If a player has a ship in a system containing multiple breaches at the end of the status phase, they may remove any or all of them.<sup>2,6</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Crimson Rebellion breaches work?&rdquo;: &ldquo;At the end of the status phase a player with ships there may remove any or all active breaches.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3756473/article/48081946#48081946" target="_blank" rel="noopener">hooliganj on BGG, 2026-08-21</a>: &ldquo;A player can remove &lsquo;any or all of the active breaches&rsquo;&rdquo;</li>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;If a system contains multiple breaches during the status phase, how many can be removed &hellip;? A: All active breaches can be removed.&rdquo;</li>
         </ul></li>
     <li>If the Rebellion player has no more breach tokens in their reinforcements, and an ability instructs them to place a breach, they may remove an inactive breach from the game board and place that.<sup>7</sup>
@@ -94,11 +94,12 @@
     <ol class="note">
     <li>The destroyer must be on the game board when the combat ends in order to place the breach. If the destroyer was in the active system, and was destroyed in the space combat, it cannot be used to place a breach.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How do Crimson Rebellion breaches work?&rdquo;: &ldquo;A breach goes in the combat&rsquo;s system at the end of combat &hellip; if one of your destroyers is in range then.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3656808/article/47254025#47254025" target="_blank" rel="noopener">IncrediSteve on BGG, 2026-02-04</a>: &ldquo;Needs an FAQ, but I assume at least one needs to live.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3656808/article/47257151#47257151" target="_blank" rel="noopener">Silixe on BGG, 2026-02-05</a>: &ldquo;it better survive, otherwise you wouldn&rsquo;t have anything with the ability to open breach once you are at the End of Combat window.&rdquo;</li>
         </ul></li>
     <li>A breach may be placed after a space combat and/or a ground combat.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> Same entry: &ldquo;at the end of combat.&rdquo; Not limited to space combat.</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3656808/article/47254025#47254025" target="_blank" rel="noopener">IncrediSteve on BGG, 2026-02-04</a>: &ldquo;the battle end is the trigger. It matters not what happened in that battle.&rdquo;</li>
         </ul></li>
     <li>The Rebellion player may place a breach with the ability of an Exile at the end of a combat against neutral units.<sup>6</sup>
         <ul>
@@ -132,12 +133,12 @@
     <ol class="note">
     <li>Ahk Ravin is a swap, not a move. This means units will not trigger gravity rift rolls and the ability cannot be used to swap with a <a href="/F_saar">Saar</a> player&rsquo;s space dock.<sup>6,9</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>6</sup> Community consensus, Crimson agent swapping out of a gravity rift: &ldquo;Swapping is not movement, so no roll is required.&rdquo; only the gravity-rift half is supported; Saar Spacedock claim is not in this source.</li>
         <li><b>Explicit</b>: <sup>9</sup> Designer Q&amp;A: &ldquo;Crimson Agent&rdquo;: &ldquo;Does not have to abide by anything movement related. Does not work on saar docks.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>6</sup> Community consensus, Crimson agent swapping out of a gravity rift: &ldquo;Swapping is not movement, so no roll is required.&rdquo; only the gravity-rift half is supported; Saar Spacedock claim is not in this source.</li>
         </ul></li>
     <li>If the Rebellion player transports ground forces during the swap, those ground forces will be placed in the space area of their destination system. They cannot be committed to planets in that system until and unless a tactical action is resolved in that system.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;After a Crimson Rebellion swap, are the ships locked, and can moved units invade?&rdquo;: &ldquo;A swap is a component action, not a tactical action, so there&rsquo;s no invasion unless the ability says so.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3655297/article/47241251#47241251" target="_blank" rel="noopener">IncrediSteve on BGG, 2026-02-01</a>: &ldquo;A Swap is not a Tactical Action, there is no Invasion step and no system is activated.&rdquo;</li>
         </ul></li>
     <li>Either of the swapped ships may be a fighter.<sup>*</sup>
         <ul>
@@ -174,12 +175,12 @@
         </ul></li>
     <li><i>Fragment Reality</i> cannot be used during a combat between two other players.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Can the Crimson Rebellion hero join a combat between two other players?&rdquo;: &ldquo;No &mdash; it is meant for combats you are part of; there are no rules for three-way combat&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3616172/article/46928412#46928412" target="_blank" rel="noopener">sigmazero13 on BGG, 2025-11-22</a>: &ldquo;I&rsquo;m almost 100% sure that the Rebellion has to be one of the factions involved. Like you point out, there are no rules governing how to handle a 3-way combat.&rdquo;</li>
         </ul></li>
     <li>Ships placed by <i>Fragment Reality</i> count against the Rebellion player&rsquo;s fleet pool immediately, but capacity is not checked until the end of the combat.<sup>1,2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, &ldquo;When is the fleet pool limit checked, and can I bring extra ships into a fight and trim afterwards?&rdquo;: &ldquo;At all times, except for ships that are only moving through other systems. Once ships arrive in the active system, any non-fighter ships over your fleet pool are removed straight away.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR 16.4c: &ldquo;A player&rsquo;s fighters and ground forces do not count against capacity during combat. At the end of combat, any excess units are removed.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1946560/article/28371100#28371100" target="_blank" rel="noopener">Clipper on BGG, 2018-02-24</a>: &ldquo;Fleet Supply limits always apply &hellip; It&rsquo;s only capacity that you can ignore during a battle, and even then it&rsquo;s only during the battle that you can do so.&rdquo;</li>
         </ul></li>
     </ol>
 
@@ -195,7 +196,7 @@
     <ol class="note">
     <li>The passive, movement ability of <i>Resonance Generator</i> is still in effect when the card is exhausted.<sup>2</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>2</sup> RulesPal, on the similar Lazax Gate Folding: &ldquo;The passive part &hellip; doesn&rsquo;t need the card ready, so it works while exhausted.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1980312/article/29261586#29261586" target="_blank" rel="noopener">Dane Beltrami, relayed by Falcone1983 on BGG, 2018-06-07</a>: &ldquo;Since the passive portion of LGF doesn&rsquo;t require exhausting the card as part of a cost, you can still use it.&rdquo; On Lazax Gate Folding.</li>
         </ul></li>
     </ol>
 </article>

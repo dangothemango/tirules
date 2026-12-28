@@ -11,7 +11,7 @@
         </ul></li>
     <li>There is no limit to how many component actions a player may perform during a round, other than any limit stated on the component itself. Each component action uses that player&rsquo;s action for the turn.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;Are component actions limited to once per round?&rdquo;: &ldquo;No &mdash; each one simply uses your action for the turn. The only limits are those printed on the component itself.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/2212812/article/32117104#32117104" target="_blank" rel="noopener">Clipper on BGG, 2019-05-31</a>: &ldquo;If they were a limitation, we could easily find that rule where the RR discusses component actions.&rdquo;</li>
         </ul></li>
     </ol>
 </article>

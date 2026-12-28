@@ -4,7 +4,7 @@
 <p>Every note on this site that <a href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/08/codex_45_technology_card_updates.pdf" target="_blank" rel="noopener">Codex 4.5 Technology Card Updates</a> supports, with the text it is quoted for, grouped by page. <b>Explicit</b> sources state the note directly. <b>Implicit</b> sources support it without stating it.</p>
 <h2><a href="/F_lizix">The L1Z1X Mindnet</a></h2>
 <ul>
-    <li>The L1Z1X player may use the ability of the <span class="removed"><i>X&ndash;89 Bacterial Weapon &Omega;</i></span> or <i>X&ndash;89 Bacterial Weapon &Omega;&Omega;</i> technologies whenever they bombard.<sup>10,15</sup>
+    <li>The L1Z1X player may use the ability of the <span class="removed"><i>X&ndash;89 Bacterial Weapon &Omega;</i></span> or <i>X&ndash;89 Bacterial Weapon &Omega;&Omega;</i> technologies whenever they bombard.<sup>2,10,15</sup>
         <ul>
         <li><b>Implicit</b>: <sup>15</sup> Codex 4.5 Technology Card Updates, X-89 Bacterial Weapon: &ldquo;Double the hits produced by your units&rsquo; BOMBARDMENT and ground combat rolls.&rdquo; applies to any BOMBARDMENT use.</li>
         </ul></li>

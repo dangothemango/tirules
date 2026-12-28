@@ -5,7 +5,7 @@ E4 Designer ruling: "Nebula rules will be changed. A Nebula will no longer requi
 @2
 I4 Designer ruling: "Nebula rules will be changed. A Nebula will no longer require being the active system in order to move into it." A retreat moves ships into an adjacent system that is not the active system.
 @3
-E2 RulesPal, "How do nebulae work for movement, and does Gravity Drive help?": "A ship leaving a nebula has move 1, and bonuses like Gravity Drive or Flank Speed are then added on top."
+E2 [Old_Man_gi on BGG, 2025-04-13](bgg:3495600/45949096): "The movement is set to one, then bonuses can be applied (such as GD and Flank speed)"
 @4
 I1 LRR 59.3: "If a space combat occurs in a nebula, the defender applies +1 to each combat roll of their ships during that combat." LRR 10.1c: "Game effects that reroll, modify, or otherwise affect combat rolls do not affect anti-fighter barrage rolls." Bombardment and Space Cannon have the same rule.
 @5

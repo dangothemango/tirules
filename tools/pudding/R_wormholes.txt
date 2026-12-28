@@ -3,19 +3,19 @@ I9 Designer Q&A, "Using Wormholes": "The Crimson Rebellion's 'Sundered' ability 
 @r1
 N No numbered source. The Twilight Imperium Wiki's Crimson Rebellion page describes The Sorrow as a tile that "contains an epsilon worm hole" and shows "The Crimson Rebellion home system along with its Epsilon wormhole."
 @0
-E2 RulesPal, "Which systems count as anomalies?": "Empty systems and wormhole systems are not anomalies unless bordered."
+I2 [Clipper on BGG, 2021-08-22](bgg:2713673/38325263): "There are four types of anomalies: asteroid fields, nebulae, supernovas, and gravity rifts." Quoting LRR 9.2.
 @1
 N No source found.
 @2
 E1 LRR 6.2a: "A system is not adjacent to itself."
-E2 RulesPal, "Do ships in Mecatol Rex's system, or in an anomaly, count as adjacent to it for objectives?": "No — a system isn't adjacent to itself."
+E2 [IncrediSteve on BGG, 2019-07-31](bgg:2247489/32587482): "a system is not adjacent to itself."
 @3
 E4 Designer ruling: "When you move between systems that both contain a viable wormhole path, you can choose to use those wormholes, a different set of wormholes that are adjacent, or regular adjacency. The player moving the ships chooses the path their ships move through."
 @4
 E4 Designer ruling: "When you move between systems that both contain a viable wormhole path, you can choose to use those wormholes, a different set of wormholes that are adjacent, or regular adjacency. The player moving the ships chooses the path their ships move through."
-E2 RulesPal, "How do wormholes work, and must my ships use them?": "A wormhole only adds connections: you don't have to use it."
+E2 [csouth154 on BGG, 2019-10-14](bgg:2292740/33144380): "Using them is never mandatory."
 @5
 E4 Designer ruling: "When you move between systems that both contain a viable wormhole path, you can choose to use those wormholes, a different set of wormholes that are adjacent, or regular adjacency. The player moving the ships chooses the path their ships move through."
-E2 RulesPal, "When does the Ion Storm flip, and does using a matching wormhole in the same system flip it?": "With several wormhole routes, the moving player chooses which, if any, they use"
+E2 [Neurosion on BGG, 2021-06-16](bgg:2635029/37924465): "The player moving the ships chooses the path their ships move through." Quoting the Unofficially Official FAQ.
 @6
 N No source found.

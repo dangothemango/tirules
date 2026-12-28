@@ -12,17 +12,17 @@
     <li>The active player performs a tactical action in any system without placing a command token, even if the system already has their command token in it; that system still counts as being activated.<sup>2,13</sup>
         <ul>
         <li><b>Explicit</b>: <sup>13</sup> Warfare (Thunder&rsquo;s Edge), primary: &ldquo;Perform a tactical action in any system without placing a command token, even if the system already has your command token in it; that system still counts as being activated.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge Warfare strategy card work?&rdquo;: &ldquo;The primary lets you redistribute your tokens and perform a tactical action without placing a command token, even in a system that already holds yours or a Diplomacy token &hellip; that system still counts as activated.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3635913/article/47093878#47093878" target="_blank" rel="noopener">toskk on BGG, 2026-01-01</a>: &ldquo;Perform a tactical action in any system without placing a command token, even if the system already has your command token in it; that system still counts as being activated.&rdquo; Quoting the card.</li>
         </ul></li>
     <li>The active player may redistribute their command tokens before and after this tactical action.<sup>2,13</sup>
         <ul>
         <li><b>Explicit</b>: <sup>13</sup> Warfare (Thunder&rsquo;s Edge), primary: &ldquo;You may redistribute your command tokens before and after this action.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge Warfare strategy card work?&rdquo;: &ldquo;The primary lets you redistribute your tokens and perform a tactical action without placing a command token.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3635913/article/47093878#47093878" target="_blank" rel="noopener">toskk on BGG, 2026-01-01</a>: &ldquo;You may redistribute your command tokens before and after this action.&rdquo; Quoting the card.</li>
         </ul></li>
     <li>After the active player resolves the primary ability of the <i>Warfare</i> strategy card, each other player, beginning with the player to the left of the active player and proceeding clockwise, may spend one command token from their strategy pool to resolve the <sc>Production</sc> abilities of units in their home system.<sup>2,13</sup>
         <ul>
         <li><b>Explicit</b>: <sup>13</sup> Warfare (Thunder&rsquo;s Edge), secondary: &ldquo;Spend 1 token from your Strategy Pool to use the PRODUCTION abilities of units in your home system.&rdquo;</li>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge Warfare strategy card work?&rdquo;: &ldquo;The secondary produces with all your units in your home system.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3635913/article/47096404#47096404" target="_blank" rel="noopener">dmalus on BGG, 2026-01-02</a>: &ldquo;You can now produce with all units in your home system instead of with one space dock&rdquo;</li>
         </ul></li>
     </ul>
 
@@ -30,7 +30,7 @@
     <ol class="note">
     <li>Resolving the secondary ability of Warfare does not activate the player&rsquo;s home system. It may be resolved even if that system already contains one of their command tokens.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Warfare secondary work?&rdquo;: &ldquo;It doesn&rsquo;t activate the system and works even if your home system already has your token.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/1886985/article/27479520#27479520" target="_blank" rel="noopener">hooliganj on BGG, 2017-11-19</a>: &ldquo;You can build (respecting your fleet supply limit) even if your home system has already been activated, and if it has not been activated you can move the new ships out in the same round.&rdquo;</li>
         </ul></li>
     <li>If a tactical action that is part of the <i>Warfare</i> primary ability is canceled, or the resolving player&rsquo;s turn is ended, the rest of the strategy card is still resolved.<sup>7</sup>
         <ul>
@@ -38,11 +38,11 @@
         </ul></li>
     <li>During the tactical action of the <i>Warfare</i> primary ability, ships may move into a system that contains one of the player&rsquo;s command tokens, but ships still cannot move out of a system that contains one of the player&rsquo;s command tokens.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge Warfare strategy card work?&rdquo;: &ldquo;You can move ships into an already-activated system that way, but not out of one.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3662542/article/47299453#47299453" target="_blank" rel="noopener">zamoose on BGG, 2026-02-14</a>: &ldquo;You may move ships into an already-actuated system though.&rdquo;</li>
         </ul></li>
     <ol><li>No command token is placed in the system where the <i>Warfare</i> primary ability is resolved, so ships in that system, including ones produced there, may move during a later tactical action that round.<sup>2</sup>
         <ul>
-        <li><b>Explicit</b>: <sup>2</sup> RulesPal, &ldquo;How does the Thunder&rsquo;s Edge Warfare strategy card work?&rdquo;: &ldquo;perform a tactical action without placing a command token, even in a system that already holds yours or a Diplomacy token, so newly produced ships can move later that round; that system still counts as activated.&rdquo;</li>
+        <li><b>Explicit</b>: <sup>2</sup> <a href="https://boardgamegeek.com/thread/3692222/article/47542768#47542768" target="_blank" rel="noopener">gpoirier on BGG, 2026-04-12</a>: &ldquo;you don&rsquo;t place a control token there, so you&rsquo;ll be able to move the newly build ships in the same round, yes.&rdquo;</li>
         </ul></li></ol>
     </ol>
 </article>

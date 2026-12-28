@@ -1588,7 +1588,7 @@
 <ul>
     <li>A planet is adjacent to both the system it is in, and every system adjacent to that.<sup>1,2,5</sup>
         <ul>
-        <li><b>Implicit</b>: <sup>1</sup> LRR 60 (Neighbors) treats a unit or planet &ldquo;in the same system&rdquo; as sharing that system. Compare RulesPal, &ldquo;Can Stellar Converter target a planet in the same system &hellip;?&rdquo;: &ldquo;a planet counts as adjacent to the system containing it.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 60 (Neighbors) treats a unit or planet &ldquo;in the same system&rdquo; as sharing that system.</li>
         </ul></li>
     <li>If <sc>Quash</sc> is used after any <i>Political Secret</i> promissory notes have been played, those will have no effect on the replacement agenda.<sup>1,5</sup>
         <ul>
@@ -2298,6 +2298,10 @@
     <li>If an agenda is discarded, the effect of each <i>Political Secret</i> that has been played ends. The affected players may vote on the next agenda as normal.<sup>1,5</sup>
         <ul>
         <li><b>Explicit</b>: <sup>1</sup> LRR FAQ: &ldquo;If a player&rsquo;s &lsquo;Political Secret&rsquo; promissory note is used against them, but that agenda is subsequently discarded &hellip; A: Yes. It is a new agenda and thus the effect of the player&rsquo;s &lsquo;Political Secret&rsquo; is ended.&rdquo;</li>
+        </ul></li>
+    <li>If two players trade their <i>Support For The Throne</i> to one another simultaneously, the player who is earliest in initiative order will be the first to gain a victory point, regardless of who the active player is.<sup>1,4</sup>
+        <ul>
+        <li><b>Explicit</b>: <sup>1</sup> LRR 98.7: &ldquo;If multiple players would simultaneously gain their 10th victory point, the player who is earliest in initiative order among those players is the winner&rdquo;</li>
         </ul></li>
     <li>If a player has their maximum number of commodities, and is instructed to replenish their commodities, they will take no commodities. However, that player&rsquo;s <i>Trade Agreement</i> may be played.<sup>1</sup>
         <ul>
