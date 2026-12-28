@@ -2451,6 +2451,11 @@ class TestAnswerConsistency(unittest.TestCase):
         parts = [{"part": "1", "score": 4}, {"part": "2", "score": 5}, {"part": "3", "score": 5}]
         score, capped = bot._cap_unrefuted(4, parts, opposing)
         self.assertEqual((score, [p["score"] for p in capped]), (3, [4, 3, 5]))
+        settled = bot._settled_counterarguments(opposing, bot._score_fields(score, capped))
+        self.assertEqual(len(settled), 1)
+        self.assertEqual(settled[0]["part"], "1")
+        self.assertEqual(settled[0]["reading"], "A wormhole is not a unit.")
+        self.assertIn("**Particle Synthesis**", settled[0]["ruled_out_by"])
         md = bot._counterarguments_markdown(opposing, bot._score_fields(score, capped))
         self.assertIn("### Counterargument considered", md)
         self.assertIn("**Part 1:** A wormhole is not a unit.\n  **Ruled out by:**", md)
@@ -2464,6 +2469,40 @@ class TestAnswerConsistency(unittest.TestCase):
         self.assertEqual(bot._cap_unrefuted(5, [], [{"part": "", "reading": "x", "ruled_out_by": ""}]), (3, []))
         self.assertEqual(bot._parse_opposing('<opposing>[{"part": "1", oops]</opposing>'), [])
         self.assertEqual(bot._counterarguments_markdown([], bot._score_fields(5, [])), "")
+
+        # bot.ask() returns settled counterarguments separately (not appended to answer_markdown), and shared answers persist them
+        resp_data = {
+            "answer_type": "ruling",
+            "opposing_readings": [{"part": "", "reading": "A wormhole is treated as a unit.", "ruled_out_by": "**Particle Synthesis**: \"as if it were a unit\""}],
+            "confidence_score": 4,
+            "confidence_parts": [],
+            "needs_web_search": False,
+            "uncertainty_reason": "",
+            "web_search_queries": [],
+            "answer_markdown": "Yes, by **Particle Synthesis**.",
+            "discord_summary": "**Yes.**",
+            "cited_sources": [{"source_id": "1"}],
+            "tirules_links": [],
+        }
+        fake_resp = {"candidates": [{"content": {"role": "model", "parts": [{"text": json.dumps(resp_data)}]}}], "usageMetadata": {}}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "corpus.sqlite")
+            _make_sample_db(db_path)
+            with mock.patch.object(bot, "call_gemini", return_value=fake_resp):
+                res = bot.ask("Does Particle Synthesis work?", db_path=db_path, api_key="k", brave_api_key="")
+        self.assertNotIn("Counterargument considered", res["answer_markdown"])
+        self.assertEqual(len(res["counterarguments"]), 1)
+        self.assertEqual(res["counterarguments"][0]["reading"], "A wormhole is treated as a unit.")
+        stored = {}
+        fake_ddb = mock.MagicMock()
+        fake_ddb.put_item.side_effect = lambda TableName, Item: stored.__setitem__(Item["pk"]["S"], Item)
+        fake_ddb.get_item.side_effect = lambda TableName, Key: {"Item": stored[Key["pk"]["S"]]} if Key["pk"]["S"] in stored else {}
+        sid = state.save_shared_answer(res, source="web", table="tirules-jolnar-state", ddb=fake_ddb)
+        loaded = state.get_shared_answer(sid, table="tirules-jolnar-state", ddb=fake_ddb)
+        self.assertEqual(loaded["counterarguments"], res["counterarguments"])
+        # The query log keeps them with the answer, for audits
+        log_pk = state.log_query("q", 0.01, scope="official", cached=False, used_web_search=False, result=res, table="tirules-jolnar-state", ddb=fake_ddb)
+        self.assertIn("### Counterargument considered", stored[log_pk]["answer_markdown"]["S"])
 
     def test_discord_summary_keeps_every_reading(self):
         raw = ("**(1) No, (2) Yes.** Unresolved.\n\n"
