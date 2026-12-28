@@ -552,6 +552,7 @@ def save_shared_answer(
     share_doc = {
         "question": str(result.get("question") or ""),
         "scope": "homebrew" if result.get("scope") == "homebrew" else "official",
+        "homebrew_hint": bool(result.get("homebrew_hint")),
         "model": str(result.get("model") or eff_model),
         "confidence": confidence,
         "confidence_score": result.get("confidence_score"),

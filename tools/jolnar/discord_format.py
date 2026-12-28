@@ -496,6 +496,18 @@ def format_answer_messages(
         description = raw_summary
 
     fields: list[dict] = []
+    if scope == "official" and result.get("homebrew_hint"):
+        hb_url = "https://homebrew.tirules2.com/askjolnar"
+        if question:
+            hb_url += "?q=" + urllib.parse.quote(question[:300])
+        fields.append({
+            "name": "Are you asking a homebrew question?",
+            "value": (
+                "This answer only checks official rules. Re-run `/tirules` with "
+                f"`homebrew: true` or ask on [homebrew.tirules2.com]({hb_url})."
+            ),
+            "inline": False,
+        })
     fields.extend(
         _format_link_fields(
             result.get("tirules_links"),

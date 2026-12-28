@@ -637,6 +637,14 @@ p.ask-note
     border-radius: 0 4px 4px 0;
     margin: 0.6em 0;
 }
+.ask-homebrew-hint
+{
+    border-left: 3px solid #6b8afd;
+    background: rgba(107, 138, 253, 0.12);
+    padding: 0.55em 0.85em;
+    border-radius: 0 4px 4px 0;
+    margin: 0.7em 0;
+}
 .ask-meta
 {
     font-size: 88%;

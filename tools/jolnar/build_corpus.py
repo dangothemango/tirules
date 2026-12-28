@@ -513,6 +513,9 @@ def _match_text(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", s.lower())
 
 
+_BGG_LINK_RE = re.compile(r"\[([^\]]+)\]\(bgg:(\d+)/(\d+)\)")
+
+
 def add_note_proofs(conn: sqlite3.Connection) -> tuple[int, int, int]:
     """Index every sourced site note with its proofs, and link each proof to the source passage it quotes.
 
@@ -540,10 +543,18 @@ def add_note_proofs(conn: sqlite3.Connection) -> tuple[int, int, int]:
             for kind, sid, text in raw:
                 if kind == "N" or not sid:
                     continue
-                # The longest quoted stretches (split at omissions) identify the passage
-                quotes = [q for m in re.findall(r'"([^"]+)"|\u201c([^\u201d]+)\u201d', text) for q in re.split(r"\u2026|\.\.\.", m[0] or m[1])]
-                keys = sorted((k for k in map(_match_text, quotes) if len(k) >= 20), key=len, reverse=True)
-                chunk_id = next((cid for k in keys for cid, body in passages.get(sid, []) if k in body), None)
+                if sid == "2":
+                    # Source 2 proofs quote BGG forum posts directly (not RulesPal chunks in corpus.sqlite)
+                    text = _BGG_LINK_RE.sub(
+                        r"[\1](https://boardgamegeek.com/thread/\2/article/\3#\3)",
+                        text,
+                    )
+                    chunk_id = None
+                else:
+                    # The longest quoted stretches (split at omissions) identify the passage
+                    quotes = [q for m in re.findall(r'"([^"]+)"|\u201c([^\u201d]+)\u201d', text) for q in re.split(r"\u2026|\.\.\.", m[0] or m[1])]
+                    keys = sorted((k for k in map(_match_text, quotes) if len(k) >= 20), key=len, reverse=True)
+                    chunk_id = next((cid for k in keys for cid, body in passages.get(sid, []) if k in body), None)
                 proofs.append({"kind": kind, "source_id": sid, "text": text, "chunk_id": chunk_id})
                 total += 1
                 linked += chunk_id is not None
