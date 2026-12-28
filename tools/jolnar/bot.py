@@ -75,11 +75,10 @@ Score the evidence, not how sure you feel. Score each part of a multi-part quest
 - `1` Unknown: the sources don't address it, or needed text is missing.
 
 ## 3. Opposing readings
-Before scoring, build the strongest opposing reading of each part from the exact wording. Check whether the text says a thing IS something or only treats it like one.
-- Give `reading` as one or two plain sentences, naming the word or phrase it turns on.
-- Give `ruled_out_by` as a short exact quote that defeats it, with its card name in **bold** or its rule number and citation. Leave it empty if no quote from tiers 1 to 3 does; that part is then a 3 at most, or a 2 if the reading holds up.
-- Every yes/no part needs one, as does any wording a player could argue over, even if clearly wrong. Skip only topic lookups. Omit `part` if only one.
-Ruled-out ones are shown below the answer, so don't repeat them.
+Before scoring, check the strongest opposing reading the exact wording supports. Check whether the text says a thing IS something or only treats it like one.
+- Double-check every premise against the rules first: drop any reading that invents a false rule or game state. Skip topic lookups and trivial yes/no parts with no real wording hook.
+- State `reading` neutrally (never "Yes/No, because..."), naming the word or phrase it turns on. Omit `part` if only one.
+- Give `ruled_out_by` as **Card** (no bracket tag) or rule `[n]`, the exact deciding quote, and why it defeats the reading. Leave empty if no tier 1–3 quote does (caps that part at 3, or 2 if it holds up).
 
 ## 4. Writing the answer
 - Start with the verdict. Answer each part under its own number, and say which parts are settled if they differ.
@@ -709,18 +708,30 @@ def _cap_unrefuted(score: int, parts: list[dict], opposing: list[dict]) -> tuple
     return min(score, 3), parts
 
 
-def _counterarguments_markdown(opposing: list[dict], conf_fields: dict) -> str:
-    """List the counterarguments official text rules out. Disputed parts already give every reading in the verdict."""
+def _settled_counterarguments(opposing: list[dict], conf_fields: dict) -> list[dict]:
+    """Return counterarguments that official text rules out on settled (4-5) parts."""
     by_part = {p["part"]: p["score"] for p in conf_fields.get("confidence_parts") or []}
     overall = conf_fields.get("confidence_score") or 0
+    return [
+        {"part": o["part"], "reading": o["reading"], "ruled_out_by": o["ruled_out_by"]}
+        for o in opposing
+        if o["ruled_out_by"] and by_part.get(o["part"], overall) >= 4
+    ]
+
+
+def _counterarguments_markdown(opposing: list[dict], conf_fields: dict) -> str:
+    """List the counterarguments official text rules out. Disputed parts already give every reading in the verdict."""
+    return format_counterarguments(_settled_counterarguments(opposing, conf_fields))
+
+
+def format_counterarguments(items: list[dict]) -> str:
+    """Render settled counterarguments as a Markdown section, or "" if there are none."""
+    if not items:
+        return ""
     lines = []
-    for o in opposing:
-        if not o["ruled_out_by"] or by_part.get(o["part"], overall) < 4:
-            continue
+    for o in items:
         lead = f"**Part {o['part']}:** " if o["part"] else ""
         lines.append(f"- {lead}{o['reading']}\n  **Ruled out by:** {o['ruled_out_by']}")
-    if not lines:
-        return ""
     return f"### Counterargument{'s' if len(lines) > 1 else ''} considered\n\n" + "\n".join(lines)
 
 
@@ -1056,6 +1067,7 @@ def ask(
                 "uncertainty_reason": "",
                 "answer_markdown": "",
                 "discord_summary": "",
+                "counterarguments": [],
                 "cited_sources": [],
                 "tirules_links": [
                     {"title": f"{r['title']} — {r['section']}", "url": r["url"], "citations": r["citations"], "note": r["content"][:160]}
@@ -1391,9 +1403,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
             confidence_text=conf_fields["confidence_text"],
             raw_summary=raw_discord_summary,
         )
-        counterarguments = _counterarguments_markdown(opposing, conf_fields)
-        if counterarguments:
-            final_markdown = f"{final_markdown}\n\n{counterarguments}"
+        counterarguments = _settled_counterarguments(opposing, conf_fields)
         emit("done", "Answer ready.", used_web_search=needs_web, confidence=conf_fields["confidence"])
         return {
             "question": question,
@@ -1406,6 +1416,7 @@ Search the web only for official FFG/Asmodee updates/errata, BGG rulings, RulesP
             "uncertainty_reason": uncertainty_reason,
             "answer_markdown": final_markdown,
             "discord_summary": discord_summary,
+            "counterarguments": counterarguments,
             "cited_sources": cited_sources,
             "tirules_links": tirules_links,
             "web_queries": web_queries,
@@ -1446,6 +1457,13 @@ def _print_result(res: dict, verbose: bool) -> None:
         return
 
     print("\n" + res["answer_markdown"])
+    cargs = res.get("counterarguments") or []
+    if cargs:
+        print(f"\n--- Counterargument{'s' if len(cargs) > 1 else ''} considered ---")
+        for c in cargs:
+            lead = f"Part {c['part']}: " if c.get("part") else ""
+            print(f"  - {lead}{c.get('reading', '')}")
+            print(f"    Ruled out by: {c.get('ruled_out_by', '')}")
     if res["tirules_links"]:
         print("\n--- Relevant tirules2.com Notes (reference only, not proof) ---")
         for ln in res["tirules_links"]:

@@ -58,6 +58,11 @@ if ($ask_turnstile_site_key === false) {
 <div id="ask-links"></div>
 <div id="ask-web"></div>
 
+<details id="ask-counterargs-panel" hidden>
+<summary id="ask-counterargs-summary">Counterargument considered</summary>
+<div id="ask-counterargs-body"></div>
+</details>
+
 <details id="ask-cards-panel">
 <summary id="ask-cards-summary">Retrieved Cards, Abilities &amp; Units (full text)</summary>
 <div id="ask-cards-body"></div>
@@ -94,6 +99,9 @@ if ($ask_turnstile_site_key === false) {
   var currentVote = '';
   var linksEl = document.getElementById('ask-links');
   var webEl = document.getElementById('ask-web');
+  var counterargsPanel = document.getElementById('ask-counterargs-panel');
+  var counterargsSummary = document.getElementById('ask-counterargs-summary');
+  var counterargsBody = document.getElementById('ask-counterargs-body');
   var cardsSummary = document.getElementById('ask-cards-summary');
   var cardsBody = document.getElementById('ask-cards-body');
   var sourcesSummary = document.getElementById('ask-sources-summary');
@@ -446,6 +454,11 @@ if ($ask_turnstile_site_key === false) {
     answerEl.innerHTML = '';
     linksEl.innerHTML = '';
     webEl.innerHTML = '';
+    if (counterargsPanel) {
+      counterargsPanel.hidden = true;
+      counterargsPanel.open = false;
+      counterargsBody.innerHTML = '';
+    }
     cardsBody.innerHTML = '';
     sourcesBody.innerHTML = '';
     progPanel.hidden = false;
@@ -626,6 +639,26 @@ if ($ask_turnstile_site_key === false) {
           return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a></li>';
         }).join('') + '</ul>';
     }
+
+    if (counterargsPanel) {
+      var cargs = Array.isArray(r.counterarguments) ? r.counterarguments : [];
+      if (cargs.length) {
+        counterargsPanel.open = false;
+        counterargsSummary.textContent = cargs.length === 1
+          ? 'Counterargument considered'
+          : 'Counterarguments considered (' + cargs.length + ')';
+        counterargsBody.innerHTML = '<ul class="ask-ul">' + cargs.map(function (c) {
+          var lead = c.part ? '<b>Part ' + esc(c.part) + ':</b> ' : '';
+          return '<li>' + lead + renderInline(c.reading || '') +
+            '<br/><b>Ruled out by:</b> ' + renderInline(c.ruled_out_by || '') + '</li>';
+        }).join('') + '</ul>';
+        counterargsPanel.hidden = false;
+      } else {
+        counterargsPanel.hidden = true;
+        counterargsPanel.open = false;
+        counterargsBody.innerHTML = '';
+      }
+    }
   }
 
   function loadSharedAnswer() {
@@ -645,6 +678,11 @@ if ($ask_turnstile_site_key === false) {
     }
     linksEl.innerHTML = '';
     webEl.innerHTML = '';
+    if (counterargsPanel) {
+      counterargsPanel.hidden = true;
+      counterargsPanel.open = false;
+      counterargsBody.innerHTML = '';
+    }
     cardsBody.innerHTML = '';
     sourcesBody.innerHTML = '';
     resetFeedback();

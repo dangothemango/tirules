@@ -562,6 +562,7 @@ def save_shared_answer(
         "uncertainty_reason": str(result.get("uncertainty_reason") or ""),
         "answer_markdown": answer_markdown,
         "discord_summary": discord_summary,
+        "counterarguments": result.get("counterarguments") or [],
         "cited_sources": result.get("cited_sources") or [],
         "tirules_links": result.get("tirules_links") or [],
         "web_queries": result.get("web_queries") or [],
@@ -642,7 +643,11 @@ def log_query(
     web_sources_compact: list[dict] = []
     tirules_links_compact: list[dict] = []
     if isinstance(result, dict):
-        answer_markdown = str(result.get("answer_markdown") or "").strip()[:MAX_LOG_ANSWER_CHARS]
+        # Counterarguments are shown in their own panel, so add them back here for answer audits
+        counterarguments = bot.format_counterarguments(result.get("counterarguments") or [])
+        answer_markdown = "\n\n".join(
+            t for t in (str(result.get("answer_markdown") or "").strip(), counterarguments) if t
+        )[:MAX_LOG_ANSWER_CHARS]
         confidence = str(result.get("confidence") or "").strip()[:32]
         confidence_text = str(result.get("confidence_text") or "").strip()[:64]
         conf_parts = result.get("confidence_parts") or []
