@@ -76,6 +76,8 @@ Resources:
     Type: AWS::S3::Bucket
     Properties:
       BucketName: !Sub "tirules-jolnar-data-${AWS::AccountId}"
+      VersioningConfiguration:
+        Status: Enabled
       BucketEncryption:
         ServerSideEncryptionConfiguration:
           - ServerSideEncryptionByDefault:
