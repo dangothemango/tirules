@@ -558,6 +558,7 @@ class TestFeedbackLogging(unittest.TestCase):
         self.assertEqual(len(item["answer_markdown"]["S"]), lambda_server.MAX_LOG_ANSWER_CHARS)
         self.assertEqual(item["confidence"]["S"], "medium")
         self.assertEqual(item["uncertainty_reason"]["S"], "Edge case unresolved")
+        self.assertEqual(view_logs._parse_item(item)["corpus_version"], state.CORPUS_VERSION)
         self.assertNotIn("retrieved", item)
         parsed = view_logs._parse_item(item)
         self.assertEqual(parsed["confidence"], "medium")
@@ -2115,6 +2116,18 @@ class TestAuditAnswers(unittest.TestCase):
         self.assertEqual(len(c["questions"]), 2)
         self.assertTrue(any("confidence mismatch" in r for r in c["reasons"]))
         self.assertTrue(any("conflicting yes/no" in r for r in c["reasons"]))
+        # The same question answered before and after an update isn't an inconsistency
+        for v, r in enumerate(rows):
+            r["corpus_version"] = f"v{v}"
+        self.assertEqual(audit_answers.find_near_duplicate_clusters(rows), [])
+
+    def test_wall_of_text_ignores_tight_bullet_lists(self):
+        def codes(ans):
+            row = {"cached": False, "query": "Q?", "confidence": "high", "answer_markdown": ans}
+            return {f["code"] for f in audit_answers.inspect_answer(row)}
+        bullet = "- " + "word " * 40
+        self.assertNotIn("wall_of_text", codes("**Yes.**\n\n" + "\n".join([bullet] * 8)))
+        self.assertIn("wall_of_text", codes("**Yes.**\n\n- " + "word " * 200))
 
     def test_inspect_answer_flags_all_core_issues(self):
         row = {
@@ -2735,6 +2748,12 @@ class TestAnswerConsistency(unittest.TestCase):
 
 
 class TestAuditDrivenFixes(unittest.TestCase):
+    def test_expand_shorthand(self):
+        ex = retrieval.expand_shorthand
+        self.assertEqual(ex("argent flight BT move inf w/ ships"), "argent flight breakthrough move infantry w/ ships")
+        self.assertEqual(ex("the obsidian PN?"), "the obsidian promissory note?")
+        self.assertEqual(ex("action, SC-less scar vps' PDS"), "action, SC-less scar vps' PDS")
+
     def test_detect_factions_aliases_and_typos(self):
         self.assertEqual(retrieval.detect_factions("can iargent breakthrough move infantry"), ["argent"])
         self.assertEqual(retrieval.detect_factions("When Muatt score lead from the front"), ["muaat"])

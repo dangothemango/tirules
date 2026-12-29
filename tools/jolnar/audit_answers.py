@@ -61,6 +61,7 @@ _TIRULES_PROOF_RE = re.compile(
     re.I,
 )
 _STRAY_TAG_RE = re.compile(r"</?(?:confidence|discord_summary)\s*>", re.I)
+_BLOCK_SPLIT_RE = re.compile(r"\n\s*\n|\n(?=\s*(?:#{1,6}\s|[-*+\u2022]\s|\d+\.\s|>))")
 _MD_STRUCTURE_RE = re.compile(r"(?m)^(?:#{1,6}\s+|[-*+\u2022]\s+|\d+\.\s+)")
 
 _VERDICT_AMBIGUOUS_RE = re.compile(
@@ -206,6 +207,9 @@ def find_near_duplicate_clusters(rows: list[dict]) -> list[dict]:
 
     for i in range(n):
         for j in range(i + 1, n):
+            # Answers from before and after an update are expected to differ
+            if str(candidates[i].get("corpus_version") or "") != str(candidates[j].get("corpus_version") or ""):
+                continue
             if norms[i] and norms[i] == norms[j]:
                 union(i, j)
                 continue
@@ -337,7 +341,8 @@ def inspect_answer(row: dict, conn=None) -> list[dict]:
         })
 
     if ans.strip():
-        paragraphs = [p.strip() for p in re.split(r"\n\s*\n", ans) if p.strip()]
+        # List items, quotes and headings are separate blocks even without a blank line between them
+        paragraphs = [p.strip() for p in _BLOCK_SPLIT_RE.split(ans) if p.strip()]
         has_structure = bool(_MD_STRUCTURE_RE.search(ans))
         max_para = max((len(p) for p in paragraphs), default=0)
         if (len(ans) > 1200 and not has_structure) or max_para > 900:

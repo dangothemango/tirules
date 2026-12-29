@@ -46,6 +46,7 @@ def _parse_item(raw: dict) -> dict:
         "answer_markdown": (raw.get("answer_markdown") or {}).get("S", ""),
         "web_sources": _parse_json_list(raw.get("web_sources")),
         "tirules_links": _parse_json_list(raw.get("tirules_links")),
+        "corpus_version": (raw.get("corpus_version") or {}).get("S", ""),
         "query": (raw.get("query") or {}).get("S", ""),
     }
 
