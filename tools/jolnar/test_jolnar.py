@@ -2753,6 +2753,9 @@ class TestAuditDrivenFixes(unittest.TestCase):
         self.assertEqual(ex("argent flight BT move inf w/ ships"), "argent flight breakthrough move infantry w/ ships")
         self.assertEqual(ex("the obsidian PN?"), "the obsidian promissory note?")
         self.assertEqual(ex("action, SC-less scar vps' PDS"), "action, SC-less scar vps' PDS")
+        self.assertEqual(ex("reveal prototype pds2, dn2"), "reveal prototype pds II, dreadnought II")
+        self.assertEqual(ex("can pds 2 hit"), "can pds II hit")
+        self.assertEqual(ex("1 cruiser 2 fighters, 2 pds 2 infantry"), "1 cruiser 2 fighters, 2 pds 2 infantry")
 
     def test_detect_factions_aliases_and_typos(self):
         self.assertEqual(retrieval.detect_factions("can iargent breakthrough move infantry"), ["argent"])

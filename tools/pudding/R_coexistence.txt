@@ -61,17 +61,21 @@ E6 Community consensus: "During the Invasion step of a tactical action, control 
 @23
 E6 Community consensus: "When you end coexistence, you end coexistence for all of your units on that planet, including structures."
 @24
+I1 LRR 63.4: "If a player's PDS is ever on a planet that does not contain any of their own ground forces and contains a unit that belongs to another player, that PDS is destroyed."
+I1 LRR 79.4: "If a player's space dock is ever on a planet that does not contain any of their ground forces and contains a unit that belongs to another player, that space dock is destroyed."
+I6 Community consensus: "When you end coexistence, you end coexistence for all of your units on that planet, including structures." Does not address the controlling player starting the combat.
+@25
 E6 Community consensus: "Yes, coexist's control counts for any rule regarding 'scoring objectives'."
 E9 Designer Q&A, "Coexistence, Perspective During Scoring": "the coexisting player sees both themselves and the controlling player as controlling that planet when scoring objectives."
 E7 Thunder's Edge Rulebook p. 11, Coexist: "When scoring objectives" a coexisting player counts as controlling the planet.
 E2 [IncrediSteve on BGG, 2026-02-21](bgg:3666333/47330814): "they will count as controlling that planet for the purposes of scoring objectives or creating Neighbors"
 E9 Designer Q&A, "Coexistence, Perspective During Scoring": "Only the coexisting player counts themselves as controlling that planet. The player the coexisting player is coexisting with does not count the coexisting player as also controlling that planet."
 E6 Community consensus: "Control via coexistence is only seen by the player coexisting, so the other players see 3 planets controlled"
-@25
+@26
 E9 Designer Q&A, "Scoring Public Objectives Coexisting At Home": "Yes, you may score public objectives even if you coexist on but do not outright control each planet in your home system."
 E6 Community consensus: "Can a player score public objectives if they coexist in their own home system? A: Yes."
-@26
+@27
 E9 Designer Q&A, "Coexist and Exploration": "You must control a planet outright to explore it."
 I6 Community consensus: "You cannot explore a planet owned by another player"
-@27
+@28
 E9 Same answer: "You cannot spend other player's units to pay for explore cards' costs."

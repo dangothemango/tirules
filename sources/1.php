@@ -193,6 +193,11 @@
         <li><b>Explicit</b>: <sup>1</sup> LRR 85.4: &ldquo;A player can have a maximum of one space dock on each planet.&rdquo;</li>
         <li><b>Explicit</b>: <sup>1</sup> LRR 85.5: &ldquo;A player can have a maximum of two PDS units on each planet.&rdquo;</li>
         </ul></li>
+    <li>If a player starts a ground combat against units that are coexisting on a planet they control, and only structures belonging to the coexisting player remain, the coexisting player&rsquo;s structures are destroyed.<sup>1,6</sup>
+        <ul>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 63.4: &ldquo;If a player&rsquo;s PDS is ever on a planet that does not contain any of their own ground forces and contains a unit that belongs to another player, that PDS is destroyed.&rdquo;</li>
+        <li><b>Implicit</b>: <sup>1</sup> LRR 79.4: &ldquo;If a player&rsquo;s space dock is ever on a planet that does not contain any of their ground forces and contains a unit that belongs to another player, that space dock is destroyed.&rdquo;</li>
+        </ul></li>
 </ul>
 <h2><a href="/R_combat">Combat (Attribute)</a></h2>
 <ul>
