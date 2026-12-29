@@ -698,6 +698,7 @@ def log_query(
         "scope": {"S": scope},
         "source": {"S": src},
         "used_web_search": {"BOOL": bool(used_web_search)},
+        "corpus_version": {"S": CORPUS_VERSION},
     }
     if answer_markdown:
         item["answer_markdown"] = {"S": answer_markdown}

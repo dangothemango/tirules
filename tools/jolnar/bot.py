@@ -1012,25 +1012,26 @@ def ask(
 
     conn = retrieval.open_db(db_path)
     try:
-        homebrew_hint = (scope == "official") and retrieval.mentions_homebrew(conn, question)
-        primary_rows = retrieval.search_primary(conn, question, scope=scope, limit=8, expand_synonyms=True)
-        card_rows = retrieval.lookup_cards(conn, question, scope=scope, limit=6)
+        search_q = retrieval.expand_shorthand(question)
+        homebrew_hint = (scope == "official") and retrieval.mentions_homebrew(conn, search_q)
+        primary_rows = retrieval.search_primary(conn, search_q, scope=scope, limit=8, expand_synonyms=True)
+        card_rows = retrieval.lookup_cards(conn, search_q, scope=scope, limit=6)
         seen_cards = {r["id"] for r in card_rows}
-        card_rows += [r for r in retrieval.lookup_rule_cards(conn, question) if r["id"] not in seen_cards]
+        card_rows += [r for r in retrieval.lookup_rule_cards(conn, search_q) if r["id"] not in seen_cards]
         seen_cards = {r["id"] for r in card_rows}
-        card_rows += [r for r in retrieval.lookup_tiles(conn, question, scope=scope) if r["id"] not in seen_cards]
+        card_rows += [r for r in retrieval.lookup_tiles(conn, search_q, scope=scope) if r["id"] not in seen_cards]
         # First, so the web pass, which only gets the top sources, keeps them
-        linked = retrieval.lookup_linked_rulings(conn, question, card_rows)
+        linked = retrieval.lookup_linked_rulings(conn, search_q, card_rows)
         primary_rows = linked + [r for r in primary_rows if r["id"] not in {x["id"] for x in linked}]
-        note_rows = retrieval.search_site_notes(conn, question, scope=scope, limit=8)
+        note_rows = retrieval.search_site_notes(conn, search_q, scope=scope, limit=8)
 
         usage = _empty_usage()
         # The site's notes use players' words, so they lead to rulings a search of the sources misses:
         # search them, then hand over the source quotes in their proofs
         proof_rows = []
         if note_search:
-            proof_rows = retrieval.search_note_proofs(conn, _question_parts(question))
-            by_card = retrieval.search_proofs_by_card(conn, question, card_rows)
+            proof_rows = retrieval.search_note_proofs(conn, _question_parts(search_q))
+            by_card = retrieval.search_proofs_by_card(conn, search_q, card_rows)
             proof_rows += [f for f in by_card if f not in proof_rows]
             seen_primary = {r["id"] for r in primary_rows}
             passages = dict.fromkeys(

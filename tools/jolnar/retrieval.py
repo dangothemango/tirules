@@ -61,6 +61,29 @@ def fold_text(s: str) -> str:
     )
 
 
+# Shorthand players type that never appears in the card or rules text, so a search on it finds nothing
+_SHORTHAND = {
+    "ac": "action card", "acs": "action cards",
+    "bt": "breakthrough", "bts": "breakthroughs",
+    "cc": "command token", "ccs": "command tokens",
+    "dn": "dreadnought", "dns": "dreadnoughts",
+    "ff": "fighters", "inf": "infantry",
+    "pn": "promissory note", "pns": "promissory notes",
+    "sc": "strategy card", "scs": "strategy cards",
+    "sd": "space dock", "sds": "space docks",
+    "sftt": "support for the throne",
+    "tg": "trade good", "tgs": "trade goods",
+    "vp": "victory point", "vps": "victory points",
+    "ws": "war sun",
+}
+_SHORTHAND_RE = re.compile(r"(?<![\w'\u2019-])(" + "|".join(sorted(_SHORTHAND, key=len, reverse=True)) + r")(?![\w'\u2019-])", re.I)
+
+
+def expand_shorthand(query: str) -> str:
+    """Spell out player shorthand ("argent bt" -> "argent breakthrough") for searching."""
+    return _SHORTHAND_RE.sub(lambda m: _SHORTHAND[m.group(1).lower()], str(query or ""))
+
+
 def extract_terms(query: str) -> tuple[list[str], list[str]]:
     """Return (quoted_phrases, keyword_tokens) safe for FTS5 MATCH."""
     q = fold_text(query)
