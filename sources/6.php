@@ -78,6 +78,10 @@
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;When you end coexistence, you end coexistence for all of your units on that planet, including structures.&rdquo;</li>
         </ul></li>
+    <li>If a player starts a ground combat against units that are coexisting on a planet they control, and only structures belonging to the coexisting player remain, the coexisting player&rsquo;s structures are destroyed.<sup>1,6</sup>
+        <ul>
+        <li><b>Implicit</b>: <sup>6</sup> Community consensus: &ldquo;When you end coexistence, you end coexistence for all of your units on that planet, including structures.&rdquo; Does not address the controlling player starting the combat.</li>
+        </ul></li>
     <li>When scoring an objective, a coexisting player considers both themselves and the controlling player to control that planet. The player that controls the planet does not count a coexisting player as also controlling it.<sup>2,6,7,9</sup>
         <ul>
         <li><b>Explicit</b>: <sup>6</sup> Community consensus: &ldquo;Yes, coexist&rsquo;s control counts for any rule regarding &lsquo;scoring objectives&rsquo;.&rdquo;</li>
