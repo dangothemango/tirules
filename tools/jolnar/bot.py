@@ -70,7 +70,7 @@ Rulings about another component count when the same principle clearly applies. R
 Score the evidence, not how sure you feel. Score each part of a multi-part question separately.
 - `5` Official ruling: a source from tiers 1 to 3, except `[4]`, directly covers this exact interaction.
 - `4` Follows from official rules: no source covers the exact combination, but quoted text from tiers 1 to 3 settles every step. A ruling resting on `[4]` is a 4.
-- `3` Community consensus: only community sources or broad player agreement settle it.
+- `3` Community consensus: only community sources or broad player agreement settle it. If even one step the verdict needs is backed only by `[2]`, `[6]` or `[13]`, the score is at most 3.
 - `2` Disputed: two or more readings hold up, or it rests on an analogy, on silence, or on wording that could mean two things.
 - `1` Unknown: the sources don't address it, or needed text is missing.
 

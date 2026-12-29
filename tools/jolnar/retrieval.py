@@ -78,10 +78,16 @@ _SHORTHAND = {
 }
 _SHORTHAND_RE = re.compile(r"(?<![\w'\u2019-])(" + "|".join(sorted(_SHORTHAND, key=len, reverse=True)) + r")(?![\w'\u2019-])", re.I)
 
+# "pds2", "cruiser2": cards say "PDS II". With a space, only PDS: "2 cruisers 2 fighters" is a count
+_UNIT_LEVEL_RE = re.compile(
+    r"\b(pds|carrier|cruiser|destroyer|dreadnought|dread|fighter|infantry|space dock|dn|sd)-?([12])\b"
+    r"|(?<!\d )\b(pds) ([12])\b(?! (?:pds|infantry|fighters?|mechs?|ships?))", re.I)
+
 
 def expand_shorthand(query: str) -> str:
     """Spell out player shorthand ("argent bt" -> "argent breakthrough") for searching."""
-    return _SHORTHAND_RE.sub(lambda m: _SHORTHAND[m.group(1).lower()], str(query or ""))
+    q = _UNIT_LEVEL_RE.sub(lambda m: (m[1] or m[3]) + (" I" if (m[2] or m[4]) == "1" else " II"), str(query or ""))
+    return _SHORTHAND_RE.sub(lambda m: _SHORTHAND[m.group(1).lower()], q)
 
 
 def extract_terms(query: str) -> tuple[list[str], list[str]]:
